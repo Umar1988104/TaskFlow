@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<!--var BV='2026.11.28.02'-->
-<meta name="app-version" content="2026.11.26.03">
+<!--var BV='2026.11.28.03'-->
+<meta name="app-version" content="2026.11.28.03">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1363,13 +1363,22 @@ async function autoBackup(force){
   const fs=FS();if(!fs)return false;
   const td=ymd(new Date());
   if(!force){if(S.autoBackup==='off')return false;const gap=S.autoBackup==='weekly'?7:1;if(S.lastBackup&&(new Date(td)-new Date(S.lastBackup))/864e5<gap)return false}
-  try{
-    await fs.writeFile({path:'TaskFlow/taskflow-backup-'+td+'.json',data:backup(),directory:'DOCUMENTS',encoding:'utf8',recursive:true});
-    S.lastBackup=td;S.lastBackupErr='';saveS();
-    try{const r=await fs.readdir({path:'TaskFlow',directory:'DOCUMENTS'}),names=r.files.map(f=>f.name||f).filter(n=>/^taskflow-backup-.*\.json$/.test(n)).sort();
-      for(const n of names.slice(0,-7))await fs.deleteFile({path:'TaskFlow/'+n,directory:'DOCUMENTS'}).catch(()=>{})}catch(e){}
-    return true;
-  }catch(e){S.lastBackupErr=String((e&&e.message)||e).slice(0,70);saveS();return false}
+  const now=new Date(),nm='taskflow-backup-'+td+'-'+pad(now.getHours())+pad(now.getMinutes())+pad(now.getSeconds())+'.json',data=backup();let err='';
+  for(const[dir,path]of[['DOCUMENTS','TaskFlow/'+nm],['DOCUMENTS',nm],['EXTERNAL','TaskFlow/'+nm]]){
+    try{
+      await fs.writeFile({path,data,directory:dir,encoding:'utf8',recursive:true});
+      S.lastBackup=td;S.lastBackupErr='';saveS();
+      if(dir==='DOCUMENTS'&&path.indexOf('TaskFlow/')===0)try{const r=await fs.readdir({path:'TaskFlow',directory:'DOCUMENTS'}),names=r.files.map(f=>f.name||f).filter(n=>/^taskflow-backup-.*\.json$/.test(n)).sort();
+        for(const n of names.slice(0,-7))await fs.deleteFile({path:'TaskFlow/'+n,directory:'DOCUMENTS'}).catch(()=>{})}catch(e){}
+      return true;
+    }catch(e){err=String((e&&e.message)||e).slice(0,80)}
+  }
+  S.lastBackupErr=err;saveS();return false;
+}
+async function shareBackupFile(){
+  try{const f=new File([backup()],'taskflow-backup-'+ymd(new Date())+'.json',{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return true}
+    const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();return true}catch(e){return false}
 }
 async function restore(f){
   try{const j=JSON.parse(await f.text());if(!Array.isArray(j.tasks))throw 0;
@@ -1895,14 +1904,14 @@ function renderSettings(){
     grp('Contest platforms',Object.keys(SRC).map(n=>sw(`data-src="${n}"`,SRC[n].n,S.src[n])).join(''))+
     grp('Data',seg('autoBackup','Automatic backup to your phone',[['off','Off'],['daily','Daily'],['weekly','Weekly']])+btn('bk-now','Back up now')+btn('ota-url','Update link: '+esc(S.otaUrl||'not set'))+btn('ota-check','Check for updates now')+btn('whatsnew',"What's new")+`<div class="srow"><span style="font-size:calc(13px*var(--fs));color:var(--sub)">${FS()?(S.lastBackup?'Last saved '+S.lastBackup+' in Documents/TaskFlow':'Not saved yet')+(S.lastBackupErr?' · '+esc(S.lastBackupErr):''):'Automatic backup works in the Android app. Here, use Download backup.'}</span></div>`+btn('dl','Download backup')+btn('cp','Copy backup to clipboard')+`<label class="srow btn" for="bk-file"><span>Restore from file…</span></label><input id="bk-file" type="file" accept=".json,application/json" hidden>`+btn('clear','Delete all tasks and history','danger'))+
     grp('Help',btn('help','Help, feedback and about')+btn('semail','Support email: '+esc(S.supportEmail||'not set'))+btn('intro','Show the welcome screens again'))+
-    `<p class="sm" style="margin:14px 6px 0">TaskFlow 7.15 · version ${window.__BV}</p>`;
+    `<p class="sm" style="margin:14px 6px 0">TaskFlow 7.16 · version ${window.__BV}</p>`;
 }
 function act(a,b){
   if(a==='notif')askPerm();
   else if(a==='ota-url'){const v=prompt('Your GitHub Pages link, for example https://username.github.io/repo/',S.otaUrl||'');if(v!==null){S.otaUrl=v.trim();S.otaT=0;saveS();renderSettings();if(S.otaUrl)checkUpdate(true)}}
   else if(a==='ota-check')checkUpdate(true);
   else if(a==='whatsnew'){WN=CHANGES.slice(0,3);openSheet('wn')}
-  else if(a==='bk-now'){if(!FS()){act('dl',b);return}askFsPerm().then(()=>autoBackup(true)).then(ok=>{b.firstElementChild.textContent=ok?'Saved ✓':'Could not save';setTimeout(renderSettings,1500)})}
+  else if(a==='bk-now'){if(!FS()){act('dl',b);return}askFsPerm().then(()=>autoBackup(true)).then(async ok=>{let how='';if(!ok){ok=await shareBackupFile();how=ok?'Shared ✓':''}b.firstElementChild.textContent=ok?(how||'Saved ✓'):'Could not save: '+(S.lastBackupErr||'unknown error').slice(0,60);setTimeout(renderSettings,ok?1500:6000)})}
   else if(a==='intro'){introI=0;openSheet('intro')}
   else if(a==='privacy')openSheet('pv');else if(a==='help')openSheet('hp');
   else if(a==='semail'){const v=prompt('Email address that should receive feedback from this app',S.supportEmail||'');if(v!==null){S.supportEmail=v.trim();saveS();renderSettings()}}
@@ -2075,8 +2084,8 @@ function kpPress(k){
 }
 function drawExp(){
   drawExtra();$('#mx-date-v').textContent=dateTxt(X.date);
-  const inc=X.kind==='inc',bks=M.buckets.filter(b=>!X.acc||!b.acc||b.acc===X.acc);
-  $('#mx-b').innerHTML=[['','None']].concat(bks.map(b=>[b.id,b.name])).map(x=>`<button data-b="${x[0]}" class="${X.b===x[0]?'on':''}">${esc(x[1])}</button>`).join('');
+  const inc=X.kind==='inc',bks=M.buckets.slice().sort((a,b)=>(b.acc===X.acc?1:0)-(a.acc===X.acc?1:0));
+  $('#mx-b').innerHTML=[['','None']].concat(bks.map(b=>[b.id,b.name+(M.accounts.length>1&&b.acc?' · '+((M.accounts.find(a=>a.id===b.acc)||{}).name||''):'')])).map(x=>`<button data-b="${x[0]}" class="${X.b===x[0]?'on':''}">${esc(x[1])}</button>`).join('');
   $('#mx-ac-w').hidden=!M.accounts.length;if(inc)$('#mx-bw').hidden=!M.buckets.length;
   $('#mx-ac-w').querySelector('h4').textContent=inc?'Put this money in (account)':'Account';$('#mx-bw').querySelector('h4').textContent=inc?'Add to folder (optional)':'Folder';
   $('#mx-ac').innerHTML=[['','None']].concat(M.accounts.map(a=>[a.id,a.name])).map(x=>`<button data-a="${x[0]}" class="${X.acc===x[0]?'on':''}">${esc(x[1])}</button>`).join('');
@@ -2478,6 +2487,7 @@ function revealRings(root){
 }
 /* ===== what's new, flip card ===== */
 const CHANGES=[
+ {v:'2026.11.28.03',t:'Fixes',i:['Check for updates now finds new versions again','Back up now tries more places and shows the real error if it still cannot save','Folders stay visible when you pick a bank on the Add expense screen','Wallet backups and shared images get a unique name each time']},
  {v:'2026.11.28.02',t:'A new Notepad',i:['Real checklists: tick items right on the card, drag to reorder, completed items fold away','Colours, labels, pin, archive and a Trash that keeps deleted notes for 7 days','Masonry paper-slip cards, grid or list layout, search across titles, items and labels','Turn a note into a task, lock it with your PIN or share it']},
  {v:'2026.11.28.01',t:'Wallet for the family',i:['Mark whose card it is (Self, Dad, Mom…) and filter the wallet by person','A Wallet shortcut when you long-press the installed web app icon','New TaskFlow app icon for the Android app']},
  {v:'2026.11.27.02',t:'Wallet: lock, expiry and backup',i:['Wallet photos are now encrypted on your phone, protected by your Wallet PIN','Auto-lock choices, a blurred app switcher and screenshot block in the Android app','Expiry date on each card, with a reminder added to your tasks','Card number kept masked with Show and Copy, plus notes','Share a card as a watermarked image with a reason and date','Encrypted wallet backup and restore with a password']},
@@ -2778,7 +2788,7 @@ const FAQ=[
  ['How do updates work?','If you set an update link in Settings, Data, the app checks it, shows Update ready and restarts into the new version without reinstalling.'],
  ['I changed phones. How do I move my data?','On the old phone use Back up now, copy the file from Documents/TaskFlow to the new phone, then in Settings, Data choose Restore from file.']];
 function drawHp(){
-  $('#hp-v').textContent='Version 7.15 · build '+window.__BV;
+  $('#hp-v').textContent='Version 7.16 · build '+window.__BV;
   $('#hp-faq').innerHTML=FAQ.map(q=>`<details class="faq"><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
 }
 $('#hp').addEventListener('click',e=>{
@@ -4052,7 +4062,8 @@ async function wlDeliver(b,name,mime,share){
   const f=new File([b],name,{type:mime});
   if(share&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name==='AbortError')return}}
   const fs=FS();
-  if(fs){try{await askFsPerm();await fs.writeFile({path:'TaskFlow/'+name,data:await wlB64(b),directory:'DOCUMENTS',recursive:true});flash('Saved to Documents/TaskFlow');return}catch(e){}}
+  if(fs){try{await askFsPerm()}catch(e){}const d64=await wlB64(b);for(const[dir,path]of[['DOCUMENTS','TaskFlow/'+name],['DOCUMENTS',name],['EXTERNAL','TaskFlow/'+name]]){try{await fs.writeFile({path,data:d64,directory:dir,recursive:true});flash(dir==='DOCUMENTS'?'Saved to Documents/'+path:'Saved in the app storage');return}catch(e){}}
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name==='AbortError')return}}}
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();flash('File saved');
 }
 
@@ -4077,7 +4088,7 @@ async function wlMakeShare(){
   for(let yy=-span/2,r=0;yy<span;yy+=105,r++)for(let xx=-span/2-(r%2)*tw/2;xx<span;xx+=tw){x.strokeText(txt,xx,yy);x.fillText(txt,xx,yy)}
   x.restore();
   const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.9));if(!b){flash('Could not create the image');return}
-  WS.blob=b;WS.name='wallet-'+c.type+'-'+ymd(new Date())+'.jpg';
+  WS.blob=b;WS.name='wallet-'+c.type+'-'+ymd(new Date())+'-'+pad(new Date().getHours())+pad(new Date().getMinutes())+pad(new Date().getSeconds())+'.jpg';
   wlShow(`<div class="wlo-h"><button data-wl="ss-back">‹ Back</button><b>Preview</b><span style="width:34px"></span></div>
   <div class="wlo-b"><img src="${URL.createObjectURL(b)}" alt="" style="width:100%;border-radius:12px;background:#fff"><button class="pbtn" data-wl="ss-send">Share / Save</button><p class="wlo-s">This copy leaves the wallet and is not encrypted. Delete it once it has been used.</p></div>`);
 }
@@ -4092,7 +4103,7 @@ async function wlPack(pw,obj){const salt=crypto.getRandomValues(new Uint8Array(1
 async function wlUnpack(pw,txt){const j=JSON.parse(txt);if(!j.tfw)throw 0;return JSON.parse(TD.decode(await wOpen(await wKek(pw,UB(j.s),['decrypt']),j)))}
 async function wlBackup(pw){
   const txt=await wlPack(pw,{app:'taskflow-wallet',v:1,cards:WL.cards});
-  await wlDeliver(new Blob([txt],{type:'application/octet-stream'}),'taskflow-wallet-'+ymd(new Date())+'.tfw','application/octet-stream',false);
+  await wlDeliver(new Blob([txt],{type:'application/octet-stream'}),'taskflow-wallet-'+ymd(new Date())+'-'+pad(new Date().getHours())+pad(new Date().getMinutes())+pad(new Date().getSeconds())+'.tfw','application/octet-stream',false);
 }
 async function wlRestore(pw,txt){
   const d=await wlUnpack(pw,txt);if(!d||!Array.isArray(d.cards))throw 0;let n=0;
@@ -4157,7 +4168,7 @@ document.addEventListener('visibilitychange',()=>{
 </script>
 <script>
 (function(){
-  var BV='2026.11.28.02';window.__BV=BV;
+  var BV='2026.11.28.03';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
