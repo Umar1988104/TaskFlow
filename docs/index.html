@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<!--var BV='2026.11.28.03'-->
-<meta name="app-version" content="2026.11.28.03">
+<!--var BV='2026.11.29.01'-->
+<meta name="app-version" content="2026.11.29.01">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -668,6 +668,10 @@ textarea.wl-in{resize:none;font-family:inherit}
 #nk-cols{display:flex;gap:10px;padding:12px 18px;overflow-x:auto;background:color-mix(in srgb,var(--card) 80%,transparent)}#nk-cols[hidden],#nk-lbp[hidden]{display:none}#nk-cols button{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--sep);background:var(--card)}#nk-cols button.on{border-color:var(--txt);box-shadow:0 0 0 2px var(--bg) inset}
 #nk-lbp{padding:12px 18px;background:color-mix(in srgb,var(--card) 80%,transparent);display:flex;flex-direction:column;gap:10px}.nk-lbi{display:flex;gap:8px}.nk-lbi input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;background:var(--card);color:var(--txt)}.nk-lbi button{padding:0 16px;border-radius:12px;background:var(--blue);color:#fff;font-weight:700}.nk-lbc{display:flex;flex-wrap:wrap;gap:8px}.nk-lbc button{padding:6px 12px;border-radius:999px;background:var(--card);color:var(--txt);font-weight:600;font-size:calc(13px*var(--fs))}.nk-lbc button.on{background:var(--blue);color:#fff}
 .nk-bar{display:flex;gap:4px;overflow-x:auto;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--sep);background:color-mix(in srgb,var(--card) 70%,transparent)}.nk-bar button{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 9px;border-radius:14px;font-size:calc(11px*var(--fs));font-weight:700;color:var(--sub)}.nk-bar button b{font-size:19px;font-weight:400;color:var(--txt)}
+/* v7.17 */
+#pgdots{position:fixed;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:7px;pointer-events:none;opacity:0;transition:opacity .25s;z-index:30}#pgdots.on{opacity:1}
+#pgdots i{width:6px;height:6px;border-radius:6px;background:var(--sub);opacity:.45;transition:all .25s}#pgdots i.cur{width:18px;background:var(--blue);opacity:1}
+.odc.bkc{background:color-mix(in srgb,var(--blue) 14%,var(--card));color:var(--txt)}.odc.bkc button{background:var(--blue);color:#fff}.odc.bkc button+button{background:transparent;color:var(--sub)}
 </style>
 </head>
 <body>
@@ -708,7 +712,7 @@ textarea.wl-in{resize:none;font-family:inherit}
   <button data-menu="1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg><span>Menu</span></button>
 </nav>
 <div class="ov" id="ov"></div>
-<div id="wlo" hidden></div><input type="file" id="wl-file" accept="image/*" hidden><input type="file" id="wl-rf" hidden>
+<div id="wlo" hidden></div><div id="pgdots"></div><input type="file" id="wl-file" accept="image/*" hidden><input type="file" id="wl-rf" hidden>
 <button class="fab" id="fab" aria-label="Add task"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 <div class="undo" id="undo" hidden><span id="undo-m"></span><button id="undo-b">Undo</button></div>
 <div id="lpo" hidden></div><div id="lpm" hidden></div>
@@ -1026,7 +1030,7 @@ const KEY='taskflow.v1',SKEY='taskflow.settings',LOGKEY='taskflow.log',CKEY='tas
 const jget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 var dver=0;const jset=(k,v)=>{dver++;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const Store={load:()=>jget(KEY,[]),save(t){jset(KEY,t);setTimeout(sync,0)}};
-const DEF={theme:'auto',accent:'#007aff',anim:true,haptics:true,rem:[60,10],snooze:10,name:'',h24:false,ampm:'contest',showDone:true,tags:true,morning:true,morningTime:'07:30',autoBackup:'daily',autoPri:true,lastBackup:'',lastBackupErr:'',classCard:true,classRem:true,classMin:10,classNudge:false,addStyle:'button',boxStyle:'comfy',dailyLimit:0,udharBal:false,pin:'',monthStart:1,hideAmt:false,moneyRemind:false,moneyTime:'21:00',noDate:'today',weeklyReview:true,reviewTime:'20:00',pack:'default',calm:false,todHdr:true,accentAuto:false,textSize:'normal',leftHand:false,view:'list',introDone:false,src:{codeforces:true,leetcode:true,codechef:true,atcoder:true}};
+const DEF={theme:'auto',accent:'#007aff',anim:true,haptics:true,rem:[60,10],snooze:10,name:'',h24:false,ampm:'contest',showDone:true,tags:true,morning:true,morningTime:'07:30',autoBackup:'daily',autoPri:true,lastBackup:'',lastBackupErr:'',swipe:'on',confirmDel:true,bkSnooze:'',classCard:true,classRem:true,classMin:10,classNudge:false,addStyle:'button',boxStyle:'comfy',dailyLimit:0,udharBal:false,pin:'',monthStart:1,hideAmt:false,moneyRemind:false,moneyTime:'21:00',noDate:'today',weeklyReview:true,reviewTime:'20:00',pack:'default',calm:false,todHdr:true,accentAuto:false,textSize:'normal',leftHand:false,view:'list',introDone:false,src:{codeforces:true,leetcode:true,codechef:true,atcoder:true}};
 let S=Object.assign({},DEF,jget(SKEY,{}));S.src=Object.assign({},DEF.src,S.src||{});
 const saveS=()=>jset(SKEY,S);
 const PACKS={default:{n:'Default'},amoled:{n:'AMOLED',mode:'dark',acc:'#0a84ff',bg:'#000',cd:'#1c1c1e'},paper:{n:'Paper',mode:'light',acc:'#b8733a',bg:'#f6f1e7',cd:'#fffaf0'},midnight:{n:'Midnight',mode:'dark',acc:'#5b8cff',bg:'#0b1020',cd:'#141b33'},sakura:{n:'Sakura',mode:'light',acc:'#e8548a',bg:'#fff1f5',cd:'#fffafc'},sunset:{n:'Sunset',mode:'light',acc:'#ff6a3d',bg:'#fff3ea',cd:'#fffaf5'},forest:{n:'Forest',mode:'dark',acc:'#3ddc84',bg:'#0d1a14',cd:'#14271e'},ocean:{n:'Ocean',mode:'light',acc:'#0a9fd6',bg:'#eaf6fb',cd:'#fbfeff'},mono:{n:'Mono',mode:'light',acc:'#1c1c1e',bg:'#f2f2f2',cd:'#ffffff'},glass:{n:'Glass',bg:'linear-gradient(135deg,#bcd3ff,#ecc9ff 55%,#ffd2de)',cd:'rgba(255,255,255,.75)'}};
@@ -1052,7 +1056,7 @@ async function checkUpdate(manual){
   if(!manual&&S.otaT&&Date.now()-S.otaT<216e5)return;
   try{
     const r=await fetch(base+'index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
-    const html=await r.text(),d=new DOMParser().parseFromString(html,'text/html'),app=d.getElementById('app-src'),mv=d.querySelector('meta[name=app-version]'),m=[0,mv&&mv.content];
+    const html=await r.text(),d=new DOMParser().parseFromString(html,'text/html'),app=d.getElementById('app-src'),mv=d.querySelector('meta[name=app-version]'),m=[0,[mv&&mv.content,(html.match(/<!--var BV='([^']+)'-->/)||[])[1],(html.match(/var BV='([^']+)';window\.__BV/)||[])[1]].filter(Boolean).sort().pop()];
     if(!m[1]||!app)throw 0;
     S.otaT=Date.now();saveS();
     if(m[1]>window.__BV){
@@ -1316,6 +1320,8 @@ async function sync(){ /* real Android notifications (Capacitor) */
 async function askPerm(){
   try{const ln=LN();if(ln)await ln.requestPermissions();else if(window.Notification&&Notification.permission==='default')await Notification.requestPermission()}catch(e){}
 }
+const sure=m=>S.confirmDel===false||confirm(m);
+const agoTxt=d=>{const n=Math.round((new Date(ymd(new Date()))-new Date(d))/864e5);return n<=0?'today':n===1?'yesterday':n+' days ago'};
 async function askFsPerm(){try{const f=FS();if(f&&f.requestPermissions)await f.requestPermissions()}catch(e){}}
 
 
@@ -1645,7 +1651,7 @@ function endSwipe(){
   justSwiped=Date.now()+400;row.classList.remove('drag');row.style.setProperty('--dx','0px');
   const t=tasks.find(x=>x.id===row.dataset.id);
   const z=swZone(t,dx),ok=t&&!row.classList.contains('virt');
-  if(ok&&z==='r')toggleDone(t,row);else if(ok&&z==='x')removeTask(t,row);else if(ok&&z==='s')snoozeTask(t,row);else setTimeout(()=>{delete row.dataset.sw},300);
+  if(ok&&z==='r')toggleDone(t,row);else if(ok&&z==='x'){if(sure('Delete “'+t.title+'”?'))removeTask(t,row);else setTimeout(()=>{delete row.dataset.sw},300)}else if(ok&&z==='s')snoozeTask(t,row);else setTimeout(()=>{delete row.dataset.sw},300);
 }
 list.addEventListener('pointerup',endSwipe);list.addEventListener('pointercancel',endSwipe);
 list.addEventListener('contextmenu',e=>e.preventDefault());
@@ -1667,7 +1673,7 @@ $('#lpm').addEventListener('click',e=>{
   else if(a==='plan'){t.plan=t.plan===ymd(new Date())?'':ymd(new Date());Store.save(tasks);render()}
   else if(a==='pri'){pushUndo('Priority changed');t.pri=b.dataset.v||null;Store.save(tasks);render()}
   else if(a==='edit'){curId=t.id;openEdit()}
-  else if(a==='del'&&confirm('Delete this task?')){pushUndo('Task deleted');tasks=tasks.filter(x=>x.id!==t.id);Store.save(tasks);render()}
+  else if(a==='del'&&sure('Delete this task?')){pushUndo('Task deleted');tasks=tasks.filter(x=>x.id!==t.id);Store.save(tasks);render()}
 });
 
 /* ===== reschedule ===== */
@@ -1734,7 +1740,7 @@ function setTab(t,np){
   $('#ttl').textContent={home:'Home',today:'Tasks',upcoming:'Upcoming',money:'Money',progress:'Progress',settings:'Profile',notes:'Notepad',wallet:'Wallet'}[t];
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.menu!==undefined?(t==='progress'||t==='settings'||t==='wallet'):b.dataset.tab===t));
   $('#dash').hidden=t!=='today';$('#wstrip').hidden=t!=='today';$('#list').hidden=!(t==='today'||t==='upcoming');$('#money').hidden=t!=='money';$('#tseg').hidden=!(t==='today'||t==='upcoming');document.querySelectorAll('#tseg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#progress').hidden=t!=='progress';$('#settings').hidden=t!=='settings';$('#wallet').hidden=t!=='wallet';$('#home').hidden=t!=='home';$('#notes').hidden=t!=='notes';
-  const dir=setTab.ran?tabDir(prev,t):0;window.scrollTo(0,0);slideIn(dir);lastKey='';switchUntil=performance.now()+520;
+  const dir=setTab.ran?tabDir(prev,t):0;window.scrollTo(0,0);slideIn(dir);if(t!==prev&&setTab.ran)try{pgDots()}catch(e){}lastKey='';switchUntil=performance.now()+520;
   const tok=++setTab.tok;
   const go=()=>{if(tok!==setTab.tok)return;
     if(tab==='notes'&&stale('notes'))renderNotes();
@@ -1763,7 +1769,7 @@ function drawDetails(){
 }
 $('#d-edit').addEventListener('click',()=>openEdit());
 $('#d-done').addEventListener('click',()=>{const t=tasks.find(x=>x.id===curId);if(!t)return;buzz(t.done?'tap':'ok');pushUndo(t.done?'Marked not done':'Task completed');if(!t.done)logDone(t);t.done=!t.done;Store.save(tasks);closeAll();render()});
-$('#d-del').addEventListener('click',()=>{const t=tasks.find(x=>x.id===curId);if(!t||!confirm('Delete this task?'))return;closeAll();pushUndo('Task deleted');tasks=tasks.filter(x=>x.id!==t.id);Store.save(tasks);render();buzz('warn')});
+$('#d-del').addEventListener('click',()=>{const t=tasks.find(x=>x.id===curId);if(!t||!sure('Delete this task?'))return;closeAll();pushUndo('Task deleted');tasks=tasks.filter(x=>x.id!==t.id);Store.save(tasks);render();buzz('warn')});
 $('#d-sn').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const t=tasks.find(x=>x.id===curId);if(!t)return;const m=b.dataset.m;
   t.snooze=m==='tm'?new Date(ymd(addDays(new Date(),1))+'T09:00:00').getTime():Date.now()+ +m*60000;Store.save(tasks);closeAll();render();
@@ -1896,15 +1902,15 @@ function renderSettings(){
   const k=(n,l)=>sw(`data-k="${n}"`,l,S[n]);
   $('#settings').innerHTML=settingsTop()+
     grp('Appearance',k('calm','Calm mode')+packRow()+(S.pack==='default'||S.pack==='glass'?seg('theme','Theme',[['auto','Auto'],['dark','Dark'],['light','Light']]):'')+
-      `<div class="srow col"><span>Accent color</span><div class="dots">${SWATCH.map(c=>`<button data-k="accent" data-v="${c}" style="--c:${c}" class="${S.accent===c&&!S.accentAuto?'on':''}" aria-label="Accent color"></button>`).join('')}<button data-k="accentAuto" data-v="1" class="au${S.accentAuto?' on':''}" aria-label="Auto accent from avatar" title="Auto: follow my avatar color"></button></div>${S.accentAuto&&!(S.pf&&S.pf.av&&S.pf.av.c)?'<span class="sm">Auto uses your avatar color. Pick one in your profile.</span>':''}</div>`+k('todHdr','Time-of-day Home header')+seg('boxStyle','Task box style',[['compact','Compact'],['comfy','Comfortable'],['detail','Detailed']])+seg('addStyle','Add tasks with',[['button','Big + button'],['bar','Input bar']])+k('anim','Animations')+k('haptics','Haptic feedback')+seg('textSize','Text size',[['normal','Normal'],['large','Large'],['xl','Extra large']])+k('leftHand','Left-handed mode'))+
+      `<div class="srow col"><span>Accent color</span><div class="dots">${SWATCH.map(c=>`<button data-k="accent" data-v="${c}" style="--c:${c}" class="${S.accent===c&&!S.accentAuto?'on':''}" aria-label="Accent color"></button>`).join('')}<button data-k="accentAuto" data-v="1" class="au${S.accentAuto?' on':''}" aria-label="Auto accent from avatar" title="Auto: follow my avatar color"></button></div>${S.accentAuto&&!(S.pf&&S.pf.av&&S.pf.av.c)?'<span class="sm">Auto uses your avatar color. Pick one in your profile.</span>':''}</div>`+k('todHdr','Time-of-day Home header')+seg('boxStyle','Task box style',[['compact','Compact'],['comfy','Comfortable'],['detail','Detailed']])+seg('addStyle','Add tasks with',[['button','Big + button'],['bar','Input bar']])+k('anim','Animations')+k('haptics','Haptic feedback')+seg('textSize','Text size',[['normal','Normal'],['large','Large'],['xl','Extra large']])+k('leftHand','Left-handed mode')+seg('swipe','Swipe between pages',[['on','On'],['edge','Edges only'],['off','Off']])+k('confirmDel','Ask before deleting'))+
     grp('Reminders',seg('rem','Default reminders for new tasks',OPTS.map(o=>[o[0],SH[o[0]]]),true)+seg('snooze','Snooze length',[[10,'10 min'],[30,'30 min'],[60,'1 hour']])+k('morning','Morning summary')+(S.morning?`<div class="srow"><span>Summary time</span><input class="tin" type="time" data-k="morningTime" value="${S.morningTime}"></div>`:'')+k('weeklyReview','Weekly review (Sunday)')+(S.weeklyReview?`<div class="srow"><span>Review time</span><input class="tin" type="time" data-k="reviewTime" value="${S.reviewTime}"></div>`:'')+btn('notif','Enable notifications'))+
     grp('Tasks',`<div class="srow"><span>Your name</span><input class="tin" id="s-name" placeholder="Optional" value="${esc(S.name)}"></div>`+k('h24','24-hour time')+k('autoPri','Auto high priority when 1 day is left')+seg('ampm','Times like 7:30 with no am/pm',[['contest','PM for contests'],['pm','Always PM'],['am','Always AM']])+k('showDone','Show completed tasks')+seg('noDate','Tasks with no date go to',[['today','Today'],['anytime','Anytime']])+k('tags','Priority, tags and filters'))+
     grp('Money',k('moneyRemind','Daily reminder to log expenses')+(S.moneyRemind?`<div class="srow"><span>Reminder time</span><input class="tin" type="time" data-k="moneyTime" value="${S.moneyTime}"></div>`:'')+seg('monthStart','Budget month starts on day',[[1,'1'],[5,'5'],[10,'10'],[15,'15'],[20,'20'],[25,'25']])+k('hideAmt','Hide amounts')+seg('dailyLimit','Daily spending limit',[[0,'Off'],[100,'₹100'],[200,'₹200'],[300,'₹300'],[500,'₹500']])+k('udharBal','Count udhar in my budget by default'))+
     grp('Security',btn('pin',S.pin?'Change or remove the PIN lock':'Set a PIN lock')+btn('privacy','Privacy and data'))+
     grp('Contest platforms',Object.keys(SRC).map(n=>sw(`data-src="${n}"`,SRC[n].n,S.src[n])).join(''))+
-    grp('Data',seg('autoBackup','Automatic backup to your phone',[['off','Off'],['daily','Daily'],['weekly','Weekly']])+btn('bk-now','Back up now')+btn('ota-url','Update link: '+esc(S.otaUrl||'not set'))+btn('ota-check','Check for updates now')+btn('whatsnew',"What's new")+`<div class="srow"><span style="font-size:calc(13px*var(--fs));color:var(--sub)">${FS()?(S.lastBackup?'Last saved '+S.lastBackup+' in Documents/TaskFlow':'Not saved yet')+(S.lastBackupErr?' · '+esc(S.lastBackupErr):''):'Automatic backup works in the Android app. Here, use Download backup.'}</span></div>`+btn('dl','Download backup')+btn('cp','Copy backup to clipboard')+`<label class="srow btn" for="bk-file"><span>Restore from file…</span></label><input id="bk-file" type="file" accept=".json,application/json" hidden>`+btn('clear','Delete all tasks and history','danger'))+
+    grp('Data',seg('autoBackup','Automatic backup to your phone',[['off','Off'],['daily','Daily'],['weekly','Weekly']])+btn('bk-now','Back up now'+(S.lastBackup?' · last '+agoTxt(S.lastBackup):''))+btn('ota-url','Update link: '+esc(S.otaUrl||'not set'))+btn('ota-check','Check for updates now')+btn('whatsnew',"What's new")+`<div class="srow"><span style="font-size:calc(13px*var(--fs));color:var(--sub)">${FS()?(S.lastBackup?'Last saved '+S.lastBackup+' in Documents/TaskFlow':'Not saved yet')+(S.lastBackupErr?' · '+esc(S.lastBackupErr):''):'Automatic backup works in the Android app. Here, use Download backup.'}</span></div>`+btn('dl','Download backup')+btn('cp','Copy backup to clipboard')+`<label class="srow btn" for="bk-file"><span>Restore from file…</span></label><input id="bk-file" type="file" accept=".json,application/json" hidden>`+btn('clear','Delete all tasks and history','danger'))+
     grp('Help',btn('help','Help, feedback and about')+btn('semail','Support email: '+esc(S.supportEmail||'not set'))+btn('intro','Show the welcome screens again'))+
-    `<p class="sm" style="margin:14px 6px 0">TaskFlow 7.16 · version ${window.__BV}</p>`;
+    `<p class="sm" style="margin:14px 6px 0">TaskFlow 7.17 · version ${window.__BV}</p>`;
 }
 function act(a,b){
   if(a==='notif')askPerm();
@@ -2122,7 +2128,7 @@ $('#mx').addEventListener('click',e=>{
     if(X.lid)loanPaid(X);if(X.sid)subPaid(X);if(X.wid){M.wish=(M.wish||[]).filter(w=>w.id!==X.wid);saveM();renderMoney()}
     if(bk){const x=mCalc(mSel).bs.find(y=>y.bk.id===bk.id);if(x&&x.al>0){if(x.sp>x.al)flash(bk.name+': over budget by '+inr(x.sp-x.al));else if(x.sp/x.al>=.8)flash(bk.name+': '+Math.round(x.sp*100/x.al)+'% used, '+inr(x.rem)+' left')}}
   }
-  else if(b.id==='mx-del'){const gone=M.tx.find(t=>t.id===X.id);M.tx=M.tx.filter(t=>t.id!==X.id);if(gone&&gone.ib)allocAdj(gone.ib,mkey(gone.date),-gone.amt);if(gone&&gone.lid){const l=(M.loans||[]).find(x=>x.id===gone.lid);if(l)l.paid=(l.paid||[]).filter(p=>p.tx!==gone.id)}saveM();renderMoney();closeTop();flash('Entry deleted','Undo',()=>{M.tx.push(gone);if(gone.ib)allocAdj(gone.ib,mkey(gone.date),gone.amt);if(gone.lid)loanPaid(gone);saveM();renderMoney()})}
+  else if(b.id==='mx-del'){const g0=M.tx.find(t=>t.id===X.id);if(!sure('Delete '+(g0&&g0.desc?'“'+g0.desc+'”':'this '+(g0&&g0.kind==='inc'?'income':'expense'))+(g0?' ('+inr(g0.amt)+')':'')+'?'))return;const gone=M.tx.find(t=>t.id===X.id);M.tx=M.tx.filter(t=>t.id!==X.id);if(gone&&gone.ib)allocAdj(gone.ib,mkey(gone.date),-gone.amt);if(gone&&gone.lid){const l=(M.loans||[]).find(x=>x.id===gone.lid);if(l)l.paid=(l.paid||[]).filter(p=>p.tx!==gone.id)}saveM();renderMoney();closeTop();flash('Entry deleted','Undo',()=>{M.tx.push(gone);if(gone.ib)allocAdj(gone.ib,mkey(gone.date),gone.amt);if(gone.lid)loanPaid(gone);saveM();renderMoney()})}
 });
 
 /* bucket detail: daily allowance, rule, plan items */
@@ -2145,7 +2151,7 @@ $('#mb').addEventListener('click',e=>{
   if(b.id==='mb-edit')openBk(bSel);else if(b.id==='mb-add'){openExp('');X.b=bSel;drawExp()}else if(b.dataset.tx)openExp(b.dataset.tx);
   else if(b.dataset.pi){const i=items.find(y=>y.id===b.dataset.pi);i.paid=!i.paid;
     if(i.paid)M.tx.push({id:uid(),date:ymd(new Date()),amt:i.amt,desc:i.name,b:bSel,acc:'',kind:'exp',pid:i.id});else M.tx=M.tx.filter(t=>t.pid!==i.id);saveM();drawBucket();renderMoney()}
-  else if(b.dataset.pd){M.tx=M.tx.filter(t=>t.pid!==b.dataset.pd);M.plans[bSel]=items.filter(y=>y.id!==b.dataset.pd);saveM();drawBucket();renderMoney()}
+  else if(b.dataset.pd&&sure('Delete this plan item?')){M.tx=M.tx.filter(t=>t.pid!==b.dataset.pd);M.plans[bSel]=items.filter(y=>y.id!==b.dataset.pd);saveM();drawBucket();renderMoney()}
   else if(b.dataset.pr){const i=items.find(y=>y.id===b.dataset.pr);openPick('date',ymd(addDays(new Date(),1)),v=>{
     const t={id:uid(),done:false,title:'Order / pay: '+i.name,desc:'Money plan · '+(bkOf(bSel)||{}).name,category:'Task',date:v,start:null,end:null,tags:['money'],pri:null,rem:[1440,0],fired:[],subs:[]};
     tasks.push(t);Store.save(tasks);i.tid=t.id;saveM();drawBucket();render();flash('Reminder added to your tasks')})}
@@ -2175,7 +2181,7 @@ $('#mk').addEventListener('click',e=>{
     if(bk)Object.assign(bk,o);else M.buckets.push(Object.assign({id},o));
     (M.months[mSel]=M.months[mSel]||{income:0,alloc:{}}).alloc[id]=+$('#mk-al').value||0;saveM();buzz(10);renderMoney();closeTop();
   }
-  else if(b.id==='mk-del'&&confirm('Delete this bucket? Its expenses stay, without a bucket.')){M.buckets=M.buckets.filter(x=>x.id!==K.id);Object.values(M.months).forEach(m=>delete m.alloc[K.id]);delete M.plans[K.id];M.tx.forEach(t=>{if(t.b===K.id)t.b=''});saveM();renderMoney();closeAll()}
+  else if(b.id==='mk-del'&&sure('Delete this bucket? Its expenses stay, without a bucket.')){M.buckets=M.buckets.filter(x=>x.id!==K.id);Object.values(M.months).forEach(m=>delete m.alloc[K.id]);delete M.plans[K.id];M.tx.forEach(t=>{if(t.b===K.id)t.b=''});saveM();renderMoney();closeAll()}
 });
 
 /* budget and accounts */
@@ -2191,7 +2197,7 @@ $('#ma').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.kb)openBk(b.dataset.kb);else if(b.id==='ma-nb')openBk('');
   else if(b.id==='ma-aa'){const n=$('#ma-an').value.trim();if(!n){$('#ma-an').focus();return}M.accounts.push({id:uid(),name:n,color:MCOL[M.accounts.length%MCOL.length]});$('#ma-an').value='';saveM();drawBudget();renderMoney()}
-  else if(b.dataset.ad&&confirm('Delete this account? Buckets on it will have no account.')){M.accounts=M.accounts.filter(a=>a.id!==b.dataset.ad);M.buckets.forEach(x=>{if(x.acc===b.dataset.ad)x.acc=''});saveM();drawBudget();renderMoney()}
+  else if(b.dataset.ad&&sure('Delete this account? Buckets on it will have no account.')){M.accounts=M.accounts.filter(a=>a.id!==b.dataset.ad);M.buckets.forEach(x=>{if(x.acc===b.dataset.ad)x.acc=''});saveM();drawBudget();renderMoney()}
   else if(b.id==='ma-copy'){const p=M.months[prevKey(mSel)];M.months[mSel]={income:p.income,alloc:Object.assign({},p.alloc)};saveM();drawBudget();renderMoney()}
 });
 $('#ma').addEventListener('change',e=>{const el=e.target;if(el.dataset.ar){const a=accOf(el.dataset.ar),v=el.value.trim();if(a&&v){a.name=v;saveM();renderMoney()}else if(a)el.value=a.name}});
@@ -2269,8 +2275,8 @@ $('#mf').addEventListener('click',e=>{
   const b=e.target.closest('button'),l=loanOf(LF);if(!b||!l)return;
   if(b.id==='mf-add'){openExp('');X.src='loan';X.ls=LF;drawExp()}
   else if(b.id==='mf-fa'){const n=$('#mf-n').value.trim(),a=+$('#mf-a').value||0;if(!n){$('#mf-n').focus();return}l.folders=l.folders||[];l.folders.push({id:uid(),name:n,amt:a});$('#mf-n').value='';$('#mf-a').value='';saveM();drawLoanF();renderMoney()}
-  else if(b.dataset.fd&&confirm('Delete this folder? Its expenses stay, with no folder.')){l.folders=l.folders.filter(f=>f.id!==b.dataset.fd);l.exp.forEach(x=>{if(x.f===b.dataset.fd)x.f=''});saveM();drawLoanF()}
-  else if(b.dataset.ed){l.exp=l.exp.filter(x=>x.id!==b.dataset.ed);saveM();drawLoanF();renderMoney()}
+  else if(b.dataset.fd&&sure('Delete this folder? Its expenses stay, with no folder.')){l.folders=l.folders.filter(f=>f.id!==b.dataset.fd);l.exp.forEach(x=>{if(x.f===b.dataset.fd)x.f=''});saveM();drawLoanF()}
+  else if(b.dataset.ed&&sure('Delete this loan expense?')){l.exp=l.exp.filter(x=>x.id!==b.dataset.ed);saveM();drawLoanF();renderMoney()}
 });
 function loanDays(dd){const t=new Date();t.setHours(0,0,0,0);return Math.round((dd-t)/864e5)}
 function loanBanner(){
@@ -2325,7 +2331,7 @@ $('#ml').addEventListener('click',e=>{
         M.tx.push({id:uid(),amt,desc:'Loan received · '+nl.name,b:'',acc:LD.acc,date:ymd(new Date()),kind:'inc',lr:nl.id});nl.dest={acc:LD.acc,b:LD.b}}
       M.loans.push(nl)}
     LE=null;saveM();fillLoan(null);drawLoans();renderMoney();flash('Loan saved')}
-  else if(b.id==='ml-del'&&confirm('Delete this loan? Payments already logged stay in your expenses.')){M.loans=M.loans.filter(x=>x.id!==LE);LE=null;saveM();fillLoan(null);drawLoans();renderMoney()}
+  else if(b.id==='ml-del'&&sure('Delete this loan? Payments already logged stay in your expenses.')){M.loans=M.loans.filter(x=>x.id!==LE);LE=null;saveM();fillLoan(null);drawLoans();renderMoney()}
 });
 /* ===== cash ===== */
 const cashLog=()=>{M.cash=M.cash||{log:[]};M.cash.log=M.cash.log||[];return M.cash.log};
@@ -2354,6 +2360,7 @@ $('#cs').addEventListener('click',e=>{
 let XF={d:'tocash',acc:'',b:''};
 function delCash(id){
   const lg=cashLog(),e=lg.find(x=>x.id===id);if(!e)return;
+  if(!e.mv&&!sure('Delete this cash entry?'))return;
   if(e.mv){if(cashBal()-e.amt<-.001){flash('Delete the later cash entries first, or cash would go below zero');return}
     if(!confirm('This also reverses the move on your account. Continue?'))return;
     const mo=M.months[e.mv.k]=M.months[e.mv.k]||{};mo.alloc=mo.alloc||{};mo.alloc[e.mv.b]=(mo.alloc[e.mv.b]||0)-e.mv.d;M.tx=M.tx.filter(t=>t.id!==e.mv.tx)}
@@ -2436,7 +2443,7 @@ $('#sg').addEventListener('click',e=>{
     const o={name:n,target:t,saved:a,date:$('#sg-d').value||''};M.goals=M.goals||[];
     if(GE)Object.assign(M.goals.find(g=>g.id===GE),o);else M.goals.push(Object.assign({id:uid()},o));
     GE='';saveM();fillGoal(null);drawGoals();renderMoney();flash('Goal saved')}
-  else if(b.id==='sg-del'&&confirm('Delete this goal?')){M.goals=M.goals.filter(g=>g.id!==GE);GE='';saveM();fillGoal(null);drawGoals();renderMoney()}
+  else if(b.id==='sg-del'&&sure('Delete this goal?')){M.goals=M.goals.filter(g=>g.id!==GE);GE='';saveM();fillGoal(null);drawGoals();renderMoney()}
   else if(b.dataset.ge){GE=b.dataset.ge;fillGoal(M.goals.find(g=>g.id===GE));drawGoals();$('#sg-n').scrollIntoView({block:'center'})}
   else if(b.dataset.ga||b.dataset.gt){const add=!!b.dataset.ga,g=M.goals.find(x=>x.id===(b.dataset.ga||b.dataset.gt)),v=parseFloat(prompt((add?'How much do you want to add to ':'How much do you want to take out of ')+g.name+'? (₹)',''));
     if(v>0){g.saved=Math.max(0,(+g.saved||0)+(add?v:-v));saveM();drawGoals();renderMoney();if(add&&g.saved>=g.target)flash('🎉 Goal reached: '+g.name)}}
@@ -2487,6 +2494,7 @@ function revealRings(root){
 }
 /* ===== what's new, flip card ===== */
 const CHANGES=[
+ {v:'2026.11.29.01',t:'Swipe control, backup reminder and delete checks',i:['Choose how page swiping works in Settings: On, Edges only or Off, with small page dots','A Home reminder when you have not backed up for a week','The app asks "are you sure?" before deleting an expense, task, note or any other item (can be switched off in Settings)','The update check can no longer miss a new version']},
  {v:'2026.11.28.03',t:'Fixes',i:['Check for updates now finds new versions again','Back up now tries more places and shows the real error if it still cannot save','Folders stay visible when you pick a bank on the Add expense screen','Wallet backups and shared images get a unique name each time']},
  {v:'2026.11.28.02',t:'A new Notepad',i:['Real checklists: tick items right on the card, drag to reorder, completed items fold away','Colours, labels, pin, archive and a Trash that keeps deleted notes for 7 days','Masonry paper-slip cards, grid or list layout, search across titles, items and labels','Turn a note into a task, lock it with your PIN or share it']},
  {v:'2026.11.28.01',t:'Wallet for the family',i:['Mark whose card it is (Self, Dad, Mom…) and filter the wallet by person','A Wallet shortcut when you long-press the installed web app icon','New TaskFlow app icon for the Android app']},
@@ -2588,7 +2596,7 @@ $('#sb').addEventListener('click',e=>{
     const o={name:n,amt:a,cycle:SBD.cycle,next:nx,dom:+nx.slice(8,10),remind:SBD.remind,acc:SBD.acc,b:SBD.b};M.subs=M.subs||[];
     if(SBE)Object.assign(M.subs.find(x=>x.id===SBE),o);else M.subs.push(Object.assign({id:uid()},o));
     SBE='';saveM();fillSub(null);drawSubs();renderMoney();flash('Subscription saved')}
-  else if(b.id==='sb-del'&&confirm('Delete this subscription?')){M.subs=M.subs.filter(x=>x.id!==SBE);SBE='';saveM();fillSub(null);drawSubs();renderMoney()}
+  else if(b.id==='sb-del'&&sure('Delete this subscription?')){M.subs=M.subs.filter(x=>x.id!==SBE);SBE='';saveM();fillSub(null);drawSubs();renderMoney()}
   else if(b.dataset.se){SBE=b.dataset.se;fillSub(M.subs.find(x=>x.id===SBE));drawSubs();$('#sb-n').scrollIntoView({block:'center'})}
   else if(b.dataset.sp){const x=M.subs.find(y=>y.id===b.dataset.sp);if(!x)return;openExp('');X.amt=x.amt;X.desc=x.name;X.b=x.b||'';X.acc=x.acc||'';X.sid=x.id;$('#mx-amt').value=x.amt;$('#mx-desc').value=x.name;drawExp()}
 });
@@ -2651,7 +2659,7 @@ function renderHome(){
   const sub=[open?open+(open===1?' task':' tasks')+' to do today':(tt.length?'All done for today 🎉':'No tasks due today')].concat(parts).join(' · ');
   const gi=(k,ic,l)=>`<button data-hq="${k}"><span>${ic}</span>${l}</button>`;
   el.innerHTML=`<div class="hh"><div class="hht"><button class="hav" data-pf="1" aria-label="Profile">${avHTML('avt')}</button><div style="min-width:0;flex:1"><small>${ds}</small><h2>${greet()}${S.name?', '+esc(S.name):''} 👋</h2><p>${sub}</p></div><div class="hring" style="--p:${pct}"><b>${tt.length?dn+'/'+tt.length:'–'}</b><small>today</small></div></div></div>
-  ${od.length?`<div class="odc"><div><b>${od.length} overdue ${od.length===1?'task':'tasks'}</b><span>Do not let them pile up</span></div><button data-od="today">Move to today</button><button data-od="review">Review</button></div>`:''}
+  ${bkCard()}${od.length?`<div class="odc"><div><b>${od.length} overdue ${od.length===1?'task':'tasks'}</b><span>Do not let them pile up</span></div><button data-od="today">Move to today</button><button data-od="review">Review</button></div>`:''}
   <div class="htiles">${tiles}</div>
   ${ws.html?ws.html:''}
   <h2>Focus${L.length?' <em class="cn">'+L.length+'</em>':''}</h2>${L.length?L.map(t=>`<div class="hc" data-hid="${t.id}"><button class="chk" data-hdone="${t.id}" aria-label="Done"></button><div class="hcm"><b>${esc(t.title)}</b>${dlTag(t)}${cntRow(t)}</div></div>`).join(''):emptyBox('🎯','Nothing urgent','Add a task with a date or a counter and it will show up here.','<button class="chipbtn" data-hq="task">Add a task</button>')}
@@ -2788,7 +2796,7 @@ const FAQ=[
  ['How do updates work?','If you set an update link in Settings, Data, the app checks it, shows Update ready and restarts into the new version without reinstalling.'],
  ['I changed phones. How do I move my data?','On the old phone use Back up now, copy the file from Documents/TaskFlow to the new phone, then in Settings, Data choose Restore from file.']];
 function drawHp(){
-  $('#hp-v').textContent='Version 7.16 · build '+window.__BV;
+  $('#hp-v').textContent='Version 7.17 · build '+window.__BV;
   $('#hp-faq').innerHTML=FAQ.map(q=>`<details class="faq"><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
 }
 $('#hp').addEventListener('click',e=>{
@@ -2883,7 +2891,7 @@ $('#npad').addEventListener('click',e=>{
   else if(b.id==='nt-ck')ntLine(l=>l.startsWith('☐ ')?'☑ '+l.slice(2):l.startsWith('☑ ')?'☐ '+l.slice(2):'☑ '+l);
   else if(b.id==='nt-pin'){const n=ntSave();if(!n){flash('Write something first');return}n.pin=!n.pin;saveM();b.classList.toggle('on',n.pin);flash(n.pin?'Pinned to the top':'Unpinned')}
   else if(b.id==='nt-sh'){const v=$('#nt-t').value.trim();if(!v)return;if(navigator.share)navigator.share({text:v}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(v).then(()=>flash('Note copied')).catch(()=>prompt('Copy this note:',v));else prompt('Copy this note:',v)}
-  else if(b.id==='nt-del'){const n=NT&&M.notes.find(x=>x.id===NT);if(!n){closeTop();return}if(confirm('Delete this note?')){M.notes=M.notes.filter(x=>x.id!==NT);NT=null;saveM();closeTop();flash('Note deleted')}}
+  else if(b.id==='nt-del'){const n=NT&&M.notes.find(x=>x.id===NT);if(!n){closeTop();return}if(sure('Delete this note?')){M.notes=M.notes.filter(x=>x.id!==NT);NT=null;saveM();closeTop();flash('Note deleted')}}
 });
 /* ===== planned purchases ===== */
 function drawWish(){
@@ -2902,7 +2910,7 @@ $('#mw').addEventListener('click',e=>{
   else if(b.dataset.b!==undefined){W.b=b.dataset.b;const k=bkOf(W.b);if(k&&k.acc)W.acc=k.acc;drawWish()}
   else if(b.id==='mw-add'){const n=$('#mw-n').value.trim(),p=+$('#mw-p').value;if(!n){$('#mw-n').focus();return}if(!(p>0)){$('#mw-p').focus();return}
     M.wish.push({id:uid(),name:n,amt:p,acc:W.acc,b:W.b});$('#mw-n').value='';$('#mw-p').value='';saveM();drawWish();renderMoney()}
-  else if(b.dataset.wd){M.wish=M.wish.filter(w=>w.id!==b.dataset.wd);saveM();drawWish();renderMoney()}
+  else if(b.dataset.wd&&sure('Remove this wish?')){M.wish=M.wish.filter(w=>w.id!==b.dataset.wd);saveM();drawWish();renderMoney()}
   else if(b.dataset.wb){const w=M.wish.find(x=>x.id===b.dataset.wb);if(!w)return;openExp('');X.amt=w.amt;X.desc=w.name;X.b=w.b;X.acc=w.acc;X.wid=w.id;$('#mx-amt').value=w.amt;$('#mx-desc').value=w.name;drawExp()}
 });
 
@@ -2958,7 +2966,7 @@ $('#mu').addEventListener('click',e=>{
     $('#u-who').value=$('#u-amt').value=$('#u-note').value='';uDue='';saveM();setTimeout(sync,0);drawUdhar();renderMoney()}
   else if(b.dataset.up){const u=M.udhar.find(x=>x.id===b.dataset.up),a=parseFloat(prompt('Amount '+(u.dir==='owed'?'received':'paid back')+' (₹)',uRem(u)));if(a>0)payUdhar(u,Math.min(a,uRem(u)))}
   else if(b.dataset.us){const u=M.udhar.find(x=>x.id===b.dataset.us);payUdhar(u,uRem(u))}
-  else if(b.dataset.ux&&confirm('Delete this entry and the money records linked to it?')){M.tx=M.tx.filter(t=>t.ref!==b.dataset.ux);M.udhar=M.udhar.filter(x=>x.id!==b.dataset.ux);saveM();setTimeout(sync,0);drawUdhar();renderMoney()}
+  else if(b.dataset.ux&&sure('Delete this entry and the money records linked to it?')){M.tx=M.tx.filter(t=>t.ref!==b.dataset.ux);M.udhar=M.udhar.filter(x=>x.id!==b.dataset.ux);saveM();setTimeout(sync,0);drawUdhar();renderMoney()}
 });
 
 /* recurring bills and income */
@@ -2976,7 +2984,7 @@ function drawRecur(){
 $('#mc').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.k){RC.k=b.dataset.k;drawRecur()}else if(b.dataset.b!==undefined){RC.b=b.dataset.b;drawRecur()}
-  else if(b.dataset.rd){M.recur=M.recur.filter(r=>r.id!==b.dataset.rd);saveM();drawRecur()}
+  else if(b.dataset.rd&&sure('Delete this recurring entry?')){M.recur=M.recur.filter(r=>r.id!==b.dataset.rd);saveM();drawRecur()}
   else if(b.id==='rc-add'){const d=$('#rc-d').value.trim(),a=+$('#rc-a').value,day=Math.max(1,Math.min(28,+$('#rc-day').value||1));if(!d||!(a>0)){$('#rc-d').focus();return}
     M.recur.push({id:uid(),desc:d,amt:a,day,b:RC.k==='inc'?'':RC.b,kind:RC.k});$('#rc-d').value=$('#rc-a').value=$('#rc-day').value='';saveM();applyRecur();drawRecur();renderMoney()}
 });
@@ -3162,7 +3170,7 @@ syncSegs();
   const hscroll=el=>{for(;el&&el!==document.body;el=el.parentElement){if(el.scrollWidth>el.clientWidth+4){const o=getComputedStyle(el).overflowX;if(o==='auto'||o==='scroll')return true}}return false};
   document.addEventListener('touchstart',e=>{
     tx=null;if(e.touches.length!==1||stack.length)return;
-    const t=e.touches[0],el=e.target;if(!el.closest||t.clientX<24||t.clientX>innerWidth-24)return;
+    const t=e.touches[0],el=e.target,sm=S.swipe||'on';if(sm==='off'||!el.closest||t.clientX<24||t.clientX>innerWidth-24)return;if(sm==='edge'&&t.clientX>innerWidth*.2&&t.clientX<innerWidth*.8)return;
     if(el.closest('input,textarea,select,.trow,.tl,.tlb,.mtop,#lpm,#mpop,#lock,#wlo,.sheet,.tabs,.dock,[data-noswipe]')||hscroll(el))return;
     tx={x:t.clientX,y:t.clientY,t:Date.now(),dead:false};
   },{passive:true});
@@ -3648,7 +3656,7 @@ document.addEventListener('click',e=>{
   else if(k==='rep'){openExp('');repeatLast()}
   else if(k==='emi'){const l=(M.loans||[]).find(z=>z.id===x),u=l&&loanDue(l);if(!u)return;openExp('');X.amt=+l.emi||'';X.desc='EMI · '+l.name;X.lid=l.id;X.lm=u.k;$('#mx-amt').value=X.amt;$('#mx-desc').value=X.desc;drawExp()}
   else if(k==='hbt'){hbToggle(x,y||TODAY())}
-  else if(k==='hbx'){if(confirm('Delete this habit and its history?')){HBS(HB().filter(h=>h.id!==x));drawHabits();render()}}
+  else if(k==='hbx'){if(sure('Delete this habit and its history?')){HBS(HB().filter(h=>h.id!==x));drawHabits();render()}}
   else if(k==='ftk'){FT.task=x;ftSave();ftDraw()}
 },true);
 $('#list').addEventListener('click',e=>{
@@ -3755,7 +3763,7 @@ $('#notes').addEventListener('input',e=>{if(e.target.id==='nk-q'){NQ=e.target.va
 $('#notes').addEventListener('click',e=>{
   const t=e.target.closest('[data-nk],[data-nv],[data-nlb],[data-ni],[data-nid],[data-nr],[data-nx]');if(!t)return;const d=t.dataset;
   if(d.nr){const n=M.notes.find(x=>x.id===d.nr);if(n){delete n.dl;saveM();nDraw();flash('Note restored')}}
-  else if(d.nx){if(confirm('Delete this note forever?')){M.notes=M.notes.filter(x=>x.id!==d.nx);saveM();nDraw()}}
+  else if(d.nx){if(sure('Delete this note forever?')){M.notes=M.notes.filter(x=>x.id!==d.nx);saveM();nDraw()}}
   else if(d.ni){const c=t.closest('[data-nid]'),n=c&&M.notes.find(x=>x.id===c.dataset.nid),i=n&&n.ck.find(x=>x.id===d.ni);if(i){i.d=true;nSync(n);saveM();buzz(6);t.classList.add('gone');setTimeout(()=>{$('#nk-grid').innerHTML=nGrid()},260)}}
   else if(d.nid)nOpen(d.nid);
   else if(d.nk==='new')nOpen(null,'t');else if(d.nk==='newl')nOpen(null,'l');
@@ -3838,7 +3846,7 @@ $('#nk').addEventListener('click',e=>{
   else if(d.nkb==='task')nTask();
   else if(d.nkb==='share')nShare();
   else if(d.nkb==='lock'){nSave(true);if(nEmpty(n)){flash('Write something first');return}if(!S.pin){flash('Set a PIN lock in Settings, Security first');return}n.lock=!n.lock;nSave(true);flash(n.lock?'Locked. The PIN is needed to open it':'Unlocked')}
-  else if(d.nkb==='del'){nSave(true);if(M.notes.includes(n)){n.dl=Date.now();n.pin=false;saveM();flash('Moved to Trash')}closeTop()}
+  else if(d.nkb==='del'){nSave(true);if(M.notes.includes(n)&&!sure('Move this note to Trash?'))return;if(M.notes.includes(n)){n.dl=Date.now();n.pin=false;saveM();flash('Moved to Trash')}closeTop()}
   else if(d.nkc!==undefined){n.col=+d.nkc;nFill();nSave(true);$('#nk-cols').hidden=false}
   else if(d.nrc!==undefined){const i=it();if(i){i.d=!i.d;nRows();nSave(true);buzz(6)}}
   else if(d.nrd!==undefined){const i=it();if(i){n.ck=n.ck.filter(x=>x!==i);if(!n.ck.length)n.ck=[{id:uid(),x:'',d:false}];nRows();nSave(true)}}
@@ -3867,6 +3875,28 @@ document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.c
 document.addEventListener('pointermove',e=>{if(!ND)return;const y=e.clientY;for(const r of document.querySelectorAll('#nk-open .nk-r')){if(r===ND.row)continue;const b=r.getBoundingClientRect();if(y>b.top&&y<b.bottom){y<b.top+b.height/2?r.before(ND.row):r.after(ND.row);break}}});
 const nDrop=()=>{if(!ND)return;const n=NK.n;if(n){const ids=[...document.querySelectorAll('#nk-open .nk-r')].map(r=>r.dataset.i),mp=Object.fromEntries(n.ck.map(i=>[i.id,i]));n.ck=ids.map(i=>mp[i]).concat(n.ck.filter(i=>i.d));nSave(true)}ND.row.classList.remove('drag');ND=null};
 document.addEventListener('pointerup',nDrop);document.addEventListener('pointercancel',nDrop);
+
+/* ===== v7.17: page dots, backup reminder ===== */
+const PGO=['today','money','home','notes','progress'];
+function pgDots(){const el=$('#pgdots');if(!el||(S.swipe||'on')==='off')return;const c=PGO.indexOf(tab==='upcoming'?'today':(tab==='settings'||tab==='wallet')?'progress':tab);if(c<0)return;
+  el.innerHTML=PGO.map((_,i)=>`<i class="${i===c?'cur':''}"></i>`).join('');el.classList.add('on');clearTimeout(pgDots.t);pgDots.t=setTimeout(()=>el.classList.remove('on'),1500)}
+function bkCard(){
+  try{const td=ymd(new Date());if(S.bkSnooze&&S.bkSnooze>td)return '';
+    const has=tasks.length||(M.notes||[]).length||(M.tx||[]).length;if(!has)return '';
+    const days=S.lastBackup?Math.round((new Date(td)-new Date(S.lastBackup))/864e5):999;if(days<7)return '';
+    return `<div class="odc bkc"><div><b>Back up your data</b><span>${S.lastBackup?'Last backup '+agoTxt(S.lastBackup):'You have never backed up'}</span></div><button data-bkn="now">Back up now</button><button data-bkn="later">Later</button></div>`}catch(e){return ''}
+}
+async function doBackupNow(){
+  let ok=false;
+  if(FS()){try{await askFsPerm()}catch(e){}ok=await autoBackup(true)}
+  if(!ok){ok=await shareBackupFile();if(ok){S.lastBackup=ymd(new Date());saveS()}}
+  return ok;
+}
+$('#home').addEventListener('click',async e=>{
+  const b=e.target.closest&&e.target.closest('[data-bkn]');if(!b)return;e.stopPropagation();
+  if(b.dataset.bkn==='later'){S.bkSnooze=ymd(addDays(new Date(),2));saveS();renderHome();return}
+  b.textContent='Backing up…';const ok=await doBackupNow();flash(ok?'Backup saved ✓':'Could not back up: '+(S.lastBackupErr||'try again'));renderHome();
+},true);
 
 /* ===== v7.13: Wallet (photo cards, crop, flip, encrypted, own PIN) ===== */
 const WT=[['aadhaar','Aadhaar','🪪','#e8590c'],['pan','PAN','💳','#1c7ed6'],['voter','Voter ID','🗳️','#7048e8'],['dl','Licence','🚗','#2f9e44'],['passport','Passport','📕','#0b7285'],['college','College ID','🎓','#c2255c'],['atm','Debit / ATM','💳','#364fc7'],['credit','Credit card','💎','#9c36b5'],['ins','Insurance','🛡️','#e67700'],['other','Other','📄','#495057']];
@@ -4131,7 +4161,7 @@ async function wlClick(e){
   else if(a==='flip'){const f=$('#wlf');if(f)f.classList.toggle('flip')}
   else if(a==='fav'){const c=WL.cards.find(x=>x.id===WD.id);if(c){c.fav=!c.fav;c.u=Date.now();try{await wlPut(c)}catch(_){}wlView(c.id);flash(c.fav?'Added to favourites':'Removed from favourites')}}
   else if(a==='edit'){const id=WD.id;wlEdit(id)}
-  else if(a==='del'){const c=WL.cards.find(x=>x.id===WD.id);if(c&&confirm('Delete "'+c.name+'" from the wallet?')){try{await WDB.del(c.id)}catch(_){}{const i=tasks.findIndex(t=>t.id===c.tid);if(i>-1){tasks.splice(i,1);Store.save(tasks);render()}}flash('Card deleted');wlClose();renderWallet()}}
+  else if(a==='del'){const c=WL.cards.find(x=>x.id===WD.id);if(c&&sure('Delete "'+c.name+'" from the wallet?')){try{await WDB.del(c.id)}catch(_){}{const i=tasks.findIndex(t=>t.id===c.tid);if(i>-1){tasks.splice(i,1);Store.save(tasks);render()}}flash('Card deleted');wlClose();renderWallet()}}
   else if(a==='save')wlSave();
   else if(a==='rmback'){wlSnap();WD.back='';wlEditDraw()}
   else if(a==='share'){const c=WL.cards.find(x=>x.id===WD.id);if(c){WS.c=c.id;WS.sides='front';WS.why='For verification only';wlShareForm()}}
@@ -4168,7 +4198,7 @@ document.addEventListener('visibilitychange',()=>{
 </script>
 <script>
 (function(){
-  var BV='2026.11.28.03';window.__BV=BV;
+  var BV='2026.11.29.01';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
