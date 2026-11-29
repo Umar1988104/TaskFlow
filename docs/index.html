@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<!--var BV='2026.11.29.03'-->
-<meta name="app-version" content="2026.11.29.03">
+<!--var BV='2026.11.29.04'-->
+<meta name="app-version" content="2026.11.29.04">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -697,6 +697,29 @@ textarea.wl-in{resize:none;font-family:inherit}
 #nk-rdt{flex:1;min-width:0;padding:10px 12px;border-radius:12px;background:var(--card);color:var(--txt)}
 .nk-rm{align-self:flex-start;padding:2px 9px;border-radius:999px;font-size:calc(11px*var(--fs));font-weight:700;background:color-mix(in srgb,var(--blue) 18%,transparent);color:var(--blue)}.nk-rm.late{background:color-mix(in srgb,var(--red) 18%,transparent);color:var(--red)}
 .sq-pin{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:14px;background:var(--card);color:var(--sub);font-size:13px}.sq-pin input{padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--txt) 7%,transparent);color:var(--txt);font-size:18px;letter-spacing:6px;text-align:center}
+/* v7.20 design system */
+:root{--r:16px;--shadow:0 0 0 .5px rgba(0,0,0,.06)}
+.pbtn{background:var(--blue);box-shadow:none;border-radius:14px}
+#pgdots{bottom:calc(72px + env(safe-area-inset-bottom,0px))}#pgdots i{width:5px;height:5px}#pgdots i.cur{width:14px}
+/* iOS style Menu pop-up */
+#mpop{right:14px;min-width:212px;padding:0;overflow:hidden;border-radius:16px;background:color-mix(in srgb,var(--card) 80%,transparent);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);box-shadow:0 0 0 .5px var(--sep),0 18px 48px rgba(0,0,0,.2);transform-origin:bottom right;animation:mpIn .3s var(--spring)}
+#mpop button{justify-content:space-between;gap:18px;padding:14px 16px;border-radius:0;font-size:calc(17px*var(--fs));font-weight:500;letter-spacing:-.2px}
+#mpop button+button{border-top:.5px solid var(--sep)}#mpop button:active{background:color-mix(in srgb,var(--txt) 9%,transparent)}
+#mpop button svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:var(--sub)}
+body:has(#mpop:not([hidden]))::before{content:"";position:fixed;inset:0;z-index:6;pointer-events:none;background:rgba(0,0,0,.14);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:mpScrim .22s ease-out}
+@keyframes mpScrim{from{opacity:0}to{opacity:1}}
+body:has(#mpop:not([hidden])) #pgdots{opacity:0!important}
+/* Profile as one grouped list */
+.qt{box-shadow:none;border-radius:14px;padding:10px 4px}.qt span{filter:none;opacity:1}.qt.on{background:color-mix(in srgb,var(--blue) 13%,var(--card));color:var(--blue)}
+.prof{box-shadow:var(--shadow)}
+#settings .sgrp{margin:0}#settings>.sgrp+.sgrp{margin-top:-10px!important}
+#settings .sgh{border-radius:0;box-shadow:none;font-weight:500;position:relative;padding:13px 16px}
+#settings .sgh::after{content:"";position:absolute;left:60px;right:0;bottom:0;border-bottom:.5px solid var(--sep)}
+#settings .sgrp:not(.sgrp+.sgrp)>.sgh{border-radius:14px 14px 0 0}
+#settings .sgrp:not(:has(+.sgrp))>.sgh{border-radius:0 0 14px 14px}
+#settings .sgrp:not(.sgrp+.sgrp):not(:has(+.sgrp))>.sgh{border-radius:14px}
+#settings .sgrp:not(:has(+.sgrp))>.sgh::after,#settings .sgrp.open>.sgh::after{display:none}
+#settings .sgi .group{margin:0 0 6px;border-radius:12px}
 </style>
 </head>
 <body>
@@ -727,7 +750,7 @@ textarea.wl-in{resize:none;font-family:inherit}
   <div class="field"><input id="in" type="text" placeholder="tomorrow 7:30-10:30 contest on Codeforces" enterkeyhint="done" autocomplete="off"><button id="add" aria-label="Add task">+</button></div>
 </div></div>
 <div id="mbar"><span id="mbt"></span></div>
-<div id="mpop" hidden><button data-mn="wallet"><span>👛</span>Wallet</button><button data-mn="progress"><span>📊</span>Progress</button><button data-mn="settings"><span>👤</span>Profile</button></div>
+<div id="mpop" hidden><button data-mn="wallet">Wallet<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5H17a1 1 0 0 1 1 1v1"/><path d="M3.5 7.5v10a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-13a2 2 0 0 1-2-2"/><circle cx="16.5" cy="13.5" r=".9"/></svg></button><button data-mn="progress">Progress<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-5"/></svg></button><button data-mn="settings">Profile<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c.6-3.6 3.8-5.5 7.5-5.5s6.9 1.9 7.5 5.5"/></svg></button></div>
 <div id="stat" hidden></div>
 <nav class="tabs">
   <button data-tab="today"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3M16 2v3M3 9h18M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg><span>Tasks</span></button>
@@ -1953,7 +1976,7 @@ function renderSettings(){
     grp('Contest platforms',Object.keys(SRC).map(n=>sw(`data-src="${n}"`,SRC[n].n,S.src[n])).join(''))+
     grp('Data',seg('autoBackup','Automatic backup to your phone',[['off','Off'],['daily','Daily'],['weekly','Weekly']])+btn('bk-now','Back up now'+(S.lastBackup?' · last '+agoTxt(S.lastBackup):''))+btn('ota-url','Update link: '+esc(S.otaUrl||'not set'))+btn('ota-check','Check for updates now')+btn('whatsnew',"What's new")+`<div class="srow"><span style="font-size:calc(13px*var(--fs));color:var(--sub)">${FS()?(S.lastBackup?'Last saved '+S.lastBackup+' in Documents/TaskFlow':'Not saved yet')+(S.lastBackupErr?' · '+esc(S.lastBackupErr):''):'Automatic backup works in the Android app. Here, use Download backup.'}</span></div>`+btn('dl','Download backup')+btn('cp','Copy backup to clipboard')+`<label class="srow btn" for="bk-file"><span>Restore from file…</span></label><input id="bk-file" type="file" accept=".json,application/json" hidden>`+btn('clear','Delete all tasks and history','danger'))+
     grp('Help',btn('help','Help, feedback and about')+btn('semail','Support email: '+esc(S.supportEmail||'not set'))+btn('intro','Show the welcome screens again'))+
-    `<p class="sm" style="margin:14px 6px 0">TaskFlow 7.19 · version ${window.__BV}</p>`;
+    `<p class="sm" style="margin:14px 6px 0">TaskFlow 7.20 · version ${window.__BV}</p>`;
 }
 function act(a,b){
   if(a==='notif')askPerm();
@@ -2537,6 +2560,7 @@ function revealRings(root){
 }
 /* ===== what's new, flip card ===== */
 const CHANGES=[
+ {v:'2026.11.29.04',t:'A calmer, more refined look (part 1)',i:['One simple card style across the app: flat white cards with a hairline edge','The Menu pop-up now looks like an iOS menu: frosted glass, thin line icons and a soft blur behind it','Profile is one clean grouped list like iOS Settings','Flatter buttons and quieter quick toggles']},
  {v:'2026.11.29.03',t:'Search everything, note reminders',i:['One search for tasks, notes, money and your wallet cards (wallet when it is unlocked)','Set a reminder on any note; it becomes a task that rings at that time','A Reminders tab in the Notepad']},
  {v:'2026.11.29.02',t:'A fresher Home and Money',i:['Customize Home: reorder or hide each section','Pinned notes on Home','Money: a donut of where your money went and a 14-day spending chart','Folders look like envelopes, with their own colours','Task ticks pop when you complete them']},
  {v:'2026.11.29.01',t:'Swipe control, backup reminder and delete checks',i:['Choose how page swiping works in Settings: On, Edges only or Off, with small page dots','A Home reminder when you have not backed up for a week','The app asks "are you sure?" before deleting an expense, task, note or any other item (can be switched off in Settings)','The update check can no longer miss a new version']},
@@ -2841,7 +2865,7 @@ const FAQ=[
  ['How do updates work?','If you set an update link in Settings, Data, the app checks it, shows Update ready and restarts into the new version without reinstalling.'],
  ['I changed phones. How do I move my data?','On the old phone use Back up now, copy the file from Documents/TaskFlow to the new phone, then in Settings, Data choose Restore from file.']];
 function drawHp(){
-  $('#hp-v').textContent='Version 7.19 · build '+window.__BV;
+  $('#hp-v').textContent='Version 7.20 · build '+window.__BV;
   $('#hp-faq').innerHTML=FAQ.map(q=>`<details class="faq"><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
 }
 $('#hp').addEventListener('click',e=>{
@@ -4316,7 +4340,7 @@ document.addEventListener('visibilitychange',()=>{
 </script>
 <script>
 (function(){
-  var BV='2026.11.29.03';window.__BV=BV;
+  var BV='2026.11.29.04';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
