@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<!--var BV='2026.11.29.04'-->
-<meta name="app-version" content="2026.11.29.04">
+<!--var BV='2026.11.29.05'-->
+<meta name="app-version" content="2026.11.29.05">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -685,11 +685,6 @@ textarea.wl-in{resize:none;font-family:inherit}
 .mdn-r{display:flex;gap:16px;align-items:center}.mdn-d{position:relative;flex:none;width:118px;height:118px}.mdn-d svg{width:100%;height:100%;transform:rotate(0deg)}.mdn-d>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.mdn-d small{color:var(--sub);font-size:calc(11px*var(--fs))}.mdn-d b{font-size:calc(15px*var(--fs));letter-spacing:-.3px}
 .mdn-l{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}.mdn-l span{display:flex;align-items:center;gap:8px;font-size:calc(13px*var(--fs))}.mdn-l i{flex:none;width:9px;height:9px;border-radius:50%}.mdn-l em{flex:1;min-width:0;font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--sub)}.mdn-l b{font-weight:700}
 .mdn-b{margin-top:14px;padding-top:12px;border-top:1px solid var(--sep)}.mdn-b small{display:block;margin-bottom:6px;color:var(--sub);font-size:calc(11px*var(--fs));font-weight:700;letter-spacing:.8px;text-transform:uppercase}.mdn-b svg{width:100%;height:44px;display:block}
-.group:has(>.mbr){background:none!important;box-shadow:none!important;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0;overflow:visible}
-.mb.mbr{position:relative;display:flex!important;flex-direction:column;align-items:stretch;gap:8px;padding:44px 14px 14px;border-radius:6px 6px 18px 18px;background:var(--card);box-shadow:var(--shadow);border:0!important;overflow:hidden;text-align:left;--ec:var(--blue)}
-.mb.mbr::before{content:"";position:absolute;left:0;right:0;top:0;height:32px;background:linear-gradient(to bottom right,color-mix(in srgb,var(--ec) 30%,var(--card)) 50%,transparent 50%) left/50% 100% no-repeat,linear-gradient(to bottom left,color-mix(in srgb,var(--ec) 30%,var(--card)) 50%,transparent 50%) right/50% 100% no-repeat}
-.mb.mbr .rg{position:absolute!important;right:10px;top:5px;width:34px!important;height:34px!important;margin:0!important}.mb.mbr .rg span{font-size:9px!important}
-.mb.mbr .mbi{width:100%;min-width:0}.mb.mbr .mbn{padding-right:48px;font-weight:800}.mb.mbr .mbs{display:flex!important;flex-direction:column;gap:3px;margin-top:6px}.mb.mbr .mbs span{display:flex!important;justify-content:space-between;align-items:baseline}
 .chk.pop{animation:tfpop .32s cubic-bezier(.3,1.6,.5,1)}@keyframes tfpop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
 /* v7.19 */
 .sq-h{margin:14px 6px 6px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--sub)}.seg.sq6 button{font-size:12px;padding-left:2px;padding-right:2px}
@@ -720,6 +715,38 @@ body:has(#mpop:not([hidden])) #pgdots{opacity:0!important}
 #settings .sgrp:not(.sgrp+.sgrp):not(:has(+.sgrp))>.sgh{border-radius:14px}
 #settings .sgrp:not(:has(+.sgrp))>.sgh::after,#settings .sgrp.open>.sgh::after{display:none}
 #settings .sgi .group{margin:0 0 6px;border-radius:12px}
+/* v7.21 calmer Tasks, Home, Money */
+/* Tasks */
+.task.pr{background:var(--card)}.task.pr::before{left:7px;top:14px;bottom:14px;width:3px;border-radius:3px}
+.task{padding-left:20px}
+.dl{background:none;padding:0;margin:3px 0 2px;font-weight:600;font-size:calc(12px*var(--fs))}
+.dl.r{color:#ff3b30;background:none}.dl.o{color:#ff9500;background:none}.dl.y{color:#b8860b;background:none}.dl.b{color:var(--blue);background:none}.dl.g,.dl.t{color:var(--sub);background:none}.dl.t{font-weight:500}
+.tt span.soon{color:var(--blue);font-weight:500}
+.pbar{height:4px}.fbtn{box-shadow:none;background:color-mix(in srgb,var(--blue) 10%,var(--card))}
+.fab{box-shadow:0 6px 16px color-mix(in srgb,var(--blue) 24%,transparent)}
+/* Home */
+.hh{background:var(--card)!important;color:var(--txt);box-shadow:var(--shadow);border-radius:20px}
+.hh h2{color:var(--txt)}.hh small,.hh p{opacity:1;color:var(--sub)}
+.hring{background:conic-gradient(var(--blue) calc(var(--p)*1%),var(--sep) 0)}
+#home .hh:not(.ph) .hring::before,.hring::before{background:var(--card)!important}
+.hring b{color:var(--txt)}.hring small{color:var(--sub)}
+.hav{box-shadow:none}.hh .avt{background:var(--blue)!important}
+.wsum.sun{background:var(--card)!important}
+.odc.bkc{background:var(--card)!important;border-color:var(--sep)!important;display:flex;flex-direction:row;align-items:center;gap:8px;padding:10px 12px;border-radius:14px}.odc.bkc>div{flex:1;min-width:0}.odc.bkc b{font-size:15px}.odc.bkc span{font-size:13px}
+.odc.bkc button{flex:none;width:auto;padding:7px 12px;margin:0;font-size:13px;border-radius:999px}
+.hpc .nk-tape{display:none}.hpc{border-radius:14px;box-shadow:var(--shadow);padding:12px}
+.hcz-b{box-shadow:none;background:none;color:var(--blue)}
+/* Money */
+.mhero{box-shadow:none}
+.mchip{background:none!important;box-shadow:none;padding:2px 8px;font-size:calc(13px*var(--fs));font-weight:500;color:var(--sub)}.mchip.o{color:var(--orange)}.mchip.r{color:var(--red)}.mchip.g{color:var(--green)}
+.macc{background:var(--card)!important;box-shadow:var(--shadow)}.macc::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--c,var(--blue));margin-bottom:8px}
+.fcast.bad{background:var(--card)}
+.group>.mb.mbr{display:block!important;padding:13px 16px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-align:left;width:100%}
+.group>.mb.mbr+.mb.mbr{border-top:.5px solid var(--sep)!important}
+.mbl{display:flex;justify-content:space-between;align-items:center;gap:12px}.mbl b{font-size:calc(17px*var(--fs));font-weight:500;display:flex;align-items:center;gap:8px}.mbl small{display:block;margin-top:2px;color:var(--sub);font-size:calc(13px*var(--fs))}
+.mbl>span{font-weight:600;font-size:calc(17px*var(--fs));text-align:right;font-variant-numeric:tabular-nums}.mbl>span em{display:block;font-style:normal;font-size:calc(12px*var(--fs));color:var(--sub);font-weight:400}.mbl>span.neg{color:var(--red)}
+.mbp{display:block;height:3px;border-radius:3px;background:var(--sep);margin-top:10px;overflow:hidden}.mbp u{display:block;height:100%;background:var(--blue);border-radius:3px;text-decoration:none}.mbp.w u{background:var(--orange)}.mbp.o u{background:var(--red)}
+.mdn{box-shadow:var(--shadow)}
 </style>
 </head>
 <body>
@@ -1976,7 +2003,7 @@ function renderSettings(){
     grp('Contest platforms',Object.keys(SRC).map(n=>sw(`data-src="${n}"`,SRC[n].n,S.src[n])).join(''))+
     grp('Data',seg('autoBackup','Automatic backup to your phone',[['off','Off'],['daily','Daily'],['weekly','Weekly']])+btn('bk-now','Back up now'+(S.lastBackup?' · last '+agoTxt(S.lastBackup):''))+btn('ota-url','Update link: '+esc(S.otaUrl||'not set'))+btn('ota-check','Check for updates now')+btn('whatsnew',"What's new")+`<div class="srow"><span style="font-size:calc(13px*var(--fs));color:var(--sub)">${FS()?(S.lastBackup?'Last saved '+S.lastBackup+' in Documents/TaskFlow':'Not saved yet')+(S.lastBackupErr?' · '+esc(S.lastBackupErr):''):'Automatic backup works in the Android app. Here, use Download backup.'}</span></div>`+btn('dl','Download backup')+btn('cp','Copy backup to clipboard')+`<label class="srow btn" for="bk-file"><span>Restore from file…</span></label><input id="bk-file" type="file" accept=".json,application/json" hidden>`+btn('clear','Delete all tasks and history','danger'))+
     grp('Help',btn('help','Help, feedback and about')+btn('semail','Support email: '+esc(S.supportEmail||'not set'))+btn('intro','Show the welcome screens again'))+
-    `<p class="sm" style="margin:14px 6px 0">TaskFlow 7.20 · version ${window.__BV}</p>`;
+    `<p class="sm" style="margin:14px 6px 0">TaskFlow 7.21 · version ${window.__BV}</p>`;
 }
 function act(a,b){
   if(a==='notif')askPerm();
@@ -2560,6 +2587,7 @@ function revealRings(root){
 }
 /* ===== what's new, flip card ===== */
 const CHANGES=[
+ {v:'2026.11.29.05',t:'A calmer look (part 2)',i:['Tasks: white rows with a thin priority line and quiet due labels','Home: a clean flat greeting card and a slim backup banner','Money: folders are now a clean list with a thin progress line','Quieter colours across Money']},
  {v:'2026.11.29.04',t:'A calmer, more refined look (part 1)',i:['One simple card style across the app: flat white cards with a hairline edge','The Menu pop-up now looks like an iOS menu: frosted glass, thin line icons and a soft blur behind it','Profile is one clean grouped list like iOS Settings','Flatter buttons and quieter quick toggles']},
  {v:'2026.11.29.03',t:'Search everything, note reminders',i:['One search for tasks, notes, money and your wallet cards (wallet when it is unlocked)','Set a reminder on any note; it becomes a task that rings at that time','A Reminders tab in the Notepad']},
  {v:'2026.11.29.02',t:'A fresher Home and Money',i:['Customize Home: reorder or hide each section','Pinned notes on Home','Money: a donut of where your money went and a 14-day spending chart','Folders look like envelopes, with their own colours','Task ticks pop when you complete them']},
@@ -2674,7 +2702,7 @@ const tDays=ds=>{const t=new Date();t.setHours(0,0,0,0);return Math.round((new D
 function dlTag(t){
   if(t.done||t.repeat||!t.date||t.any)return '';
   const d=tDays(t.date);let c,tx;
-  if(d<0){c='r';tx='Overdue'}else if(d===0){c='r';tx='Due today'}else if(d===1){c='o';tx='1 day left'}else if(d<=3){c='y';tx=d+' days left'}else if(d<=7){c='b';tx=d+' days left'}else{c='g';tx=d+' days left'}
+  if(d<0){c='r';tx='Overdue'}else if(d===0){c='t';tx='Due today'}else if(d===1){c='o';tx='1 day left'}else if(d<=3){c='y';tx=d+' days left'}else if(d<=7){c='b';tx=d+' days left'}else{c='g';tx=d+' days left'}
   return ` <em class="dl ${c}">${tx}</em>`;
 }
 function cntInfo(t){
@@ -2865,7 +2893,7 @@ const FAQ=[
  ['How do updates work?','If you set an update link in Settings, Data, the app checks it, shows Update ready and restarts into the new version without reinstalling.'],
  ['I changed phones. How do I move my data?','On the old phone use Back up now, copy the file from Documents/TaskFlow to the new phone, then in Settings, Data choose Restore from file.']];
 function drawHp(){
-  $('#hp-v').textContent='Version 7.20 · build '+window.__BV;
+  $('#hp-v').textContent='Version 7.21 · build '+window.__BV;
   $('#hp-faq').innerHTML=FAQ.map(q=>`<details class="faq"><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
 }
 $('#hp').addEventListener('click',e=>{
@@ -3984,12 +4012,17 @@ $('#home').addEventListener('click',async e=>{
 },true);
 
 /* ===== v7.18: Home widgets, Money donut and envelopes ===== */
-const DCOL=['#007aff','#ff9500','#34c759','#af52de','#ff3b30','#30b0c7','#ffcc00','#8e8e93'];
+const DCOL=['#0a84ff','#5e5ce6','#64d2ff','#30b0c7','#8e8e93','#c7c7cc','#aeaeb2','#d1d1d6'];
 function moneyExtras(){
   const el=$('#money');if(!el||el.hidden)return;
-  el.querySelectorAll('.mb.mbr').forEach((b,i)=>{const rg=b.querySelector('.rg'),cur=rg&&getComputedStyle(rg).getPropertyValue('--rc').trim(),col=cur&&cur!=='undefined'?cur:DCOL[i%DCOL.length];b.style.setProperty('--ec',col);if(rg)rg.style.setProperty('--rc',col);const dot=b.querySelector('.sd');if(dot)dot.style.background=col});
+  const c=mCalc(mSel);
+  el.querySelectorAll('.mb.mbr').forEach(b=>{
+    if(b.querySelector('.mbl'))return;const x=c.bs.find(y=>y.bk.id===b.dataset.bk);if(!x)return;
+    const pc=x.al>0?x.sp/x.al*100:0,over=x.rem<0,cl=over?' o':pc>=85?' w':'';
+    b.innerHTML=`<div class="mbl"><div><b>${x.bk.color?`<i class="sd" style="background:${x.bk.color}"></i>`:''}${esc(x.bk.name)}${x.bk.locked?' 🔒':''}</b><small>${inr(x.sp)} of ${inr(x.al)}</small></div><span class="${over?'neg':''}">${inr(x.rem)}<em>${over?'over':'left'}</em></span></div><i class="mbp${cl}"><u style="width:${Math.min(100,Math.max(0,pc))}%"></u></i>`;
+  });
   const fc=el.querySelector('.fcast');if(!fc||el.querySelector('.mdn'))return;
-  const c=mCalc(mSel),rows=c.bs.filter(x=>x.sp>0).map(x=>({n:x.bk.name,v:x.sp})).concat(c.unb>0?[{n:'No folder',v:c.unb}]:[]).sort((a,b)=>b.v-a.v);
+  const rows=c.bs.filter(x=>x.sp>0).map(x=>({n:x.bk.name,v:x.sp})).concat(c.unb>0?[{n:'No folder',v:c.unb}]:[]).sort((a,b)=>b.v-a.v);
   const tot=rows.reduce((s,r)=>s+r.v,0);if(!tot)return;
   let cum=0;const seg=rows.map((r,i)=>{const p=r.v/tot*100,s=`<circle r="15.9155" cx="21" cy="21" fill="none" stroke="${DCOL[i%DCOL.length]}" stroke-width="5" stroke-dasharray="${Math.max(0.1,p-(rows.length>1?1:0))} ${100-p+(rows.length>1?1:0)}" stroke-dashoffset="${25-cum}"/>`;cum+=p;return s}).join('');
   const lg=rows.slice(0,5).map((r,i)=>`<span><i style="background:${DCOL[i%DCOL.length]}"></i><em>${esc(r.n)}</em><b>${inr(r.v)}</b></span>`).join('')+(rows.length>5?`<span><i style="background:${DCOL[7]}"></i><em>${rows.length-5} more</em></span>`:'');
@@ -4340,7 +4373,7 @@ document.addEventListener('visibilitychange',()=>{
 </script>
 <script>
 (function(){
-  var BV='2026.11.29.04';window.__BV=BV;
+  var BV='2026.11.29.05';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
