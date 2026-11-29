@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<!--var BV='2026.11.29.06'-->
-<meta name="app-version" content="2026.11.29.06">
+<!--var BV='2026.11.29.08'-->
+<meta name="app-version" content="2026.11.29.08">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -781,6 +781,15 @@ body:has(#mpop:not([hidden])) #pgdots{opacity:0!important}
 #wlo.vw .wlo-a button .ic{width:48px;height:48px;padding:13px;border-radius:50%;background:rgba(255,255,255,.14)}
 #wlo.vw .wlo-a button.dng{color:#ff6b6b}#wlo.vw .wlo-a button.dng .ic{background:rgba(255,69,58,.18)}
 #wlo.vw .wlo-s{margin-top:4px}
+/* v7.23 Ask */
+.ask{padding:18px;border-radius:20px;background:var(--card);box-shadow:var(--shadow);margin-top:6px}
+.ask small{display:block;color:var(--sub);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.ask-n{display:block;margin-top:6px;font-size:38px;font-weight:800;letter-spacing:-1.2px;line-height:1.1;font-variant-numeric:tabular-nums;animation:askIn .5s var(--spring)}.ask-n.sm{font-size:24px;letter-spacing:-.5px}
+.ask-s{margin-top:6px;color:var(--sub);font-size:15px}
+.ask-d{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue)}.ask-d.up{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}.ask-d.dn{background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--green)}
+@keyframes askIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.ask-sug{display:flex;flex-direction:column;gap:8px;padding:6px 2px}.ask-sug small{color:var(--sub);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin:6px 4px 2px}
+.ask-sug button{text-align:left;padding:13px 16px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);color:var(--txt);font-size:16px;font-weight:500}
 </style>
 </head>
 <body>
@@ -885,7 +894,7 @@ body:has(#mpop:not([hidden])) #pgdots{opacity:0!important}
 </div>
 
 <div class="sheet" id="srch"><div class="grab"></div>
-  <div class="field"><input id="sq" type="search" placeholder="Search tasks, notes, money, wallet" autocomplete="off"></div>
+  <div class="field"><input id="sq" type="search" placeholder="Search or ask, e.g. spent this week" autocomplete="off"></div>
   <div class="seg sq6" id="sq-f" style="margin-top:12px"><button data-f="all" class="on">All</button><button data-f="task">Tasks</button><button data-f="open">Pending</button><button data-f="note">Notes</button><button data-f="money">Money</button><button data-f="wallet">Wallet</button></div>
   <div class="sm" id="sq-n" style="margin:12px 6px 6px"></div>
   <div class="opts" id="sq-r"></div>
@@ -1717,7 +1726,7 @@ $('#undo-b').addEventListener('click',()=>{if(!uSnap)return;tasks=JSON.parse(uSn
 /* ===== complete, delete, swipe, long-press ===== */
 function toggleDone(t,row){
   buzz(t.done?'tap':'ok');row.querySelector('.chk').classList.toggle('on');row.querySelector('.chk').classList.add('pop');row.classList.toggle('done');
-  setTimeout(()=>{pushUndo(t.done?'Marked not done':'Task completed');if(!t.done)logDone(t);t.done=!t.done;Store.save(tasks);render()},300);
+  setTimeout(()=>{pushUndo(t.done?'Marked not done':'Task completed');if(!t.done)logDone(t);t.done=!t.done;Store.save(tasks);render();if(t.done)try{dayDone()}catch(e){}},300);
   if(!t.done)burst(row.querySelector('.chk'));
 }
 function removeTask(t,row){
@@ -1812,7 +1821,7 @@ $('#resc').addEventListener('click',e=>{
 let sqF='all';
 function doSearch(){
   const q=$('#sq').value.trim().toLowerCase(),R=$('#sq-r');
-  if(!q){$('#sq-n').textContent='Type to search tasks, notes, money and wallet';R.innerHTML='';return}
+  if(!q){$('#sq-n').textContent='Search, or ask a question';R.innerHTML='<div class="ask-sug"><small>Try asking</small>'+askSuggest().map(x=>'<button data-ask="'+x+'">'+x+'</button>').join('')+'</div>';return}
   const want=k=>sqF==='all'||sqF===k||(sqF==='open'&&k==='task');let n=0,h='';
   const sec=(t,x)=>{if(!x.length)return;n+=x.length;h+='<div class="sq-h">'+t+'</div>'+x.join('')};
   const row=(attr,t,sub,r,st)=>`<button class="opt" ${attr}><span style="min-width:0"><b style="font-weight:600${st||''}">${esc(t)}</b><br><small style="color:var(--sub)">${sub}</small></span><span class="v" style="color:var(--sub)">${r||'›'}</span></button>`;
@@ -1824,7 +1833,8 @@ function doSearch(){
       .map(t=>row('data-sm="'+t.id+'"',t.desc||(t.kind==='inc'?'Income':'Expense'),esc(bn(t.b||t.ib)||'No folder')+' · '+fmd(t.date),(t.kind==='inc'?'+':'')+inr(t.amt))))}catch(e){}}
   if(want('wallet')){if(WL.unlocked){sec('Wallet',WL.cards.filter(c=>((c.name||'')+' '+wtOf(c.type)[1]+' '+(c.who||'')+' '+(c.note||'')).toLowerCase().includes(q)).slice(0,20).map(c=>row('data-sw="'+c.id+'"',c.name,wtOf(c.type)[1]+(c.who?' · '+esc(c.who):''),wtOf(c.type)[2])))}
     else if(wPin()&&CR()&&!WL.mode)h+='<div class="sq-h">Wallet</div><div class="sq-pin"><span>🔒 The Wallet is locked. Enter its PIN to include your cards.</span><input id="sq-pin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN" autocomplete="off"></div>'}
-  $('#sq-n').textContent=n?n+(n===1?' result':' results'):'No results';R.innerHTML=h;
+  let A=null;try{A=askAnswer(q)}catch(e){}
+  $('#sq-n').textContent=A?(n?'Answer · '+n+(n===1?' result':' results'):'Answer'):n?n+(n===1?' result':' results'):'No results';R.innerHTML=(A?askHTML(A):'')+h;
 }
 $('#sbtn').addEventListener('click',()=>{$('#sq').value='';sqF='all';openSheet('srch');doSearch();setTimeout(()=>$('#sq').focus(),330)});
 $('#sq').addEventListener('input',doSearch);
@@ -1833,7 +1843,7 @@ $('#sq-r').addEventListener('input',async e=>{
   if(await wlCheck(v)){WL.unlocked=true;window.__wlSU=true;await wlLoad();doSearch()}else{buzz('err');flash('Wrong PIN')}
 });
 $('#sq-f').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sqF=b.dataset.f;$('#sq-f').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));doSearch()});
-$('#sq-r').addEventListener('click',e=>{const b=e.target.closest('[data-id],[data-sn],[data-sm],[data-sw]');if(!b)return;
+$('#sq-r').addEventListener('click',e=>{const sg=e.target.closest('[data-ask]');if(sg){$('#sq').value=sg.dataset.ask;doSearch();return}const b=e.target.closest('[data-id],[data-sn],[data-sm],[data-sw]');if(!b)return;
   if(b.dataset.id){curId=b.dataset.id;openSheet('details');return}
   const go=f=>{closeAll();setTimeout(f,380)};
   if(b.dataset.sn)go(()=>{setTab('notes');setTimeout(()=>nOpen(b.dataset.sn),120)});
@@ -2037,7 +2047,7 @@ function renderSettings(){
     grp('Contest platforms',Object.keys(SRC).map(n=>sw(`data-src="${n}"`,SRC[n].n,S.src[n])).join(''))+
     grp('Data',seg('autoBackup','Automatic backup to your phone',[['off','Off'],['daily','Daily'],['weekly','Weekly']])+btn('bk-now','Back up now'+(S.lastBackup?' · last '+agoTxt(S.lastBackup):''))+btn('ota-url','Update link: '+esc(S.otaUrl||'not set'))+btn('ota-check','Check for updates now')+btn('whatsnew',"What's new")+`<div class="srow"><span style="font-size:calc(13px*var(--fs));color:var(--sub)">${FS()?(S.lastBackup?'Last saved '+S.lastBackup+' in Documents/TaskFlow':'Not saved yet')+(S.lastBackupErr?' · '+esc(S.lastBackupErr):''):'Automatic backup works in the Android app. Here, use Download backup.'}</span></div>`+btn('dl','Download backup')+btn('cp','Copy backup to clipboard')+`<label class="srow btn" for="bk-file"><span>Restore from file…</span></label><input id="bk-file" type="file" accept=".json,application/json" hidden>`+btn('clear','Delete all tasks and history','danger'))+
     grp('Help',btn('help','Help, feedback and about')+btn('semail','Support email: '+esc(S.supportEmail||'not set'))+btn('intro','Show the welcome screens again'))+
-    `<p class="sm" style="margin:14px 6px 0">TaskFlow 7.22 · version ${window.__BV}</p>`;
+    `<p class="sm" style="margin:14px 6px 0">TaskFlow 7.24 · version ${window.__BV}</p>`;
 }
 function act(a,b){
   if(a==='notif')askPerm();
@@ -2205,7 +2215,7 @@ function parseExp(s){
 }
 function openExp(id){
   const t=id&&M.tx.find(x=>x.id===id);X=t?Object.assign({},t):{id:'',amt:'',desc:'',b:'',acc:'',date:ymd(new Date()),kind:'exp'};
-  if(t&&t.kind==='inc'){X.b=t.ib||'';X.acc=t.ia||''}
+  if(t&&t.kind==='inc'){X.b=t.ib||'';X.acc=t.ia||''}if(!t)smartOpen();
   $('#mx-nl').value='';$('#mx-amt').value=X.amt||'';$('#mx-desc').value=X.desc||'';$('#mx-del').hidden=!t;$('#mx-h').textContent=t?'Edit expense':'Add expense';drawExp();openSheet('mx');
 }
 function kpPress(k){
@@ -2217,8 +2227,8 @@ function kpPress(k){
 }
 function drawExp(){
   drawExtra();$('#mx-date-v').textContent=dateTxt(X.date);
-  const inc=X.kind==='inc',bks=M.buckets.slice().sort((a,b)=>(b.acc===X.acc?1:0)-(a.acc===X.acc?1:0));
-  $('#mx-b').innerHTML=[['','None']].concat(bks.map(b=>[b.id,b.name+(M.accounts.length>1&&b.acc?' · '+((M.accounts.find(a=>a.id===b.acc)||{}).name||''):'')])).map(x=>`<button data-b="${x[0]}" class="${X.b===x[0]?'on':''}">${esc(x[1])}</button>`).join('');
+  const inc=X.kind==='inc',bks=M.buckets.filter(b=>!X.acc||!b.acc||b.acc===X.acc).sort((a,b)=>(b.acc===X.acc?1:0)-(a.acc===X.acc?1:0));
+  smartFolders(bks,inc);$('#mx-b').innerHTML=[['','None']].concat(bks.map(b=>[b.id,b.name+(!X.acc&&M.accounts.length>1&&b.acc?' · '+((M.accounts.find(a=>a.id===b.acc)||{}).name||''):'')])).map(x=>`<button data-b="${x[0]}" class="${X.b===x[0]?'on':''}">${esc(x[1])}</button>`).join('');
   $('#mx-ac-w').hidden=!M.accounts.length;if(inc)$('#mx-bw').hidden=!M.buckets.length;
   $('#mx-ac-w').querySelector('h4').textContent=inc?'Put this money in (account)':'Account';$('#mx-bw').querySelector('h4').textContent=inc?'Add to folder (optional)':'Folder';
   $('#mx-ac').innerHTML=[['','None']].concat(M.accounts.map(a=>[a.id,a.name])).map(x=>`<button data-a="${x[0]}" class="${X.acc===x[0]?'on':''}">${esc(x[1])}</button>`).join('');
@@ -2234,10 +2244,10 @@ function drawExp(){
     $('#mx-ac-w').hidden=true;$('#mx-bw').hidden=true;$('#mx-fq').innerHTML=''}
   if(cs){$('#mx-ac-w').hidden=true;$('#mx-bw').hidden=true;$('#mx-fq').innerHTML=''}
 }
-$('#mx-nl').addEventListener('input',e=>{const r=parseExp(e.target.value);if(r.amt!=null){X.amt=r.amt;$('#mx-amt').value=r.amt}if(r.desc!=null){X.desc=r.desc;$('#mx-desc').value=r.desc}if(r.acc)X.acc=r.acc;if(r.b){X.b=r.b;const k=bkOf(r.b);if(k&&k.acc)X.acc=k.acc}if(r.date)X.date=r.date;drawExp()});
+$('#mx-nl').addEventListener('input',e=>{const r=parseExp(e.target.value);if(r.amt!=null){X.amt=r.amt;$('#mx-amt').value=r.amt}if(r.desc!=null){X.desc=r.desc;$('#mx-desc').value=r.desc}if(r.acc)X.acc=r.acc;if(r.b){X.b=r.b;const k=bkOf(r.b);if(k&&k.acc)X.acc=k.acc}if(r.date)X.date=r.date;if(r.desc&&!r.b)applyLearn(r.desc);drawExp()});
 $('#mx').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.k){X.kind=b.dataset.k;if(X.kind==='inc')X.b='';else X.fam=false;drawExp()}else if(b.dataset.fq){const t=M.tx.find(y=>y.id===b.dataset.fq);if(t){X.amt=t.amt;X.desc=t.desc;X.b=t.b;$('#mx-amt').value=t.amt;$('#mx-desc').value=t.desc;drawExp()}}else if(b.dataset.b!==undefined){X.b=b.dataset.b;const k=bkOf(X.b);if(k&&k.acc)X.acc=k.acc;drawExp()}else if(b.dataset.a!==undefined){X.acc=b.dataset.a;const k=bkOf(X.b);if(k&&k.acc&&k.acc!==X.acc)X.b='';drawExp()}
+  if(b.dataset.k){X.kind=b.dataset.k;if(X.kind==='inc')X.b='';else X.fam=false;drawExp()}else if(b.dataset.fq){const t=M.tx.find(y=>y.id===b.dataset.fq);if(t){X.amt=t.amt;X.desc=t.desc;X.b=t.b;$('#mx-amt').value=t.amt;$('#mx-desc').value=t.desc;drawExp()}}else if(b.dataset.b!==undefined){X.bt=1;X.sug='';X.b=b.dataset.b;const k=bkOf(X.b);if(k&&k.acc)X.acc=k.acc;drawExp()}else if(b.dataset.a!==undefined){X.acc=b.dataset.a;X.bt=0;X.sug='';const k=bkOf(X.b);if(k&&k.acc&&k.acc!==X.acc)X.b='';drawExp()}
   else if(b.id==='mx-fam'){X.fam=!X.fam;drawExp()}
   else if(b.dataset.kp!==undefined){kpPress(b.dataset.kp)}
   else if(b.dataset.s){X.src=b.dataset.s;drawExp()}else if(b.dataset.ls){X.ls=b.dataset.ls;X.lf='';drawExp()}else if(b.dataset.lf!==undefined){X.lf=b.dataset.lf;drawExp()}
@@ -2621,6 +2631,8 @@ function revealRings(root){
 }
 /* ===== what's new, flip card ===== */
 const CHANGES=[
+ {v:'2026.11.29.08',t:'Smarter choices',i:['Pick a bank and you only see the folders inside it','The Add expense screen remembers your usual bank and fills the folder as you type what it was for','If a bank has just one folder, it is chosen for you','Adding a wallet card guesses its type from the name']},
+ {v:'2026.11.29.07',t:'Ask TaskFlow',i:['Type a question in search: "how much did I spend on food this week", "money left", "what is due tomorrow", "biggest expense" and get an instant answer from your own data','Tap the search box with nothing typed to see example questions','A confetti moment when you finish every task for the day']},
  {v:'2026.11.29.06',t:'A calmer look (part 3)',i:['Notepad: clean soft cards, thin line icons, no decorations','Wallet: a cleaner card stack, an add button at the top, and a frosted card viewer','Matching icons and spacing across the app']},
  {v:'2026.11.29.05',t:'A calmer look (part 2)',i:['Tasks: white rows with a thin priority line and quiet due labels','Home: a clean flat greeting card and a slim backup banner','Money: folders are now a clean list with a thin progress line','Quieter colours across Money']},
  {v:'2026.11.29.04',t:'A calmer, more refined look (part 1)',i:['One simple card style across the app: flat white cards with a hairline edge','The Menu pop-up now looks like an iOS menu: frosted glass, thin line icons and a soft blur behind it','Profile is one clean grouped list like iOS Settings','Flatter buttons and quieter quick toggles']},
@@ -2928,7 +2940,7 @@ const FAQ=[
  ['How do updates work?','If you set an update link in Settings, Data, the app checks it, shows Update ready and restarts into the new version without reinstalling.'],
  ['I changed phones. How do I move my data?','On the old phone use Back up now, copy the file from Documents/TaskFlow to the new phone, then in Settings, Data choose Restore from file.']];
 function drawHp(){
-  $('#hp-v').textContent='Version 7.22 · build '+window.__BV;
+  $('#hp-v').textContent='Version 7.24 · build '+window.__BV;
   $('#hp-faq').innerHTML=FAQ.map(q=>`<details class="faq"><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
 }
 $('#hp').addEventListener('click',e=>{
@@ -4108,6 +4120,100 @@ $('#hcz').addEventListener('click',e=>{
 });
 if(tab==='home')renderHome();
 
+/* ===== v7.23: Ask TaskFlow (offline answers from your own data) ===== */
+function askRange(q){
+  const t=new Date(),td=ymd(t),wd=(t.getDay()+6)%7,mon=addDays(t,-wd),f=ymd;
+  const R=(a,b,label,pa,pb,pl)=>({a:f(a),b:f(b),label,pa:pa&&f(pa),pb:pb&&f(pb),pl});
+  if(/\byesterday\b/.test(q))return R(addDays(t,-1),addDays(t,-1),'yesterday',addDays(t,-2),addDays(t,-2),'the day before');
+  if(/\btoday\b/.test(q))return R(t,t,'today',addDays(t,-1),addDays(t,-1),'yesterday');
+  if(/last week/.test(q))return R(addDays(mon,-7),addDays(mon,-1),'last week',addDays(mon,-14),addDays(mon,-8),'the week before');
+  if(/this week/.test(q))return R(mon,t,'this week',addDays(mon,-7),addDays(t,-7),'last week');
+  if(/last 7 days|past week/.test(q))return R(addDays(t,-6),t,'in the last 7 days',addDays(t,-13),addDays(t,-7),'the 7 days before');
+  if(/last 30 days|past month/.test(q))return R(addDays(t,-29),t,'in the last 30 days',addDays(t,-59),addDays(t,-30),'the 30 days before');
+  if(/last month/.test(q)){const a=new Date(t.getFullYear(),t.getMonth()-1,1),b=new Date(t.getFullYear(),t.getMonth(),0),pa=new Date(t.getFullYear(),t.getMonth()-2,1),pb=new Date(t.getFullYear(),t.getMonth()-1,0);return R(a,b,'last month',pa,pb,'the month before')}
+  const a=new Date(t.getFullYear(),t.getMonth(),1),pa=new Date(t.getFullYear(),t.getMonth()-1,1),pb=addDays(pa,t.getDate()-1);
+  return R(a,t,'this month',pa,pb,'last month so far');
+}
+function askDays(a,b){const o=[];let d=new Date(a+'T00:00:00');const e=new Date(b+'T00:00:00');while(d<=e&&o.length<400){o.push(ymd(d));d=addDays(d,1)}return o}
+function askSpend(a,b,flt){let s=0;const items=[];askDays(a,b).forEach(ds=>spendOnDay(ds).forEach(e=>{if(flt&&!flt(e))return;s+=e.a;items.push(e)}));return{s,items}}
+function askSuggest(){return['How much did I spend this week?','Spent on food this month','Money left this month','What is due tomorrow?','Biggest expense this month','What is next?']}
+function askAnswer(q){
+  q=q.toLowerCase().replace(/[?!.,]/g,' ').replace(/\s+/g,' ').trim();if(q.length<4)return null;
+  const tm=(q.match(/\b(?:on|for|at)\s+([a-z0-9 &]+?)\s*(?:\b(?:today|yesterday|this|last|in|during|past)\b|$)/)||[])[1],term=tm&&!/^(the|me|my|it|a|an|all|everything)$/.test(tm.trim())?tm.trim():'';
+  const bk=M.buckets.find(b=>q.includes(b.name.toLowerCase()))||(term&&M.buckets.find(b=>b.name.toLowerCase().includes(term)||term.includes(b.name.toLowerCase())));
+  const flt=bk?e=>(e.f||'').toLowerCase()===bk.name.toLowerCase():term?e=>(e.d||'').toLowerCase().includes(term)||(e.f||'').toLowerCase().includes(term):null;
+  const what=bk?'on '+bk.name:term?'on '+term:'';
+  if(/\b(biggest|largest|highest|most expensive|top)\b/.test(q)&&/\b(expense|spend|spent|purchase|cost)/.test(q)){
+    const r=askRange(q),x=askSpend(r.a,r.b,flt),top=x.items.sort((p,c)=>c.a-p.a).slice(0,3);
+    if(!top.length)return{big:'No expenses',sub:'Nothing recorded '+r.label};
+    return{label:'Biggest expense',big:inr(top[0].a),sub:esc(top[0].d)+(top[0].f?' · '+esc(top[0].f):'')+' · '+r.label,list:top.slice(1).map(e=>({t:e.d,s:e.f||e.s,r:inr(e.a)}))}}
+  if(/\b(spent|spend|spending|expenses?|paid|cost)\b/.test(q)){
+    const r=askRange(q),x=askSpend(r.a,r.b,flt),pv=askSpend(r.pa,r.pb,flt).s,by={};x.items.forEach(e=>{const k=bk?e.d:(e.f||e.s||'Other');by[k]=(by[k]||0)+e.a});
+    const list=Object.entries(by).sort((p,c)=>c[1]-p[1]).slice(0,4).map(([k,v])=>({t:k,s:'',r:inr(v)}));
+    const dl=pv>0?Math.round((x.s-pv)/pv*100):null;
+    return{label:'Spent',big:inr(x.s),sub:(what?what+' · ':'')+r.label+' · '+x.items.length+(x.items.length===1?' expense':' expenses'),delta:dl==null?'':(dl>0?'▲ ':'▼ ')+Math.abs(dl)+'% vs '+r.pl,dcls:dl==null?'':dl>0?'up':'dn',list}}
+  if(/\b(earned|income|received|salary|got paid)\b/.test(q)){
+    const r=askRange(q),inc=M.tx.filter(t=>t.kind==='inc'&&t.date>=r.a&&t.date<=r.b),s=inc.reduce((p,t)=>p+(+t.amt||0),0);
+    return{label:'Income',big:inr(s),sub:r.label+' · '+inc.length+(inc.length===1?' entry':' entries'),list:inc.slice(0,3).map(t=>({t:t.desc||'Income',s:fmd(t.date),r:inr(t.amt)}))}}
+  if(/\b(left|remaining|balance|safe to spend|can i spend|afford)\b/.test(q)&&!/\btasks?\b/.test(q)){
+    const c=mCalc(mSel),left=c.income-c.spent,[ra,rb]=mrange(mSel),dl=Math.max(1,tDays(rb)+1);
+    return{label:'Money left',big:inr(left),sub:'of '+inr(c.income)+' this month',delta:left>0?inr(Math.round(left/dl))+' a day for '+dl+(dl===1?' day':' days'):'Over budget',dcls:left>0?'':'up'}}
+  if(/\b(next|upcoming|coming up)\b/.test(q)||/\b(due|pending|overdue|to do|todo|tasks?)\b/.test(q)){
+    const t=new Date(),td=ymd(t),tom=ymd(addDays(t,1)),sun=ymd(addDays(t,6-((t.getDay()+6)%7)));
+    let f,label;
+    if(/overdue|late|missed/.test(q)){f=x=>x.date<td;label='overdue'}
+    else if(/tomorrow/.test(q)){f=x=>x.date===tom;label='tomorrow'}
+    else if(/this week|week/.test(q)){f=x=>x.date>=td&&x.date<=sun;label='this week'}
+    else if(/\b(next|upcoming|coming up)\b/.test(q)){f=x=>x.date>=td;label='coming up'}
+    else{f=x=>x.date===td;label='today'}
+    const L=tasks.filter(x=>!x.done&&x.date&&f(x)&&!x.repeat).sort((a,b)=>(a.date+(a.start||'99:99'))<(b.date+(b.start||'99:99'))?-1:1);
+    const nx=/\b(next|upcoming)\b/.test(q);
+    return{label:nx?'Next up':'Tasks',big:nx&&L[0]?esc(L[0].title.slice(0,40)):L.length+(L.length===1?' task':' tasks'),bigSmall:nx&&!!L[0],sub:nx?(L[0]?dateTxt(L[0].date)+(L[0].start?' · '+timeTxt(L[0]):''):'Nothing coming up'):(L.length?'still open · '+label:'Nothing open '+label+' 🎉'),list:(nx?L.slice(1,4):L.slice(0,5)).map(x=>({id:x.id,t:x.title,s:dateTxt(x.date)+(x.start?' · '+timeTxt(x):''),r:'›'}))}}
+  return null;
+}
+function askHTML(A){
+  const rows=(A.list||[]).map(x=>`<button class="opt"${x.id?' data-id="'+x.id+'"':' data-noop="1"'}><span style="min-width:0"><b style="font-weight:600">${esc(x.t)}</b>${x.s?'<br><small style="color:var(--sub)">'+esc(x.s)+'</small>':''}</span><span class="v" style="color:var(--sub)">${x.r||''}</span></button>`).join('');
+  return `<div class="ask"><small>${A.label||'Answer'}</small><b class="ask-n${A.bigSmall?' sm':''}">${A.big}</b><div class="ask-s">${A.sub||''}</div>${A.delta?`<span class="ask-d ${A.dcls||''}">${A.delta}</span>`:''}</div>${rows?`<div class="group" style="margin-top:10px">${rows}</div>`:''}`;
+}
+function dayDone(){
+  const td=ymd(new Date());if(localStorage.getItem('tf_cel')===td)return;
+  const L=tasks.filter(x=>x.date===td&&!x.repeat);if(L.length<2||L.some(x=>!x.done))return;
+  try{localStorage.setItem('tf_cel',td)}catch(e){}
+  setTimeout(()=>{confetti();buzz('ok');flash('Perfect day. Everything is done 🎉')},350);
+}
+
+/* ===== v7.24: smarter defaults ===== */
+const lkey=d=>(d||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+function learnGet(desc){
+  const k=lkey(desc);if(k.length<3)return null;const w=k.split(' ')[0],cnt={};
+  M.tx.forEach(t=>{if(t.kind==='inc'||t.lid||t.ref||!t.desc||!(t.b||t.acc))return;const d=lkey(t.desc);
+    if(d===k||(w.length>=3&&d.split(' ')[0]===w)){const key=(t.b||'')+'|'+(t.acc||'');cnt[key]=(cnt[key]||0)+(d===k?3:1)}});
+  const best=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];if(!best)return null;const p=best[0].split('|');return{b:p[0],acc:p[1],k:best[1]>=3?k:w};
+}
+function applyLearn(desc){
+  if(X.id||X.kind==='inc'||X.bt)return false;const m=learnGet(desc);if(!m)return false;
+  const k=m.b&&bkOf(m.b);
+  if(k){X.b=m.b;X.acc=k.acc||m.acc||X.acc}else if(m.acc&&M.accounts.some(a=>a.id===m.acc))X.acc=m.acc;else return false;
+  X.sug=m.k;return true;
+}
+function smartOpen(){
+  const last=M.tx.slice().reverse().find(t=>t.kind!=='inc'&&t.acc&&!t.lid&&M.accounts.some(a=>a.id===t.acc));
+  if(M.accounts.length===1)X.acc=M.accounts[0].id;else if(last)X.acc=last.acc;
+}
+function smartFolders(bks,inc){
+  let h=$('#mx-bh');if(!h){h=document.createElement('div');h.id='mx-bh';h.className='sm';h.style.cssText='margin:6px 4px 0';$('#mx-b').after(h)}
+  const acc=M.accounts.find(a=>a.id===X.acc);
+  if(!inc&&X.acc&&!X.b&&!X.bt){const only=bks.filter(b=>b.acc===X.acc);if(only.length===1)X.b=only[0].id}
+  h.textContent=acc&&!bks.length?'No folders in '+acc.name+' yet':X.sug&&X.b?'Suggested from your past “'+X.sug+'”':'';
+}
+$('#mx-desc').addEventListener('input',e=>{if(applyLearn(e.target.value))drawExp()});
+/* wallet: guess the card type from its name */
+const WGUESS=[[/aadh?aa?r|uidai/,'aadhaar'],[/\bpan\b/,'pan'],[/voter|epic/,'voter'],[/licen[cs]e|driving|\bdl\b/,'dl'],[/passport/,'passport'],[/college|univers|student|campus|school|\bid card\b/,'college'],[/debit|atm/,'atm'],[/credit/,'credit'],[/insur|policy|lic\b/,'ins']];
+$('#wlo').addEventListener('input',e=>{
+  if(e.target.id!=='wl-name'||WD.id||WD.tt)return;const v=e.target.value.toLowerCase(),g=WGUESS.find(x=>x[0].test(v));
+  if(g&&WD.type!==g[1]){WD.type=g[1];document.querySelectorAll('#wlo .wl-types button').forEach(b=>b.classList.toggle('on',b.dataset.wt===WD.type))}
+});
+
 /* ===== v7.13: Wallet (photo cards, crop, flip, encrypted, own PIN) ===== */
 const WT=[['aadhaar','Aadhaar','🪪','#e8590c'],['pan','PAN','💳','#1c7ed6'],['voter','Voter ID','🗳️','#7048e8'],['dl','Licence','🚗','#2f9e44'],['passport','Passport','📕','#0b7285'],['college','College ID','🎓','#c2255c'],['atm','Debit / ATM','💳','#364fc7'],['credit','Credit card','💎','#9c36b5'],['ins','Insurance','🛡️','#e67700'],['other','Other','📄','#495057']];
 const wtOf=k=>WT.find(x=>x[0]===k)||WT[9];
@@ -4357,7 +4463,7 @@ async function wlClick(e){
   if(d.wk!==undefined)return wlKey(d.wk);
   if(d.wid)return wlView(d.wid);
   if(d.wf){WL.f=d.wf;return renderWallet()}
-  if(d.wt){wlSnap();WD.type=d.wt;return wlEditDraw()}
+  if(d.wt){wlSnap();WD.tt=1;WD.type=d.wt;return wlEditDraw()}
   if(d.slot){wlSnap();WD.slot=d.slot;const f=$('#wl-file');f.value='';return f.click()}
   if(d.fx){CS.fx=d.fx;document.querySelectorAll('.wl-fx [data-fx]').forEach(b=>b.classList.toggle('on',b.dataset.fx===d.fx));return}
   const a=d.wl;
@@ -4408,7 +4514,7 @@ document.addEventListener('visibilitychange',()=>{
 </script>
 <script>
 (function(){
-  var BV='2026.11.29.06';window.__BV=BV;
+  var BV='2026.11.29.08';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
