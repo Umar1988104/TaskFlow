@@ -1,9 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<style>
+html{background:#f2f2f7}html[data-spd="1"]{background:#000}
+#splash{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:#f2f2f7;color:#1c1c1e;transition:opacity .4s ease,transform .4s ease}
+html[data-spd="1"] #splash{background:#000;color:#fff}
+#splash.out{opacity:0;transform:scale(1.05);pointer-events:none}
+#splash svg{width:96px;height:96px;display:block;animation:spIn .6s cubic-bezier(.2,.9,.3,1.2) both;filter:drop-shadow(0 12px 28px rgba(0,122,255,.28))}
+#splash .spck{stroke-dasharray:1;stroke-dashoffset:1;animation:spCk .55s .3s cubic-bezier(.4,0,.2,1) forwards}
+#splash b{font:700 22px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;letter-spacing:-.5px;animation:spUp .6s .35s ease both}
+@keyframes spIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@keyframes spCk{to{stroke-dashoffset:0}}
+@keyframes spUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#splash svg,#splash b,#splash .spck{animation:none;stroke-dashoffset:0}}
+</style>
+<script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);r.setAttribute('data-spd',(s.theme==='dark'||(s.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))?'1':'0')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
+
 <meta charset="UTF-8">
-<!--var BV='2026.11.29.08'-->
-<meta name="app-version" content="2026.11.29.08">
+<!--var BV='2026.11.29.10'-->
+<meta name="app-version" content="2026.11.29.10">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -790,9 +805,16 @@ body:has(#mpop:not([hidden])) #pgdots{opacity:0!important}
 @keyframes askIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
 .ask-sug{display:flex;flex-direction:column;gap:8px;padding:6px 2px}.ask-sug small{color:var(--sub);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin:6px 4px 2px}
 .ask-sug button{text-align:left;padding:13px 16px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);color:var(--txt);font-size:16px;font-weight:500}
+/* v7.25 scan */
+.wl-slot.has{position:relative;display:block;border-style:solid}.wl-slot.has .wl-tag{position:absolute;left:10px;bottom:10px;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.5);color:#fff;font-size:11px;font-weight:600}
+.wl-slot:not(.has){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}.wl-sl{font-size:14px;color:#8e8e93}
+.wl-sb{display:flex;gap:10px}.wl-sb button{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#2c2c2e;font-size:14px;font-weight:600;color:#fff}.wl-sb .ic{width:18px;height:18px}
+.wl-sm{display:flex;gap:8px;flex-wrap:wrap}.wl-sm button{padding:9px 14px;border-radius:999px;background:#2c2c2e;font-size:13px;font-weight:600;color:#fff}.wl-sm .dng{color:#ff6b6b}
+.wl-in{border:0!important;outline:0!important}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><svg viewBox="0 0 96 96"><rect width="96" height="96" rx="22" fill="var(--spa,#007aff)"/><path class="spck" pathLength="1" d="M27 50l15 15 28-33" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><b>TaskFlow</b></div>
 <div id="app">
   <header><div><h1 id="ttl">Today</h1><div class="count" id="count"></div></div>
     <div class="hb"><button class="ibtn" id="sbtn" aria-label="Search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
@@ -830,7 +852,7 @@ body:has(#mpop:not([hidden])) #pgdots{opacity:0!important}
   <button data-menu="1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg><span>Menu</span></button>
 </nav>
 <div class="ov" id="ov"></div>
-<div id="wlo" hidden></div><div id="pgdots"></div><input type="file" id="wl-file" accept="image/*" hidden><input type="file" id="wl-rf" hidden>
+<div id="wlo" hidden></div><div id="pgdots"></div><input type="file" id="wl-file" accept="image/*" hidden><input type="file" id="wl-cam" accept="image/*" capture="environment" hidden><input type="file" id="wl-rf" hidden>
 <button class="fab" id="fab" aria-label="Add task"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 <div class="undo" id="undo" hidden><span id="undo-m"></span><button id="undo-b">Undo</button></div>
 <div id="lpo" hidden></div><div id="lpm" hidden></div>
@@ -2047,7 +2069,7 @@ function renderSettings(){
     grp('Contest platforms',Object.keys(SRC).map(n=>sw(`data-src="${n}"`,SRC[n].n,S.src[n])).join(''))+
     grp('Data',seg('autoBackup','Automatic backup to your phone',[['off','Off'],['daily','Daily'],['weekly','Weekly']])+btn('bk-now','Back up now'+(S.lastBackup?' · last '+agoTxt(S.lastBackup):''))+btn('ota-url','Update link: '+esc(S.otaUrl||'not set'))+btn('ota-check','Check for updates now')+btn('whatsnew',"What's new")+`<div class="srow"><span style="font-size:calc(13px*var(--fs));color:var(--sub)">${FS()?(S.lastBackup?'Last saved '+S.lastBackup+' in Documents/TaskFlow':'Not saved yet')+(S.lastBackupErr?' · '+esc(S.lastBackupErr):''):'Automatic backup works in the Android app. Here, use Download backup.'}</span></div>`+btn('dl','Download backup')+btn('cp','Copy backup to clipboard')+`<label class="srow btn" for="bk-file"><span>Restore from file…</span></label><input id="bk-file" type="file" accept=".json,application/json" hidden>`+btn('clear','Delete all tasks and history','danger'))+
     grp('Help',btn('help','Help, feedback and about')+btn('semail','Support email: '+esc(S.supportEmail||'not set'))+btn('intro','Show the welcome screens again'))+
-    `<p class="sm" style="margin:14px 6px 0">TaskFlow 7.24 · version ${window.__BV}</p>`;
+    `<p class="sm" style="margin:14px 6px 0">TaskFlow 7.26 · version ${window.__BV}</p>`;
 }
 function act(a,b){
   if(a==='notif')askPerm();
@@ -2631,6 +2653,8 @@ function revealRings(root){
 }
 /* ===== what's new, flip card ===== */
 const CHANGES=[
+ {v:'2026.11.29.10',t:'A proper welcome screen',i:['The logo now appears while TaskFlow loads, then fades into the app, so opening never looks glitchy']},
+ {v:'2026.11.29.09',t:'Scan a card in one tap',i:['Wallet: tap + then Scan card, take the photo and it is cropped and sharpened automatically','Camera and Gallery buttons right on each side of the card','Adjust crop is still there if the edges are not perfect']},
  {v:'2026.11.29.08',t:'Smarter choices',i:['Pick a bank and you only see the folders inside it','The Add expense screen remembers your usual bank and fills the folder as you type what it was for','If a bank has just one folder, it is chosen for you','Adding a wallet card guesses its type from the name']},
  {v:'2026.11.29.07',t:'Ask TaskFlow',i:['Type a question in search: "how much did I spend on food this week", "money left", "what is due tomorrow", "biggest expense" and get an instant answer from your own data','Tap the search box with nothing typed to see example questions','A confetti moment when you finish every task for the day']},
  {v:'2026.11.29.06',t:'A calmer look (part 3)',i:['Notepad: clean soft cards, thin line icons, no decorations','Wallet: a cleaner card stack, an add button at the top, and a frosted card viewer','Matching icons and spacing across the app']},
@@ -2940,7 +2964,7 @@ const FAQ=[
  ['How do updates work?','If you set an update link in Settings, Data, the app checks it, shows Update ready and restarts into the new version without reinstalling.'],
  ['I changed phones. How do I move my data?','On the old phone use Back up now, copy the file from Documents/TaskFlow to the new phone, then in Settings, Data choose Restore from file.']];
 function drawHp(){
-  $('#hp-v').textContent='Version 7.24 · build '+window.__BV;
+  $('#hp-v').textContent='Version 7.26 · build '+window.__BV;
   $('#hp-faq').innerHTML=FAQ.map(q=>`<details class="faq"><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
 }
 $('#hp').addEventListener('click',e=>{
@@ -4293,6 +4317,7 @@ async function renderWallet(){
   await wlLoad();if(tab!=='wallet'||!WL.unlocked)return;
   const owners=[...new Set(WL.cards.map(c=>c.who).filter(Boolean))],types=[...new Set(WL.cards.map(c=>c.type))],att=WL.cards.filter(wlExp).length;
   $('#wallet').innerHTML=`<div class="wl-top"><input id="wl-q" type="search" placeholder="Search cards" value="${esc(WL.q)}" autocomplete="off"><button class="wl-plus" data-wl="add" aria-label="Add card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="chipbtn" data-wl="menu" aria-label="Wallet options">⋯</button></div>`
+   +(WL.addMenu?`<div class="wl-menu"><button class="chipbtn" data-wl="scan">Scan with camera</button><button class="chipbtn" data-wl="gallery">From gallery</button><button class="chipbtn" data-wl="manual">Add manually</button></div>`:'')
    +(WL.menu?`<div class="wl-menu"><button class="chipbtn" data-wl="chpin">Change PIN</button><button class="chipbtn" data-wl="autolock">Auto-lock: ${ALN[wAL()]}</button><button class="chipbtn" data-wl="bk">Back up</button><button class="chipbtn" data-wl="rs">Restore</button><button class="chipbtn" data-wl="lock">Lock now</button><button class="chipbtn" data-wl="reset" style="color:var(--red)">Reset wallet</button></div>`:'')
    +(att&&WL.f!=='soon'?`<button class="wl-warn" data-wf="soon">⚠ ${att} card${att>1?'s':''} expired or expiring soon</button>`:'')
    +(WL.cards.length>1?`<div class="wl-chips">${[['all','All'],['fav','★ Favourites'],...(att?[['soon','⏰ Expiring']]:[]),...owners.map(o=>['o:'+o,'👤 '+o]),...types.map(k=>[k,wtOf(k)[1]])].map(([k,n])=>`<button data-wf="${k}" class="${WL.f===k?'on':''}">${n}</button>`).join('')}</div>`:'')
@@ -4325,12 +4350,13 @@ function wlEditDraw(){
   <div class="wlo-b"><div class="wl-types">${WT.map(t=>`<button data-wt="${t[0]}" class="${WD.type===t[0]?'on':''}" style="--c:${t[3]}">${t[2]} ${t[1]}</button>`).join('')}</div>
   <input id="wl-name" class="wl-in" maxlength="40" placeholder="Name, e.g. My Aadhaar" value="${esc(WD.name||'')}">
   <input id="wl-who" class="wl-in" maxlength="24" list="wl-owners" placeholder="Whose card? e.g. Dad (optional)" value="${esc(WD.who||'')}" autocomplete="off"><datalist id="wl-owners">${[...new Set(WL.cards.map(c=>c.who).filter(Boolean))].map(o=>`<option value="${esc(o)}">`).join('')}</datalist>
-  <div class="wl-slots">${['front','back'].map(s=>`<button class="wl-slot" data-slot="${s}">${WD[s]?wImg(WD[s]):`<span>＋<br>${s==='front'?'Front side':'Back side (optional)'}</span>`}</button>`).join('')}</div>
-  ${WD.back?'<button class="tbtn" data-wl="rmback">Remove back side</button>':''}
+  <div class="wl-slots">${['front','back'].map(s=>WD[s]?`<div class="wl-slot has" data-slot="${s}">${wImg(WD[s])}<span class="wl-tag">${s==='front'?'Front':'Back'} · tap for options</span></div>`:`<div class="wl-slot"><span class="wl-sl">${s==='front'?'Front side':'Back side (optional)'}</span><div class="wl-sb"><button data-cam="${s}"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg> Camera</button><button data-gal="${s}"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M5 18l5-5 3 3 3-3 3 3"/></svg> Gallery</button></div></div>`).join('')}</div>
+  ${WD.menu&&WD[WD.menu]?`<div class="wl-sm"><button data-cam="${WD.menu}">Retake</button><button data-gal="${WD.menu}">Choose another</button>${WD.src&&WD.src[WD.menu]?'<button data-wl="adj">Adjust crop</button>':''}<button data-wl="rmslot" class="dng">Remove</button></div>`:''}
+  ${''}
   <input id="wl-num" class="wl-in" maxlength="40" placeholder="Card / ID number (optional)" value="${esc(WD.num||'')}" autocomplete="off">
   <div class="wl-r2"><label>Expiry date<input id="wl-exp" type="date" class="wl-in" value="${esc(WD.exp||'')}"></label><label>Remind me<select id="wl-lead" class="wl-in">${[7,30,60].map(n=>`<option value="${n}"${+WD.lead===n?' selected':''}>${n} days before</option>`).join('')}</select></label></div>
   <textarea id="wl-note" class="wl-in" rows="2" maxlength="200" placeholder="Notes, e.g. helpline number. Never store a PIN or CVV.">${esc(WD.note||'')}</textarea>
-  <p class="wlo-s">Tap a side to take a photo or pick one from your gallery, then crop it.</p></div>`);
+  <p class="wlo-s">Photos are cropped and sharpened automatically. You can adjust them after.</p></div>`);
 }
 
 /* crop: auto-detect, 4 draggable corners, perspective flatten */
@@ -4345,8 +4371,8 @@ function autoQuad(cv){
   const f=(a,n,k)=>{let i=0,j=n-1;while(i<n&&a[i]<k)i++;while(j>i&&a[j]<k)j--;return[i,j]};
   const[l,r]=f(col,w,h*.22),[tp,b]=f(row,h,w*.22);
   let q=[l/w*W,tp/h*H,r/w*W,b/h*H];
-  if(r-l<w*.3||b-tp<h*.3)q=[W*.08,H*.12,W*.92,H*.88];
-  return[{x:q[0],y:q[1]},{x:q[2],y:q[1]},{x:q[2],y:q[3]},{x:q[0],y:q[3]}];
+  let fb=false;if(r-l<w*.3||b-tp<h*.3){q=[W*.08,H*.12,W*.92,H*.88];fb=true}
+  const Q=[{x:q[0],y:q[1]},{x:q[2],y:q[1]},{x:q[2],y:q[3]},{x:q[0],y:q[3]}];Q.fb=fb;return Q;
 }
 function warp(cv,P,W,H){
   const S=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data,sw=cv.width,sh=cv.height;
@@ -4457,17 +4483,34 @@ async function wlRestore(pw,txt){
   return n;
 }
 
+
+/* v7.25: automatic crop, so a photo becomes a card in one step */
+async function wlAuto(file){
+  let cv;try{cv=await loadSrc(file)}catch(e){flash('Could not open that photo');return}
+  let q=autoQuad(cv);
+  if(!q.fb){const w=q[1].x-q[0].x,h=q[3].y-q[0].y;if(h>w*1.15){const r=document.createElement('canvas');r.width=cv.height;r.height=cv.width;const x=r.getContext('2d');x.translate(cv.height,0);x.rotate(Math.PI/2);x.drawImage(cv,0,0);cv=r;q=autoQuad(cv)}}
+  if(q.fb){CS.cv=cv;CS.q=q;CS.fx='enh';wlCropDraw();flash('Could not find the card edges. Drag the corners onto the card.');return}
+  let out;try{out=warp(cv,q,856,540)}catch(e){CS.cv=cv;CS.q=q;CS.fx='enh';wlCropDraw();return}
+  const f=document.createElement('canvas');f.width=856;f.height=540;const x=f.getContext('2d');x.filter='contrast(1.18) brightness(1.06) saturate(1.12)';x.drawImage(out,0,0);
+  WD.src=WD.src||{};WD.src[WD.slot]=cv;WD[WD.slot]=f.toDataURL('image/jpeg',.88);wlEditDraw();
+  flash(WD.slot==='front'&&!WD.back?'Front done. Add the back side if the card has one':'Photo added');
+}
 /* clicks */
 async function wlClick(e){
-  const t=e.target.closest('[data-wl],[data-wt],[data-slot],[data-wid],[data-wf],[data-wk],[data-fx]');if(!t)return;const d=t.dataset;
+  const t=e.target.closest('[data-wl],[data-wt],[data-slot],[data-cam],[data-gal],[data-wid],[data-wf],[data-wk],[data-fx]');if(!t)return;const d=t.dataset;
   if(d.wk!==undefined)return wlKey(d.wk);
   if(d.wid)return wlView(d.wid);
   if(d.wf){WL.f=d.wf;return renderWallet()}
   if(d.wt){wlSnap();WD.tt=1;WD.type=d.wt;return wlEditDraw()}
-  if(d.slot){wlSnap();WD.slot=d.slot;const f=$('#wl-file');f.value='';return f.click()}
+  if(d.cam||d.gal){wlSnap();WD.slot=d.cam||d.gal;WD.menu='';const f=$(d.cam?'#wl-cam':'#wl-file');f.value='';return f.click()}
+  if(d.slot){wlSnap();WD.menu=WD.menu===d.slot?'':d.slot;return wlEditDraw()}
   if(d.fx){CS.fx=d.fx;document.querySelectorAll('.wl-fx [data-fx]').forEach(b=>b.classList.toggle('on',b.dataset.fx===d.fx));return}
   const a=d.wl;
-  if(a==='add')wlEdit('');
+  if(a==='add'){WL.addMenu=!WL.addMenu;renderWallet()}
+  else if(a==='scan'||a==='gallery'){WL.addMenu=false;renderWallet();wlEdit('');WD.slot='front';const f=$(a==='scan'?'#wl-cam':'#wl-file');f.value='';f.click()}
+  else if(a==='manual'){WL.addMenu=false;wlEdit('')}
+  else if(a==='adj'){const sl=WD.menu;if(WD.src&&WD.src[sl]){WD.slot=sl;WD.menu='';CS.cv=WD.src[sl];CS.q=autoQuad(CS.cv);CS.fx='enh';wlCropDraw()}}
+  else if(a==='rmslot'){const sl=WD.menu;WD[sl]='';if(WD.src)delete WD.src[sl];WD.menu='';wlEditDraw()}
   else if(a==='menu'){WL.menu=!WL.menu;renderWallet()}
   else if(a==='lock'){wlLock();renderWallet()}
   else if(a==='chpin'){WL.menu=false;WL.mode='old';wlPad()}
@@ -4499,7 +4542,7 @@ async function wlClick(e){
 }
 $('#wallet').addEventListener('click',wlClick);$('#wlo').addEventListener('click',wlClick);
 $('#wallet').addEventListener('input',e=>{if(e.target.id==='wl-q'){WL.q=e.target.value;const l=$('#wl-list');if(l)l.innerHTML=wlListHTML()}});
-$('#wl-file').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)wlCrop(f)});
+$('#wl-file').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)wlAuto(f)});$('#wl-cam').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)wlAuto(f)});
 document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('#wl-sv circle');if(!c)return;CS.d=+c.dataset.i;try{c.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
 document.addEventListener('pointermove',e=>{if(CS.d==null)return;const sv=$('#wl-sv');if(!sv){CS.d=null;return}const r=sv.getBoundingClientRect(),W=CS.cv.width,H=CS.cv.height;CS.q[CS.d]={x:Math.min(W,Math.max(0,(e.clientX-r.left)/r.width*W)),y:Math.min(H,Math.max(0,(e.clientY-r.top)/r.height*H))};wlPoly()});
 document.addEventListener('pointerup',()=>{CS.d=null});document.addEventListener('pointercancel',()=>{CS.d=null});
@@ -4511,10 +4554,14 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden){if(!on)return;if(wAL()===0){wlLock();if(tab==='wallet')renderWallet()}else{WL.hid=Date.now();document.body.classList.add('wl-priv')}}
   else{document.body.classList.remove('wl-priv');if(WL.hid&&Date.now()-WL.hid>wAL()*6e4){wlLock();if(tab==='wallet')renderWallet()}WL.hid=0}
 });
+
+/* ===== v7.26: welcome screen ===== */
+function hideSplash(){const el=document.getElementById('splash');if(!el)return;const wait=Math.max(0,950-performance.now());setTimeout(()=>{el.className='out';setTimeout(()=>el.remove(),480)},wait)}
+hideSplash();
 </script>
 <script>
 (function(){
-  var BV='2026.11.29.08';window.__BV=BV;
+  var BV='2026.11.29.10';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
