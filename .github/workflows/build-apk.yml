@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
   push:
     tags: ['v*']
+permissions:
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -44,15 +46,38 @@ jobs:
               });
               call.resolve();
             }
+            @PluginMethod
+            public void ready(final PluginCall call) {
+              MainActivity.appReady = true;
+              call.resolve();
+            }
           }
           EOF
           cat > $D/MainActivity.java <<'EOF'
           package com.taskflow.app;
           import android.os.Bundle;
+          import android.os.Handler;
+          import android.os.Looper;
+          import androidx.core.splashscreen.SplashScreen;
           import com.getcapacitor.BridgeActivity;
           public class MainActivity extends BridgeActivity {
+            public static volatile boolean appReady = false;
             @Override
             public void onCreate(Bundle savedInstanceState) {
+              SplashScreen splash = SplashScreen.installSplashScreen(this);
+              appReady = false;
+              splash.setKeepOnScreenCondition(new SplashScreen.KeepOnScreenCondition() {
+                @Override
+                public boolean shouldKeepOnScreen() {
+                  return !appReady;
+                }
+              });
+              new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                  appReady = true;
+                }
+              }, 4000);
               registerPlugin(WalletSecure.class);
               super.onCreate(savedInstanceState);
             }
@@ -85,6 +110,25 @@ jobs:
           os.makedirs(R + '/values', exist_ok=True)
           open(R + '/values/ic_launcher_background.xml', 'w').write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#007AFF</color>\n</resources>\n')
           EOF
+      - name: Native splash screen
+        run: |
+          python3 - <<'EOF'
+          import re, os
+          R = 'android/app/src/main/res'
+          os.makedirs(R + '/values-night', exist_ok=True)
+          os.makedirs(R + '/drawable', exist_ok=True)
+          open(R + '/values/tf_splash.xml', 'w').write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="tf_splash_bg">#F2F2F7</color>\n</resources>\n')
+          open(R + '/values-night/tf_splash.xml', 'w').write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="tf_splash_bg">#000000</color>\n</resources>\n')
+          open(R + '/drawable/tf_splash_icon.xml', 'w').write('<?xml version="1.0" encoding="utf-8"?>\n<vector xmlns:android="http://schemas.android.com/apk/res/android"\n    android:width="288dp" android:height="288dp" android:viewportWidth="288" android:viewportHeight="288">\n    <path android:fillColor="#007AFF" android:pathData="M112,84 H176 A28,28 0 0 1 204,112 V176 A28,28 0 0 1 176,204 H112 A28,28 0 0 1 84,176 V112 A28,28 0 0 1 112,84 Z"/>\n    <path android:strokeColor="#FFFFFF" android:strokeWidth="11.25" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M117.75,146.5 L136.5,165.25 L171.5,124"/>\n</vector>\n')
+          p = R + '/values/styles.xml'
+          s = open(p).read()
+          block = '<style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">\n        <item name="android:background">@color/tf_splash_bg</item>\n        <item name="windowSplashScreenBackground">@color/tf_splash_bg</item>\n        <item name="windowSplashScreenAnimatedIcon">@drawable/tf_splash_icon</item>\n        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>\n    </style>'
+          s, n = re.subn(r'<style name="AppTheme\.NoActionBarLaunch".*?</style>', block, s, flags=re.S)
+          if n != 1:
+              raise SystemExit('Could not find the launch style to replace')
+          open(p, 'w').write(s)
+          print(s)
+          EOF
       - name: Add notification permissions
         run: sed -i 's#</manifest>#<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/><uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/><uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="32"/><uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/></manifest>#' android/app/src/main/AndroidManifest.xml
       - name: Use the permanent signing key and bump version
@@ -102,3 +146,11 @@ jobs:
         with:
           name: TaskFlow-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
+          if-no-files-found: error
+      - name: Publish the APK to Releases (permanent link)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk "TaskFlow-build-${{ github.run_number }}.apk"
+          gh release create "build-${{ github.run_number }}" "TaskFlow-build-${{ github.run_number }}.apk" --title "TaskFlow build ${{ github.run_number }}" --notes "Install this APK over your old TaskFlow. Do not uninstall the old app first, or you will lose your data." --target "${{ github.sha }}" --latest
