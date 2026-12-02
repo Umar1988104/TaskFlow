@@ -1,71 +1,92 @@
-# TaskFlow
+TaskFlow
 
-An offline-first task, timetable and reminder app for students. Type a task the way you speak (English or Hinglish) and it becomes a scheduled card. Built with plain HTML, CSS and JavaScript in a single file, packaged as an Android app with Capacitor.
+TaskFlow is an offline-first planner and personal organizer for students. It combines tasks, a weekly class timetable, reminders, progress reviews, notes, and an expense manager in a mobile-friendly app. Add tasks in plain English or Hinglish and TaskFlow can recognize dates, times, repeats, priorities, tags, and links.
 
-> `kal shaam 7 baje contest` -> **Contest**, tomorrow, 7:00 PM, reminders set
+```text
+kal shaam 7 baje contest !high #cp
+```
 
-## Screenshots
-Add your screenshots to `docs/screenshots/` and list them here:
+TaskFlow stores app data locally on the device. It has no account or server-side sync. Contest listings require an internet connection; the rest of the planner can be used offline after the app has loaded.
 
-| Today | Timetable | Weekly review |
-|---|---|---|
-| `docs/screenshots/today.png` | `docs/screenshots/timetable.png` | `docs/screenshots/review.png` |
+## Features
 
-## Features (v6.1)
-**Tasks**
-- Natural-language input in English and Hinglish: dates, times, ranges, repeats, priority (`!high`), tags (`#dsa`), links
-- Compact task boxes colored by priority; tap for details, description, steps and history; Edit with iOS-style wheel pickers
-- Repeating tasks (daily, weekdays, custom days): done counts for today only and returns on its next day
-- Swipe to complete or delete, long-press menu, undo bar, search, reschedule overdue tasks
-- Week strip, list or day-timeline view, focus mode, big + quick-add sheet
+### Tasks and planning
 
-**Anytime tasks**
-- Tasks with no date or time ("anytime", "whenever", "kabhi bhi"): never overdue, shown in their own section, can be planned for today with one tap
+- Natural-language task entry in English and Hinglish, including dates, times and time ranges
+- Daily, weekly, weekday, and custom-day repeat schedules
+- Priorities, tags, links, descriptions, checklists, and task history
+- Anytime tasks with no deadline, plus overdue-task rescheduling
+- List and timeline views, focus mode, search, undo, swipe actions, and quick add
+- Timetable with reusable period times, multi-day class entry, holidays, cancelled classes, and optional end date
+- Add homework from a class; it is linked to the subject and appears in the task list
 
-**Money (smart expense manager)**
-- Monthly budget with income, spent and remaining (with % spent), accounts, spending/savings/plan buckets, and an automatic "budget balanced" check
-- Fast expense entry in plain text ("ammi 1000", "chai 20 misc gpay", Hinglish works), locked money warnings, 80% and over-budget alerts
-- Itemized plans (gift lists) with paid/unpaid tracking, mismatch warnings and reminders that become tasks; dated buckets with a daily allowance
-- Udhar ledger by person (money given and taken) with due dates, part payments, reminders and an option to count it in your budget
-- Daily money: spent today, safe-to-spend amount, optional daily limit, day-by-day strip, one-tap frequent expenses
-- Extra income, recurring bills and income, move money between buckets, undo after delete, CSV export, PIN lock
-- Reports, share summary, hide-amounts toggle, optional daily "log your expenses" reminder, copy last month's budget
+### Money and notes
 
-**Timetable**
-- College-style layout: month card, week chips, period cards with time, room, subject and teacher
-- Set period times once, add a class to several days and periods at once, copy a day, holidays and cancelled classes
-- Tap a class to add homework: saved under the subject and shown as a normal task
-- Class reminders, optional timetable end date
+- Monthly budgets, income, accounts, and spending, savings, and plan buckets
+- Plain-text expense entry, recurring bills and income, daily spending summaries, and optional daily limits
+- Lending and borrowing ledger with due dates, partial payments, and reminders
+- Itemized plans with paid/unpaid tracking, bucket allowances, budget checks, and alerts
+- CSV expense export, PIN lock, hide-amounts option, and backup/restore
+- Notes with checklists, pinning, and sharing
 
-**Insights**
-- Weekly review (share as text, Sunday notification), 17-week heatmap, streaks, homework progress per subject
+### Reviews and reminders
 
-**Integrations**
-- Contest import from Codeforces, LeetCode, CodeChef and AtCoder, with contest cards and countdowns
-- Morning summary notification, automatic backup to Documents/TaskFlow, backup and restore
+- Weekly review, completion streaks, 17-week activity heatmap, and homework progress by subject
+- Task, class, morning summary, money, and weekly-review reminders
+- Contest listings and countdowns for Codeforces, LeetCode, CodeChef, and AtCoder
 
-**Look and feel**
-- Theme packs (Default, AMOLED, Paper, Midnight, Sakura), accent colors, text size, left-handed mode, welcome screens
-- Works fully offline; all data stays on the device
+## Run the web app
 
-## Run it
-Open `docs/index.html` in a browser. No build step. Notifications and automatic backup need the Android app.
+The app is a static site in `docs/`; there is no compile step or package install needed to run it in a browser. Serve the folder locally (service workers require `localhost` or HTTPS):
 
-## Get the Android APK (no Android Studio needed)
-1. Push this repo to GitHub.
-2. Open the **Actions** tab, choose **Build Android APK**, click **Run workflow**.
-3. When it finishes, download **TaskFlow-apk** from the run's Artifacts, unzip it and install `app-debug.apk` on your phone.
+```bash
+cd docs
+python -m http.server 8000
+```
 
-On Android 13+ allow notifications when asked. On Android 12+ also allow "Alarms & reminders" for the app in system settings for exact timing.
+Then open <http://localhost:8000>. You can also publish `docs/` with GitHub Pages. The included service worker caches the app shell for offline use after the first successful load. Browser notification behavior varies by browser; scheduled Android notifications are provided by the native wrapper.
 
-## Updating the installed app
-Every build is signed with the key in `signing/debug.keystore` and gets a higher version number, so a new APK installs over the old one and keeps your tasks. Never uninstall first. This is a debug key for personal use, not for the Play Store.
+## Build the Android APK with GitHub Actions
 
-## Hosting
-Enable GitHub Pages with source `main` and folder `/docs` for a live web demo.
+The repository includes a **Build Android APK** workflow in `.github/workflows/build-apk.yml`. It generates the Android project during the workflow, so Android Studio is not required on your computer.
 
-## Tech
-Vanilla HTML, CSS and JavaScript (no frameworks, one file). Capacitor for the Android wrapper, Local Notifications and Filesystem plugins, GitHub Actions for CI builds. Data is stored in localStorage.
+1. Push the repository to GitHub.
+2. In the repository, open **Actions** and select **Build Android APK**.
+3. Choose **Run workflow** (or push a version tag such as `v6.1.0`).
+4. When the run completes, download the `TaskFlow-apk` artifact and extract `app-debug.apk`.
+5. Transfer the APK to your Android device and install it. Android may ask you to allow installation from that source.
 
-## Roadmap
-All planned phases are complete. Ideas: home-screen widget, voice input, calendar month view, sync between phones.
+The workflow uses Node.js 22, Java 21, Capacitor 8, and the repository's `signing/debug.keystore`. It uploads the APK artifact for 30 days and also creates a GitHub Release with the APK. The workflow requires GitHub Actions to be enabled and network access to download its build dependencies.
+
+On Android 13 and later, allow notifications when prompted. For exact-time reminders, enable **Alarms & reminders** for TaskFlow in Android system settings when that option is available. Delivery can also depend on device battery and notification settings.
+
+### Updating an installed APK
+
+Install a newer APK over the existing TaskFlow installation to retain its on-device data. Do not uninstall the existing app first, since uninstalling clears its local data. Builds use the included debug signing key for personal/test distribution; it is not a Play Store release key. Keep a backup before changing devices or reinstalling.
+
+## Backups and privacy
+
+Tasks, settings, money records, notes, and related app data are stored on the device using browser storage. On Android, automatic JSON backups can be saved under `Documents/TaskFlow`; the app also offers backup download/share and restore. Backups are ordinary files, so store them somewhere safe. A backup is needed to move data between devices.
+
+TaskFlow does not provide cloud sync. Contest import contacts the contest sites when requested, and the app may check the configured update source. No task or budget information is uploaded by the app as part of normal use.
+
+## Project layout
+
+```text
+.
+├── docs/
+│   ├── index.html             # App UI, styles, and application logic
+│   ├── manifest.webmanifest   # Installable web app metadata
+│   ├── sw.js                  # Offline app-shell cache
+│   └── icon-*.png             # App icons
+├── .github/workflows/
+│   └── build-apk.yml          # Android APK build and release workflow
+├── signing/
+│   └── debug.keystore         # Stable signing key for personal builds
+├── capacitor.config.json      # Capacitor app configuration
+└── package.json               # Project metadata
+```
+
+## Technology
+
+TaskFlow uses vanilla HTML, CSS, and JavaScript in a single application file, with browser `localStorage` for data, a service worker for offline web caching, and Capacitor 8 plus Local Notifications and Filesystem plugins for Android features. There is no frontend framework or checked-in Android project; GitHub Actions creates and builds the native wrapper.
