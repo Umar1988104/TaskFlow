@@ -18,8 +18,8 @@ html[data-nat] #splash{display:none!important}
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1');r.setAttribute('data-spd',(s.theme==='dark'||(s.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))?'1':'0')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
 <meta charset="UTF-8">
-<!--var BV='2026.12.01.01'-->
-<meta name="app-version" content="2026.12.01.01">
+<!--var BV='2026.12.02.01'-->
+<meta name="app-version" content="2026.12.02.01">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -813,6 +813,11 @@ body:has(#mpop:not([hidden])) #pgdots{opacity:0!important}
 .wl-sm{display:flex;gap:8px;flex-wrap:wrap}.wl-sm button{padding:9px 14px;border-radius:999px;background:#2c2c2e;font-size:13px;font-weight:600;color:#fff}.wl-sm .dng{color:#ff6b6b}
 .wl-in{border:0!important;outline:0!important}
 .cob{display:flex;align-items:center;gap:8px;margin:8px 0;padding:12px 14px;border-radius:16px;background:var(--card);box-shadow:var(--shadow)}.cob>div{flex:1;min-width:0}.cob b{display:block;font-size:calc(15px*var(--fs))}.cob span{display:block;margin-top:2px;color:var(--sub);font-size:calc(13px*var(--fs))}.cob button{flex:none;color:var(--blue);font-weight:600;font-size:calc(13px*var(--fs));padding:6px 8px}.cob button+button{color:var(--sub);padding:6px}
+.trb{display:flex;gap:6px;flex:none}.trb button{padding:7px 12px;border-radius:999px;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);font-weight:600;font-size:calc(13px*var(--fs))}.trb .dng{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}
+.trl{display:block;margin:18px auto 4px;padding:10px 16px;color:var(--sub);font-weight:600;font-size:calc(14px*var(--fs))}
+.hs-tot{display:flex;align-items:baseline;gap:8px;margin:8px 6px}.hs-tot b{font-size:calc(22px*var(--fs));letter-spacing:-.5px}.hs-tot span{color:var(--sub);font-size:calc(13px*var(--fs))}
+#xd .desc p{margin:0 0 10px;line-height:1.45}
+#hs-q{width:100%;padding:11px 14px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);border:0!important;outline:0!important;color:var(--txt);text-align:left;margin:2px 0 6px}
 </style>
 </head>
 <body>
@@ -1079,6 +1084,8 @@ body:has(#mpop:not([hidden])) #pgdots{opacity:0!important}
   <details class="pol"><summary>Terms of use</summary><p>TaskFlow is provided as is, without warranty. Keep your own backups, because data on a lost or reset phone cannot be recovered by the developer. Reminders depend on your phone's notification and battery settings. By using the app you agree to use it lawfully and at your own risk.</p></details>
 </div>
 
+<div class="sheet" id="xd"><div class="grab"></div><h3 id="xd-t"></h3><div id="xd-b" class="desc" style="margin:10px 4px"></div><button class="pbtn" id="xd-go" style="background:var(--red)">End</button><button class="tbtn" id="xd-mv" hidden>Move the money first</button><button class="tbtn" id="xd-x">Cancel</button></div>
+<div class="sheet" id="tr"><div class="grab"></div><h3>Trash</h3><div class="sm">Ended folders and accounts keep their history. Deleted entries stay for 30 days.</div><div id="tr-b" style="margin-top:10px"></div></div>
 <div class="sheet" id="hcz"><div class="grab"></div><h3>Customize Home</h3><div class="sm">Show, hide and reorder the sections on your Home screen.</div><div class="group" id="hcz-l" style="margin-top:12px"></div><button class="pbtn" data-hz="done" style="margin-top:14px">Done</button><button class="tbtn" data-hz="reset">Reset to default</button></div>
 <div class="sheet" id="nk"><div class="nk-top"><button data-nke="back" aria-label="Back">‹</button><span id="nk-st" class="sm">New note</span><button data-nke="pin" id="nk-pin" aria-label="Pin"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/></svg></button><button data-nke="arch" id="nk-arch" aria-label="Archive"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/></svg></button></div>
 <div class="nk-body"><input id="nk-ti" placeholder="Title" maxlength="120" autocomplete="off"><textarea id="nk-tx" placeholder="Take a note…" rows="3"></textarea><div id="nk-ck"></div><div id="nk-lbs"></div><div id="nk-links"></div></div>
@@ -1115,7 +1122,7 @@ body:has(#mpop:not([hidden])) #pgdots{opacity:0!important}
   <h4>Color</h4><div class="dots" id="mk-cols" style="margin:0 6px"></div>
   <div class="opts" style="margin-top:14px"><div class="srow"><span>Locked (warn before spending)</span><label class="sw"><input type="checkbox" id="mk-lock"><i></i></label></div><button class="srow" id="mk-from"><span>Starts</span><span class="v" id="mk-from-v"></span></button><button class="srow" id="mk-to"><span>Ends</span><span class="v" id="mk-to-v"></span></button></div>
   <h4>Rule or note</h4><div class="opts"><div class="srow"><textarea class="tin" id="mk-rule" maxlength="200" placeholder="Example: don't spend all of it just because it's there"></textarea></div></div>
-  <button class="pbtn" id="mk-save">Save bucket</button><button class="tbtn" id="mk-del" style="color:var(--red)" hidden>Delete bucket</button>
+  <button class="pbtn" id="mk-save">Save bucket</button><button class="tbtn" id="mk-del" style="color:var(--red)" hidden>End this folder…</button>
 </div>
 
 <div class="sheet" id="ma"><div class="grab"></div><h3>Budget and accounts</h3><div class="sm" id="ma-chk" style="font-weight:600"></div>
@@ -1471,7 +1478,7 @@ async function askFsPerm(){try{const f=FS();if(f&&f.requestPermissions)await f.r
 const subj=()=>null; /* old tasks may carry a subject id; ignored */
 /* ===== money data ===== */
 const MKEY='taskflow.money';
-let M=Object.assign({accounts:[],buckets:[],months:{},tx:[],plans:{},udhar:[],loans:[],wish:[],cash:{log:[]},goals:[],subs:[],notes:[]},jget(MKEY,{}));
+let M=Object.assign({accounts:[],buckets:[],xa:[],xb:[],trash:[],months:{},tx:[],plans:{},udhar:[],loans:[],wish:[],cash:{log:[]},goals:[],subs:[],notes:[]},jget(MKEY,{}));
 const saveM=()=>jset(MKEY,M);
 const inr=n=>S.hideAmt?'₹ ••••':'₹'+(Math.round(+n*100)/100).toLocaleString('en-IN');
 function mkey(d){const x=new Date(d||new Date());if(x.getDate()<(S.monthStart||1))x.setMonth(x.getMonth()-1,1);return x.getFullYear()+'-'+pad(x.getMonth()+1)}
@@ -1852,7 +1859,7 @@ function doSearch(){
   if(want('task')){sec('Tasks',tasks.filter(t=>{if(sqF==='open'&&t.done)return false;const sj=t.sid&&subj(t.sid);return(t.title+' '+(t.desc||'')+' '+(t.tags||[]).join(' ')+' '+t.category+' '+(sj?sj.name:'')).toLowerCase().includes(q)})
     .sort((a,b)=>(a.done-b.done)||(a.date<b.date?-1:1)).slice(0,30).map(t=>{const sj=t.sid&&subj(t.sid);return row('data-id="'+t.id+'"',t.title,(sj?esc(sj.name)+' · ':'')+dateTxt(t.date)+' · '+(t.start?timeTxt(t):'All day'),'›',t.done?';text-decoration:line-through;color:var(--sub)':'')}))}
   if(want('note')){try{sec('Notes',M.notes.map(nNorm).filter(x=>!x.dl&&!x.lock&&!nEmpty(x)&&nMatch(x,q)).sort((a,b)=>b.u-a.u).slice(0,20).map(x=>row('data-sn="'+x.id+'"',x.ti||(x.ty==='l'?(x.ck[0]||{}).x:x.tx.split('\n')[0])||'Note',(x.ty==='l'?'Checklist · '+x.ck.filter(i=>i.d).length+'/'+x.ck.length:'Note')+(x.ar?' · Archived':'')+((x.lb||[]).length?' · #'+esc(x.lb[0]):''),'📝')))}catch(e){}}
-  if(want('money')){try{const bn=id=>(M.buckets.find(b=>b.id===id)||{}).name||'',an=id=>(M.accounts.find(a=>a.id===id)||{}).name||'';
+  if(want('money')){try{const bn=id=>(bkOf(id)||{}).name||'',an=id=>(accOf(id)||{}).name||'';
     sec('Money',M.tx.filter(t=>!t.mv&&((t.desc||'')+' '+bn(t.b||t.ib)+' '+an(t.acc||t.ia)+' '+t.amt+' '+fmd(t.date)).toLowerCase().includes(q)).sort((a,b)=>a.date<b.date?1:-1).slice(0,20)
       .map(t=>row('data-sm="'+t.id+'"',t.desc||(t.kind==='inc'?'Income':'Expense'),esc(bn(t.b||t.ib)||'No folder')+' · '+fmd(t.date),(t.kind==='inc'?'+':'')+inr(t.amt))))}catch(e){}}
   if(want('wallet')){if(WL.unlocked){sec('Wallet',WL.cards.filter(c=>((c.name||'')+' '+wtOf(c.type)[1]+' '+(c.who||'')+' '+(c.note||'')).toLowerCase().includes(q)).slice(0,20).map(c=>row('data-sw="'+c.id+'"',c.name,wtOf(c.type)[1]+(c.who?' · '+esc(c.who):''),wtOf(c.type)[2])))}
@@ -1877,7 +1884,7 @@ $('#sq-r').addEventListener('click',e=>{const sg=e.target.closest('[data-ask]');
 
 /* ===== navigation: sheets and tabs use browser history so Back goes to the previous page ===== */
 let stack=[];
-const SHEETS={details:'#sheet',edit:'#edit',cont:'#cont',pick:'#pick',mx:'#mx',cs:'#cs',mm:'#mm',cal:'#cal',sg:'#sg',wn:'#wn',sb:'#sb',rn:'#rn',npad:'#npad',nk:'#nk',hcz:'#hcz',pf:'#pf',wz:'#wz',hp:'#hp',pv:'#pv',ml:'#ml',mw:'#mw',mf:'#mf',mb:'#mb',mk:'#mk',ma:'#ma',me:'#me',mu:'#mu',mc:'#mc',mt:'#mt',mr:'#mr',rev:'#rev',focus:'#focus',intro:'#intro',qa:'#qa',resc:'#resc',srch:'#srch'};
+const SHEETS={details:'#sheet',edit:'#edit',cont:'#cont',pick:'#pick',mx:'#mx',cs:'#cs',mm:'#mm',cal:'#cal',sg:'#sg',wn:'#wn',sb:'#sb',rn:'#rn',npad:'#npad',nk:'#nk',hcz:'#hcz',xd:'#xd',tr:'#tr',pf:'#pf',wz:'#wz',hp:'#hp',pv:'#pv',ml:'#ml',mw:'#mw',mf:'#mf',mb:'#mb',mk:'#mk',ma:'#ma',me:'#me',mu:'#mu',mc:'#mc',mt:'#mt',mr:'#mr',rev:'#rev',focus:'#focus',intro:'#intro',qa:'#qa',resc:'#resc',srch:'#srch'};
 function showSheets(){
   const top=stack[stack.length-1],vis=top==='pick'?stack.slice(-2):top?[top]:[];
   Object.keys(SHEETS).forEach(k=>$(SHEETS[k]).classList.toggle('show',vis.includes(k)));
@@ -2071,7 +2078,7 @@ function renderSettings(){
     grp('Contest platforms',Object.keys(SRC).map(n=>sw(`data-src="${n}"`,SRC[n].n,S.src[n])).join(''))+
     grp('Data',seg('autoBackup','Automatic backup to your phone',[['off','Off'],['daily','Daily'],['weekly','Weekly']])+btn('bk-now','Back up now'+(S.lastBackup?' · last '+agoTxt(S.lastBackup):''))+btn('ota-url','Update link: '+esc(S.otaUrl||'not set'))+btn('ota-check','Check for updates now')+btn('whatsnew',"What's new")+`<div class="srow"><span style="font-size:calc(13px*var(--fs));color:var(--sub)">${FS()?(S.lastBackup?'Last saved '+S.lastBackup+' in Documents/TaskFlow':'Not saved yet')+(S.lastBackupErr?' · '+esc(S.lastBackupErr):''):'Automatic backup works in the Android app. Here, use Download backup.'}</span></div>`+btn('dl','Download backup')+btn('cp','Copy backup to clipboard')+`<label class="srow btn" for="bk-file"><span>Restore from file…</span></label><input id="bk-file" type="file" accept=".json,application/json" hidden>`+btn('clear','Delete all tasks and history','danger'))+
     grp('Help',btn('help','Help, feedback and about')+btn('semail','Support email: '+esc(S.supportEmail||'not set'))+btn('intro','Show the welcome screens again'))+
-    `<p class="sm" style="margin:14px 6px 0">TaskFlow 7.28 · version ${window.__BV}</p>`;
+    `<p class="sm" style="margin:14px 6px 0">TaskFlow 7.29 · version ${window.__BV}</p>`;
 }
 function act(a,b){
   if(a==='notif')askPerm();
@@ -2161,7 +2168,8 @@ $('#focus').addEventListener('click',e=>{
 
 /* ===== money (Phase 12-13) ===== */
 let mSel=mkey(),bSel='',X=null,K=null,uDir='owed',toastT=0;
-const accOf=id=>M.accounts.find(a=>a.id===id),bkOf=id=>M.buckets.find(b=>b.id===id);
+const allB=()=>M.buckets.concat(M.xb||[]),allA=()=>M.accounts.concat(M.xa||[]),actIn=(o,k)=>(!o.sm||k>=o.sm)&&(!o.em||k<o.em);
+const accOf=id=>allA().find(a=>a.id===id),bkOf=id=>allB().find(b=>b.id===id);
 const pct=(a,b)=>b>0?Math.max(0,Math.min(100,a*100/b)):0;
 const fmd=s=>new Date(s+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
 const mlabel=k=>{const[a,b]=mrange(k);return fmd(a)+' – '+fmd(b)};
@@ -2172,9 +2180,9 @@ const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 function mCalc(k){
   const mo=M.months[k]||{income:0,alloc:{}},[a,b]=mrange(k),tx=M.tx.filter(t=>t.date>=a&&t.date<=b),ex=tx.filter(t=>t.kind!=='inc');
   const fam=sum(tx.filter(t=>t.kind==='inc'&&t.fam),t=>t.amt),income=(mo.income||0)+(mo.carry||0)+sum(tx.filter(t=>t.kind==='inc'),t=>t.amt),spent=sum(ex,t=>t.amt);
-  const bs=M.buckets.map(bk=>{const al=+(mo.alloc[bk.id]||0),sp=sum(ex.filter(t=>t.b===bk.id),t=>t.amt);return{bk,al,sp,rem:al-sp}});
-  const unb=sum(ex.filter(t=>!t.b),t=>t.amt),alloc=sum(bs,x=>x.al);
-  return{mo,tx,fam,spent,income,carry:mo.carry||0,remaining:income-spent,bs,unb,alloc,unassigned:income-unb-alloc,accs:M.accounts.map(ac=>({ac,bal:sum(bs.filter(x=>x.bk.acc===ac.id),x=>x.rem)}))};
+  const B=allB().filter(b=>actIn(b,k)),A=allA().filter(a=>actIn(a,k)),ids=new Set(B.map(b=>b.id)),bs=B.map(bk=>{const al=+(mo.alloc[bk.id]||0),sp=sum(ex.filter(t=>t.b===bk.id),t=>t.amt);return{bk,al,sp,rem:al-sp}});
+  const unb=sum(ex.filter(t=>!t.b||!ids.has(t.b)),t=>t.amt),alloc=sum(bs,x=>x.al);
+  return{mo,tx,fam,spent,income,carry:mo.carry||0,remaining:income-spent,bs,unb,alloc,unassigned:income-unb-alloc,accs:A.map(ac=>({ac,bal:sum(bs.filter(x=>x.bk.acc===ac.id),x=>x.rem)}))};
 }
 const chkTxt=un=>Math.abs(un)<.5?'Budget balanced ✓':un>0?inr(un)+' not assigned to a bucket yet':'Over-allocated by '+inr(-un);
 const txRow=t=>t.mv?`<div class="mtx"><span>${esc(t.desc)}<small>${fmd(t.date)} · moved, not spent</small></span><b>${t.amt<0?'−':'+'}${inr(Math.abs(t.amt))}</b></div>`:`<button class="mtx" data-tx="${t.id}"><span>${esc(t.desc||'Expense')}<small>${t.b&&bkOf(t.b)?esc(bkOf(t.b).name)+' · ':''}${fmd(t.date)}</small></span><b>${t.kind==='inc'?'+':''}${inr(t.amt)}</b></button>`;
@@ -2290,7 +2298,7 @@ $('#mx').addEventListener('click',e=>{
     if(X.lid)loanPaid(X);if(X.sid)subPaid(X);if(X.wid){M.wish=(M.wish||[]).filter(w=>w.id!==X.wid);saveM();renderMoney()}
     if(bk){const x=mCalc(mSel).bs.find(y=>y.bk.id===bk.id);if(x&&x.al>0){if(x.sp>x.al)flash(bk.name+': over budget by '+inr(x.sp-x.al));else if(x.sp/x.al>=.8)flash(bk.name+': '+Math.round(x.sp*100/x.al)+'% used, '+inr(x.rem)+' left')}}
   }
-  else if(b.id==='mx-del'){const g0=M.tx.find(t=>t.id===X.id);if(!sure('Delete '+(g0&&g0.desc?'“'+g0.desc+'”':'this '+(g0&&g0.kind==='inc'?'income':'expense'))+(g0?' ('+inr(g0.amt)+')':'')+'?'))return;const gone=M.tx.find(t=>t.id===X.id);M.tx=M.tx.filter(t=>t.id!==X.id);if(gone&&gone.ib)allocAdj(gone.ib,mkey(gone.date),-gone.amt);if(gone&&gone.lid){const l=(M.loans||[]).find(x=>x.id===gone.lid);if(l)l.paid=(l.paid||[]).filter(p=>p.tx!==gone.id)}saveM();renderMoney();closeTop();flash('Entry deleted','Undo',()=>{M.tx.push(gone);if(gone.ib)allocAdj(gone.ib,mkey(gone.date),gone.amt);if(gone.lid)loanPaid(gone);saveM();renderMoney()})}
+  else if(b.id==='mx-del'){const g0=M.tx.find(t=>t.id===X.id);if(!sure('Delete '+(g0&&g0.desc?'“'+g0.desc+'”':'this '+(g0&&g0.kind==='inc'?'income':'expense'))+(g0?' ('+inr(g0.amt)+')':'')+'?'))return;const gone=M.tx.find(t=>t.id===X.id);if(gone){(M.trash=M.trash||[]).unshift({id:uid(),tx:gone,at:Date.now()});M.trash=M.trash.slice(0,200)}M.tx=M.tx.filter(t=>t.id!==X.id);if(gone&&gone.ib)allocAdj(gone.ib,mkey(gone.date),-gone.amt);if(gone&&gone.lid){const l=(M.loans||[]).find(x=>x.id===gone.lid);if(l)l.paid=(l.paid||[]).filter(p=>p.tx!==gone.id)}saveM();renderMoney();closeTop();flash('Entry deleted','Undo',()=>{M.trash=(M.trash||[]).filter(z=>z.tx.id!==gone.id);M.tx.push(gone);if(gone.ib)allocAdj(gone.ib,mkey(gone.date),gone.amt);if(gone.lid)loanPaid(gone);saveM();renderMoney()})}
 });
 
 /* bucket detail: daily allowance, rule, plan items */
@@ -2304,8 +2312,7 @@ function drawBucket(){
   const items=M.plans[bk.id]||[];
   h+=`<h4>Plan items</h4>${items.length?`<div class="opts">${items.map(i=>`<div class="srow" style="gap:8px"><button class="chk${i.paid?' on':''}" data-pi="${i.id}" aria-label="Paid"></button><span style="flex:1;min-width:0${i.paid?';text-decoration:line-through;color:var(--sub)':''}">${esc(i.name)}</span><span class="v">${inr(i.amt)}</span><button data-pr="${i.id}" style="color:${i.tid?'var(--green)':'var(--blue)'};font-size:calc(12px*var(--fs));font-weight:600">${i.tid?'Reminder ✓':'Remind'}</button><button data-pd="${i.id}" style="color:var(--red);padding:0 2px" aria-label="Delete">✕</button></div>`).join('')}</div>`:''}<div class="opts" style="margin-top:8px"><div class="srow"><input class="tin" id="pl-n" maxlength="50" placeholder="Item, like Watch" style="text-align:left;width:60%"><input class="tin" id="pl-a" type="number" inputmode="decimal" placeholder="₹" style="width:30%"></div></div><button class="chipbtn" id="pl-add" style="margin:8px 4px 0">Add item</button>`;
   if(items.length){const unpaid=sum(items.filter(i=>!i.paid),i=>i.amt),d=x.rem-unpaid;h+=`<div class="desc">Listed ${inr(sum(items,i=>i.amt))} · still to pay ${inr(unpaid)}<br>${d>=0?inr(d)+' of the remaining budget is not assigned to items.':'<b style="color:var(--red)">Items exceed the remaining budget by '+inr(-d)+'.</b>'}</div>`}
-  const tx=c.tx.filter(t=>t.b===bk.id).sort((a,b)=>a.date<b.date?1:-1).slice(0,10);
-  h+=`<h4>Expenses</h4>${tx.length?`<div class="opts">${tx.map(txRow).join('')}</div>`:'<div class="sm" style="margin:0 6px">No expenses in this bucket yet.</div>'}`;
+  h+='<h4>Expenses</h4>'+histHTML(bk);
   $('#mb-body').innerHTML=h;
 }
 $('#mb').addEventListener('click',e=>{
@@ -2340,10 +2347,10 @@ $('#mk').addEventListener('click',e=>{
   else if(b.id==='mk-save'){
     const n=$('#mk-name').value.trim();if(!n){$('#mk-name').focus();return}
     const bk=K.id?bkOf(K.id):null,o={name:n,type:K.type,color:K.color,acc:K.acc,locked:$('#mk-lock').checked,from:K.from,to:K.to,rule:$('#mk-rule').value.trim()},id=K.id||uid();
-    if(bk)Object.assign(bk,o);else M.buckets.push(Object.assign({id},o));
+    if(bk)Object.assign(bk,o);else M.buckets.push(Object.assign({id,sm:mSel},o));
     (M.months[mSel]=M.months[mSel]||{income:0,alloc:{}}).alloc[id]=+$('#mk-al').value||0;saveM();buzz(10);renderMoney();closeTop();
   }
-  else if(b.id==='mk-del'&&sure('Delete this bucket? Its expenses stay, without a bucket.')){M.buckets=M.buckets.filter(x=>x.id!==K.id);Object.values(M.months).forEach(m=>delete m.alloc[K.id]);delete M.plans[K.id];M.tx.forEach(t=>{if(t.b===K.id)t.b=''});saveM();renderMoney();closeAll()}
+  else if(b.id==='mk-del'){openEnd('b',K.id)}
 });
 
 /* budget and accounts */
@@ -2358,8 +2365,8 @@ $('#ma-inc').addEventListener('input',e=>{(M.months[mSel]=M.months[mSel]||{incom
 $('#ma').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.kb)openBk(b.dataset.kb);else if(b.id==='ma-nb')openBk('');
-  else if(b.id==='ma-aa'){const n=$('#ma-an').value.trim();if(!n){$('#ma-an').focus();return}M.accounts.push({id:uid(),name:n,color:MCOL[M.accounts.length%MCOL.length]});$('#ma-an').value='';saveM();drawBudget();renderMoney()}
-  else if(b.dataset.ad&&sure('Delete this account? Buckets on it will have no account.')){M.accounts=M.accounts.filter(a=>a.id!==b.dataset.ad);M.buckets.forEach(x=>{if(x.acc===b.dataset.ad)x.acc=''});saveM();drawBudget();renderMoney()}
+  else if(b.id==='ma-aa'){const n=$('#ma-an').value.trim();if(!n){$('#ma-an').focus();return}M.accounts.push({id:uid(),name:n,color:MCOL[M.accounts.length%MCOL.length],sm:mSel});$('#ma-an').value='';saveM();drawBudget();renderMoney()}
+  else if(b.dataset.ad){openEnd('a',b.dataset.ad)}
   else if(b.id==='ma-carry'){if(confirm('Replace this month\'s income and folder budgets with what was left last month? Your expenses and added income stay.')){carryMonth(mSel);drawBudget();renderMoney()}}
   else if(b.id==='ma-copy'&&confirm('Copy last month\'s salary and folder budgets as if they were new money?')){const p=M.months[prevKey(mSel)];M.months[mSel]={income:p.income,alloc:Object.assign({},p.alloc)};saveM();drawBudget();renderMoney()}
 });
@@ -2657,6 +2664,7 @@ function revealRings(root){
 }
 /* ===== what's new, flip card ===== */
 const CHANGES=[
+ {v:'2026.12.02.01',t:'Safer folders and accounts',i:['Deleting a folder or account now ends it from this month. Earlier months keep it with every expense','A Trash with Restore for ended folders and accounts, and for deleted expenses (30 days)','Folder history shows every entry, grouped by month, with This month or All time, a total and search']},
  {v:'2026.12.01.01',t:'Months that continue',i:['A new month now starts from what you had left last month, folder by folder, like a UPI balance. Add your income when it arrives','A banner on Money shows what was carried over, with Start fresh if you prefer','Late changes to last month update the carried amount automatically','The old Copy last month button now warns you first, because it copies the whole salary']},
  {v:'2026.11.30.01',t:'Seamless opening',i:['The Android app now shows the TaskFlow logo from the first moment and keeps it until the app is fully loaded, so there is no white or black flash (needs the new APK)']},
  {v:'2026.11.29.10',t:'A proper welcome screen',i:['The logo now appears while TaskFlow loads, then fades into the app, so opening never looks glitchy']},
@@ -2970,7 +2978,7 @@ const FAQ=[
  ['How do updates work?','If you set an update link in Settings, Data, the app checks it, shows Update ready and restarts into the new version without reinstalling.'],
  ['I changed phones. How do I move my data?','On the old phone use Back up now, copy the file from Documents/TaskFlow to the new phone, then in Settings, Data choose Restore from file.']];
 function drawHp(){
-  $('#hp-v').textContent='Version 7.28 · build '+window.__BV;
+  $('#hp-v').textContent='Version 7.29 · build '+window.__BV;
   $('#hp-faq').innerHTML=FAQ.map(q=>`<details class="faq"><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
 }
 $('#hp').addEventListener('click',e=>{
@@ -4278,6 +4286,81 @@ $('#money').addEventListener('click',e=>{
 try{ensureMonth()}catch(e){}
 if(tab==='money')renderMoney();
 
+/* ===== v7.29: end instead of delete, Trash, folder history ===== */
+function endBucket(id,ea){const i=M.buckets.findIndex(b=>b.id===id);if(i<0)return;const b=M.buckets.splice(i,1)[0];b.em=mkey();if(ea)b.ea=ea;(M.xb=M.xb||[]).push(b)}
+function endAccount(id){const i=M.accounts.findIndex(a=>a.id===id);if(i<0)return;const a=M.accounts.splice(i,1)[0];a.em=mkey();(M.xa=M.xa||[]).push(a);M.buckets.filter(b=>b.acc===id).map(b=>b.id).forEach(x=>endBucket(x,id))}
+function restoreAccount(id,only){const xs=M.xa||[],i=xs.findIndex(a=>a.id===id);if(i<0)return;const a=xs.splice(i,1)[0];delete a.em;M.accounts.push(a);if(!only)(M.xb||[]).filter(b=>b.ea===id).map(b=>b.id).forEach(restoreBucket)}
+function restoreBucket(id){const xs=M.xb||[],i=xs.findIndex(b=>b.id===id);if(i<0)return;const b=xs.splice(i,1)[0];delete b.em;delete b.ea;M.buckets.push(b);if(b.acc&&(M.xa||[]).some(a=>a.id===b.acc))restoreAccount(b.acc,true)}
+function eraseBucket(id){
+  M.buckets=M.buckets.filter(b=>b.id!==id);M.xb=(M.xb||[]).filter(b=>b.id!==id);
+  Object.values(M.months).forEach(m=>{if(m.alloc)delete m.alloc[id];if(m.cb)delete m.cb[id]});delete M.plans[id];
+  M.tx.forEach(t=>{if(t.b===id)t.b='';if(t.ib===id)t.ib=''});
+}
+function eraseAccount(id){(M.xb||[]).filter(b=>b.ea===id).map(b=>b.id).forEach(eraseBucket);M.accounts=M.accounts.filter(a=>a.id!==id);M.xa=(M.xa||[]).filter(a=>a.id!==id);M.tx.forEach(t=>{if(t.acc===id)t.acc='';if(t.ia===id)t.ia=''})}
+function restoreTx(zid){
+  const z=(M.trash||[]).find(x=>x.id===zid);if(!z)return;M.trash=M.trash.filter(x=>x.id!==zid);const g=z.tx;M.tx.push(g);
+  if(g.ib)allocAdj(g.ib,mkey(g.date),g.amt);if(g.lid)loanPaid(g);
+}
+let XD=null;
+function openEnd(kind,id){
+  const k=mkey(),c=mCalc(k),mon=mname(k);XD={kind,id};let t='',h='',left=0,sub='';
+  if(kind==='b'){
+    const bk=bkOf(id);if(!bk)return;const x=c.bs.find(y=>y.bk.id===id),tx=M.tx.filter(q=>q.b===id&&q.kind!=='inc'),ms=new Set(tx.map(q=>mkey(q.date))).size;left=x?x.rem:0;
+    t='End “'+esc(bk.name)+'”?';
+    h=(left>0?`<p><b>${inr(left)}</b> is still left in it this month. After you end it, that money goes back to “not assigned”. You can move it to another folder first.</p>`:'')+
+      `<p>${tx.length} ${tx.length===1?'expense':'expenses'} (${inr(sum(tx,q=>q.amt))}) across ${ms||0} ${ms===1?'month':'months'} stay in your history.</p><p>From <b>${mon}</b> it disappears from your budgets. Earlier months keep it exactly as it was. Restore it any time from Trash.</p>`;
+  }else{
+    const ac=accOf(id);if(!ac)return;const fs=M.buckets.filter(b=>b.acc===id),x=c.accs.find(y=>y.ac.id===id);left=x?x.bal:0;
+    t='End “'+esc(ac.name)+'”?';
+    h=`<p>${fs.length?'Its '+fs.length+(fs.length===1?' folder ends':' folders end')+' with it: '+fs.map(f=>esc(f.name)).join(', ')+'.':'It has no folders.'}</p>`+(left>0?`<p><b>${inr(left)}</b> is still inside it this month. It goes back to “not assigned”. Move it to another account first if you want to keep it in place.</p>`:'')+
+      `<p>From <b>${mon}</b> it disappears from your budgets. Earlier months keep it with all their expenses. Restore it any time from Trash.</p>`;
+  }
+  $('#xd-t').innerHTML=t;$('#xd-b').innerHTML=h;$('#xd-go').textContent='End from '+mon;$('#xd-mv').hidden=!(kind==='b'&&left>0);openSheet('xd');
+}
+$('#xd').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!XD)return;const {kind,id}=XD;
+  if(b.id==='xd-x'){closeTop()}
+  else if(b.id==='xd-mv'){closeAll();setTimeout(()=>{T={f:id,t:''};drawMove();openSheet('mt')},380)}
+  else if(b.id==='xd-go'){
+    if(kind==='b')endBucket(id);else endAccount(id);saveM();renderMoney();closeAll();
+    flash('Ended from '+mname(mkey())+'. It is in Trash if you change your mind','Undo',()=>{if(kind==='b')restoreBucket(id);else restoreAccount(id);saveM();renderMoney()});
+  }
+});
+function drawTrash(){
+  const xa=M.xa||[],xb=M.xb||[],tr=M.trash||[];
+  const row=(t,s,tk,id)=>`<div class="srow"><span style="min-width:0">${esc(t)}<br><small style="color:var(--sub)">${s}</small></span><span class="trb"><button data-tra="restore" data-tk="${tk}" data-id="${id}">Restore</button><button data-tra="erase" data-tk="${tk}" data-id="${id}" class="dng">Erase</button></span></div>`;let h='';
+  if(xa.length)h+=`<h4>Ended accounts</h4><div class="opts">${xa.map(a=>row(a.name,'Ended '+mname(a.em),'a',a.id)).join('')}</div>`;
+  if(xb.length)h+=`<h4>Ended folders</h4><div class="opts">${xb.map(b=>row(b.name,esc((accOf(b.acc)||{}).name||'No account')+' · ended '+mname(b.em),'b',b.id)).join('')}</div>`;
+  if(tr.length)h+=`<h4>Deleted entries</h4><div class="opts">${tr.map(z=>row(z.tx.desc||(z.tx.kind==='inc'?'Income':'Expense'),inr(z.tx.amt)+' · '+fmd(z.tx.date)+' · '+Math.max(0,30-Math.floor((Date.now()-z.at)/864e5))+' days left','t',z.id)).join('')}</div><button class="tbtn" data-tra="emptyt" style="color:var(--red)">Erase all deleted entries</button>`;
+  $('#tr-b').innerHTML=h||'<div class="empty" style="margin-top:10px;padding:26px 16px"><b>Trash is empty</b>Ended folders and accounts, and deleted entries, show up here.</div>';
+}
+$('#tr').addEventListener('click',e=>{
+  const b=e.target.closest('[data-tra]');if(!b)return;const a=b.dataset.tra,tk=b.dataset.tk,id=b.dataset.id;
+  if(a==='restore'){if(tk==='b')restoreBucket(id);else if(tk==='a')restoreAccount(id);else restoreTx(id);saveM();drawTrash();renderMoney();flash('Restored')}
+  else if(a==='erase'){
+    if(tk==='b'){const n=M.tx.filter(t=>t.b===id).length,bk=bkOf(id);if(confirm('Erase “'+(bk?bk.name:'this folder')+'” forever? '+n+' expenses will lose their folder and its past budgets are removed. This cannot be undone.')){eraseBucket(id);saveM();drawTrash();renderMoney()}}
+    else if(tk==='a'){const ac=accOf(id),fs=(M.xb||[]).filter(x=>x.ea===id);if(confirm('Erase “'+(ac?ac.name:'this account')+'” forever'+(fs.length?' with its '+fs.length+' ended folders':'')+'? Its expenses stay but lose the account and folders. This cannot be undone.')){eraseAccount(id);saveM();drawTrash();renderMoney()}}
+    else if(sure('Erase this entry forever?')){M.trash=(M.trash||[]).filter(x=>x.id!==id);saveM();drawTrash()}
+  }
+  else if(a==='emptyt'&&confirm('Erase all deleted entries forever?')){M.trash=[];saveM();drawTrash()}
+});
+$('#money').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-trash]');if(!b)return;e.stopPropagation();drawTrash();openSheet('tr')},true);
+/* folder history: every entry, grouped by month */
+const HS={sc:'month',q:''};
+function histList(bk){
+  const all=HS.sc==='all',q=HS.q.trim().toLowerCase();
+  const L=M.tx.filter(t=>(t.b===bk.id||t.ib===bk.id)&&!t.mv&&(all||mkey(t.date)===mSel)&&(!q||((t.desc||'')+' '+t.amt).toLowerCase().includes(q))).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
+  const tot=sum(L.filter(t=>t.kind!=='inc'),t=>t.amt);
+  if(!L.length)return '<div class="sm" style="margin:8px 6px">'+(q?'No entry matches your search.':all?'No entries in this folder yet.':'No entries this month.')+'</div>';
+  const g={};L.forEach(t=>{(g[mkey(t.date)]=g[mkey(t.date)]||[]).push(t)});
+  return `<div class="hs-tot"><b>${inr(tot)}</b><span>spent in ${L.length} ${L.length===1?'entry':'entries'}${all?' (all months)':''}</span></div>`+Object.keys(g).sort().reverse().map(m=>`${all?`<h4>${mname(m)} ${m.slice(0,4)}</h4>`:''}<div class="opts">${g[m].map(txRow).join('')}</div>`).join('');
+}
+function histHTML(bk){return `<div class="seg" style="margin:6px 0 8px"><button data-hs="month" class="${HS.sc==='month'?'on':''}">This month</button><button data-hs="all" class="${HS.sc==='all'?'on':''}">All time</button></div><input class="tin" id="hs-q" placeholder="Search this folder" value="${esc(HS.q)}" autocomplete="off" style="width:100%;text-align:left;margin-bottom:6px"><div id="hs-l">${histList(bk)}</div>`}
+$('#mb').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hs]');if(!b)return;e.stopPropagation();HS.sc=b.dataset.hs;drawBucket()},true);
+$('#mb').addEventListener('input',e=>{if(e.target.id!=='hs-q')return;HS.q=e.target.value;const bk=bkOf(bSel),l=$('#hs-l');if(bk&&l)l.innerHTML=histList(bk)});
+M.trash=(M.trash||[]).filter(x=>Date.now()-x.at<30*864e5);
+{const _rm3=moneyExtras;moneyExtras=function(){_rm3.apply(this,arguments);try{const el=$('#money'),n=(M.xa||[]).length+(M.xb||[]).length+(M.trash||[]).length;if(el&&!el.hidden&&n&&!el.querySelector('.trl'))el.insertAdjacentHTML('beforeend','<button class="trl" data-trash="1">Trash and ended folders ('+n+')</button>')}catch(e){}}}
+
 /* ===== v7.13: Wallet (photo cards, crop, flip, encrypted, own PIN) ===== */
 const WT=[['aadhaar','Aadhaar','🪪','#e8590c'],['pan','PAN','💳','#1c7ed6'],['voter','Voter ID','🗳️','#7048e8'],['dl','Licence','🚗','#2f9e44'],['passport','Passport','📕','#0b7285'],['college','College ID','🎓','#c2255c'],['atm','Debit / ATM','💳','#364fc7'],['credit','Credit card','💎','#9c36b5'],['ins','Insurance','🛡️','#e67700'],['other','Other','📄','#495057']];
 const wtOf=k=>WT.find(x=>x[0]===k)||WT[9];
@@ -4603,7 +4686,7 @@ hideSplash();
 </script>
 <script>
 (function(){
-  var BV='2026.12.01.01';window.__BV=BV;
+  var BV='2026.12.02.01';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
