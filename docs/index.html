@@ -18,8 +18,8 @@ html[data-nat] #splash{display:none!important}
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1');r.setAttribute('data-spd',(s.theme==='dark'||(s.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))?'1':'0')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
 <meta charset="UTF-8">
-<!--var BV='2026.12.02.01'-->
-<meta name="app-version" content="2026.12.02.01">
+<!--var BV='2026.12.03.01'-->
+<meta name="app-version" content="2026.12.03.01">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -818,6 +818,23 @@ body:has(#mpop:not([hidden])) #pgdots{opacity:0!important}
 .hs-tot{display:flex;align-items:baseline;gap:8px;margin:8px 6px}.hs-tot b{font-size:calc(22px*var(--fs));letter-spacing:-.5px}.hs-tot span{color:var(--sub);font-size:calc(13px*var(--fs))}
 #xd .desc p{margin:0 0 10px;line-height:1.45}
 #hs-q{width:100%;padding:11px 14px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);border:0!important;outline:0!important;color:var(--txt);text-align:left;margin:2px 0 6px}
+/* v7.30 new-month guide */
+#nw.sheet{top:0;bottom:0;max-height:none;height:100%;max-width:none;border-radius:0;padding:0;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
+#nw-h{padding:calc(env(safe-area-inset-top,0px) + 18px) 20px 6px}#nw-h h2{margin:14px 0 0;font-size:calc(30px*var(--fs));letter-spacing:-.8px;font-weight:800}
+.nw-st{display:flex;gap:6px}.nw-st i{flex:1;height:4px;border-radius:4px;background:var(--sep)}.nw-st i.on{background:var(--blue)}
+#nw-b{flex:1;overflow-y:auto;padding:10px 16px 20px}
+#nw-f{padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:2px;border-top:.5px solid var(--sep);background:color-mix(in srgb,var(--card) 70%,transparent)}
+.nw-hero{padding:6px 6px 14px}.nw-hero small{display:block;color:var(--sub);font-size:calc(14px*var(--fs));font-weight:600}.nw-hero b{display:block;margin-top:2px;font-size:calc(44px*var(--fs));letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+.nw-r{gap:10px}.nw-r input{background:none;border:0;outline:0;color:var(--txt);font-size:calc(16px*var(--fs));min-width:0;flex:1}.nw-r input[type=number]{flex:none;width:96px;text-align:right}.nw-r button{color:var(--sub);padding:0 4px}
+.nw-add{display:flex;gap:8px;margin-top:12px}.nw-add input{flex:1;min-width:0;padding:12px 14px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);border:0;outline:0;color:var(--txt);font-size:calc(16px*var(--fs))}.nw-add button{padding:0 18px;border-radius:12px;background:var(--blue);color:#fff;font-weight:700}
+.nw-ch{display:flex;gap:8px;margin-top:10px}.nw-ch button{padding:7px 14px;border-radius:999px;background:var(--card);box-shadow:var(--shadow);color:var(--txt);font-weight:600;font-size:calc(13px*var(--fs))}
+.nw-m{margin:12px 6px 0;color:var(--sub);font-size:calc(14px*var(--fs));font-weight:600;min-height:20px}.nw-m.bad{color:var(--red)}
+.nw-fr{display:flex;gap:12px;align-items:flex-start;padding:12px;margin-bottom:10px;border-radius:16px;background:var(--card);box-shadow:var(--shadow)}.nw-fr.off{opacity:.45}
+.nw-ck{flex:none;position:relative;width:26px;height:26px;margin-top:4px}.nw-ck input{position:absolute;opacity:0;inset:0;margin:0}.nw-ck i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--sep)}.nw-ck input:checked+i{background:var(--blue);border-color:var(--blue)}.nw-ck input:checked+i::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800}
+.nw-fb{flex:1;min-width:0}.nw-fb>input{width:100%;background:none;border:0;outline:0;color:var(--txt);font-size:calc(17px*var(--fs));font-weight:600;padding:4px 0}
+.nw-fm{display:flex;gap:8px;margin-top:6px}.nw-fm select{flex:1;min-width:0;padding:9px 10px;border-radius:10px;border:0;background:color-mix(in srgb,var(--txt) 7%,transparent);color:var(--txt);font-size:calc(14px*var(--fs))}.nw-fm input{width:104px;padding:9px 10px;border-radius:10px;border:0;outline:0;background:color-mix(in srgb,var(--txt) 7%,transparent);color:var(--txt);text-align:right;font-size:calc(15px*var(--fs))}
+.nw-h{margin-top:8px;color:var(--blue);font-weight:600;font-size:calc(13px*var(--fs));text-align:left}
+.cob.lk b{color:var(--txt)}
 </style>
 </head>
 <body>
@@ -1084,6 +1101,7 @@ body:has(#mpop:not([hidden])) #pgdots{opacity:0!important}
   <details class="pol"><summary>Terms of use</summary><p>TaskFlow is provided as is, without warranty. Keep your own backups, because data on a lost or reset phone cannot be recovered by the developer. Reminders depend on your phone's notification and battery settings. By using the app you agree to use it lawfully and at your own risk.</p></details>
 </div>
 
+<div class="sheet" id="nw"><div id="nw-h"></div><div id="nw-b"></div><div id="nw-f"></div></div>
 <div class="sheet" id="xd"><div class="grab"></div><h3 id="xd-t"></h3><div id="xd-b" class="desc" style="margin:10px 4px"></div><button class="pbtn" id="xd-go" style="background:var(--red)">End</button><button class="tbtn" id="xd-mv" hidden>Move the money first</button><button class="tbtn" id="xd-x">Cancel</button></div>
 <div class="sheet" id="tr"><div class="grab"></div><h3>Trash</h3><div class="sm">Ended folders and accounts keep their history. Deleted entries stay for 30 days.</div><div id="tr-b" style="margin-top:10px"></div></div>
 <div class="sheet" id="hcz"><div class="grab"></div><h3>Customize Home</h3><div class="sm">Show, hide and reorder the sections on your Home screen.</div><div class="group" id="hcz-l" style="margin-top:12px"></div><button class="pbtn" data-hz="done" style="margin-top:14px">Done</button><button class="tbtn" data-hz="reset">Reset to default</button></div>
@@ -1129,8 +1147,8 @@ body:has(#mpop:not([hidden])) #pgdots{opacity:0!important}
   <div class="opts" style="margin-top:12px"><div class="srow"><span>Monthly income</span><input class="tin" id="ma-inc" type="number" inputmode="decimal" placeholder="0"></div></div>
   <h4>Buckets (tap to edit)</h4><div class="opts" id="ma-bk"></div><button class="chipbtn" id="ma-nb" style="margin:8px 4px 0">New bucket</button>
   <h4>Accounts</h4><div class="opts" id="ma-ac"></div>
-  <div class="opts" style="margin-top:8px"><div class="srow"><input class="tin" id="ma-an" maxlength="30" placeholder="New account, like Google Pay" style="text-align:left;width:100%"></div></div><button class="chipbtn" id="ma-aa" style="margin:8px 4px 0">Add account</button>
-  <div class="sm" id="ma-co" hidden style="margin:10px 6px"></div><button class="tbtn" id="ma-carry" style="color:var(--blue)" hidden>Continue from last month's leftover</button><button class="tbtn" id="ma-copy" style="color:var(--sub)" hidden>Copy last month's salary and budgets</button>
+  <div class="opts" style="margin-top:8px"><div class="srow"><input class="tin" id="ma-an" maxlength="30" placeholder="New account, like Google Pay" style="text-align:left;width:100%"></div><div class="srow"><span>Money in it now</span><input class="tin" id="ma-ab" type="number" inputmode="decimal" placeholder="Optional"></div></div><button class="chipbtn" id="ma-aa" style="margin:8px 4px 0">Add account</button>
+  <div class="sm" id="ma-co" hidden style="margin:10px 6px"></div><button class="tbtn" id="ma-carry" style="color:var(--blue)" hidden>Set this month up again (guide)</button><button class="tbtn" id="ma-copy" style="color:var(--sub)" hidden>Copy last month's salary and budgets</button>
 </div>
 
 <div class="sheet" id="me"><div class="grab"></div><div class="dhead"><h3>All expenses</h3><button class="chipbtn" id="me-csv">Export CSV</button></div>
@@ -1884,7 +1902,7 @@ $('#sq-r').addEventListener('click',e=>{const sg=e.target.closest('[data-ask]');
 
 /* ===== navigation: sheets and tabs use browser history so Back goes to the previous page ===== */
 let stack=[];
-const SHEETS={details:'#sheet',edit:'#edit',cont:'#cont',pick:'#pick',mx:'#mx',cs:'#cs',mm:'#mm',cal:'#cal',sg:'#sg',wn:'#wn',sb:'#sb',rn:'#rn',npad:'#npad',nk:'#nk',hcz:'#hcz',xd:'#xd',tr:'#tr',pf:'#pf',wz:'#wz',hp:'#hp',pv:'#pv',ml:'#ml',mw:'#mw',mf:'#mf',mb:'#mb',mk:'#mk',ma:'#ma',me:'#me',mu:'#mu',mc:'#mc',mt:'#mt',mr:'#mr',rev:'#rev',focus:'#focus',intro:'#intro',qa:'#qa',resc:'#resc',srch:'#srch'};
+const SHEETS={details:'#sheet',edit:'#edit',cont:'#cont',pick:'#pick',mx:'#mx',cs:'#cs',mm:'#mm',cal:'#cal',sg:'#sg',wn:'#wn',sb:'#sb',rn:'#rn',npad:'#npad',nk:'#nk',hcz:'#hcz',xd:'#xd',tr:'#tr',nw:'#nw',pf:'#pf',wz:'#wz',hp:'#hp',pv:'#pv',ml:'#ml',mw:'#mw',mf:'#mf',mb:'#mb',mk:'#mk',ma:'#ma',me:'#me',mu:'#mu',mc:'#mc',mt:'#mt',mr:'#mr',rev:'#rev',focus:'#focus',intro:'#intro',qa:'#qa',resc:'#resc',srch:'#srch'};
 function showSheets(){
   const top=stack[stack.length-1],vis=top==='pick'?stack.slice(-2):top?[top]:[];
   Object.keys(SHEETS).forEach(k=>$(SHEETS[k]).classList.toggle('show',vis.includes(k)));
@@ -2078,7 +2096,7 @@ function renderSettings(){
     grp('Contest platforms',Object.keys(SRC).map(n=>sw(`data-src="${n}"`,SRC[n].n,S.src[n])).join(''))+
     grp('Data',seg('autoBackup','Automatic backup to your phone',[['off','Off'],['daily','Daily'],['weekly','Weekly']])+btn('bk-now','Back up now'+(S.lastBackup?' · last '+agoTxt(S.lastBackup):''))+btn('ota-url','Update link: '+esc(S.otaUrl||'not set'))+btn('ota-check','Check for updates now')+btn('whatsnew',"What's new")+`<div class="srow"><span style="font-size:calc(13px*var(--fs));color:var(--sub)">${FS()?(S.lastBackup?'Last saved '+S.lastBackup+' in Documents/TaskFlow':'Not saved yet')+(S.lastBackupErr?' · '+esc(S.lastBackupErr):''):'Automatic backup works in the Android app. Here, use Download backup.'}</span></div>`+btn('dl','Download backup')+btn('cp','Copy backup to clipboard')+`<label class="srow btn" for="bk-file"><span>Restore from file…</span></label><input id="bk-file" type="file" accept=".json,application/json" hidden>`+btn('clear','Delete all tasks and history','danger'))+
     grp('Help',btn('help','Help, feedback and about')+btn('semail','Support email: '+esc(S.supportEmail||'not set'))+btn('intro','Show the welcome screens again'))+
-    `<p class="sm" style="margin:14px 6px 0">TaskFlow 7.29 · version ${window.__BV}</p>`;
+    `<p class="sm" style="margin:14px 6px 0">TaskFlow 7.30 · version ${window.__BV}</p>`;
 }
 function act(a,b){
   if(a==='notif')askPerm();
@@ -2182,7 +2200,7 @@ function mCalc(k){
   const fam=sum(tx.filter(t=>t.kind==='inc'&&t.fam),t=>t.amt),income=(mo.income||0)+(mo.carry||0)+sum(tx.filter(t=>t.kind==='inc'),t=>t.amt),spent=sum(ex,t=>t.amt);
   const B=allB().filter(b=>actIn(b,k)),A=allA().filter(a=>actIn(a,k)),ids=new Set(B.map(b=>b.id)),bs=B.map(bk=>{const al=+(mo.alloc[bk.id]||0),sp=sum(ex.filter(t=>t.b===bk.id),t=>t.amt);return{bk,al,sp,rem:al-sp}});
   const unb=sum(ex.filter(t=>!t.b||!ids.has(t.b)),t=>t.amt),alloc=sum(bs,x=>x.al);
-  return{mo,tx,fam,spent,income,carry:mo.carry||0,remaining:income-spent,bs,unb,alloc,unassigned:income-unb-alloc,accs:A.map(ac=>({ac,bal:sum(bs.filter(x=>x.bk.acc===ac.id),x=>x.rem)}))};
+  return{mo,tx,fam,spent,income,carry:mo.carry||0,remaining:income-spent,bs,unb,alloc,unassigned:income-unb-alloc,accs:A.map(ac=>({ac,bal:ac.ob?obBal(ac,k):sum(bs.filter(x=>x.bk.acc===ac.id),x=>x.rem)}))};
 }
 const chkTxt=un=>Math.abs(un)<.5?'Budget balanced ✓':un>0?inr(un)+' not assigned to a bucket yet':'Over-allocated by '+inr(-un);
 const txRow=t=>t.mv?`<div class="mtx"><span>${esc(t.desc)}<small>${fmd(t.date)} · moved, not spent</small></span><b>${t.amt<0?'−':'+'}${inr(Math.abs(t.amt))}</b></div>`:`<button class="mtx" data-tx="${t.id}"><span>${esc(t.desc||'Expense')}<small>${t.b&&bkOf(t.b)?esc(bkOf(t.b).name)+' · ':''}${fmd(t.date)}</small></span><b>${t.kind==='inc'?'+':''}${inr(t.amt)}</b></button>`;
@@ -2226,7 +2244,7 @@ $('#money').addEventListener('click',e=>{
   if(b.id==='mo-prev'){mSel=prevKey(mSel);renderMoney()}else if(b.id==='mo-next'){mSel=nextKey(mSel);renderMoney()}
   else if(b.dataset.day){mDay=b.dataset.day===ymd(new Date())?'':b.dataset.day;renderMoney()}else if(b.dataset.bk){bSel=b.dataset.bk;openSheet('mb')}else if(b.dataset.tx)openExp(b.dataset.tx);
   else if(a==='create'){M.months[mSel]={income:+$('#mo-inc').value||0,alloc:{}};saveM();renderMoney()}
-  else if(a==='carry'){carryMonth(mSel);renderMoney()}
+  else if(a==='carry'||a==='nw'){openWizard(mSel)}
   else if(a==='copy'&&confirm('Copy last month\'s salary and folder budgets as if they were new money? If you only want to continue with what is left, tap "Continue" instead.')){const p=M.months[prevKey(mSel)];M.months[mSel]={income:p.income,alloc:Object.assign({},p.alloc)};saveM();renderMoney()}
   else if(a==='quick'){const A=[['Bank','#007aff'],['UPI','#34c759'],['Cash','#ff9500']].map(x=>({id:uid(),name:x[0],color:x[1]}));M.accounts=A;
     M.buckets=[['Family','spend',0],['Shopping','spend',0],['Travel','spend',1],['Miscellaneous','spend',2],['Savings','save',0]].map((x,i)=>({id:uid(),name:x[0],type:x[1],color:MCOL[i],acc:A[x[2]].id,locked:x[1]==='save',from:'',to:'',rule:''}));saveM();renderMoney()}
@@ -2286,7 +2304,7 @@ $('#mx').addEventListener('click',e=>{
   else if(b.dataset.s){X.src=b.dataset.s;drawExp()}else if(b.dataset.ls){X.ls=b.dataset.ls;X.lf='';drawExp()}else if(b.dataset.lf!==undefined){X.lf=b.dataset.lf;drawExp()}
   else if(b.id==='mx-date')openPick('date',X.date,v=>{X.date=v;drawExp()});
   else if(b.id==='mx-save'){
-    X.amt=+$('#mx-amt').value||0;X.desc=$('#mx-desc').value.trim();if(!(X.amt>0)){$('#mx-amt').focus();return}
+    X.amt=+$('#mx-amt').value||0;X.desc=$('#mx-desc').value.trim();if(!(X.amt>0)){$('#mx-amt').focus();return}if(!lkOk(X.date))return;
     if(X.src==='loan'&&X.kind!=='inc'&&!X.id){saveLoanExp();return}
     if(X.src==='cash'&&X.kind!=='inc'&&!X.id){saveCashExp();return}
     const bk=X.kind==='inc'?null:bkOf(X.b);if(bk&&bk.locked&&!X.id&&!confirm('“'+bk.name+'” is locked money. Spend from it anyway?'))return;
@@ -2298,7 +2316,7 @@ $('#mx').addEventListener('click',e=>{
     if(X.lid)loanPaid(X);if(X.sid)subPaid(X);if(X.wid){M.wish=(M.wish||[]).filter(w=>w.id!==X.wid);saveM();renderMoney()}
     if(bk){const x=mCalc(mSel).bs.find(y=>y.bk.id===bk.id);if(x&&x.al>0){if(x.sp>x.al)flash(bk.name+': over budget by '+inr(x.sp-x.al));else if(x.sp/x.al>=.8)flash(bk.name+': '+Math.round(x.sp*100/x.al)+'% used, '+inr(x.rem)+' left')}}
   }
-  else if(b.id==='mx-del'){const g0=M.tx.find(t=>t.id===X.id);if(!sure('Delete '+(g0&&g0.desc?'“'+g0.desc+'”':'this '+(g0&&g0.kind==='inc'?'income':'expense'))+(g0?' ('+inr(g0.amt)+')':'')+'?'))return;const gone=M.tx.find(t=>t.id===X.id);if(gone){(M.trash=M.trash||[]).unshift({id:uid(),tx:gone,at:Date.now()});M.trash=M.trash.slice(0,200)}M.tx=M.tx.filter(t=>t.id!==X.id);if(gone&&gone.ib)allocAdj(gone.ib,mkey(gone.date),-gone.amt);if(gone&&gone.lid){const l=(M.loans||[]).find(x=>x.id===gone.lid);if(l)l.paid=(l.paid||[]).filter(p=>p.tx!==gone.id)}saveM();renderMoney();closeTop();flash('Entry deleted','Undo',()=>{M.trash=(M.trash||[]).filter(z=>z.tx.id!==gone.id);M.tx.push(gone);if(gone.ib)allocAdj(gone.ib,mkey(gone.date),gone.amt);if(gone.lid)loanPaid(gone);saveM();renderMoney()})}
+  else if(b.id==='mx-del'){const g0=M.tx.find(t=>t.id===X.id);if(g0&&!lkOk(g0.date))return;if(!sure('Delete '+(g0&&g0.desc?'“'+g0.desc+'”':'this '+(g0&&g0.kind==='inc'?'income':'expense'))+(g0?' ('+inr(g0.amt)+')':'')+'?'))return;const gone=M.tx.find(t=>t.id===X.id);if(gone){(M.trash=M.trash||[]).unshift({id:uid(),tx:gone,at:Date.now()});M.trash=M.trash.slice(0,200)}M.tx=M.tx.filter(t=>t.id!==X.id);if(gone&&gone.ib)allocAdj(gone.ib,mkey(gone.date),-gone.amt);if(gone&&gone.lid){const l=(M.loans||[]).find(x=>x.id===gone.lid);if(l)l.paid=(l.paid||[]).filter(p=>p.tx!==gone.id)}saveM();renderMoney();closeTop();flash('Entry deleted','Undo',()=>{M.trash=(M.trash||[]).filter(z=>z.tx.id!==gone.id);M.tx.push(gone);if(gone.ib)allocAdj(gone.ib,mkey(gone.date),gone.amt);if(gone.lid)loanPaid(gone);saveM();renderMoney()})}
 });
 
 /* bucket detail: daily allowance, rule, plan items */
@@ -2365,9 +2383,9 @@ $('#ma-inc').addEventListener('input',e=>{(M.months[mSel]=M.months[mSel]||{incom
 $('#ma').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.kb)openBk(b.dataset.kb);else if(b.id==='ma-nb')openBk('');
-  else if(b.id==='ma-aa'){const n=$('#ma-an').value.trim();if(!n){$('#ma-an').focus();return}M.accounts.push({id:uid(),name:n,color:MCOL[M.accounts.length%MCOL.length],sm:mSel});$('#ma-an').value='';saveM();drawBudget();renderMoney()}
+  else if(b.id==='ma-aa'){const n=$('#ma-an').value.trim();if(!n){$('#ma-an').focus();return}{const ab=+$('#ma-ab').value||0,o={id:uid(),name:n,color:MCOL[M.accounts.length%MCOL.length],sm:mSel};if(ab>0){o.ob=true;o.open=ab}M.accounts.push(o);if(ab>0)syncOpen(mSel)}$('#ma-an').value='';$('#ma-ab').value='';saveM();drawBudget();renderMoney()}
   else if(b.dataset.ad){openEnd('a',b.dataset.ad)}
-  else if(b.id==='ma-carry'){if(confirm('Replace this month\'s income and folder budgets with what was left last month? Your expenses and added income stay.')){carryMonth(mSel);drawBudget();renderMoney()}}
+  else if(b.id==='ma-carry'){if(confirm('Set this month up again? Its accounts, folders and budgets will be replaced by the new setup. Your expenses and income entries stay.')){closeTop();setTimeout(()=>openWizard(mSel),400)}}
   else if(b.id==='ma-copy'&&confirm('Copy last month\'s salary and folder budgets as if they were new money?')){const p=M.months[prevKey(mSel)];M.months[mSel]={income:p.income,alloc:Object.assign({},p.alloc)};saveM();drawBudget();renderMoney()}
 });
 $('#ma').addEventListener('change',e=>{const el=e.target;if(el.dataset.ar){const a=accOf(el.dataset.ar),v=el.value.trim();if(a&&v){a.name=v;saveM();renderMoney()}else if(a)el.value=a.name}});
@@ -2664,6 +2682,7 @@ function revealRings(root){
 }
 /* ===== what's new, flip card ===== */
 const CHANGES=[
+ {v:'2026.12.03.01',t:'A fresh start for every month',i:['A new-month guide: your leftover money moves into one account, then you choose Continue or Start new and set up accounts and folders','Accounts can now hold a real starting balance','The month you finish is closed so it cannot change by accident, with an Unlock button']},
  {v:'2026.12.02.01',t:'Safer folders and accounts',i:['Deleting a folder or account now ends it from this month. Earlier months keep it with every expense','A Trash with Restore for ended folders and accounts, and for deleted expenses (30 days)','Folder history shows every entry, grouped by month, with This month or All time, a total and search']},
  {v:'2026.12.01.01',t:'Months that continue',i:['A new month now starts from what you had left last month, folder by folder, like a UPI balance. Add your income when it arrives','A banner on Money shows what was carried over, with Start fresh if you prefer','Late changes to last month update the carried amount automatically','The old Copy last month button now warns you first, because it copies the whole salary']},
  {v:'2026.11.30.01',t:'Seamless opening',i:['The Android app now shows the TaskFlow logo from the first moment and keeps it until the app is fully loaded, so there is no white or black flash (needs the new APK)']},
@@ -2978,7 +2997,7 @@ const FAQ=[
  ['How do updates work?','If you set an update link in Settings, Data, the app checks it, shows Update ready and restarts into the new version without reinstalling.'],
  ['I changed phones. How do I move my data?','On the old phone use Back up now, copy the file from Documents/TaskFlow to the new phone, then in Settings, Data choose Restore from file.']];
 function drawHp(){
-  $('#hp-v').textContent='Version 7.29 · build '+window.__BV;
+  $('#hp-v').textContent='Version 7.30 · build '+window.__BV;
   $('#hp-faq').innerHTML=FAQ.map(q=>`<details class="faq"><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
 }
 $('#hp').addEventListener('click',e=>{
@@ -3178,7 +3197,7 @@ function drawMove(){const c=mCalc(mSel);
 $('#mt').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.f){T.f=b.dataset.f;drawMove()}else if(b.dataset.t){T.t=b.dataset.t;drawMove()}
-  else if(b.id==='mt-go'){const a=+$('#mt-a').value,mo=M.months[mSel];
+  else if(b.id==='mt-go'){if(!lkOk(mrange(mSel)[0]))return;const a=+$('#mt-a').value,mo=M.months[mSel];
     if(!T.f||!T.t||T.f===T.t||!(a>0)||!mo){alert('Choose two different buckets and an amount.');return}
     const x=mCalc(mSel).bs.find(y=>y.bk.id===T.f);if(a>x.rem&&!confirm('That is more than what is left in '+x.bk.name+'. Move it anyway?'))return;
     mo.alloc[T.f]=(mo.alloc[T.f]||0)-a;mo.alloc[T.t]=(mo.alloc[T.t]||0)+a;M.moves.push({id:uid(),date:ymd(new Date()),amt:a,from:T.f,to:T.t});
@@ -4100,7 +4119,7 @@ $('#home').addEventListener('click',async e=>{
 const DCOL=['#0a84ff','#5e5ce6','#64d2ff','#30b0c7','#8e8e93','#c7c7cc','#aeaeb2','#d1d1d6'];
 function moneyExtras(){
   const el=$('#money');if(!el||el.hidden)return;
-  {const mo=M.months[mSel],nv=el.querySelector('.wk');if(mo&&mo.cf&&mo.bn&&nv&&!el.querySelector('.cob'))nv.insertAdjacentHTML('afterend',`<div class="cob"><div><b>Continued from ${mname(mo.cf)}</b><span>${inr(mo.carry||0)} carried over. Add your income when it arrives.</span></div><button data-co="fresh">Start fresh</button><button data-co="ok" aria-label="Dismiss">✕</button></div>`)}
+  {const mo=M.months[mSel],nv=el.querySelector('.wk');if(mo&&mo.cf&&mo.bn&&nv&&!el.querySelector('.cob:not(.lk)'))nv.insertAdjacentHTML('afterend',`<div class="cob"><div><b>Continued from ${mname(mo.cf)}</b><span>${inr(mo.carry||0)} carried over. Add your income when it arrives.</span></div><button data-co="fresh">Start fresh</button><button data-co="ok" aria-label="Dismiss">✕</button></div>`)}
   const c=mCalc(mSel);
   el.querySelectorAll('.mb.mbr').forEach(b=>{
     if(b.querySelector('.mbl'))return;const x=c.bs.find(y=>y.bk.id===b.dataset.bk);if(!x)return;
@@ -4266,16 +4285,13 @@ function carryMonth(k){
   M.months[k]={income:0,carry:c.carry,cf:c.from,cb:c.cb,alloc:Object.assign({},c.cb),bn:1};saveM();return true;
 }
 function syncCarry(k){
-  const mo=M.months[k];if(!mo||!mo.cf)return;const c=carryOf(k);if(!c)return;
+  const mo=M.months[k];if(!mo||!mo.cf||mo.locked)return;const c=carryOf(k);if(!c)return;
   const ob=mo.cb||{};let ch=Math.abs((mo.carry||0)-c.carry)>.004;
   Object.keys(Object.assign({},ob,c.cb)).forEach(b=>{const d=(c.cb[b]||0)-(ob[b]||0);if(Math.abs(d)>.004){ch=true;mo.alloc[b]=Math.round(((+mo.alloc[b]||0)+d)*100)/100}});
   if(ch){mo.carry=c.carry;mo.cb=c.cb;mo.cf=c.from;saveM()}
 }
-function ensureMonth(){
-  if(S.autoCarry===false)return;const k=mkey();if(M.months[k])return;if(carryOf(k))carryMonth(k);
-}
 const carryCard=k=>{const c=carryOf(k);if(!c)return '';
-  return `<div class="empty" style="margin-top:20px"><div class="eart">${ART.wallet}</div><b>Continue from ${mname(c.from)}</b>You have ${inr(c.carry)} left. Start this month from there and add your income when it arrives.</div><button class="pbtn" data-ma="carry">Continue with ${inr(c.carry)}</button>`};
+  return `<div class="empty" style="margin-top:20px"><div class="eart">${ART.wallet}</div><b>Set up ${mname(k)}</b>${mname(c.from)} ended with ${inr(c.carry)}. Continue from there or start new, in a few quick steps.</div><button class="pbtn" data-ma="nw">Set up ${mname(k)}</button>`};
 {const _rm0=renderMoney;renderMoney=function(){try{ensureMonth();syncCarry(mSel)}catch(e){}return _rm0.apply(this,arguments)}}
 {const _rh0=renderHome;renderHome=function(){try{ensureMonth();syncCarry(mkey())}catch(e){}return _rh0.apply(this,arguments)}}
 $('#money').addEventListener('click',e=>{
@@ -4327,7 +4343,7 @@ $('#xd').addEventListener('click',e=>{
   }
 });
 function drawTrash(){
-  const xa=M.xa||[],xb=M.xb||[],tr=M.trash||[];
+  const xa=(M.xa||[]).filter(a=>!a.sys),xb=(M.xb||[]).filter(b=>!b.sys),tr=M.trash||[];
   const row=(t,s,tk,id)=>`<div class="srow"><span style="min-width:0">${esc(t)}<br><small style="color:var(--sub)">${s}</small></span><span class="trb"><button data-tra="restore" data-tk="${tk}" data-id="${id}">Restore</button><button data-tra="erase" data-tk="${tk}" data-id="${id}" class="dng">Erase</button></span></div>`;let h='';
   if(xa.length)h+=`<h4>Ended accounts</h4><div class="opts">${xa.map(a=>row(a.name,'Ended '+mname(a.em),'a',a.id)).join('')}</div>`;
   if(xb.length)h+=`<h4>Ended folders</h4><div class="opts">${xb.map(b=>row(b.name,esc((accOf(b.acc)||{}).name||'No account')+' · ended '+mname(b.em),'b',b.id)).join('')}</div>`;
@@ -4349,7 +4365,7 @@ $('#money').addEventListener('click',e=>{const b=e.target.closest&&e.target.clos
 const HS={sc:'month',q:''};
 function histList(bk){
   const all=HS.sc==='all',q=HS.q.trim().toLowerCase();
-  const L=M.tx.filter(t=>(t.b===bk.id||t.ib===bk.id)&&!t.mv&&(all||mkey(t.date)===mSel)&&(!q||((t.desc||'')+' '+t.amt).toLowerCase().includes(q))).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
+  const ids=new Set(allB().filter(b=>(b.lin||b.id)===(bk.lin||bk.id)).map(b=>b.id)),L=M.tx.filter(t=>(ids.has(t.b)||ids.has(t.ib))&&!t.mv&&(all||mkey(t.date)===mSel)&&(!q||((t.desc||'')+' '+t.amt).toLowerCase().includes(q))).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
   const tot=sum(L.filter(t=>t.kind!=='inc'),t=>t.amt);
   if(!L.length)return '<div class="sm" style="margin:8px 6px">'+(q?'No entry matches your search.':all?'No entries in this folder yet.':'No entries this month.')+'</div>';
   const g={};L.forEach(t=>{(g[mkey(t.date)]=g[mkey(t.date)]||[]).push(t)});
@@ -4359,7 +4375,109 @@ function histHTML(bk){return `<div class="seg" style="margin:6px 0 8px"><button 
 $('#mb').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hs]');if(!b)return;e.stopPropagation();HS.sc=b.dataset.hs;drawBucket()},true);
 $('#mb').addEventListener('input',e=>{if(e.target.id!=='hs-q')return;HS.q=e.target.value;const bk=bkOf(bSel),l=$('#hs-l');if(bk&&l)l.innerHTML=histList(bk)});
 M.trash=(M.trash||[]).filter(x=>Date.now()-x.at<30*864e5);
-{const _rm3=moneyExtras;moneyExtras=function(){_rm3.apply(this,arguments);try{const el=$('#money'),n=(M.xa||[]).length+(M.xb||[]).length+(M.trash||[]).length;if(el&&!el.hidden&&n&&!el.querySelector('.trl'))el.insertAdjacentHTML('beforeend','<button class="trl" data-trash="1">Trash and ended folders ('+n+')</button>')}catch(e){}}}
+{const _rm3=moneyExtras;moneyExtras=function(){_rm3.apply(this,arguments);try{const el=$('#money'),n=(M.xa||[]).filter(a=>!a.sys).length+(M.xb||[]).filter(b=>!b.sys).length+(M.trash||[]).length;if(el&&!el.hidden&&n&&!el.querySelector('.trl'))el.insertAdjacentHTML('beforeend','<button class="trl" data-trash="1">Trash and ended folders ('+n+')</button>')}catch(e){}}}
+
+/* ===== v7.30: new-month wizard, opening balances, month lock ===== */
+function eacc(t){return t.acc||(bkOf(t.b)||{}).acc||''}
+function iacc(t){return t.ia||(bkOf(t.ib)||{}).acc||''}
+function obBal(ac,k){
+  const a=mrange(ac.sm||k)[0],b=mrange(k)[1];let s=+ac.open||0;
+  M.tx.forEach(t=>{if(t.mv||t.date<a||t.date>b)return;if(t.kind==='inc'){if(iacc(t)===ac.id)s+=+t.amt||0}else if(eacc(t)===ac.id)s-=+t.amt||0});
+  return Math.round(s*100)/100;
+}
+function syncOpen(k){const mo=M.months[k]=M.months[k]||{income:0,alloc:{}};if(mo.cf)return;mo.carry=Math.round(M.accounts.filter(a=>a.ob&&a.sm===k).reduce((s,a)=>s+(+a.open||0),0)*100)/100}
+function lkOk(date){const k=mkey(date),m=M.months[k];if(!m||!m.locked)return true;return confirm(mname(k)+' is closed. Change it anyway? The numbers for '+mname(k)+' will change.')}
+function ensureMonth(){}
+let NW=null,NWN=0;
+function openWizard(k){
+  const c=carryOf(k);if(!c){flash('There is nothing from last month to continue from');return}
+  const pc=mCalc(c.from),accs=pc.accs.map(x=>({name:x.ac.name,bal:Math.round(x.bal)})),sumAcc=accs.reduce((s,a)=>s+a.bal,0);
+  NW={k,from:c.from,total:c.carry,accs,other:Math.round(c.carry-sumAcc),mode:'',step:1,ac:[],
+    fo:pc.bs.filter(x=>!x.bk.em).map((x,i)=>({t:'f'+i,on:true,name:x.bk.name,color:x.bk.color,type:x.bk.type||'spend',locked:!!x.bk.locked,rule:x.bk.rule||'',lin:x.bk.lin||x.bk.id,amt:'',hint:Math.max(0,Math.round(x.rem)),acc:''}))};
+  nwDraw();openSheet('nw');
+}
+const nwSum=()=>NW.ac.reduce((s,a)=>s+(+a.open||0),0);
+function nwFix(){if(NW.mode!=='cont'||!NW.ac.length)return;NW.ac[0].open=Math.round((NW.total-NW.ac.slice(1).reduce((s,a)=>s+(+a.open||0),0))*100)/100}
+function nwMsg(){
+  const m=$('#nw-m');if(!m)return;
+  if(NW.step===2&&NW.mode==='cont'){const c=NW.ac[0];$('#nw-c0')&&($('#nw-c0').textContent=inr(c.open));m.textContent=c.open<0?'You moved more than you have. Lower the amounts.':'';m.className='nw-m'+(c.open<0?' bad':'')}
+  if(NW.step===3){const tot=NW.mode==='cont'?NW.total:nwSum(),as=NW.fo.filter(f=>f.on).reduce((s,f)=>s+(+f.amt||0),0),fr=tot-as;m.textContent='Assigned '+inr(as)+' · '+(fr>=0?'Free '+inr(fr):'Over by '+inr(-fr));m.className='nw-m'+(fr<0?' bad':'')}
+}
+function nwDraw(){
+  const n=NW,mon=mname(n.k),prev=mname(n.from);let h='',f='',ttl='';
+  const dots=`<div class="nw-st">${[1,2,3,4].map(i=>`<i class="${i<=n.step?'on':''}"></i>`).join('')}</div>`;
+  if(n.step===1){
+    ttl='Welcome to '+mon;
+    h=`<div class="nw-hero"><small>${prev} ended with</small><b>${inr(n.total)}</b></div><div class="group">${n.accs.map(a=>`<div class="srow"><span>${esc(a.name)}</span><span class="v">${inr(a.bal)}</span></div>`).join('')}${Math.abs(n.other)>=1?`<div class="srow"><span>Not in any account</span><span class="v">${inr(n.other)}</span></div>`:''}</div><p class="sm" style="margin:10px 6px">Cash is kept separately and is not part of this.</p>`;
+    f=`<button class="pbtn" data-nw="cont">Continue with ${inr(n.total)}</button><button class="tbtn" data-nw="new">Start new with ₹0</button><button class="tbtn" data-nw="later">Later</button>`;
+  }else if(n.step===2){
+    ttl=n.mode==='cont'?'Your accounts':'Create your accounts';
+    const extra=n.mode==='cont'?n.ac.slice(1):n.ac;
+    h=`<p class="sm" style="margin:0 6px 10px">${n.mode==='cont'?'All your leftover money is in one account for now. Split it into more accounts if you want, or just continue.':'Add the accounts you use and how much money is in each.'}</p><div class="group">`+
+      (n.mode==='cont'?`<div class="srow nw-r"><input data-nwa="0" data-f="name" value="${esc(n.ac[0].name)}" maxlength="30"><span class="v" id="nw-c0">${inr(n.ac[0].open)}</span></div>`:'')+
+      extra.map(a=>{const i=n.ac.indexOf(a);return `<div class="srow nw-r"><input data-nwa="${i}" data-f="name" value="${esc(a.name)}" maxlength="30"><input type="number" inputmode="decimal" data-nwa="${i}" data-f="open" value="${a.open||''}" placeholder="0"><button data-nwrm="${i}" aria-label="Remove">✕</button></div>`}).join('')+`</div>
+      <div class="nw-add"><input id="nw-an" maxlength="30" placeholder="New account, like SBI or UPI"><button data-nw="addacc">Add</button></div><div class="nw-ch">${['Bank','UPI','Wallet'].map(x=>`<button data-nwp="${x}">${x}</button>`).join('')}</div><div id="nw-m" class="nw-m"></div>`;
+    f=`<button class="pbtn" data-nw="next">Next</button><button class="tbtn" data-nw="back">Back</button>`;
+  }else if(n.step===3){
+    ttl='Your folders';
+    const opts=n.ac.map(a=>`<option value="${a.t}">${esc(a.name)}</option>`).join('');
+    h=`<p class="sm" style="margin:0 6px 10px">Folders split your money for a purpose. Tick the ones to bring over from ${prev}, and give each some money.</p>`+
+      n.fo.map((x,i)=>`<div class="nw-fr${x.on?'':' off'}"><label class="nw-ck"><input type="checkbox" data-nwf="${i}" data-f="on" ${x.on?'checked':''}><i></i></label><div class="nw-fb"><input data-nwf="${i}" data-f="name" value="${esc(x.name)}" maxlength="30"><div class="nw-fm"><select data-nwf="${i}" data-f="acc"><option value="">No account</option>${opts.replace('value="'+x.acc+'"','value="'+x.acc+'" selected')}</select><input type="number" inputmode="decimal" data-nwf="${i}" data-f="amt" value="${x.amt}" placeholder="0"></div>${n.mode==='cont'&&x.hint>0?`<button class="nw-h" data-nwh="${i}">Left last month ${inr(x.hint)} · use</button>`:''}</div></div>`).join('')+
+      `<div class="nw-add"><input id="nw-fn" maxlength="30" placeholder="New folder, like Trip"><button data-nw="addfold">Add</button></div><div id="nw-m" class="nw-m"></div>`;
+    f=`<button class="pbtn" data-nw="next">Next</button>${n.mode==='cont'&&n.fo.some(x=>x.hint>0)?'<button class="tbtn" data-nw="useall">Use all my leftovers</button>':''}<button class="tbtn" data-nw="back">Back</button>`;
+  }else{
+    ttl='All set';
+    const fo=n.fo.filter(x=>x.on),as=fo.reduce((s,x)=>s+(+x.amt||0),0),tot=n.mode==='cont'?n.total:nwSum();
+    h=`<div class="nw-hero"><small>${mon} starts with</small><b>${inr(tot)}</b></div><div class="group"><div class="srow"><span>Accounts</span><span class="v">${n.ac.length}</span></div><div class="srow"><span>Folders</span><span class="v">${fo.length}</span></div><div class="srow"><span>In folders</span><span class="v">${inr(as)}</span></div><div class="srow"><span>Free to assign later</span><span class="v">${inr(tot-as)}</span></div></div><p class="sm" style="margin:12px 6px">${prev} will be closed so it cannot change by accident. You can unlock it any time. Add your income when it arrives.</p>`;
+    f=`<button class="pbtn" data-nw="finish">Start ${mon}</button><button class="tbtn" data-nw="back">Back</button>`;
+  }
+  $('#nw-h').innerHTML=dots+'<h2>'+esc(ttl)+'</h2>';$('#nw-b').innerHTML=h;$('#nw-f').innerHTML=f;nwMsg();$('#nw-b').scrollTop=0;
+}
+function nwApply(){
+  const n=NW,k=n.k;
+  M.accounts.slice().forEach(a=>{a.em=k;a.sys=1;(M.xa=M.xa||[]).push(a)});M.accounts=[];
+  M.buckets.slice().forEach(b=>{b.em=k;b.sys=1;(M.xb=M.xb||[]).push(b)});M.buckets=[];
+  const idm={};n.ac.forEach((a,i)=>{const o={id:uid(),name:a.name.trim()||'Account',color:MCOL[i%MCOL.length],sm:k,ob:true,open:Math.round((+a.open||0)*100)/100};if(a.carried)o.carried=1;M.accounts.push(o);idm[a.t]=o.id});
+  const alloc={};n.fo.filter(x=>x.on).forEach(x=>{const o={id:uid(),name:x.name.trim()||'Folder',type:x.type,color:x.color||MCOL[M.buckets.length%MCOL.length],acc:idm[x.acc]||'',locked:x.locked,from:'',to:'',rule:x.rule,sm:k,lin:x.lin||''};M.buckets.push(o);alloc[o.id]=Math.round((+x.amt||0)*100)/100});
+  M.months[k]={income:0,carry:0,alloc,wz:1,wf:n.from};syncOpen(k);
+  Object.keys(M.months).forEach(m=>{if(m<k)M.months[m].locked=true});
+  saveM();
+}
+$('#nw').addEventListener('click',e=>{
+  const b=e.target.closest('[data-nw],[data-nwrm],[data-nwp],[data-nwh]');if(!b||!NW)return;const d=b.dataset;
+  if(d.nwrm!==undefined){NW.ac.splice(+d.nwrm,1);nwFix();nwDraw();return}
+  if(d.nwp!==undefined){NW.ac.push({t:'a'+(++NWN),name:d.nwp,open:''});nwFix();nwDraw();return}
+  if(d.nwh!==undefined){const f=NW.fo[+d.nwh];f.amt=f.hint;if(!f.acc&&NW.ac[0])f.acc=NW.ac[0].t;nwDraw();return}
+  const a=d.nw;
+  if(a==='later'){S.nwSkip=ymd(new Date());saveS();closeTop();return}
+  if(a==='cont'){NW.mode='cont';NW.ac=[{t:'a0',name:'Carried from '+mname(NW.from),open:NW.total,carried:1}];NW.step=2;nwDraw()}
+  else if(a==='new'){NW.mode='new';NW.ac=[];NW.fo.forEach(f=>{f.hint=0});NW.step=2;nwDraw()}
+  else if(a==='addacc'){const i=$('#nw-an'),v=i.value.trim();if(!v){i.focus();return}NW.ac.push({t:'a'+(++NWN),name:v,open:''});nwFix();nwDraw()}
+  else if(a==='addfold'){const i=$('#nw-fn'),v=i.value.trim();if(!v){i.focus();return}NW.fo.push({t:'f'+(++NWN),on:true,name:v,color:MCOL[NW.fo.length%MCOL.length],type:'spend',locked:false,rule:'',lin:'',amt:'',hint:0,acc:''});nwDraw()}
+  else if(a==='useall'){NW.fo.forEach(f=>{if(f.on&&f.hint>0){f.amt=f.hint;if(!f.acc&&NW.ac[0])f.acc=NW.ac[0].t}});nwDraw()}
+  else if(a==='next'){
+    if(NW.step===2&&NW.mode==='cont'&&NW.ac[0].open<0){nwMsg();return}
+    if(NW.step===2&&!NW.ac.length&&NW.mode==='new'){/* allowed: add accounts later */}
+    if(NW.step===2)NW.fo.forEach(f=>{if(!f.acc&&NW.ac[0])f.acc=NW.ac[0].t});
+    NW.step++;nwDraw();
+  }
+  else if(a==='back'){NW.step=Math.max(1,NW.step-1);if(NW.step===1){NW.mode='';NW.ac=[]}nwDraw()}
+  else if(a==='finish'){const k=NW.k;nwApply();NW=null;closeAll();setTimeout(()=>{renderMoney();renderHome();flash(mname(k)+' is ready. Add your income when it arrives.');buzz('ok')},400)}
+});
+$('#nw').addEventListener('input',e=>{
+  const t=e.target;if(!NW)return;
+  if(t.dataset.nwa!==undefined){const a=NW.ac[+t.dataset.nwa];if(!a)return;if(t.dataset.f==='name')a.name=t.value;else{a.open=t.value;nwFix();nwMsg()}}
+  else if(t.dataset.nwf!==undefined&&t.type!=='checkbox'&&t.tagName!=='SELECT'){const f=NW.fo[+t.dataset.nwf];if(!f)return;f[t.dataset.f]=t.value;nwMsg()}
+});
+$('#nw').addEventListener('change',e=>{
+  const t=e.target;if(!NW||t.dataset.nwf===undefined)return;const f=NW.fo[+t.dataset.nwf];if(!f)return;
+  if(t.type==='checkbox'){f.on=t.checked;const r=t.closest('.nw-fr');r&&r.classList.toggle('off',!f.on)}else f[t.dataset.f]=t.value;nwMsg();
+});
+function maybeWizard(){try{if(S.autoCarry===false)return;const k=mkey(),td=ymd(new Date());if(M.months[k]||S.nwSkip===td||stack.length||!carryOf(k))return;openWizard(k)}catch(e){}}
+setTimeout(maybeWizard,1700);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(maybeWizard,900)});
+$('#money').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lk]');if(!b)return;e.stopPropagation();const mo=M.months[mSel];if(mo&&confirm('Unlock '+mname(mSel)+'? You can then add and change things in it. It stays unlocked until the next month setup.')){mo.locked=false;saveM();renderMoney()}},true);
+{const _rm4=moneyExtras;moneyExtras=function(){_rm4.apply(this,arguments);try{const el=$('#money'),mo=M.months[mSel],nv=el&&el.querySelector('.wk');if(el&&!el.hidden&&mo&&mo.locked&&nv&&!el.querySelector('.cob.lk'))nv.insertAdjacentHTML('afterend',`<div class="cob lk"><div><b>${mname(mSel)} is closed</b><span>It cannot change by accident. Unlock to edit it.</span></div><button data-lk="1">Unlock</button></div>`)}catch(e){}}}
 
 /* ===== v7.13: Wallet (photo cards, crop, flip, encrypted, own PIN) ===== */
 const WT=[['aadhaar','Aadhaar','🪪','#e8590c'],['pan','PAN','💳','#1c7ed6'],['voter','Voter ID','🗳️','#7048e8'],['dl','Licence','🚗','#2f9e44'],['passport','Passport','📕','#0b7285'],['college','College ID','🎓','#c2255c'],['atm','Debit / ATM','💳','#364fc7'],['credit','Credit card','💎','#9c36b5'],['ins','Insurance','🛡️','#e67700'],['other','Other','📄','#495057']];
@@ -4686,7 +4804,7 @@ hideSplash();
 </script>
 <script>
 (function(){
-  var BV='2026.12.02.01';window.__BV=BV;
+  var BV='2026.12.03.01';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
