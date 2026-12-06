@@ -18,8 +18,8 @@ html[data-nat] #splash{display:none!important}
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1');r.setAttribute('data-spd',(s.theme==='dark'||(s.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))?'1':'0')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
 <meta charset="UTF-8">
-<!--var BV='2026.12.08.01'-->
-<meta name="app-version" content="2026.12.08.01">
+<!--var BV='2026.12.09.01'-->
+<meta name="app-version" content="2026.12.09.01">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -890,8 +890,8 @@ body:has(#mpop:not([hidden])) #pgdots{opacity:0!important}
 /* ===== v8: one calm visual system ===== */
 body.v8{--t1:calc(28px*var(--fs));--t2:calc(16px*var(--fs));--t3:calc(13px*var(--fs));--s1:16px;--s2:24px;--r:20px;--shadow:none;--spring:cubic-bezier(.25,.8,.25,1)}
 /* one card: flat, no border, one radius, 16 / 24 spacing */
-body.v8 :is(.hh,.odc,.safe,.macc,.group,.mchip,.fcast,.mdn,.hc,.ht,.cu,.wsum,.inscd,.nx8,.ml8,.v8pl,.v8mode,.v8s){border:0!important;box-shadow:none!important;border-radius:var(--r)}
-body.v8 :is(.hh,.odc,.safe,.maccs,.group,.mchip,.fcast,.mdn,.nx8,.ml8,.qa8,.htiles,.ins,.v8s,.v8mode){margin-top:0!important;margin-bottom:var(--s1)!important}
+body.v8 :is(.hh,.odc,.safe,.macc,.group,.mchip,.fcast,.mdn,.hc,.ht,.cu,.wsum,.inscd,.ml8,.v8pl,.v8mode,.v8s){border:0!important;box-shadow:none!important;border-radius:var(--r)}
+body.v8 :is(.hh,.odc,.safe,.maccs,.group,.mchip,.fcast,.mdn,.ml8,.qa8,.htiles,.ins,.v8s,.v8mode){margin-top:0!important;margin-bottom:var(--s1)!important}
 body.v8 #app h2{margin:var(--s2) 4px var(--s1);font-size:var(--t2);font-weight:700;color:var(--txt);letter-spacing:0}
 body.v8 #app h4{font-size:var(--t3)}
 body.v8 .sheet h3{font-size:var(--t2);font-weight:700}
@@ -934,13 +934,6 @@ body[data-tab=today] #fbtn8,body[data-tab=upcoming] #fbtn8{display:grid}
 /* Next up hero (Tasks and Home) */
 #nx8{margin-bottom:var(--s1)}
 body:not([data-tab=today]) #nx8{display:none}
-.nx8{display:flex;align-items:center;justify-content:space-between;gap:var(--s1);width:100%;padding:var(--s1);background:var(--blue);color:#fff;text-align:left}
-.nx8>div{min-width:0;flex:1}
-.nx8 small{display:block;font-size:var(--t3);opacity:.85}
-.nx8 b{display:block;font-size:var(--t2);font-weight:700;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nx8 span{display:block;font-size:var(--t3);opacity:.85}
-.nx8 em{font-style:normal;font-size:var(--t2);font-weight:700;white-space:nowrap}
-.nx8.idle{background:var(--card);color:var(--txt)}.nx8.idle small,.nx8.idle span{color:var(--sub);opacity:1}
 /* money line and quick actions on Home */
 .ml8{display:flex;align-items:center;gap:12px;width:100%;padding:14px var(--s1);background:var(--card);color:var(--txt);text-align:left;font-size:var(--t2)}
 .ml8 .ico{width:22px;height:22px;color:var(--blue);flex:none}
@@ -983,6 +976,62 @@ body[data-mode=simple] [data-adv]{display:none!important}
 .chips8{display:flex;flex-wrap:wrap;gap:8px}
 .chips8 button{padding:8px 14px;border-radius:999px;background:var(--card);font-size:var(--t3);font-weight:500;color:var(--txt)}
 .chips8 button.on{background:var(--blue);color:#fff}
+
+/* ===== v9: living look ===== */
+body.v8{background:transparent}
+#mesh8{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#mesh8 i{position:absolute;width:80vmax;height:80vmax;border-radius:50%;background:radial-gradient(closest-side,var(--m) 0%,transparent 100%);opacity:var(--mo,.2);will-change:transform;animation:mesh8 40s ease-in-out infinite alternate}
+#mesh8 i:nth-child(1){left:-30vmax;top:-30vmax}
+#mesh8 i:nth-child(2){right:-35vmax;top:20vh;animation-duration:52s;animation-delay:-14s}
+#mesh8 i:nth-child(3){left:-20vmax;bottom:-40vmax;animation-duration:46s;animation-delay:-28s}
+@keyframes mesh8{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(14vmax,10vmax,0) scale(1.15)}}
+body.mesh-off #mesh8 i{animation-play-state:paused}
+:root[data-theme=dark] #mesh8{--mo:.3}
+/* glass */
+body.v8 :is(.hh,.safe,.group,.odc,.ml8,.v8s,.v8mb,.mdn,.fcast,.hc,.ht,.cu,.wsum,.task,.pc,.pgrid,.mchip,.v8pl,.v8mode){background:color-mix(in srgb,var(--card) 80%,transparent)}
+body.v8 :is(.v8r,.a8r){background:transparent}
+body.v8 .tabs{background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(22px);backdrop-filter:saturate(1.6) blur(22px)}
+/* hero graphics */
+.h8c{display:block;flex:none;pointer-events:none}
+.hh .h8c{margin-left:auto}
+.safe{position:relative;padding-right:112px!important}
+.safe .h8c{position:absolute;right:12px;top:50%;transform:translateY(-50%)}
+.wrc{position:relative}
+.wrc>div{padding-right:84px}
+.wrc .h8c{position:absolute;right:36px;top:50%;transform:translateY(-50%)}
+/* notes: floating cards */
+.nk-h{position:relative;min-height:76px}
+.nk-h::before,.nk-h::after{content:'';position:absolute;border-radius:12px;pointer-events:none;will-change:transform}
+.nk-h::before{right:64px;top:6px;width:46px;height:58px;background:linear-gradient(var(--blue),var(--blue)) 10px 14px/24px 3px no-repeat,linear-gradient(var(--blue),var(--blue)) 10px 24px/16px 3px no-repeat,color-mix(in srgb,var(--blue) 16%,var(--card));animation:fl8 7s ease-in-out infinite alternate}
+.nk-h::after{right:98px;top:16px;width:42px;height:52px;background:linear-gradient(var(--sub),var(--sub)) 9px 13px/20px 3px no-repeat,linear-gradient(var(--sub),var(--sub)) 9px 22px/14px 3px no-repeat,var(--card);box-shadow:0 0 0 .5px var(--sep);animation:fl8b 9s ease-in-out infinite alternate}
+@keyframes fl8{from{transform:translateY(0) rotate(7deg)}to{transform:translateY(-7px) rotate(11deg)}}
+@keyframes fl8b{from{transform:translateY(-3px) rotate(-9deg)}to{transform:translateY(5px) rotate(-5deg)}}
+/* Next up: a pill that morphs into a card */
+.nx8{position:relative;display:grid;grid-template-rows:auto 0fr;width:100%;max-width:300px;margin:0 auto var(--s1)!important;padding:0;background:#0b0b0f;color:#fff;border-radius:999px;overflow:hidden;cursor:pointer;text-align:left;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.14);transition:max-width .55s var(--spring),border-radius .55s var(--spring),background-color .45s,grid-template-rows .55s var(--spring);animation:nxin .5s var(--spring) backwards}
+@keyframes nxin{from{opacity:0;transform:scale(.92)}}
+.nx8.open{max-width:100%;border-radius:24px;background:var(--blue);grid-template-rows:auto 1fr}
+.nx8.idle{cursor:default}
+.nxr{display:flex;align-items:center;gap:10px;padding:12px 18px;min-width:0;transition:padding .5s var(--spring)}
+.nxr b{flex:1;min-width:0;font-size:var(--t3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:font-size .4s}
+.nxr em{font-style:normal;font-size:var(--t3);opacity:.75;white-space:nowrap;transition:opacity .25s}
+.nx8.open .nxr{padding:16px 96px 4px 18px}
+.nx8.open .nxr b{font-size:var(--t2);font-weight:700}
+.nx8.open .nxr em{display:none}
+.nxd{position:relative;flex:none;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45);overflow:hidden;transition:width .4s var(--spring),opacity .3s,margin .4s var(--spring)}
+.nxd::after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,255,255,.85) 100%);animation:nxsp 2.6s linear infinite;will-change:transform}
+@keyframes nxsp{to{transform:rotate(360deg)}}
+.nx8.idle .nxd::after{animation:none;background:none}
+.nx8.open .nxd{width:0;opacity:0;margin-right:-10px}
+.nxx{min-height:0;overflow:hidden}
+.nxxi{padding:0 96px 16px 18px;opacity:0;transform:translateY(-6px);transition:opacity .35s .12s,transform .5s .05s var(--spring)}
+.nx8.open .nxxi{opacity:1;transform:none}
+.nxs{display:block;font-size:var(--t3);opacity:.85}
+.nxp{display:none;height:4px;border-radius:2px;background:rgba(255,255,255,.28);margin-top:12px}
+.nx8.live .nxp{display:block}
+.nxp u{display:block;height:100%;border-radius:2px;background:#fff;width:0;transition:width .8s var(--spring)}
+.nxc{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:64px;height:64px;opacity:0;transition:opacity .4s .15s}
+.nx8.open .nxc{opacity:1}
+.nxh{min-height:0}
 </style>
 </head>
 <body class="v8">
@@ -2846,8 +2895,9 @@ function revealRings(root){
 }
 /* ===== what's new, flip card ===== */
 const CHANGES=[
+ {v:'2026.12.09.01',t:'A living look',i:['A soft colour mesh drifts behind the app and follows the time of day','Every page has its own small living graphic: globe, radar, orbit, constellation and galaxy','Next up is now a pill that grows into a card when a task is close']},
  {v:'2026.12.08.01',t:'Calmer, simpler TaskFlow',i:['One central + button adds a task, expense, income, note or card scan from any page','Money is now three simple pages: Overview, Activity and Plan','Tasks: the view switch and filters sit behind one filter icon, your progress is a small ring by the title and Next up is the first card','Home shows what matters: Next up, money today, quick actions and pinned notes. The rest is under More','Simple and Full mode in Settings, with one calmer look and softer motion']},
- {v:'2026.12.08.01',t:'Wrapped',i:['A Spotify-style Wrapped for every finished month: your tasks, money, best day, top folders and your month personality','Open it from Progress, and see a banner on Home when a new one is ready','Share it as a picture']},
+ {v:'2026.12.09.01',t:'Wrapped',i:['A Spotify-style Wrapped for every finished month: your tasks, money, best day, top folders and your month personality','Open it from Progress, and see a banner on Home when a new one is ready','Share it as a picture']},
  {v:'2026.12.06.01',t:'A more polished look',i:['Money: Safe to spend today up top, accounts as cards, folder progress rings, and closed months that look sealed','Delete sheet shows what is affected, and erasing for good needs a press and hold','Notepad: press and hold a note for quick actions, rings on checklist cards, swipe a row to delete it','Bigger touch targets and new illustrated empty states']},
  {v:'2026.12.05.01',t:'Smarter money and tasks',i:['A recap of last month (spent, where it went, big moments, comparison) before you continue','Overspent months are handled clearly','Each folder shows how it compares with last month','A warning when an account is running low','Tasks can have a time estimate, subtasks show a progress bar and the timeline shows your free gaps','Tapping a checklist card now always opens the note']},
  {v:'2026.12.04.01',t:'3-month memory',i:['TaskFlow keeps your last 3 months of money data (you can choose 3, 6, 12 or forever in Settings) and tidies older months after saving a backup','A one-line summary of each old month stays','Account balances keep their starting point when old months are tidied']},
@@ -5247,7 +5297,7 @@ function nextInfo8(){
   const now=Date.now();
   const c=tasks.filter(t=>!t.done).map(t=>{const st=t.start?baseAt(t):null,en=endAt(t).getTime();return{t,st,en,live:st!==null&&st<=now&&now<en}})
     .filter(x=>x.en>now&&(x.live||(x.st??x.en)-now<36*36e5)).sort((a,b)=>(b.live-a.live)||((a.st??a.en)-(b.st??b.en)));
-  const n=c[0];return n?{t:n.t,live:n.live,txt:n.live?fmtIn(n.en-now)+' left':'in '+fmtIn((n.st??n.en)-now)}:null;
+  const n=c[0];return n?{t:n.t,live:n.live,st:n.st,en:n.en,txt:n.live?fmtIn(n.en-now)+' left':'in '+fmtIn((n.st??n.en)-now)}:null;
 }
 function nxHTML(n){
   return n?`<button class="nx8" data-nx8="${n.t.id}"><div><small>${n.live?'Happening now':'Next up'}</small><b>${esc(n.t.title)}</b><span>${n.t.start?esc(timeTxt(n.t)):'All day'}</span></div><em>${esc(n.txt)}</em></button>`
@@ -5265,7 +5315,7 @@ function chrome8(){
       tr.innerHTML=`<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" class="rb"/><circle cx="18" cy="18" r="15" class="rf" style="stroke-dasharray:${(p*.9425).toFixed(1)} 94.25"/></svg><b>${tot?done+'/'+tot:'–'}</b>`}
     else tr.hidden=true;
   }
-  if(nx){const n=(isT&&S.view!=='timeline'&&S.view!=='week')?nextInfo8():null;nx.hidden=!n;nx.innerHTML=n?nxHTML(n):''}
+  if(nx){const n=(isT&&S.view!=='timeline'&&S.view!=='week')?nextInfo8():null;nx.hidden=!n;if(!n)nx.innerHTML=''}
 }
 {const _r8=render;render=function(){const r=_r8.apply(this,arguments);try{chrome8()}catch(e){console.error(e)}return r}}
 
@@ -5409,7 +5459,7 @@ function home8(){
   const fold=(keep.length||(adv&&cz))?`<div class="v8more${S.homeMore?' open':''}"><button class="v8mb" data-v8more="1"><span>More</span>${CHEV8}</button><div class="v8mc"></div></div>`:'';
   const nodes=[hh,...alerts];
   el.innerHTML='';nodes.forEach(n=>el.appendChild(n));
-  el.insertAdjacentHTML('beforeend',nxHTML(nextInfo8())+ml+q);
+  el.insertAdjacentHTML('beforeend','<div class="nxh">'+nxHTML(nextInfo8())+'</div>'+ml+q);nxCanvas(el);
   if(notes)el.appendChild(notes);
   if(fold){el.insertAdjacentHTML('beforeend',fold);const mc=el.querySelector('.v8mc');keep.forEach(w=>mc.appendChild(w));if(adv&&cz)mc.appendChild(cz)}
   /* plain greeting, no emoji */
@@ -5437,12 +5487,156 @@ function settings8(){
 
 /* ---- go ---- */
 try{applyTheme()}catch(e){}
-dver++;try{render();if(tab==='home')renderHome()}catch(e){console.error(e)}
 
+
+/* ===== v9: living look (mesh, hero graphics, morphing Next up) ===== */
+const H8={set:new Set(),col:{},t0:performance.now(),last:0,raf:0,tm:0,ov:{},blips:[],bt:0,wk:0};
+function h8col(){const cs=getComputedStyle(document.documentElement);H8.col={blue:cs.getPropertyValue('--blue').trim()||'#007aff',sub:cs.getPropertyValue('--sub').trim()||'#888'}}
+function h8canvas(kind,size,o){o=o||{};const d=Math.min(window.devicePixelRatio||1,2),c=document.createElement('canvas');c.width=c.height=Math.round(size*d);c.style.width=c.style.height=size+'px';c.className='h8c';c.dataset.k=kind;c.dataset.d=d;c.dataset.s=size;if(o.light)c.dataset.light='1';if(o.gate)c.dataset.gate=o.gate;c.setAttribute('aria-hidden','true');H8.set.add(c);h8kick();return c}
+const h8rnd=s=>()=>((s=Math.imul(s^s>>>15,s|1)^0,s^=s+Math.imul(s^s>>>7,s|61),((s^s>>>14)>>>0)/4294967296));
+/* globe points */
+const H8G=(()=>{const a=[],N=230,ga=Math.PI*(3-Math.sqrt(5));for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),th=ga*i,lat=Math.asin(y);a.push({x:Math.cos(th)*r,y,z:Math.sin(th)*r,lat,lon:th,land:Math.sin(th*2.1+lat*1.7)+Math.sin(th*3.7-lat*2.3)+Math.cos(lat*3)*.6>.5})}return a})();
+const H8D={lat:28.6*Math.PI/180,lon:77.2*Math.PI/180};
+const H8P=(()=>{const r=h8rnd(7),a=[];for(let i=0;i<24;i++)a.push({x:.1+r()*.8,y:.1+r()*.8,p:r()*6.28});return a})();
+const H8Y=(()=>{const r=h8rnd(11),a=[];for(let i=0;i<210;i++){const arm=i%3,f=Math.pow(r(),.75);a.push({arm,f,n:(r()-.5)*.5,s:.5+r()*1.1})}return a})();
+function h8data(){
+  const now=Date.now();if(now-H8.bt<4000)return;H8.bt=now;
+  try{
+    H8.blips=tasks.filter(t=>!t.done&&t.start).map(t=>{const st=baseAt(t),m=(st-now)/6e4;let h=0;String(t.id).split('').forEach(ch=>h=(h*31+ch.charCodeAt(0))%997);return{m,a:h/997*6.283,f:m<=0?.14:Math.min(1,m/720)*.72+.2}}).filter(b=>b.m>-60&&b.m<720).slice(0,8);
+    const from=ymd(addDays(new Date(),-6));H8.wk=loadLog().filter(x=>x.d>=from).length;
+  }catch(e){}
+}
+const H8F={
+ globe(x,s,t,col){
+  const R=s*.42,cx=s/2,cy=s/2,a=H8D.lon-Math.PI/2+t*.22,ca=Math.cos(a),sa=Math.sin(a),tl=.38,ct=Math.cos(tl),st=Math.sin(tl);
+  const u=new Date(),sun=-((u.getUTCHours()+u.getUTCMinutes()/60)-12)/24*6.283;
+  x.strokeStyle=col;x.globalAlpha=.18;x.lineWidth=1;x.beginPath();x.arc(cx,cy,R+1,0,6.283);x.stroke();
+  x.fillStyle=col;
+  for(const p of H8G){
+    const x1=p.x*ca+p.z*sa,z1=-p.x*sa+p.z*ca,y2=p.y*ct-z1*st,z2=p.y*st+z1*ct;
+    if(z2<-.15)continue;
+    let al=z2>0?.4+.6*z2:.12;if(!p.land)al*=.5;
+    if(Math.cos(p.lon-sun)*Math.cos(p.lat)<0)al*=.5;
+    x.globalAlpha=al;const r=(p.land?2.1:1.2)*(.7+.5*(z2+1)/2)*s/80;
+    x.beginPath();x.arc(cx+x1*R,cy-y2*R,r,0,6.283);x.fill();
+  }
+  const dx=Math.cos(H8D.lat)*Math.cos(H8D.lon),dy=Math.sin(H8D.lat),dz=Math.cos(H8D.lat)*Math.sin(H8D.lon);
+  const px=dx*ca+dz*sa,pz=-dx*sa+dz*ca,py=dy*ct-pz*st,qz=dy*st+pz*ct;
+  if(qz>0){const k=(t*1.4)%2,X=cx+px*R,Y=cy-py*R;x.globalAlpha=.9;x.beginPath();x.arc(X,Y,2.6*s/80,0,6.283);x.fill();x.globalAlpha=Math.max(0,.6-k*.3);x.strokeStyle=col;x.beginPath();x.arc(X,Y,(2.6+k*5)*s/80,0,6.283);x.stroke()}
+ },
+ wire(x,s,t,col){
+  const R=s*.34,cx=s/2,cy=s/2;x.strokeStyle=col;x.lineWidth=1;
+  x.globalAlpha=.5;x.beginPath();x.arc(cx,cy,R,0,6.283);x.stroke();
+  x.globalAlpha=.28;
+  for(let k=0;k<6;k++){const f=Math.abs(Math.sin(k*Math.PI/6+t*.35));x.beginPath();x.ellipse(cx,cy,Math.max(.5,f*R),R,0,0,6.283);x.stroke()}
+  for(const l of[-.7,0,.7]){const c=Math.cos(l);x.beginPath();x.ellipse(cx,cy+Math.sin(l)*R,R*c,R*c*.22,0,0,6.283);x.stroke()}
+  x.globalAlpha=.22;x.beginPath();x.ellipse(cx,cy,R*1.32,R*.34,-.3,0,6.283);x.stroke();
+  const u=t*.9,ex=Math.cos(u)*R*1.32,ey=Math.sin(u)*R*.34,rot=-.3,X=cx+ex*Math.cos(rot)-ey*Math.sin(rot),Y=cy+ex*Math.sin(rot)+ey*Math.cos(rot),dep=(Math.sin(u)+1)/2;
+  x.globalAlpha=.55+.45*dep;x.fillStyle=col;x.beginPath();x.arc(X,Y,s*.075,0,6.283);x.fill();
+  x.globalAlpha=1;x.fillStyle=x.canvas.dataset.light?'#0a84ff':'#fff';x.font='700 '+Math.round(s*.1)+'px -apple-system,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('₹',X,Y+.5);
+ },
+ radar(x,s,t,col){
+  h8data();const R=s*.46,cx=s/2,cy=s/2,a=t*1.1;x.strokeStyle=col;x.fillStyle=col;x.lineWidth=1;
+  x.globalAlpha=.35;for(const k of[1,.66,.33]){x.beginPath();x.arc(cx,cy,R*k,0,6.283);x.stroke()}
+  x.globalAlpha=.18;x.beginPath();x.moveTo(cx-R,cy);x.lineTo(cx+R,cy);x.moveTo(cx,cy-R);x.lineTo(cx,cy+R);x.stroke();
+  for(let i=0;i<26;i++){x.globalAlpha=(1-i/26)*.34;x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,R,a-(i+1)*.05,a-i*.05);x.closePath();x.fill()}
+  x.globalAlpha=.9;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);x.stroke();
+  for(const b of H8.blips){const d=(((a-b.a)%6.283)+6.283)%6.283,fl=d<1.3?1-d/1.3:0,X=cx+Math.cos(b.a)*b.f*R,Y=cy+Math.sin(b.a)*b.f*R;
+    x.globalAlpha=.5+.5*fl;x.beginPath();x.arc(X,Y,2.2+fl*1.4,0,6.283);x.fill();if(fl>.05){x.globalAlpha=fl*.4;x.beginPath();x.arc(X,Y,5+fl*5,0,6.283);x.stroke()}}
+  x.globalAlpha=1;x.beginPath();x.arc(cx,cy,2,0,6.283);x.fill();
+ },
+ stars(x,s,t,col){
+  h8data();const n=H8P.length,lit=Math.min(n,H8.wk),pts=H8P.map(p=>({x:(p.x+Math.sin(t*.3+p.p)*.025)*s,y:(p.y+Math.cos(t*.27+p.p)*.025)*s,p:p.p}));
+  x.strokeStyle=col;x.lineWidth=1;
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const d=Math.hypot(pts[i].x-pts[j].x,pts[i].y-pts[j].y)/s;if(d<.3){x.globalAlpha=(1-d/.3)*(i<lit&&j<lit?.7:.22);x.beginPath();x.moveTo(pts[i].x,pts[i].y);x.lineTo(pts[j].x,pts[j].y);x.stroke()}}
+  x.fillStyle=col;
+  pts.forEach((p,i)=>{if(i<lit){x.globalAlpha=.18;x.beginPath();x.arc(p.x,p.y,5.5,0,6.283);x.fill();x.globalAlpha=1;x.beginPath();x.arc(p.x,p.y,2.4,0,6.283);x.fill()}else{x.globalAlpha=.25+.2*Math.sin(t*1.4+p.p);x.beginPath();x.arc(p.x,p.y,1.4,0,6.283);x.fill()}});
+ },
+ galaxy(x,s,t,col){
+  const R=s*.45,cx=s/2,cy=s/2;x.translate(cx,cy);x.rotate(-.4);x.fillStyle=col;
+  const g=x.createRadialGradient(0,0,0,0,0,R*.4);g.addColorStop(0,col);g.addColorStop(1,'transparent');x.globalAlpha=.5;x.fillStyle=g;x.beginPath();x.arc(0,0,R*.4,0,6.283);x.fill();x.fillStyle=col;
+  for(const p of H8Y){const r=p.f*R,th=p.arm*2.094+p.f*3.4+p.n+t*.14;x.globalAlpha=.25+.7*(1-p.f);x.beginPath();x.arc(Math.cos(th)*r,Math.sin(th)*r*.5,p.s*s/90,0,6.283);x.fill()}
+ }
+};
+function h8frame(ts){
+  H8.raf=0;if(document.hidden){H8.tm=setTimeout(h8kick,900);return}
+  const still=NOANIM();
+  if(!still&&ts-H8.last<32){H8.raf=requestAnimationFrame(h8frame);return}
+  H8.last=ts;let any=false;const t=(ts-H8.t0)/1000;
+  H8.set.forEach(c=>{
+    if(!c.isConnected){H8.set.delete(c);return}
+    if(c.dataset.gate&&!c.closest(c.dataset.gate))return;
+    if(c.offsetParent===null&&getComputedStyle(c).position!=='fixed')return;
+    const r=c.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return;
+    if(still&&c.dataset.drawn)return;
+    any=true;const d=+c.dataset.d,s=+c.dataset.s,x=c._x||(c._x=c.getContext('2d'));
+    x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,s,s);x.globalAlpha=1;
+    H8F[c.dataset.k](x,s,still?1.6:t,c.dataset.light?'#ffffff':H8.col.blue);c.dataset.drawn=1;
+  });
+  if(still||!any){H8.tm=setTimeout(h8kick,still?1500:400);return}
+  H8.raf=requestAnimationFrame(h8frame);
+}
+function h8kick(){clearTimeout(H8.tm);if(!H8.raf)H8.raf=requestAnimationFrame(h8frame)}
+h8col();
+new MutationObserver(()=>{h8col();Object.values(H8.set).length;H8.set.forEach(c=>delete c.dataset.drawn)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-pack']});
+
+/* ---- 10. mesh background ---- */
+function mesh8(){
+  let m=$('#mesh8');if(!m){m=document.createElement('div');m.id='mesh8';m.innerHTML='<i></i><i></i><i></i>';document.body.prepend(m)}
+  const h=new Date().getHours(),P=h<5?['#5e5ce6','#0a84ff','#bf5af2']:h<9?['#ff9f6b','#ff6bb0','#ffd36b']:h<17?['#0a84ff','#30d5c8','#7d7aff']:h<20?['#ff6b6b','#bf5af2','#ff9f0a']:['#5e5ce6','#0a84ff','#bf5af2'];
+  [...m.children].forEach((e,i)=>e.style.setProperty('--m',P[i]));
+  document.body.classList.toggle('mesh-off',document.hidden||NOANIM());
+}
+mesh8();setInterval(mesh8,6e5);document.addEventListener('visibilitychange',()=>{mesh8();h8kick()});
+
+/* ---- 11. a hero graphic for each page ---- */
+function putRing(card,kind,size,o){
+  if(!card||card.querySelector('.h8c'))return;const ring=card.querySelector('.hring'),c=h8canvas(kind,size,o);
+  if(ring)ring.replaceWith(c);else card.appendChild(c);
+}
+{const _a=renderHome;renderHome=function(){const r=_a.apply(this,arguments);try{putRing($('#home .hh'),'globe',92)}catch(e){console.error(e)}return r}}
+{const _b=renderMoney;renderMoney=function(){const r=_b.apply(this,arguments);try{const s=$('#money .safe');if(s&&!s.querySelector('.h8c'))s.appendChild(h8canvas('wire',88))}catch(e){console.error(e)}return r}}
+{const _c=renderProgress;renderProgress=function(){const r=_c.apply(this,arguments);try{putRing($('#progress .hh.ph'),'stars',92);const w=$('#progress .wrc');if(w&&!w.querySelector('.h8c'))w.appendChild(h8canvas('galaxy',64,{light:1}))}catch(e){console.error(e)}return r}}
+
+/* ---- 13. Next up: a pill that morphs into a card ---- */
+function nxOpen8(n){if(!n)return false;const o=H8.ov[n.t.id];if(o!==undefined)return o;return n.live||(n.st!=null&&(n.st-Date.now())/6e4<=30)}
+function nxMeta(n){const mins=n.st!=null?Math.round((n.st-Date.now())/6e4):0;return{
+  time:n.t.start?timeTxt(n.t):'All day',
+  prog:n.live&&n.st!=null?Math.max(0,Math.min(100,Math.round((Date.now()-n.st)/(n.en-n.st)*100))):0}}
+function nxHTML(n){
+  if(!n)return `<div class="nx8 idle pill"><div class="nxr"><span class="nxd"></span><b>You’re all caught up</b></div><div class="nxx"><div class="nxxi"></div></div></div>`;
+  const m=nxMeta(n);
+  return `<div class="nx8 ${nxOpen8(n)?'open':'pill'}${n.live?' live':''}" data-nx8="${n.t.id}" role="button" tabindex="0"><div class="nxr"><span class="nxd"></span><b>${esc(n.t.title)}</b><em>${esc(n.txt)}</em></div><div class="nxx"><div class="nxxi"><span class="nxs">${esc(m.time)} · ${esc(n.txt)}</span><i class="nxp"><u style="width:${m.prog}%"></u></i></div></div><span class="nxc"></span></div>`;
+}
+function nxCanvas(host){host.querySelectorAll('.nxc').forEach(s=>{if(!s.firstChild)s.appendChild(h8canvas('radar',64,{light:1,gate:'.nx8.open'}))})}
+function nxSet(host,n){
+  const cur=host.querySelector('.nx8');
+  if(cur&&n&&cur.dataset.nx8===String(n.t.id)){
+    const m=nxMeta(n);cur.classList.toggle('open',nxOpen8(n));cur.classList.toggle('pill',!nxOpen8(n));cur.classList.toggle('live',!!n.live);
+    cur.querySelector('.nxr b').textContent=n.t.title;cur.querySelector('.nxr em').textContent=n.txt;
+    cur.querySelector('.nxs').textContent=m.time+' · '+n.txt;const u=cur.querySelector('.nxp u');if(u)u.style.width=m.prog+'%';
+  }else if(cur&&!n&&cur.classList.contains('idle')){}
+  else{host.innerHTML=nxHTML(n);nxCanvas(host)}
+}
+function nxRefresh(){
+  const n=nextInfo8();
+  const h=$('#home .nxh');if(h&&tab==='home')nxSet(h,n);
+  if(tab==='today'){const t=$('#nx8');if(t&&!t.hidden)chrome8()}
+}
+setInterval(nxRefresh,20000);
+/* tap: pill grows, a second tap opens the task */
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('.nx8');if(!b||b.classList.contains('idle'))return;
+  if(b.classList.contains('pill')){e.stopImmediatePropagation();H8.ov[b.dataset.nx8]=true;b.classList.remove('pill');b.classList.add('open');buzz(8)}
+},true);
+/* Tasks tab: use the morphing pill */
+{const _c8=chrome8;chrome8=function(){_c8.apply(this,arguments);const nx=$('#nx8');if(nx&&!nx.hidden){const n=nextInfo8();nxSet(nx,n)}}}
+
+dver++;try{render();if(tab==='home')renderHome();nxRefresh()}catch(e){console.error(e)}
 </script>
 <script>
 (function(){
-  var BV='2026.12.08.01';window.__BV=BV;
+  var BV='2026.12.09.01';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
