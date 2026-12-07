@@ -18,8 +18,8 @@ html[data-nat] #splash{display:none!important}
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1');r.setAttribute('data-spd',(s.theme==='dark'||(s.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))?'1':'0')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
 <meta charset="UTF-8">
-<!--var BV='2026.12.09.01'-->
-<meta name="app-version" content="2026.12.09.01">
+<!--var BV='2026.12.10.01'-->
+<meta name="app-version" content="2026.12.10.01">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1032,6 +1032,71 @@ body.v8 .tabs{background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-ba
 .nxc{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:64px;height:64px;opacity:0;transition:opacity .4s .15s}
 .nx8.open .nxc{opacity:1}
 .nxh{min-height:0}
+
+/* ===== v10: one-screen bento Home + readable glass ===== */
+/* readability: calmer mesh, more solid cards, stronger secondary text */
+body.v8{--sub:#6a6a70}
+:root[data-theme=dark] body.v8,body.v8:is([data-x]){--sub:#9a9aa1}
+#mesh8 i{--mo:.13}
+:root[data-theme=dark] #mesh8{--mo:.22}
+body.v8 :is(.hh,.safe,.group,.odc,.ml8,.v8s,.v8mb,.mdn,.fcast,.hc,.ht,.cu,.wsum,.task,.pc,.pgrid,.mchip,.v8pl,.v8mode,.t8,.c8,.mb8){background:color-mix(in srgb,var(--card) 94%,transparent)}
+body.v8 .tabs{background:color-mix(in srgb,var(--bg) 86%,transparent)}
+.revc.wrc,.wrc{background:linear-gradient(120deg,color-mix(in srgb,#bf5af2 30%,var(--card)),color-mix(in srgb,#ff375f 24%,var(--card)))!important;opacity:1!important;color:var(--txt)!important}
+.wrc small,.wrc span{color:var(--sub)!important;opacity:1!important}
+.wrc b{color:var(--txt)!important}
+body.v8 .nk-h b,body.v8 .nk-h span{color:var(--sub)}
+body.v8 header>div:first-child{min-width:0;max-width:calc(100% - 150px)}
+/* the bento page */
+body[data-tab=home]{overflow:hidden}
+body[data-tab=home] #app{padding-bottom:0!important;min-height:0!important}
+.bh{display:flex;flex-direction:column;gap:var(--s1);height:var(--bhh8,560px);overflow:hidden}
+.bh>*{flex:none;margin-top:0!important;margin-bottom:0!important}
+.bh .hh{padding:12px 16px}
+.bh .hh .hht{align-items:center}
+.bh .hh h2{font-size:var(--t2)}
+.bh .hh p{margin:2px 0 0;font-size:var(--t3)}
+.bh .nxh .nx8{margin-bottom:0!important}
+.bh .r2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1);flex:1 1 auto;min-height:92px}
+.t8{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:6px;padding:14px;border-radius:var(--r);text-align:left;color:var(--txt);min-width:0;overflow:hidden;position:relative}
+.t8 small{font-size:var(--t3);color:var(--sub);font-weight:600;display:flex;align-items:center;gap:6px}
+.t8 small .ico{width:16px;height:16px;color:var(--blue)}
+.t8 b{font-size:var(--t1);font-weight:700;letter-spacing:-.5px;line-height:1.1;max-width:100%}
+.t8 span{font-size:var(--t3);color:var(--sub);line-height:1.25}
+.t8.tsm b{font-size:var(--t2);line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* spend spark */
+.spk{width:100%;height:26px;overflow:visible}
+.spk polyline{fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:spk8 1s .15s var(--spring) forwards}
+@keyframes spk8{to{stroke-dashoffset:0}}
+/* streak ring */
+.t8.ts{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}
+.t8.ts .rg{position:relative;flex:none;width:56px;height:56px;display:grid;place-items:center;color:var(--orange)}
+.t8.ts .rg svg:first-child{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.t8.ts .rg circle{fill:none;stroke-width:5}
+.t8.ts .rb{stroke:var(--sep)}.t8.ts .rf{stroke:var(--blue);stroke-linecap:round;transition:stroke-dasharray .6s var(--spring)}
+.t8.ts .rg .ico{width:22px;height:22px}
+.t8.ts>div:last-child{min-width:0;display:flex;flex-direction:column;gap:2px}
+.t8.ts b{font-size:var(--t1)}
+/* week pulse */
+.wp{display:flex;align-items:flex-end;justify-content:space-between;width:100%;height:44px}
+.wp i{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;flex:1;font-style:normal}
+.wp i u{display:block;width:var(--d,6px);height:var(--d,6px);border-radius:50%;background:color-mix(in srgb,var(--blue) var(--a,25%),var(--sep));text-decoration:none}
+.wp i.td u{animation:pls8 2.6s ease-in-out infinite}
+.wp i em{font-style:normal;font-size:10px;color:var(--sub);font-weight:600}
+.wp i.td em{color:var(--blue)}
+@keyframes pls8{50%{transform:scale(1.3);opacity:.75}}
+/* capture + quick actions + More bar */
+.c8{display:flex;align-items:center;gap:12px;width:100%;padding:0 16px;height:52px;border-radius:999px;color:var(--sub);font-size:var(--t2);text-align:left}
+.c8 .ico,.c8 svg{width:20px;height:20px;color:var(--blue);flex:none}
+.c8 span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bh .qa8{gap:var(--s1)}
+.bh .qa8 button i{width:48px;height:48px}
+.mb8{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:48px;border-radius:var(--r);font-size:var(--t2);font-weight:600;color:var(--blue);margin-top:auto!important}
+.mb8 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* More sheet: frosted */
+#more8{background:color-mix(in srgb,var(--bg) 82%,transparent)!important;-webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5);max-height:82vh}
+#more8 .m8b>*{margin-bottom:var(--s1)}
+#more8 .m8b>.hw>h2:first-child{margin-top:var(--s1)}
+#more8 .m8b .qa8{display:grid}
 </style>
 </head>
 <body class="v8">
@@ -1054,7 +1119,7 @@ body.v8 .tabs{background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-ba
   <main id="list"></main>
   <section id="progress" hidden></section>
     <section id="money" hidden></section>
-    <section id="home" hidden></section>
+    <section id="home" hidden><div class="sheet" id="more8"><div class="grab"></div><h3>More</h3><div class="m8b"></div></div></section>
     <section id="notes" hidden></section>
   <section id="settings" hidden></section>
   <section id="wallet" hidden data-noswipe></section>
@@ -2895,9 +2960,10 @@ function revealRings(root){
 }
 /* ===== what's new, flip card ===== */
 const CHANGES=[
+ {v:'2026.12.10.01',t:'One-screen Home',i:['Home is now one full screen: Next up, money today with a 7-day line, streak ring, week pulse and a smart tile that shows what needs you now','The rest of Home opens from More as a frosted sheet','Cleaner, easier-to-read cards and text over the colour background']},
  {v:'2026.12.09.01',t:'A living look',i:['A soft colour mesh drifts behind the app and follows the time of day','Every page has its own small living graphic: globe, radar, orbit, constellation and galaxy','Next up is now a pill that grows into a card when a task is close']},
  {v:'2026.12.08.01',t:'Calmer, simpler TaskFlow',i:['One central + button adds a task, expense, income, note or card scan from any page','Money is now three simple pages: Overview, Activity and Plan','Tasks: the view switch and filters sit behind one filter icon, your progress is a small ring by the title and Next up is the first card','Home shows what matters: Next up, money today, quick actions and pinned notes. The rest is under More','Simple and Full mode in Settings, with one calmer look and softer motion']},
- {v:'2026.12.09.01',t:'Wrapped',i:['A Spotify-style Wrapped for every finished month: your tasks, money, best day, top folders and your month personality','Open it from Progress, and see a banner on Home when a new one is ready','Share it as a picture']},
+ {v:'2026.12.10.01',t:'Wrapped',i:['A Spotify-style Wrapped for every finished month: your tasks, money, best day, top folders and your month personality','Open it from Progress, and see a banner on Home when a new one is ready','Share it as a picture']},
  {v:'2026.12.06.01',t:'A more polished look',i:['Money: Safe to spend today up top, accounts as cards, folder progress rings, and closed months that look sealed','Delete sheet shows what is affected, and erasing for good needs a press and hold','Notepad: press and hold a note for quick actions, rings on checklist cards, swipe a row to delete it','Bigger touch targets and new illustrated empty states']},
  {v:'2026.12.05.01',t:'Smarter money and tasks',i:['A recap of last month (spent, where it went, big moments, comparison) before you continue','Overspent months are handled clearly','Each folder shows how it compares with last month','A warning when an account is running low','Tasks can have a time estimate, subtasks show a progress bar and the timeline shows your free gaps','Tapping a checklist card now always opens the note']},
  {v:'2026.12.04.01',t:'3-month memory',i:['TaskFlow keeps your last 3 months of money data (you can choose 3, 6, 12 or forever in Settings) and tidies older months after saving a backup','A one-line summary of each old month stays','Account balances keep their starting point when old months are tidied']},
@@ -5443,29 +5509,8 @@ $('#money').addEventListener('click',e=>{
 },true);
 
 /* ---- Home: greeting, Next up, money today, quick actions, pinned notes, then More ---- */
-function home8(){
-  const el=$('#home');if(!el)return;const hh=el.querySelector('.hh');if(!hh||el.querySelector('.qa8'))return;
-  const wrap=el.querySelector('.hwrap'),cz=el.querySelector('.hcz-b'),adv=!isSimple();
-  const alerts=[...el.children].filter(c=>c.classList.contains('odc'));
-  const notes=wrap&&wrap.querySelector(':scope>.hw[data-w="notes"]');
-  const rest=wrap?[...wrap.querySelectorAll(':scope>.hw')].filter(w=>w!==notes&&!w.hidden):[];
-  rest.forEach(w=>{const k=w.dataset.w;if(k!=='focus'&&k!=='soon')w.dataset.adv='1';w.querySelectorAll('[data-hq="task"],[data-hq="exp"]').forEach(b=>b.remove())});
-  const keep=rest.filter(w=>adv||!w.dataset.adv);
-  let ml='';
-  try{const c=mCalc(mkey());if(c.income>0){const d0=new Date();d0.setHours(0,0,0,0);const ms=S.monthStart||1,end=new Date(d0.getFullYear(),d0.getMonth()+(d0.getDate()>=ms?1:0),ms),dl=Math.max(1,Math.round((end-d0)/864e5)),pd=c.remaining>0?Math.floor(c.remaining/dl):0;
-    ml=`<button class="ml8" data-hgo="money">${ic('wallet')}<span>${c.remaining>0?'<b>'+inr(pd)+'</b> to spend today':'Budget used up this month'}</span><em>${inr(Math.max(0,c.remaining))} left</em></button>`}}catch(e){}
-  const qa=[['data-hq="task"','check','Task'],['data-hq="exp"','spend','Expense'],['data-qa8="note"','note','Note'],['data-hx="ft"','timer','Focus']];
-  const q=`<div class="qa8">${qa.map(x=>`<button ${x[0]}><i>${ic(x[1])}</i>${x[2]}</button>`).join('')}</div>`;
-  const fold=(keep.length||(adv&&cz))?`<div class="v8more${S.homeMore?' open':''}"><button class="v8mb" data-v8more="1"><span>More</span>${CHEV8}</button><div class="v8mc"></div></div>`:'';
-  const nodes=[hh,...alerts];
-  el.innerHTML='';nodes.forEach(n=>el.appendChild(n));
-  el.insertAdjacentHTML('beforeend','<div class="nxh">'+nxHTML(nextInfo8())+'</div>'+ml+q);nxCanvas(el);
-  if(notes)el.appendChild(notes);
-  if(fold){el.insertAdjacentHTML('beforeend',fold);const mc=el.querySelector('.v8mc');keep.forEach(w=>mc.appendChild(w));if(adv&&cz)mc.appendChild(cz)}
-  /* plain greeting, no emoji */
-  const g=el.querySelector('.hh h2');if(g)g.textContent=g.textContent.replace(/\s*👋/,'');
-  const p=el.querySelector('.hh p');if(p)p.textContent=p.textContent.replace(/\s*🎉/,'');
-}
+/*home8 moved to v10*/
+function home8old(){}
 {const _rh8=renderHome;renderHome=function(){const r=_rh8.apply(this,arguments);try{home8()}catch(e){console.error(e)}return r}}
 document.addEventListener('click',e=>{
   const m=e.target.closest&&e.target.closest('[data-v8more]');
@@ -5594,7 +5639,7 @@ function putRing(card,kind,size,o){
   if(!card||card.querySelector('.h8c'))return;const ring=card.querySelector('.hring'),c=h8canvas(kind,size,o);
   if(ring)ring.replaceWith(c);else card.appendChild(c);
 }
-{const _a=renderHome;renderHome=function(){const r=_a.apply(this,arguments);try{putRing($('#home .hh'),'globe',92)}catch(e){console.error(e)}return r}}
+{const _a=renderHome;renderHome=function(){const r=_a.apply(this,arguments);try{putRing($('#home .hh'),'globe',76)}catch(e){console.error(e)}return r}}
 {const _b=renderMoney;renderMoney=function(){const r=_b.apply(this,arguments);try{const s=$('#money .safe');if(s&&!s.querySelector('.h8c'))s.appendChild(h8canvas('wire',88))}catch(e){console.error(e)}return r}}
 {const _c=renderProgress;renderProgress=function(){const r=_c.apply(this,arguments);try{putRing($('#progress .hh.ph'),'stars',92);const w=$('#progress .wrc');if(w&&!w.querySelector('.h8c'))w.appendChild(h8canvas('galaxy',64,{light:1}))}catch(e){console.error(e)}return r}}
 
@@ -5632,11 +5677,98 @@ document.addEventListener('click',e=>{
 /* Tasks tab: use the morphing pill */
 {const _c8=chrome8;chrome8=function(){_c8.apply(this,arguments);const nx=$('#nx8');if(nx&&!nx.hidden){const n=nextInfo8();nxSet(nx,n)}}}
 
+
+/* ===== v10: one-screen bento Home ===== */
+SHEETS.more8='#more8';
+function setVars8(){
+  const hd=$('header'),tb=$('.tabs'),top=hd?hd.getBoundingClientRect().bottom+scrollY:120;
+  const H=Math.max(300,Math.round(innerHeight-top-(tb?tb.offsetHeight:80)-16));
+  document.documentElement.style.setProperty('--bhh8',H+'px');return H;
+}
+function smart8(alerts,notes){
+  const td=ymd(new Date());
+  try{const w=wrCard();if(w){const k=w.match(/data-wrp="([^"]+)"/);return{i:'recap',k:'Wrapped',t:`Your ${mname(prevKey(mkey()))} Wrapped is ready`,s:'Tap to watch',a:`data-wrp="${k?k[1]:''}"`}}}catch(e){}
+  const od=tasks.filter(t=>!t.done&&group(t)==='Overdue').length;
+  if(od)return{i:'bell',k:'Overdue',t:od+(od===1?' task is':' tasks are')+' overdue',s:'Tap to reschedule',a:'data-hgo="today"'};
+  try{
+    const bills=(M.subs||[]).map(x=>({n:x.name,a:x.amt,d:subDays(x)})).concat((M.loans||[]).map(l=>{const u=loanDue(l);return u?{n:l.name,a:l.emi,d:loanDays(u.date)}:null}).filter(Boolean)).filter(x=>x.d<=3).sort((a,b)=>a.d-b.d)[0];
+    if(bills)return{i:'repeat',k:'Bill due',t:`${bills.n} · ${inr(bills.a)}`,s:bills.d<0?'Overdue':bills.d===0?'Due today':bills.d===1?'Due tomorrow':'Due in '+bills.d+' days',a:'data-hgo="money"'};
+  }catch(e){}
+  try{if(new Date().getHours()>=18&&M.months[mkey()]&&M.months[mkey()].income>0&&!M.tx.some(t=>t.kind!=='inc'&&t.date===td))return{i:'spend',k:'Spending',t:'Nothing logged today',s:'Tap to add an expense',a:'data-hq="exp"'}}catch(e){}
+  try{if(bkCard())return{i:'save',k:'Backup',t:'Back up your data',s:S.lastBackup?'Last backup '+agoTxt(S.lastBackup):'You have never backed up',a:'data-hgo="settings"'}}catch(e){}
+  const pn=notes&&notes.querySelector('[data-hnote]');
+  if(pn)return{i:'note',k:'Pinned note',t:(pn.innerText||'').trim().split('\n')[0].slice(0,60)||'Pinned note',s:'Tap to open',a:`data-hnote="${pn.dataset.hnote}"`};
+  return{i:'timer',k:'All clear',t:'Start a focus session',s:'Make the next hour count',a:'data-hx="ft"'};
+}
+function home8(){
+  const el=$('#home');if(!el)return;const hh=el.querySelector('.hh');if(!hh||el.querySelector('.bh'))return;
+  const H=setVars8(),adv=!isSimple();
+  const wrap=el.querySelector('.hwrap'),cz=el.querySelector('.hcz-b');
+  const alerts=[...el.children].filter(c=>c.classList.contains('odc'));
+  const notes=wrap&&wrap.querySelector(':scope>.hw[data-w="notes"]');
+  const rest=wrap?[...wrap.querySelectorAll(':scope>.hw')].filter(w=>w!==notes&&!w.hidden):[];
+  rest.forEach(w=>{const k=w.dataset.w;if(k!=='focus'&&k!=='soon')w.dataset.adv='1';w.querySelectorAll('[data-hq="task"],[data-hq="exp"]').forEach(b=>b.remove())});
+  const keep=rest.filter(w=>adv||!w.dataset.adv);
+  const td=ymd(new Date()),st=stats(),done=loadLog().filter(x=>x.d===td).length,left=tasks.filter(t=>!t.done&&['Overdue','Today'].includes(group(t))).length,tot=done+left,pr=tot?done/tot:0;
+  /* money tile */
+  let tm=`<button class="t8 tm" data-hgo="money"><small>${ic('wallet')}Money</small><b>–</b><span>Set a budget</span></button>`;
+  try{const c=mCalc(mkey());if(c.income>0){
+    const d0=new Date();d0.setHours(0,0,0,0);const ms=S.monthStart||1,end=new Date(d0.getFullYear(),d0.getMonth()+(d0.getDate()>=ms?1:0),ms),dl=Math.max(1,Math.round((end-d0)/864e5)),pd=c.remaining>0?Math.floor(c.remaining/dl):0;
+    const v=[...Array(7)].map((_,i)=>{const k=ymd(addDays(new Date(),i-6));return M.tx.filter(t=>t.kind!=='inc'&&t.date===k).reduce((s,t)=>s+(+t.amt||0),0)}),mx=Math.max(...v);
+    const pts=v.map((x,i)=>`${(i*100/6).toFixed(1)},${(mx?25-x/mx*22:25).toFixed(1)}`).join(' ');
+    tm=`<button class="t8 tm" data-hgo="money"><small>${ic('wallet')}Spend today</small><b>${inr(pd)}</b><span>${inr(Math.max(0,c.remaining))} left this month</span><svg class="spk" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><polyline pathLength="1" points="${pts}"/></svg></button>`}}catch(e){}
+  /* streak tile */
+  const ts=`<button class="t8 ts" data-hgo="progress"><div class="rg"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" class="rb"/><circle cx="24" cy="24" r="20" class="rf" style="stroke-dasharray:${(pr*125.66).toFixed(1)} 125.66"/></svg>${ic('flame')}</div><div><b>${st.streak}</b><span>day streak</span><span>${tot?done+' of '+tot+' today':'No tasks today'}</span></div></button>`;
+  /* week pulse tile */
+  const mxw=Math.max(1,...st.w.map(x=>x.c));
+  const wp=st.w.map((x,i)=>{const f=x.c/mxw,dd=Math.round(6+f*14),L='SMTWTFS'[new Date(x.k+'T00:00:00').getDay()];return `<i class="${i===6?'td':''}" title="${x.c} done"><u style="--d:${dd}px;--a:${x.c?Math.round(35+f*65):0}%"></u><em>${L}</em></i>`}).join('');
+  const tw=`<button class="t8 tw" data-hgo="progress"><small>${ic('chart')}This week</small><div class="wp">${wp}</div><span>${st.week} done</span></button>`;
+  const sm=smart8(alerts,notes),tsm=`<button class="t8 tsm" ${sm.a}><small>${ic(sm.i)}${esc(sm.k)}</small><b>${esc(sm.t)}</b><span>${esc(sm.s)}</span></button>`;
+  const cap=`<button class="c8" data-c8="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Type anything, like “chai 20”</span></button>`;
+  const qa=[['data-hq="task"','check','Task'],['data-hq="exp"','spend','Expense'],['data-qa8="note"','note','Note'],['data-hx="ft"','timer','Focus']];
+  const qah=`<div class="qa8">${qa.map(x=>`<button ${x[0]}><i>${ic(x[1])}</i>${x[2]}</button>`).join('')}</div>`;
+  /* does it all fit? if not, the least important rows move into More */
+  const R={g:104,n:118,t1:112,t2:96,c:52,q:80,m:48},G=16;
+  let rows=['g','n','t1','t2','c','q','m'],need=rows.reduce((s,k)=>s+R[k],0)+G*(rows.length-1);const dropped=[];
+  for(const k of['q','c','t2']){if(need<=H)break;need-=R[k]+G;dropped.push(k);rows=rows.filter(x=>x!==k)}
+  const html={t2:`<div class="r2">${tw}${tsm}</div>`,c:cap,q:qah};
+  const g=hh.querySelector('p');if(g){const t=(g.textContent||'').split(' · ')[0];g.textContent=t}
+  const g2=hh.querySelector('h2');if(g2)g2.textContent=g2.textContent.replace(/\s*👋/,'');
+  el.innerHTML='';
+  const bh=document.createElement('div');bh.className='bh';bh.appendChild(hh);
+  bh.insertAdjacentHTML('beforeend',`<div class="nxh">${nxHTML(nextInfo8())}</div><div class="r2">${tm}${ts}</div>`+rows.filter(k=>html[k]).map(k=>html[k]).join('')+`<button class="mb8" data-m8open="1"><span>More</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>`);
+  el.appendChild(bh);nxCanvas(el);
+  const tmp=document.createElement('div');
+  dropped.slice().reverse().forEach(k=>tmp.insertAdjacentHTML('beforeend',html[k]));
+  window.__m8items=[...tmp.children];
+  if(notes)window.__m8items.push(notes);
+  keep.forEach(w=>window.__m8items.push(w));
+  if(adv&&cz)window.__m8items.push(cz);
+}
+function fill8(){
+  const sh=window.__m8;if(!sh)return;const b=sh.querySelector('.m8b');b.innerHTML='';
+  (window.__m8items||[]).forEach(n=>b.appendChild(n));window.__m8items=[];
+}
+/* the More sheet lives inside Home so every Home button keeps working */
+{const _x=renderHome;renderHome=function(){
+  const el=$('#home');let sh=el.querySelector('#more8');if(sh)sh.remove();else{sh=document.createElement('div');sh.className='sheet';sh.id='more8';sh.innerHTML='<div class="grab"></div><h3>More</h3><div class="m8b"></div>'}
+  window.__m8=sh;const r=_x.apply(this,arguments);
+  try{fill8()}catch(e){console.error(e)}
+  el.appendChild(sh);return r}}
+addEventListener('click',e=>{
+  const o=e.target.closest&&e.target.closest('[data-m8open]');if(o){e.stopPropagation();buzz(6);openSheet('more8');return}
+  const c=e.target.closest&&e.target.closest('[data-c8]');if(c){e.stopPropagation();buzz(6);openAdd8();return}
+  const t=e.target.closest&&e.target.closest('#more8 [data-hgo],#more8 [data-hq],#more8 [data-hx],#more8 [data-hnote],#more8 [data-qa8],#more8 [data-wrp]');
+  if(t&&!t.__re){e.stopPropagation();e.preventDefault();closeAll();setTimeout(()=>{t.__re=1;t.click();t.__re=0},340)}
+},true);
+let __rz8;addEventListener('resize',()=>{clearTimeout(__rz8);__rz8=setTimeout(()=>{if(tab==='home'){const el=$('#home');if(el){setVars8();dver++;renderHome()}}},250)});
+new MutationObserver(()=>{if(tab==='home'){setVars8()}}).observe(document.body,{attributes:true,attributeFilter:['data-tab']});
+
 dver++;try{render();if(tab==='home')renderHome();nxRefresh()}catch(e){console.error(e)}
 </script>
 <script>
 (function(){
-  var BV='2026.12.09.01';window.__BV=BV;
+  var BV='2026.12.10.01';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
