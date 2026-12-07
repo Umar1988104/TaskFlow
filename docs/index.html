@@ -18,8 +18,8 @@ html[data-nat] #splash{display:none!important}
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1');r.setAttribute('data-spd',(s.theme==='dark'||(s.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))?'1':'0')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
 <meta charset="UTF-8">
-<!--var BV='2026.12.10.01'-->
-<meta name="app-version" content="2026.12.10.01">
+<!--var BV='2026.12.11.01'-->
+<meta name="app-version" content="2026.12.11.01">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1097,6 +1097,71 @@ body[data-tab=home] #app{padding-bottom:0!important;min-height:0!important}
 #more8 .m8b>*{margin-bottom:var(--s1)}
 #more8 .m8b>.hw>h2:first-child{margin-top:var(--s1)}
 #more8 .m8b .qa8{display:grid}
+
+/* ===== v11: alive and physical ===== */
+/* 1. complete-a-task ripple */
+.rp8,.rp8d{position:fixed;z-index:200;pointer-events:none;border-radius:50%}
+.rp8{width:28px;height:28px;border:2px solid var(--blue)}
+.rp8d{width:10px;height:10px;background:var(--blue);box-shadow:0 0 12px var(--blue)}
+/* 3. peek */
+#pk8{position:fixed;inset:0;z-index:150}
+#pk8[hidden]{display:none}
+.pk-s{position:absolute;inset:0;background:rgba(0,0,0,.28);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);animation:pkf .25s ease both}
+@keyframes pkf{from{opacity:0}}
+.pk-c{position:fixed;pointer-events:none;border-radius:var(--r);overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);transform-origin:50% 50%;animation:pkc .42s var(--spring) both}
+@keyframes pkc{from{transform:scale(.97)}to{transform:scale(1.03)}}
+.pk-c>*{margin:0!important;max-height:none!important;transform:none!important}
+.pk-m{position:fixed;min-width:220px;max-width:calc(100vw - 32px);background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.28);animation:pkm .36s .06s var(--spring) both;transform-origin:top left}
+@keyframes pkm{from{opacity:0;transform:scale(.9) translateY(-6px)}}
+.pk-m button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:14px 16px;font-size:var(--t2);color:var(--txt);text-align:left}
+.pk-m button+button{border-top:.5px solid var(--sep)}
+.pk-m button .ico{width:20px;height:20px;color:var(--blue)}
+.pk-m button.del,.pk-m button.del .ico{color:var(--red)}
+/* 6. focus as a scene */
+#ft{left:0!important;right:0!important;top:0!important;max-width:none!important;max-height:none!important;height:100%!important;border-radius:0!important;box-shadow:none!important;background:radial-gradient(120% 70% at 50% 0%,#14204a 0%,#070812 55%,#030308 100%)!important;color:#fff!important;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 14px) 24px calc(env(safe-area-inset-bottom,0px) + 28px)!important;overflow:hidden}
+#ft .grab{background:rgba(255,255,255,.3)}
+#ft h3{color:rgba(255,255,255,.65);font-size:var(--t3);letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-top:8px}
+#ft #ft-log{color:rgba(255,255,255,.5);text-align:center}
+#ft-x{position:absolute;right:16px;top:calc(env(safe-area-inset-top,0px) + 18px);width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}
+#ft-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+#ft #ft-p{background:rgba(255,255,255,.1)!important;margin-top:18px!important}
+#ft #ft-p button{color:rgba(255,255,255,.75)!important;background:transparent}
+#ft #ft-p button.on{background:rgba(255,255,255,.95)!important;color:#0a0a14!important}
+#ft .ftr{width:min(82vw,320px);height:min(82vw,320px);margin:auto}
+#ft .ftr svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+#ft .ftr circle{stroke-width:.8}
+#ft .ftr .bg{stroke:rgba(255,255,255,.14)}
+#ft .ftr .fg{stroke:#fff;stroke-width:1.3}
+#ft .ftr .h8c{position:absolute;inset:0;margin:auto;width:76%;height:76%}
+#ft .ftr b{z-index:2;font-size:clamp(44px,15vw,64px);font-weight:200;letter-spacing:-1px;color:#fff;text-shadow:0 2px 24px rgba(10,20,80,.7)}
+#ft h4{color:rgba(255,255,255,.5)}
+#ft #ft-k button{background:rgba(255,255,255,.1)!important;color:rgba(255,255,255,.85)!important}
+#ft #ft-k button.on{background:rgba(255,255,255,.95)!important;color:#0a0a14!important}
+#ft .pbtn{box-shadow:none!important;background:#fff!important;color:#0a0a14!important;width:min(100%,260px);border-radius:999px}
+#ft .tbtn{color:rgba(255,255,255,.55)!important}
+#ft #ft-p,#ft h4,#ft #ft-k,#ft #ft-rs,#ft #ft-log{transition:opacity .5s,max-height .5s var(--spring),margin .5s;max-height:140px}
+#ft.run #ft-p,#ft.run h4,#ft.run #ft-k,#ft.run #ft-rs,#ft.run #ft-log{opacity:0;pointer-events:none;max-height:0;margin-top:0!important;margin-bottom:0!important;overflow:hidden}
+/* 7. money orbit */
+.orb8{position:relative;display:flex;justify-content:center;height:220px;border-radius:var(--r);background:color-mix(in srgb,var(--card) 94%,transparent);overflow:hidden;margin-bottom:var(--s1)!important}
+.orb8 .h8c{pointer-events:auto;cursor:pointer;touch-action:manipulation}
+.orbc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center}
+.orbc small{font-size:11px;color:var(--sub);font-weight:600}
+.orbc b{font-size:var(--t2);font-weight:700;letter-spacing:-.3px}
+/* 8. corkboard */
+.cork{position:relative;margin-top:12px;border-radius:var(--r);background-color:color-mix(in srgb,var(--card) 70%,transparent);background-image:radial-gradient(color-mix(in srgb,var(--sub) 30%,transparent) 1px,transparent 1.6px);background-size:18px 18px;overflow:hidden;transition:height .3s var(--spring)}
+.cw{position:absolute;width:46%;transform:rotate(var(--r,0deg));transition:transform .3s var(--spring),box-shadow .3s;will-change:transform;-webkit-user-select:none;user-select:none}
+.cw .ncard{margin:0!important;box-shadow:0 6px 16px rgba(0,0,0,.16)!important;width:100%}
+.cw.drag{z-index:5;transform:rotate(0deg) scale(1.06);transition:transform .2s var(--spring)}
+.cw.drag .ncard{box-shadow:0 20px 44px rgba(0,0,0,.3)!important}
+.nk-cb.on{color:var(--blue)!important;background:color-mix(in srgb,var(--blue) 14%,var(--card))!important}
+.nk-h{gap:8px}.nk-h .nk-cnt{margin-right:auto}
+.nk-h::before{right:118px!important}.nk-h::after{right:152px!important}
+/* 9. wallet that feels physical */
+.wl-stack .wlc{transition:transform .38s var(--spring),box-shadow .38s,filter .2s;will-change:transform}
+.wl-stack .wlc.lift{transform:translateY(-16px) scale(1.035);z-index:6;box-shadow:0 22px 44px rgba(0,0,0,.45)}
+.wl-stack .wlc.lift~.wlc{transform:translateY(46%)}
+.wlf{will-change:transform;transition:transform .25s ease-out}
+.wlf.tilt{transition:none}
 </style>
 </head>
 <body class="v8">
@@ -2960,10 +3025,11 @@ function revealRings(root){
 }
 /* ===== what's new, flip card ===== */
 const CHANGES=[
+ {v:'2026.12.11.01',t:'Alive and physical',i:['Finishing a task sends a ripple up to your progress ring','Pull down on Home and the globe spins up','Press and hold a task or Home tile to peek at it with quick actions','Focus timer is now a full-screen scene with a glowing orb','Money orbit: your folders as planets, tap one to open it','Notes corkboard: drag notes around freely','Wallet cards lift, flip and tilt like real cards','Each action now has its own haptic feel']},
  {v:'2026.12.10.01',t:'One-screen Home',i:['Home is now one full screen: Next up, money today with a 7-day line, streak ring, week pulse and a smart tile that shows what needs you now','The rest of Home opens from More as a frosted sheet','Cleaner, easier-to-read cards and text over the colour background']},
  {v:'2026.12.09.01',t:'A living look',i:['A soft colour mesh drifts behind the app and follows the time of day','Every page has its own small living graphic: globe, radar, orbit, constellation and galaxy','Next up is now a pill that grows into a card when a task is close']},
  {v:'2026.12.08.01',t:'Calmer, simpler TaskFlow',i:['One central + button adds a task, expense, income, note or card scan from any page','Money is now three simple pages: Overview, Activity and Plan','Tasks: the view switch and filters sit behind one filter icon, your progress is a small ring by the title and Next up is the first card','Home shows what matters: Next up, money today, quick actions and pinned notes. The rest is under More','Simple and Full mode in Settings, with one calmer look and softer motion']},
- {v:'2026.12.10.01',t:'Wrapped',i:['A Spotify-style Wrapped for every finished month: your tasks, money, best day, top folders and your month personality','Open it from Progress, and see a banner on Home when a new one is ready','Share it as a picture']},
+ {v:'2026.12.11.01',t:'Wrapped',i:['A Spotify-style Wrapped for every finished month: your tasks, money, best day, top folders and your month personality','Open it from Progress, and see a banner on Home when a new one is ready','Share it as a picture']},
  {v:'2026.12.06.01',t:'A more polished look',i:['Money: Safe to spend today up top, accounts as cards, folder progress rings, and closed months that look sealed','Delete sheet shows what is affected, and erasing for good needs a press and hold','Notepad: press and hold a note for quick actions, rings on checklist cards, swipe a row to delete it','Bigger touch targets and new illustrated empty states']},
  {v:'2026.12.05.01',t:'Smarter money and tasks',i:['A recap of last month (spent, where it went, big moments, comparison) before you continue','Overspent months are handled clearly','Each folder shows how it compares with last month','A warning when an account is running low','Tasks can have a time estimate, subtasks show a progress bar and the timeline shows your free gaps','Tapping a checklist card now always opens the note']},
  {v:'2026.12.04.01',t:'3-month memory',i:['TaskFlow keeps your last 3 months of money data (you can choose 3, 6, 12 or forever in Settings) and tidies older months after saving a backup','A one-line summary of each old month stays','Account balances keep their starting point when old months are tidied']},
@@ -5535,9 +5601,9 @@ try{applyTheme()}catch(e){}
 
 
 /* ===== v9: living look (mesh, hero graphics, morphing Next up) ===== */
-const H8={set:new Set(),col:{},t0:performance.now(),last:0,raf:0,tm:0,ov:{},blips:[],bt:0,wk:0};
+const H8={ang:0,boost:0,lt:0,orb:[],oh:[],ot:0,mute:0,set:new Set(),col:{},t0:performance.now(),last:0,raf:0,tm:0,ov:{},blips:[],bt:0,wk:0};
 function h8col(){const cs=getComputedStyle(document.documentElement);H8.col={blue:cs.getPropertyValue('--blue').trim()||'#007aff',sub:cs.getPropertyValue('--sub').trim()||'#888'}}
-function h8canvas(kind,size,o){o=o||{};const d=Math.min(window.devicePixelRatio||1,2),c=document.createElement('canvas');c.width=c.height=Math.round(size*d);c.style.width=c.style.height=size+'px';c.className='h8c';c.dataset.k=kind;c.dataset.d=d;c.dataset.s=size;if(o.light)c.dataset.light='1';if(o.gate)c.dataset.gate=o.gate;c.setAttribute('aria-hidden','true');H8.set.add(c);h8kick();return c}
+function h8canvas(kind,size,o){o=o||{};const d=Math.min(window.devicePixelRatio||1,2),c=document.createElement('canvas');const hh=o.h||size;c.width=Math.round(size*d);c.height=Math.round(hh*d);c.style.width=size+'px';c.style.height=hh+'px';c.dataset.h=hh;c.className='h8c';c.dataset.k=kind;c.dataset.d=d;c.dataset.s=size;if(o.light)c.dataset.light='1';if(o.gate)c.dataset.gate=o.gate;c.setAttribute('aria-hidden','true');H8.set.add(c);h8kick();return c}
 const h8rnd=s=>()=>((s=Math.imul(s^s>>>15,s|1)^0,s^=s+Math.imul(s^s>>>7,s|61),((s^s>>>14)>>>0)/4294967296));
 /* globe points */
 const H8G=(()=>{const a=[],N=230,ga=Math.PI*(3-Math.sqrt(5));for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),th=ga*i,lat=Math.asin(y);a.push({x:Math.cos(th)*r,y,z:Math.sin(th)*r,lat,lon:th,land:Math.sin(th*2.1+lat*1.7)+Math.sin(th*3.7-lat*2.3)+Math.cos(lat*3)*.6>.5})}return a})();
@@ -5553,7 +5619,7 @@ function h8data(){
 }
 const H8F={
  globe(x,s,t,col){
-  const R=s*.42,cx=s/2,cy=s/2,a=H8D.lon-Math.PI/2+t*.22,ca=Math.cos(a),sa=Math.sin(a),tl=.38,ct=Math.cos(tl),st=Math.sin(tl);
+  const R=s*.42,cx=s/2,cy=s/2,a=H8D.lon-Math.PI/2+H8.ang,ca=Math.cos(a),sa=Math.sin(a),tl=.38,ct=Math.cos(tl),st=Math.sin(tl);
   const u=new Date(),sun=-((u.getUTCHours()+u.getUTCMinutes()/60)-12)/24*6.283;
   x.strokeStyle=col;x.globalAlpha=.18;x.lineWidth=1;x.beginPath();x.arc(cx,cy,R+1,0,6.283);x.stroke();
   x.fillStyle=col;
@@ -5607,7 +5673,7 @@ function h8frame(ts){
   H8.raf=0;if(document.hidden){H8.tm=setTimeout(h8kick,900);return}
   const still=NOANIM();
   if(!still&&ts-H8.last<32){H8.raf=requestAnimationFrame(h8frame);return}
-  H8.last=ts;let any=false;const t=(ts-H8.t0)/1000;
+  H8.last=ts;const dt=Math.min(.06,(ts-(H8.lt||ts))/1000);H8.lt=ts;if(!still){H8.ang+=dt*(.22+H8.boost);H8.boost*=Math.pow(.03,dt)}let any=false;const t=(ts-H8.t0)/1000;
   H8.set.forEach(c=>{
     if(!c.isConnected){H8.set.delete(c);return}
     if(c.dataset.gate&&!c.closest(c.dataset.gate))return;
@@ -5615,8 +5681,8 @@ function h8frame(ts){
     const r=c.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return;
     if(still&&c.dataset.drawn)return;
     any=true;const d=+c.dataset.d,s=+c.dataset.s,x=c._x||(c._x=c.getContext('2d'));
-    x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,s,s);x.globalAlpha=1;
-    H8F[c.dataset.k](x,s,still?1.6:t,c.dataset.light?'#ffffff':H8.col.blue);c.dataset.drawn=1;
+    x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,s,+c.dataset.h||s);x.globalAlpha=1;
+    H8F[c.dataset.k](x,s,still?1.6:t,c.dataset.light?'#ffffff':H8.col.blue,+c.dataset.h||s);c.dataset.drawn=1;
   });
   if(still||!any){H8.tm=setTimeout(h8kick,still?1500:400);return}
   H8.raf=requestAnimationFrame(h8frame);
@@ -5764,11 +5830,208 @@ addEventListener('click',e=>{
 let __rz8;addEventListener('resize',()=>{clearTimeout(__rz8);__rz8=setTimeout(()=>{if(tab==='home'){const el=$('#home');if(el){setVars8();dver++;renderHome()}}},250)});
 new MutationObserver(()=>{if(tab==='home'){setVars8()}}).observe(document.body,{attributes:true,attributeFilter:['data-tab']});
 
+
+/* ===== v11: alive and physical (ripple, pull, peek, haptics, focus scene, orbit, corkboard, wallet) ===== */
+/* ---- haptic language ---- */
+const HP8={task:[10],tick:[6],money:[10,70,10],del:[28],peek:[14],all:[10,40,10,40,22]};
+function hap8(k){
+  if(!S.haptics)return;
+  try{const H=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Haptics,p=HP8[k]||[8];
+    if(H&&H.impact){const st=k==='del'?'HEAVY':k==='peek'?'MEDIUM':'LIGHT';let at=0;p.forEach((v,i)=>{if(i%2===0)setTimeout(()=>H.impact({style:st}),at);at+=v});return}
+    navigator.vibrate&&navigator.vibrate(p)}catch(e){}
+}
+{const _bz=buzz;buzz=function(){if(H8.mute)return;return _bz.apply(this,arguments)}}
+let __ntx=M.tx.length;function chkTx8(){try{if(M.tx.length>__ntx)hap8('money');__ntx=M.tx.length}catch(e){}}
+{const _r=render;render=function(){const r=_r.apply(this,arguments);chkTx8();return r}}
+{const _rt=removeTask;removeTask=function(t,row){H8.mute=1;try{_rt.apply(this,arguments)}finally{H8.mute=0}hap8('del')}}
+
+/* ---- 1. complete a task: a ripple flies to the ring ---- */
+function rtarget8(){const r=$('#tring');if(r&&!r.hidden&&r.offsetParent!==null)return r;const g=$('#home .t8.ts .rg');if(g&&g.offsetParent!==null)return g;return $('.tabs [data-tab=home] svg')}
+function ripple8(from,to){
+  if(NOANIM()||!from)return;const a=from.getBoundingClientRect();if(!a.width)return;
+  const sx=a.left+a.width/2,sy=a.top+a.height/2,r=document.createElement('i');r.className='rp8';r.style.cssText=`left:${sx-14}px;top:${sy-14}px`;document.body.appendChild(r);
+  r.animate([{transform:'scale(.6)',opacity:.9},{transform:'scale(2.4)',opacity:0}],{duration:520,easing:'ease-out'}).onfinish=()=>r.remove();
+  const b=to&&to.getBoundingClientRect();if(!b||!b.width)return;
+  const d=document.createElement('i');d.className='rp8d';d.style.cssText=`left:${sx-5}px;top:${sy-5}px`;document.body.appendChild(d);
+  const dx=b.left+b.width/2-sx,dy=b.top+b.height/2-sy;
+  d.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-30}px) scale(1.2)`,opacity:1,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.6)`,opacity:.9}],{duration:680,easing:'cubic-bezier(.3,.7,.3,1)'}).onfinish=()=>{d.remove();try{to.animate([{transform:'scale(1)'},{transform:'scale(1.22)'},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.3,1.4,.5,1)'})}catch(e){}};
+}
+{const _td=toggleDone;toggleDone=function(t,row){const was=t.done,chk=row&&row.querySelector('.chk');H8.mute=1;try{_td.apply(this,arguments)}finally{H8.mute=0}hap8(was?'tick':'task');if(!was)ripple8(chk,rtarget8())}}
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#home [data-hdone]');if(b)ripple8(b,rtarget8())},true);
+
+/* ---- 2. pull down on Home: the globe spins up ---- */
+{let p=null;
+ document.addEventListener('touchstart',e=>{if(tab!=='home'||stack.length||e.touches.length!==1||!$('.bh'))return;p={y:e.touches[0].clientY,x:e.touches[0].clientX,dy:0,on:false}},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!p)return;const t=e.touches[0],dy=t.clientY-p.y,dx=t.clientX-p.x;
+   if(!p.on){if(Math.abs(dx)>Math.abs(dy)||dy<8){if(Math.abs(dx)>14||dy<-8)p=null;return}p.on=true}
+   p.dy=dy;const bh=$('.bh');if(!bh){p=null;return}
+   const off=64*(1-Math.exp(-dy/130));bh.style.transition='none';bh.style.transform=`translateY(${off.toFixed(1)}px)`;H8.boost=Math.min(7,dy/38);
+   if(e.cancelable)e.preventDefault()},{passive:false});
+ const end=()=>{if(!p)return;const q=p;p=null;const bh=$('.bh');if(!q.on||!bh)return;
+   bh.style.transition='transform .6s cubic-bezier(.2,1.5,.4,1)';bh.style.transform='';setTimeout(()=>{bh.style.transition=''},650);
+   if(q.dy>90){H8.boost=9;hap8('peek');dver++;try{renderHome()}catch(e){}}};
+ document.addEventListener('touchend',end);document.addEventListener('touchcancel',end);
+}
+
+/* ---- 3. long-press peek on tasks and Home tiles ---- */
+const PK={open:false,t:0,x:0,y:0,el:null,tm:0};
+function pkActions(el){
+  const row=el.closest('.trow[data-id]')||el.closest('#home [data-hid]');
+  if(row){const id=row.dataset.id||row.dataset.hid,t=tasks.find(x=>String(x.id)===String(id));if(!t)return null;
+    return{el:row,acts:[
+      t.done?null:{l:'Mark done',i:'check',f:()=>{pushUndo('Task completed');logDone(t);t.done=true;Store.save(tasks);hap8('task');dver++;render();try{dayDone()}catch(e){}}},
+      {l:'Tomorrow',i:'cal',f:()=>{pushUndo('Task moved');t.date=ymd(addDays(new Date(),1));t.any=false;Store.save(tasks);dver++;render()}},
+      {l:'Open',i:'list',f:()=>{curId=t.id;openSheet('details')}},
+      {l:'Delete',i:'trash',del:1,f:()=>{pushUndo('Task deleted');tasks=tasks.filter(x=>x.id!==t.id);Store.save(tasks);hap8('del');dver++;render()}}].filter(Boolean)}}
+  const tl=el.closest('#home .t8');
+  if(tl){const go=n=>()=>setTab(n);
+    if(tl.classList.contains('tm'))return{el:tl,acts:[{l:'Add expense',i:'spend',f:()=>openExp('')},{l:'Open Money',i:'wallet',f:go('money')}]};
+    if(tl.classList.contains('ts')||tl.classList.contains('tw'))return{el:tl,acts:[{l:'Open Progress',i:'chart',f:go('progress')},{l:'Focus timer',i:'timer',f:()=>openTimer()}]};
+    return{el:tl,acts:[{l:'Open',i:'check',f:()=>{tl.__re=1;tl.click();tl.__re=0}}]}}
+  return null;
+}
+function peek8(el){
+  const info=pkActions(el);if(!info)return false;
+  let o=$('#pk8');if(!o){o=document.createElement('div');o.id='pk8';document.body.appendChild(o)}
+  const r=info.el.getBoundingClientRect(),W=innerWidth,Hh=innerHeight;
+  const clone=info.el.cloneNode(true);clone.removeAttribute('id');
+  o.innerHTML='<div class="pk-s"></div><div class="pk-c"></div><div class="pk-m"></div>';
+  const c=o.querySelector('.pk-c');c.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;c.appendChild(clone);
+  const m=o.querySelector('.pk-m');m.innerHTML=info.acts.map((a,i)=>`<button data-pk="${i}" class="${a.del?'del':''}"><span>${a.l}</span>${ic(a.i)}</button>`).join('');
+  o.hidden=false;
+  const mh=m.offsetHeight||info.acts.length*48,below=r.bottom+14+mh<Hh-90;
+  m.style.left=Math.max(16,Math.min(r.left,W-m.offsetWidth-16))+'px';m.style.top=(below?r.bottom+14:Math.max(16,r.top-14-mh))+'px';
+  m.style.transformOrigin=below?'top left':'bottom left';
+  PK.acts=info.acts;PK.open=true;hap8('peek');history.pushState({tab,stack:stack.slice(),pk:1},'');
+  window.__pkt=Date.now()+700;return true;
+}
+function hidePk(){const o=$('#pk8');if(o){o.hidden=true;o.innerHTML=''}PK.open=false}
+function closePk(){if(PK.open)history.back();else hidePk()}
+addEventListener('popstate',()=>{if(PK.open&&!(history.state&&history.state.pk))hidePk()});
+document.addEventListener('click',e=>{
+  if(!PK.open)return;e.stopPropagation();e.preventDefault();
+  const b=e.target.closest('[data-pk]');
+  if(b){const a=PK.acts[+b.dataset.pk];closePk();setTimeout(()=>{try{a&&a.f()}catch(err){console.error(err)}},120)}
+  else if(Date.now()>(window.__pkt||0))closePk();
+},true);
+/* the old task long-press menu is replaced by the peek */
+{const _l=showLPM;showLPM=function(row){if(!peek8(row))return _l.apply(this,arguments)}}
+/* Home tiles and focus items: press and hold */
+{let t0=0,s=null;
+ document.addEventListener('pointerdown',e=>{
+   if(tab!=='home'||PK.open||(e.pointerType==='mouse'&&e.button))return;
+   const el=e.target.closest&&e.target.closest('#home .t8,#home [data-hid]');if(!el||el.closest('#pk8'))return;
+   s={el,x:e.clientX,y:e.clientY};clearTimeout(t0);t0=setTimeout(()=>{if(s){const x=s.el;s=null;if(peek8(x))window.__lpk=Date.now()+900}},430)},true);
+ const stop=()=>{clearTimeout(t0);s=null};
+ document.addEventListener('pointermove',e=>{if(s&&(Math.abs(e.clientX-s.x)>8||Math.abs(e.clientY-s.y)>8))stop()},true);
+ document.addEventListener('pointerup',stop,true);document.addEventListener('pointercancel',stop,true);
+ addEventListener('click',e=>{if(Date.now()<(window.__lpk||0)&&!e.target.closest('#pk8')){e.stopPropagation();e.preventDefault()}},true);
+}
+
+/* ---- 6. focus timer as a full-screen scene ---- */
+H8F.orb=function(x,s,t,col){
+  const sh=$('#ft'),run=!!(sh&&sh.classList.contains('run')),cx=s/2,cy=s/2,br=.5+.5*Math.sin(t*(run?1.1:.7)),R=s*.27*(.94+.06*br);
+  let g=x.createRadialGradient(cx,cy,R*.1,cx,cy,R*2.2);g.addColorStop(0,'rgba(120,170,255,.55)');g.addColorStop(.45,'rgba(90,80,255,.18)');g.addColorStop(1,'rgba(0,0,0,0)');
+  x.fillStyle=g;x.fillRect(0,0,s,s);
+  g=x.createRadialGradient(cx-R*.3,cy-R*.35,R*.08,cx,cy,R);g.addColorStop(0,'#d8e6ff');g.addColorStop(.5,'#5b8cff');g.addColorStop(1,'#3a2bd6');
+  x.globalAlpha=.95;x.fillStyle=g;x.beginPath();x.arc(cx,cy,R,0,6.283);x.fill();
+  x.strokeStyle='#fff';x.fillStyle='#fff';x.lineWidth=1;
+  for(let k=0;k<3;k++){const rot=k*1.05+t*(run?.35:.12),rx=R*(1.4+k*.27),ry=rx*.34;x.save();x.translate(cx,cy);x.rotate(rot);x.globalAlpha=.16;x.beginPath();x.ellipse(0,0,rx,ry,0,0,6.283);x.stroke();
+    const n=5+k*2;for(let j=0;j<n;j++){const a=j/n*6.283+t*(run?.9:.35)*(1-k*.2);x.globalAlpha=.3+.55*((Math.sin(a)+1)/2);x.beginPath();x.arc(Math.cos(a)*rx,Math.sin(a)*ry,1.3+k*.3,0,6.283);x.fill()}x.restore()}
+};
+{const sh=$('#ft');
+ if(sh){
+  sh.insertAdjacentHTML('afterbegin','<button id="ft-x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>');
+  $('#ft-x').addEventListener('click',()=>closeAll());
+  const upd=()=>{const go=$('#ft-go');sh.classList.toggle('run',!!(go&&go.textContent==='Pause'));
+    const f=sh.querySelector('.ftr');if(f&&!f.querySelector('.h8c'))f.prepend(h8canvas('orb',240,{light:1,gate:'#ft.show'}))};
+  new MutationObserver(upd).observe(sh,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class']});
+  upd();
+ }}
+
+/* ---- 7. money orbit: your folders as planets ---- */
+H8F.orbit=function(x,w,t,col,h){
+  const now=Date.now();if(now-H8.ot>2000){H8.ot=now;try{H8.orb=mCalc(mSel).bs.filter(b=>b.al>0||b.sp>0).sort((a,b)=>b.al-a.al).slice(0,8)}catch(e){H8.orb=[]}}
+  const cx=w/2,cy=h/2,B=H8.orb,n=B.length;H8.oh=[];
+  let g=x.createRadialGradient(cx,cy,2,cx,cy,64);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=.14;x.fillStyle=g;x.beginPath();x.arc(cx,cy,64,0,6.283);x.fill();
+  x.lineWidth=1;x.font='600 10px -apple-system,system-ui,sans-serif';x.textAlign='center';
+  B.forEach((b,i)=>{
+    const rx=62+i*((w/2-34-62)/Math.max(1,n-1)),ry=Math.min(rx*.62,h/2-24);
+    x.globalAlpha=.16;x.strokeStyle=col;x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,6.283);x.stroke();
+    const th=t*(.34/(1+i*.28))+i*2.4,px=cx+Math.cos(th)*rx,py=cy+Math.sin(th)*ry,fr=Math.sin(th)>0;
+    const left=b.al>0?Math.max(0,b.rem)/b.al:0,p=b.al>0?b.sp/b.al:(b.sp>0?2:0),r=(7+12*Math.min(1,left))*(fr?1.1:.9),c=p>1?'#ff453a':p>=.8?'#ff9f0a':(b.bk.color||col);
+    x.fillStyle=c;x.globalAlpha=.22;x.beginPath();x.arc(px,py,r+4,0,6.283);x.fill();
+    x.globalAlpha=fr?1:.6;x.beginPath();x.arc(px,py,r,0,6.283);x.fill();
+    x.globalAlpha=fr?.9:.5;x.fillStyle=H8.col.sub;x.fillText(String(b.bk.name).slice(0,10),px,py+r+12);
+    H8.oh.push({x:px,y:py,r:r+12,id:b.bk.id});
+  });
+};
+function orb8(){
+  const el=$('#money');if(!el||el.querySelector('.orb8'))return;const sf=el.querySelector('.safe');if(!sf)return;
+  let c;try{c=mCalc(mSel)}catch(e){return}if(!c.bs.filter(b=>b.al>0||b.sp>0).length)return;
+  const w=Math.min(innerWidth-32,420),card=document.createElement('div');card.className='orb8';card.dataset.mp='o';
+  card.innerHTML=`<div class="orbc"><small>Left this month</small><b>${inr(Math.max(0,c.remaining))}</b></div>`;
+  card.prepend(h8canvas('orbit',w,{h:220}));sf.after(card);
+}
+{const _m=renderMoney;renderMoney=function(){const r=_m.apply(this,arguments);chkTx8();try{orb8()}catch(e){console.error(e)}return r}}
+$('#money').addEventListener('click',e=>{
+  const c=e.target.closest&&e.target.closest('.orb8 canvas');if(!c)return;e.stopPropagation();
+  const r=c.getBoundingClientRect(),px=(e.clientX-r.left)*(c.dataset.s/r.width),py=(e.clientY-r.top)*((+c.dataset.h||c.dataset.s)/r.height);
+  const hit=H8.oh.map(o=>({o,d:Math.hypot(o.x-px,o.y-py)})).filter(z=>z.d<=z.o.r+8).sort((a,b)=>a.d-b.d)[0];
+  if(hit){bSel=hit.o.id;buzz(8);openSheet('mb')}
+},true);
+
+/* ---- 8. notes as a corkboard ---- */
+NS.cork=localStorage.getItem('tf_ncork')==='1';
+const ckHash=id=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))%9973;return h};
+function corkHTML(_ng){
+  const L=nList();if(!L.length)return _ng();
+  const items=L.map((n,i)=>{const h=ckHash(n.id);return{n,cx:n.cx!=null?n.cx:(i%2)*50+2+(h%5),cy:n.cy!=null?n.cy:Math.floor(i/2)*190+(h%24)+6,rot:n.cr!=null?n.cr:(h%11)-5}});
+  const H=Math.max(innerHeight*.6,Math.max(...items.map(x=>x.cy))+240);
+  return `<div class="cork" style="height:${Math.round(H)}px">${items.map(x=>`<div class="cw" data-cid="${x.n.id}" style="left:${x.cx}%;top:${x.cy}px;--r:${x.rot}deg">${nCard(x.n)}</div>`).join('')}</div>`;
+}
+{const _ng=nGrid;nGrid=function(){return NS.cork&&NS.v!=='trash'?corkHTML(_ng):_ng()}}
+{const _nd=nDraw;nDraw=function(){_nd.apply(this,arguments);try{const h=$('#notes .nk-h');if(h&&!h.querySelector('.nk-cb'))h.insertAdjacentHTML('beforeend',`<button class="nk-vw nk-cb${NS.cork?' on':''}" data-ncork="1" aria-label="Corkboard"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1" fill="currentColor"/><path d="M8 15l3-3 2 2 3-3"/></svg></button>`)}catch(e){}}}
+$('#notes').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ncork]');if(!b)return;e.stopPropagation();
+  NS.cork=!NS.cork;localStorage.setItem('tf_ncork',NS.cork?'1':'0');b.classList.toggle('on',NS.cork);buzz(8);const g=$('#nk-grid');if(g)g.innerHTML=nGrid()},true);
+{let CK=null,hold=0;
+ const begin=(w,x,y,touch)=>{const b=w.parentElement.getBoundingClientRect(),r=w.getBoundingClientRect();CK={w,x,y,l:r.left-b.left,t:r.top-b.top,bw:b.width,id:w.dataset.cid,on:false,touch,nl:r.left-b.left,nt:r.top-b.top}};
+ const lift=()=>{if(!CK||CK.on)return;CK.on=true;CK.w.classList.add('drag');hap8('peek')};
+ const mv=(x,y)=>{if(!CK||!CK.on)return false;const ww=CK.w.offsetWidth,hh=CK.w.offsetHeight;
+   const l=Math.max(0,Math.min(CK.bw-ww,CK.l+x-CK.x)),t=Math.max(0,CK.t+y-CK.y);CK.nl=l;CK.nt=t;CK.w.style.left=l+'px';CK.w.style.top=t+'px';
+   const bd=CK.w.parentElement;if(t+hh+30>parseFloat(bd.style.height))bd.style.height=Math.round(t+hh+50)+'px';return true};
+ const fin=()=>{clearTimeout(hold);if(!CK)return;const c=CK;CK=null;c.w.classList.remove('drag');
+   if(c.on){window.__lpt=Date.now()+450;const n=M.notes.find(x=>x.id===c.id);if(n){n.cx=+(c.nl/c.bw*100).toFixed(2);n.cy=Math.round(c.nt);saveM()}}};
+ const N=$('#notes');
+ N.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;const w=e.target.closest('.cw');if(!w||e.target.closest('[data-ni]'))return;begin(w,e.clientX,e.clientY,false);setTimeout(()=>{if(CK&&!CK.on)lift()},0)});
+ N.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;if(CK&&mv(e.clientX,e.clientY))e.preventDefault()});
+ N.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')fin()});N.addEventListener('pointercancel',e=>{if(e.pointerType!=='touch')fin()});
+ /* on a phone: press and hold a note to lift it, then drag. A quick swipe still scrolls. */
+ N.addEventListener('touchstart',e=>{const w=e.target.closest&&e.target.closest('.cw');if(!w||e.touches.length!==1||e.target.closest('[data-ni]'))return;const t=e.touches[0];begin(w,t.clientX,t.clientY,true);hold=setTimeout(lift,260)},{passive:true});
+ N.addEventListener('touchmove',e=>{if(!CK||!CK.touch)return;const t=e.touches[0];
+   if(!CK.on){if(Math.hypot(t.clientX-CK.x,t.clientY-CK.y)>8){clearTimeout(hold);CK=null}return}
+   mv(t.clientX,t.clientY);if(e.cancelable)e.preventDefault()},{passive:false});
+ N.addEventListener('touchend',fin);N.addEventListener('touchcancel',fin);
+}
+
+/* ---- 9. wallet: cards lift, open with a flip, and tilt in your hand ---- */
+addEventListener('click',e=>{
+  const c=e.target.closest&&e.target.closest('.wlc[data-wid]');if(!c||c.__re)return;
+  e.stopPropagation();e.preventDefault();c.classList.add('lift');buzz(8);
+  setTimeout(()=>{c.__re=1;c.click();c.__re=0;setTimeout(()=>c.classList.remove('lift'),400)},NOANIM()?0:210)},true);
+{const _wv=wlView;wlView=function(){_wv.apply(this,arguments);try{const f=$('#wlf .wlf-in');if(f&&!NOANIM())f.animate([{transform:'perspective(900px) rotateX(55deg) translateY(80px) scale(.8)',opacity:0},{transform:'none',opacity:1}],{duration:600,easing:'cubic-bezier(.2,1.1,.3,1)'})}catch(e){}}}
+{const o=$('#wlo');
+ const tilt=e=>{const f=e.target.closest&&e.target.closest('.wlf');if(!f||NOANIM())return;const r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   f.classList.add('tilt');f.style.transform=`perspective(1100px) rotateX(${(-y*14).toFixed(1)}deg) rotateY(${(x*18).toFixed(1)}deg)`};
+ const flat=()=>{const f=o.querySelector('.wlf');if(f){f.classList.remove('tilt');f.style.transform=''}};
+ o.addEventListener('pointermove',tilt);o.addEventListener('pointerup',flat);o.addEventListener('pointerleave',flat);o.addEventListener('pointercancel',flat);
+}
+
 dver++;try{render();if(tab==='home')renderHome();nxRefresh()}catch(e){console.error(e)}
 </script>
 <script>
 (function(){
-  var BV='2026.12.10.01';window.__BV=BV;
+  var BV='2026.12.11.01';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
