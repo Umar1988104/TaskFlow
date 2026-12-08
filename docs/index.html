@@ -18,8 +18,8 @@ html[data-nat] #splash{display:none!important}
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1');r.setAttribute('data-spd',(s.theme==='dark'||(s.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))?'1':'0')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
 <meta charset="UTF-8">
-<!--var BV='2026.12.12.01'-->
-<meta name="app-version" content="2026.12.12.01">
+<!--var BV='2026.12.13.01'-->
+<meta name="app-version" content="2026.12.13.01">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1162,6 +1162,59 @@ body[data-tab=home] #app{padding-bottom:0!important;min-height:0!important}
 .wl-stack .wlc.lift~.wlc{transform:translateY(46%)}
 .wlf{will-change:transform;transition:transform .25s ease-out}
 .wlf.tilt{transition:none}
+
+/* ===== v13: storage health, day line, globe onboarding ===== */
+/* day line */
+#dl8{position:relative;height:50px;margin:2px 4px var(--s1)}
+#dl8[hidden]{display:none}
+body:not([data-tab=today]) #dl8{display:none}
+.dll{position:absolute;left:0;right:0;top:26px;height:3px;border-radius:2px;background:linear-gradient(90deg,color-mix(in srgb,var(--blue) 55%,var(--sep)) var(--p,0%),var(--sep) var(--p,0%))}
+.dlb{position:absolute;top:9px;height:13px;min-width:8px;border-radius:7px;background:color-mix(in srgb,var(--blue) 22%,transparent);box-shadow:inset 0 0 0 1.5px var(--blue);transform-origin:50% 100%;animation:dlin .55s var(--spring) both;animation-delay:calc(var(--i)*45ms);padding:0}
+.dlb.d{background:var(--blue);box-shadow:0 0 12px color-mix(in srgb,var(--blue) 65%,transparent)}
+@keyframes dlin{from{transform:scaleY(0);opacity:0}}
+.dln{position:absolute;top:21px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px var(--bg);z-index:2;transition:left 1s linear}
+.dln::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:1.5px solid var(--blue);animation:dlp 2.4s ease-out infinite}
+@keyframes dlp{from{transform:scale(.4);opacity:.8}to{transform:scale(1.5);opacity:0}}
+.dlt{position:absolute;left:0;right:0;top:35px;height:14px}
+.dlt span{position:absolute;transform:translateX(-50%);font-size:10px;font-weight:600;color:var(--sub);white-space:nowrap}
+/* storage */
+.v8st{display:flex;align-items:center;gap:14px;width:100%;padding:14px var(--s1);text-align:left;color:var(--txt);margin-bottom:var(--s1)!important}
+.v8st>.ico{width:22px;height:22px;color:var(--blue);flex:none}
+.v8st>div{flex:1;min-width:0}
+.v8st b{display:block;font-size:var(--t2);font-weight:600}
+.v8st span{display:block;font-size:var(--t3);color:var(--sub)}
+.v8st .sbar{margin-top:8px}
+.sbar{display:flex;height:6px;border-radius:3px;background:var(--sep);overflow:hidden}
+.sbar i{display:block;height:100%;background:var(--blue);transition:width .7s var(--spring)}
+.sbar i:nth-child(2){opacity:.7}.sbar i:nth-child(3){opacity:.45}.sbar i:nth-child(4){opacity:.25}
+.sbar.warn i{background:var(--orange)}.sbar.bad i{background:var(--red)}
+#sto8 .big{font-size:var(--t1);font-weight:700;letter-spacing:-.5px}
+#sto8 .sub{font-size:var(--t3);color:var(--sub)}
+#sto8 .lg{display:flex;align-items:center;gap:10px;padding:12px 0;font-size:var(--t2)}
+#sto8 .lg+.lg{border-top:.5px solid var(--sep)}
+#sto8 .lg i{width:10px;height:10px;border-radius:50%;background:var(--blue);flex:none}
+#sto8 .lg:nth-of-type(2) i{opacity:.7}#sto8 .lg:nth-of-type(3) i{opacity:.45}#sto8 .lg:nth-of-type(4) i{opacity:.25}
+#sto8 .lg span{flex:1}#sto8 .lg em{font-style:normal;color:var(--sub);font-size:var(--t3)}
+/* onboarding scene */
+#intro{background:radial-gradient(120% 70% at 50% 0%,#14204a 0%,#070812 55%,#030308 100%)!important;color:#fff}
+#intro .onb-g{width:230px;height:230px;margin-top:6px;position:relative;flex:none}
+#intro .onb-g .h8c{width:100%;height:100%}
+#intro h2.it{color:#fff;margin:14px 0 10px;animation:onbi .6s var(--spring) both}
+#intro .is{color:rgba(255,255,255,.66);animation:onbi .6s .06s var(--spring) both}
+@keyframes onbi{from{opacity:0;transform:translateY(10px)}}
+#intro .idots i{background:rgba(255,255,255,.2)}#intro .idots i.on{background:#fff}
+#intro .pbtn{background:#fff!important;color:#0a0a14!important;box-shadow:none!important;border-radius:999px}
+#intro .tbtn{color:rgba(255,255,255,.55)!important}
+#intro .onb-b{display:flex;flex-direction:column;align-items:center;width:100%;min-height:150px}
+#intro .onb-n{width:100%;max-width:340px;margin-top:14px;font:inherit;font-size:calc(20px*var(--fs));text-align:center;color:#fff;background:rgba(255,255,255,.1);border:0;border-radius:16px;padding:14px;outline:none;caret-color:#fff}
+#intro .onb-n::placeholder{color:rgba(255,255,255,.35)}
+#intro .onb-d{width:100%;max-width:340px;margin-top:14px;text-align:left}
+#intro .onb-t{min-height:48px;display:flex;align-items:center;padding:0 16px;border-radius:14px;background:rgba(255,255,255,.1);font-size:calc(17px*var(--fs));color:#fff}
+#intro .onb-t::after{content:'';width:2px;height:20px;background:#fff;margin-left:2px;animation:onbc 1s steps(1) infinite}
+@keyframes onbc{50%{opacity:0}}
+#intro .onb-r{margin-top:10px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.95);color:#0a0a14;font-size:calc(14px*var(--fs));opacity:0;transform:translateY(8px);transition:opacity .4s,transform .5s var(--spring)}
+#intro .onb-r.on{opacity:1;transform:none}
+#intro .onb-r b{display:block;font-size:calc(16px*var(--fs))}
 </style>
 </head>
 <body class="v8">
@@ -1180,6 +1233,7 @@ body[data-tab=home] #app{padding-bottom:0!important;min-height:0!important}
     <button class="next" id="next" hidden><span class="dot"></span><div><small id="nlab">Next up</small><b id="nt"></b></div><em id="nc"></em></button>
   </section>
   <div id="flt"></div>
+  <div id="dl8" hidden></div>
   <div id="nx8" hidden></div>
   <main id="list"></main>
   <section id="progress" hidden></section>
@@ -1216,6 +1270,8 @@ body[data-tab=home] #app{padding-bottom:0!important;min-height:0!important}
   <button class="a8pv" id="a8-pv" type="button" hidden></button>
   <div class="a8g" id="a8-g"></div>
 </div>
+
+<div class="sheet" id="sto8"><div class="grab"></div><h3>Storage</h3><div class="m8b"></div></div>
 
 <div class="sheet" id="flt8"><div class="grab"></div><h3>View and filter</h3><div id="f8-b"></div></div>
 
@@ -3025,12 +3081,13 @@ function revealRings(root){
 }
 /* ===== what's new, flip card ===== */
 const CHANGES=[
+ {v:'2026.12.13.01',t:'Day Line, storage and a warmer welcome',i:['Tasks has a Day Line: your day as a line with a glowing now dot','Settings has a Storage card that shows what uses space, with safe tidy-up options','First launch is now a short welcome with the globe, your name and a typing demo','Home warns you when phone storage is almost full']},
  {v:'2026.12.12.01',t:'Fixes',i:['Wallet add button is back','Saving a card now retries and shrinks photos if the phone is short on space, and shows the real reason if it still fails','The app now warns you if phone storage is full instead of failing silently']},
  {v:'2026.12.11.01',t:'Alive and physical',i:['Finishing a task sends a ripple up to your progress ring','Pull down on Home and the globe spins up','Press and hold a task or Home tile to peek at it with quick actions','Focus timer is now a full-screen scene with a glowing orb','Money orbit: your folders as planets, tap one to open it','Notes corkboard: drag notes around freely','Wallet cards lift, flip and tilt like real cards','Each action now has its own haptic feel']},
  {v:'2026.12.10.01',t:'One-screen Home',i:['Home is now one full screen: Next up, money today with a 7-day line, streak ring, week pulse and a smart tile that shows what needs you now','The rest of Home opens from More as a frosted sheet','Cleaner, easier-to-read cards and text over the colour background']},
  {v:'2026.12.09.01',t:'A living look',i:['A soft colour mesh drifts behind the app and follows the time of day','Every page has its own small living graphic: globe, radar, orbit, constellation and galaxy','Next up is now a pill that grows into a card when a task is close']},
  {v:'2026.12.08.01',t:'Calmer, simpler TaskFlow',i:['One central + button adds a task, expense, income, note or card scan from any page','Money is now three simple pages: Overview, Activity and Plan','Tasks: the view switch and filters sit behind one filter icon, your progress is a small ring by the title and Next up is the first card','Home shows what matters: Next up, money today, quick actions and pinned notes. The rest is under More','Simple and Full mode in Settings, with one calmer look and softer motion']},
- {v:'2026.12.12.01',t:'Wrapped',i:['A Spotify-style Wrapped for every finished month: your tasks, money, best day, top folders and your month personality','Open it from Progress, and see a banner on Home when a new one is ready','Share it as a picture']},
+ {v:'2026.12.13.01',t:'Wrapped',i:['A Spotify-style Wrapped for every finished month: your tasks, money, best day, top folders and your month personality','Open it from Progress, and see a banner on Home when a new one is ready','Share it as a picture']},
  {v:'2026.12.06.01',t:'A more polished look',i:['Money: Safe to spend today up top, accounts as cards, folder progress rings, and closed months that look sealed','Delete sheet shows what is affected, and erasing for good needs a press and hold','Notepad: press and hold a note for quick actions, rings on checklist cards, swipe a row to delete it','Bigger touch targets and new illustrated empty states']},
  {v:'2026.12.05.01',t:'Smarter money and tasks',i:['A recap of last month (spent, where it went, big moments, comparison) before you continue','Overspent months are handled clearly','Each folder shows how it compares with last month','A warning when an account is running low','Tasks can have a time estimate, subtasks show a progress bar and the timeline shows your free gaps','Tapping a checklist card now always opens the note']},
  {v:'2026.12.04.01',t:'3-month memory',i:['TaskFlow keeps your last 3 months of money data (you can choose 3, 6, 12 or forever in Settings) and tidies older months after saving a backup','A one-line summary of each old month stays','Account balances keep their starting point when old months are tidied']},
@@ -5629,7 +5686,7 @@ const H8F={
     if(z2<-.15)continue;
     let al=z2>0?.4+.6*z2:.12;if(!p.land)al*=.5;
     if(Math.cos(p.lon-sun)*Math.cos(p.lat)<0)al*=.5;
-    x.globalAlpha=al;const r=(p.land?2.1:1.2)*(.7+.5*(z2+1)/2)*s/80;
+    x.globalAlpha=al;const r=(p.land?2.1:1.2)*(.7+.5*(z2+1)/2)*Math.pow(s/80,.65);
     x.beginPath();x.arc(cx+x1*R,cy-y2*R,r,0,6.283);x.fill();
   }
   const dx=Math.cos(H8D.lat)*Math.cos(H8D.lon),dy=Math.sin(H8D.lat),dz=Math.cos(H8D.lat)*Math.sin(H8D.lon);
@@ -6042,11 +6099,123 @@ function wlShrink(u,max,q){return new Promise(res=>{if(!u||u.slice(0,10)!=='data
 }}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 
+
+/* ===== v13: Day Line, Storage health, onboarding with the globe ===== */
+/* ---- 3. Day Line (Tasks) ---- */
+function dayLine8(){
+  const el=$('#dl8');if(!el)return;
+  const L=tab==='today'&&S.view!=='timeline'&&S.view!=='week'?tasks.filter(t=>t.date===selDay&&t.start&&!t.any):[];
+  if(!L.length){el.hidden=true;return}
+  el.hidden=false;
+  const toM=h=>{const p=String(h).split(':');return (+p[0]||0)*60+(+p[1]||0)};
+  const lo=Math.min(360,...L.map(t=>Math.floor(toM(t.start)/60)*60)),span=1440-lo;
+  const sig=selDay+'|'+lo+'|'+(S.h24?1:0)+'|'+L.map(t=>t.id+t.start+(t.end||'')+(t.done?1:0)).join(',');
+  if(el.dataset.sig!==sig){
+    el.dataset.sig=sig;
+    const bars=L.map((t,i)=>{const s=toM(t.start),e=t.end?toM(t.end):s+30;return `<button class="dlb${t.done?' d':''}" data-dl="${t.id}" style="left:${((s-lo)/span*100).toFixed(2)}%;width:${Math.max(1.4,(Math.max(e,s+20)-s)/span*100).toFixed(2)}%;--i:${i}" aria-label="${esc(t.title)} at ${esc(t.start)}"></button>`}).join('');
+    const hr=h=>S.h24?String(h%24).padStart(2,'0'):(h%24===0?'12a':h%24===12?'12p':h%24>12?(h%24-12)+'p':(h%24)+'a');
+    let ticks='';for(let m=Math.ceil(lo/180)*180;m<1440;m+=180)ticks+=`<span style="left:${((m-lo)/span*100).toFixed(2)}%">${hr(m/60)}</span>`;
+    el.innerHTML=`<div class="dll"></div>${bars}<i class="dln" id="dln"></i><div class="dlt">${ticks}</div>`;
+  }
+  const n=new Date(),nm=n.getHours()*60+n.getMinutes(),dn=$('#dln'),today=selDay===ymd(n);
+  if(dn){dn.style.display=today&&nm>=lo?'block':'none';dn.style.left=((nm-lo)/span*100).toFixed(2)+'%'}
+  const ln=el.querySelector('.dll');if(ln)ln.style.setProperty('--p',(today?Math.max(0,Math.min(100,(nm-lo)/span*100)):selDay<ymd(n)?100:0).toFixed(1)+'%');
+}
+$('#dl8').addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(b){buzz(6);curId=b.dataset.dl;openSheet('details')}});
+{const _c=chrome8;chrome8=function(){_c.apply(this,arguments);try{dayLine8()}catch(e){console.error(e)}}}
+setInterval(()=>{try{dayLine8()}catch(e){}},30000);
+
+/* ---- 10. Storage health ---- */
+SHEETS.sto8='#sto8';
+const LSCAP=5242880,mb=n=>(n/1048576<0.1?'<0.1':(n/1048576).toFixed(1))+' MB';
+function lsStats8(){
+  let tot=0;const by={tasks:0,money:0,ota:0,other:0};
+  Object.keys(localStorage).forEach(k=>{const n=k.length+(localStorage.getItem(k)||'').length;tot+=n;
+    if(k==='taskflow.v1')by.tasks+=n;else if(k==='taskflow.money')by.money+=n;else if(/^taskflow\.ota/.test(k)&&k!=='taskflow.ota.ok')by.ota+=n;else by.other+=n});
+  return{tot,by,pct:tot/LSCAP};
+}
+const stoCls=p=>p>.9?' bad':p>.7?' warn':'';
+async function wlBytes8(){try{const r=await WDB.all();return{n:r.length,b:r.reduce((s,x)=>s+JSON.stringify(x).length,0)}}catch(e){return{n:0,b:0}}}
+function oldDone8(){const lim=ymd(addDays(new Date(),-30));return tasks.filter(t=>t.done&&t.date&&t.date<lim)}
+async function drawSto8(){
+  const L=lsStats8(),w=await wlBytes8();let est={};try{est=await navigator.storage.estimate()}catch(e){}
+  const seg=v=>(v/LSCAP*100).toFixed(2)+'%',od=oldDone8(),b=L.by;
+  const used=mb(Math.max(est.usage||0,L.tot*2+w.b)),dev=est.quota?` of ${est.quota>1e9?(est.quota/1e9).toFixed(1)+' GB':mb(est.quota)} the phone allows`:'';
+  $('#sto8 .m8b').innerHTML=
+   `<div class="big">${used}</div><div class="sub">used by TaskFlow${dev}</div>
+    <h4>Tasks, money and notes</h4>
+    <div class="sbar${stoCls(L.pct)}"><i style="width:${seg(b.tasks)}"></i><i style="width:${seg(b.money)}"></i><i style="width:${seg(b.other)}"></i><i style="width:${seg(b.ota)}"></i></div>
+    <div class="sub" style="margin-top:6px">${mb(L.tot)} of about 5 MB${L.pct>.85?' · almost full':''}</div>
+    <div class="group" style="margin-top:16px;padding:0 16px">
+      <div class="lg"><i></i><span>Tasks</span><em>${mb(b.tasks)}</em></div>
+      <div class="lg"><i></i><span>Money and notes</span><em>${mb(b.money)}</em></div>
+      <div class="lg"><i></i><span>Settings and history</span><em>${mb(b.other)}</em></div>
+      <div class="lg"><i></i><span>App update copy</span><em>${mb(b.ota)}</em></div>
+    </div>
+    <h4>Wallet photos</h4>
+    <div class="group" style="padding:0 16px"><div class="lg"><span>${w.n} card${w.n===1?'':'s'}, stored encrypted</span><em>${mb(w.b)}</em></div></div>
+    <h4>Tidy up</h4>
+    <div class="group">
+      ${b.ota>0?`<button class="v8r" data-sto="ota">${ic('trash')}<span>Clear the update copy</span><em>${mb(b.ota)}</em></button>`:''}
+      ${od.length?`<button class="v8r" data-sto="done">${ic('check')}<span>Remove finished tasks older than 30 days</span><em>${od.length}</em></button>`:''}
+      <button class="v8r" data-sto="trash">${ic('trash')}<span>Open Trash</span><i class="v8c">${CHEV8}</i></button>
+    </div>
+    ${(b.ota<=0&&!od.length)?'<div class="sub" style="margin:12px 6px">Nothing to tidy right now.</div>':''}`;
+}
+$('#sto8').addEventListener('click',async e=>{
+  const x=e.target.closest('[data-sto]');if(!x)return;const k=x.dataset.sto;buzz(8);
+  if(k==='ota'){Object.keys(localStorage).filter(q=>/^taskflow\.ota/.test(q)&&q!=='taskflow.ota.ok').forEach(q=>localStorage.removeItem(q));flash('Update copy cleared');drawSto8();renderSettings()}
+  else if(k==='done'){const od=oldDone8();if(!od.length)return;if(!sure(`Remove ${od.length} finished task${od.length===1?'':'s'} older than 30 days? Your stats are kept.`))return;
+    pushUndo('Old tasks removed');const ids=new Set(od.map(t=>t.id));tasks=tasks.filter(t=>!ids.has(t.id));Store.save(tasks);dver++;render();flash('Old tasks removed');drawSto8()}
+  else if(k==='trash'){closeAll();setTimeout(()=>{drawTrash();openSheet('tr')},340)}
+});
+function settingsSto8(){
+  const el=$('#settings');if(!el||el.querySelector('.v8st'))return;const g=el.querySelector('.sgrp');if(!g)return;
+  const L=lsStats8();
+  g.insertAdjacentHTML('beforebegin',`<button class="group v8st" data-sto8="1">${ic('save')}<div><b>Storage</b><span>${mb(L.tot)} of about 5 MB${L.pct>.85?' · almost full':''}</span><div class="sbar${stoCls(L.pct)}"><i style="width:${Math.min(100,L.pct*100).toFixed(1)}%"></i></div></div><i class="v8c" style="color:var(--sub)">${CHEV8}</i></button>`);
+}
+{const _rs=renderSettings;renderSettings=function(){const r=_rs.apply(this,arguments);try{settingsSto8()}catch(e){console.error(e)}return r}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sto8]');if(b){e.stopPropagation();buzz(6);drawSto8();openSheet('sto8')}},true);
+/* Home's smart tile warns before storage runs out */
+{const _sm=smart8;smart8=function(a,n){const L=lsStats8();if(L.pct>.85)return{i:'save',k:'Storage',t:'Phone storage is almost full',s:'Tap Settings to tidy up',a:'data-hgo="settings"'};return _sm.apply(this,arguments)}}
+/* a wallet write that aborts now reports why */
+WDB.tx=async function(m,f){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction('cards',m),q=f(t.objectStore('cards'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error||(q&&q.error)||new Error('Write failed'));t.onabort=()=>no(t.error||new Error('Write was cancelled'))})};
+
+/* ---- 2. Onboarding with the globe ---- */
+const ONB=[
+  {t:'Hello, I’m TaskFlow',s:'Tasks, money and notes in one calm place. Everything stays on your phone.'},
+  {t:'What should I call you?',s:'',name:1},
+  {t:'Type it. Done.',s:'Write the way you speak, in English or Hinglish. TaskFlow sets the date, time and reminder.',demo:1},
+  {t:'Ready when you are',s:'Reminders, a daily plan and a focus timer keep you moving. It all works offline.'}];
+let __onbT=0;
+drawIntro=function(){
+  const sh=$('#intro');clearInterval(__onbT);
+  if(!sh.querySelector('.onb-g')){
+    sh.innerHTML='<div class="onb-g"></div><div class="onb-b"></div><div class="idots"></div><button class="pbtn" id="o-next"></button><button class="tbtn" id="o-skip"></button>';
+    sh.querySelector('.onb-g').appendChild(h8canvas('globe',230,{light:1,gate:'#intro.show'}));
+  }
+  const st=ONB[Math.min(introI,ONB.length-1)],last=introI>=ONB.length-1;
+  sh.querySelector('.onb-b').innerHTML=`<h2 class="it">${st.t}</h2>`+(st.s?`<p class="is">${st.s}</p>`:'')+
+    (st.name?`<input class="onb-n" id="onb-n" type="text" placeholder="Your name" maxlength="30" autocomplete="given-name" value="${esc(S.name||'')}">`:'')+
+    (st.demo?`<div class="onb-d"><div class="onb-t" id="onb-t"></div><div class="onb-r" id="onb-r"><b>Contest</b>Tomorrow, 7:00 PM · reminder 1 hour before</div></div>`:'');
+  sh.querySelector('.idots').innerHTML=ONB.map((_,i)=>`<i class="${i===introI?'on':''}"></i>`).join('');
+  $('#o-next').textContent=last?'Get started':'Continue';$('#o-skip').innerHTML=last?'&nbsp;':'Skip';
+  H8.boost=Math.max(H8.boost,introI===0?3:6);hap8('tick');
+  if(st.demo){const txt='kal shaam 7 baje contest',el=$('#onb-t');let i=0;__onbT=setInterval(()=>{if(!el.isConnected){clearInterval(__onbT);return}el.textContent=txt.slice(0,++i);if(i>=txt.length){clearInterval(__onbT);setTimeout(()=>{const r=$('#onb-r');r&&r.classList.add('on');H8.boost=5},350)}},NOANIM()?0:70)}
+  h8kick();
+};
+$('#intro').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='o-next'){e.stopImmediatePropagation();const n=$('#onb-n');if(n){const v=n.value.trim();if(v){S.name=v;saveS()}}
+    if(introI>=ONB.length-1)closeTop();else{introI++;drawIntro()}}
+  else if(b.id==='o-skip'&&introI<ONB.length-1){e.stopImmediatePropagation();closeTop()}
+},true);
+
 dver++;try{render();if(tab==='home')renderHome();nxRefresh()}catch(e){console.error(e)}
 </script>
 <script>
 (function(){
-  var BV='2026.12.12.01';window.__BV=BV;
+  var BV='2026.12.13.01';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
