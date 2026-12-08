@@ -18,8 +18,8 @@ html[data-nat] #splash{display:none!important}
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1');r.setAttribute('data-spd',(s.theme==='dark'||(s.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))?'1':'0')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
 <meta charset="UTF-8">
-<!--var BV='2026.12.11.01'-->
-<meta name="app-version" content="2026.12.11.01">
+<!--var BV='2026.12.12.01'-->
+<meta name="app-version" content="2026.12.12.01">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -911,7 +911,7 @@ body.v8 .sgic{background:color-mix(in srgb,var(--blue) 12%,transparent)!importan
 body.v8 .sgic .ico{width:20px;height:20px}
 body.v8 .mi{background:color-mix(in srgb,var(--blue) 12%,transparent)!important;color:var(--blue)!important}
 /* the old add controls are replaced by the one + button */
-body.v8 .fab,body.v8 .dock,body.v8 #madd,body.v8 .nk-cap,body.v8 .wl-plus,body.v8 #dash,body.v8 #flt,body.v8 #wstrip .seg{display:none!important}
+body.v8 .fab,body.v8 .dock,body.v8 #madd,body.v8 .nk-cap,body.v8 #dash,body.v8 #flt,body.v8 #wstrip .seg{display:none!important}
 /* tab bar with the central + */
 body.v8 .tabs{overflow:visible;border-top:0;box-shadow:0 -.5px 0 var(--sep)}
 body.v8 .tabs button{font-size:var(--t3)}
@@ -1538,7 +1538,7 @@ const COLORS={Contest:'#af52de',Homework:'#007aff',Assignment:'#ff9500',Exam:'#f
 const PC={high:'#ff3b30',med:'#ff9500',low:'#34c759'},PR={high:0,med:1,low:2},PRL={high:'High',med:'Medium',low:'Low'};
 const KEY='taskflow.v1',SKEY='taskflow.settings',LOGKEY='taskflow.log',CKEY='taskflow.contests';
 const jget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
-var dver=0;const jset=(k,v)=>{dver++;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+var dver=0;const jset=(k,v)=>{dver++;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){try{if(!window.__lsw||Date.now()-window.__lsw>6e4){window.__lsw=Date.now();flash('Phone storage is full. Recent changes may not be saved')}}catch(_){}}};
 const Store={load:()=>jget(KEY,[]),save(t){jset(KEY,t);setTimeout(sync,0)}};
 const DEF={theme:'auto',accent:'#007aff',anim:true,haptics:true,rem:[60,10],snooze:10,name:'',h24:false,ampm:'contest',showDone:true,tags:true,morning:true,morningTime:'07:30',autoBackup:'daily',autoPri:true,lastBackup:'',lastBackupErr:'',wr:{},wrSeen:'',keepMonths:3,autoCarry:true,swipe:'on',confirmDel:true,bkSnooze:'',classCard:true,classRem:true,classMin:10,classNudge:false,addStyle:'button',boxStyle:'comfy',dailyLimit:0,udharBal:false,pin:'',monthStart:1,hideAmt:false,moneyRemind:false,moneyTime:'21:00',noDate:'today',weeklyReview:true,reviewTime:'20:00',pack:'default',calm:false,todHdr:true,accentAuto:false,textSize:'normal',leftHand:false,view:'list',introDone:false,src:{codeforces:true,leetcode:true,codechef:true,atcoder:true}};
 let S=Object.assign({},DEF,jget(SKEY,{}));S.src=Object.assign({},DEF.src,S.src||{});
@@ -3025,11 +3025,12 @@ function revealRings(root){
 }
 /* ===== what's new, flip card ===== */
 const CHANGES=[
+ {v:'2026.12.12.01',t:'Fixes',i:['Wallet add button is back','Saving a card now retries and shrinks photos if the phone is short on space, and shows the real reason if it still fails','The app now warns you if phone storage is full instead of failing silently']},
  {v:'2026.12.11.01',t:'Alive and physical',i:['Finishing a task sends a ripple up to your progress ring','Pull down on Home and the globe spins up','Press and hold a task or Home tile to peek at it with quick actions','Focus timer is now a full-screen scene with a glowing orb','Money orbit: your folders as planets, tap one to open it','Notes corkboard: drag notes around freely','Wallet cards lift, flip and tilt like real cards','Each action now has its own haptic feel']},
  {v:'2026.12.10.01',t:'One-screen Home',i:['Home is now one full screen: Next up, money today with a 7-day line, streak ring, week pulse and a smart tile that shows what needs you now','The rest of Home opens from More as a frosted sheet','Cleaner, easier-to-read cards and text over the colour background']},
  {v:'2026.12.09.01',t:'A living look',i:['A soft colour mesh drifts behind the app and follows the time of day','Every page has its own small living graphic: globe, radar, orbit, constellation and galaxy','Next up is now a pill that grows into a card when a task is close']},
  {v:'2026.12.08.01',t:'Calmer, simpler TaskFlow',i:['One central + button adds a task, expense, income, note or card scan from any page','Money is now three simple pages: Overview, Activity and Plan','Tasks: the view switch and filters sit behind one filter icon, your progress is a small ring by the title and Next up is the first card','Home shows what matters: Next up, money today, quick actions and pinned notes. The rest is under More','Simple and Full mode in Settings, with one calmer look and softer motion']},
- {v:'2026.12.11.01',t:'Wrapped',i:['A Spotify-style Wrapped for every finished month: your tasks, money, best day, top folders and your month personality','Open it from Progress, and see a banner on Home when a new one is ready','Share it as a picture']},
+ {v:'2026.12.12.01',t:'Wrapped',i:['A Spotify-style Wrapped for every finished month: your tasks, money, best day, top folders and your month personality','Open it from Progress, and see a banner on Home when a new one is ready','Share it as a picture']},
  {v:'2026.12.06.01',t:'A more polished look',i:['Money: Safe to spend today up top, accounts as cards, folder progress rings, and closed months that look sealed','Delete sheet shows what is affected, and erasing for good needs a press and hold','Notepad: press and hold a note for quick actions, rings on checklist cards, swipe a row to delete it','Bigger touch targets and new illustrated empty states']},
  {v:'2026.12.05.01',t:'Smarter money and tasks',i:['A recap of last month (spent, where it went, big moments, comparison) before you continue','Overspent months are handled clearly','Each folder shows how it compares with last month','A warning when an account is running low','Tasks can have a time estimate, subtasks show a progress bar and the timeline shows your free gaps','Tapping a checklist card now always opens the note']},
  {v:'2026.12.04.01',t:'3-month memory',i:['TaskFlow keeps your last 3 months of money data (you can choose 3, 6, 12 or forever in Settings) and tidies older months after saving a backup','A one-line summary of each old month stays','Account balances keep their starting point when old months are tidied']},
@@ -5265,7 +5266,7 @@ async function wlSave(){
   if(!WD.front){flash('Add the front side first');return}
   const rec={id:WD.id||uid(),type:WD.type,name:(WD.name||'').trim()||wtOf(WD.type)[1],who:(WD.who||'').trim(),front:WD.front,back:WD.back||'',fav:!!WD.fav,num:(WD.num||'').trim(),note:(WD.note||'').trim(),exp:WD.exp||'',lead:+WD.lead||30,tid:WD.tid||'',u:Date.now()};
   wlTask(rec);
-  try{await wlPut(rec)}catch(e){flash('Could not save, storage may be full');return}
+  try{await wlPut(rec)}catch(e){console.error('wallet save',e);flash('Could not save the card'+(e&&e.name?' ('+e.name+')':'')+(e&&e.name==='QuotaExceededError'?'. Free some phone storage and try again':'. Please try again'));return}
   flash(rec.tid?'Saved, reminder added to your tasks':'Saved to wallet');wlClose();renderWallet();
 }
 
@@ -6027,11 +6028,25 @@ addEventListener('click',e=>{
  o.addEventListener('pointermove',tilt);o.addEventListener('pointerup',flat);o.addEventListener('pointerleave',flat);o.addEventListener('pointercancel',flat);
 }
 
+
+/* ---- v12: wallet saves that survive a camera trip and tight storage ---- */
+function wlShrink(u,max,q){return new Promise(res=>{if(!u||u.slice(0,10)!=='data:image'){res(u);return}const i=new Image();i.onload=()=>{try{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',q))}catch(e){res(u)}};i.onerror=()=>res(u);i.src=u})}
+{const _wp=wlPut;wlPut=async function(c){
+  try{return await _wp(c)}catch(e1){
+    try{WDB.db&&WDB.db.close()}catch(_){}WDB.db=null;
+    try{return await _wp(c)}catch(e2){
+      const small={...c,front:await wlShrink(c.front,720,.6),back:await wlShrink(c.back,720,.6)};
+      try{return await _wp(small)}catch(e3){throw e3||e2||e1}
+    }
+  }
+}}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+
 dver++;try{render();if(tab==='home')renderHome();nxRefresh()}catch(e){console.error(e)}
 </script>
 <script>
 (function(){
-  var BV='2026.12.11.01';window.__BV=BV;
+  var BV='2026.12.12.01';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
