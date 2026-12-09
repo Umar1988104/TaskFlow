@@ -18,8 +18,8 @@ html[data-nat] #splash{display:none!important}
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1');r.setAttribute('data-spd',(s.theme==='dark'||(s.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))?'1':'0')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
 <meta charset="UTF-8">
-<!--var BV='2026.12.13.01'-->
-<meta name="app-version" content="2026.12.13.01">
+<!--var BV='2026.12.14.01'-->
+<meta name="app-version" content="2026.12.14.01">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1215,6 +1215,69 @@ body:not([data-tab=today]) #dl8{display:none}
 #intro .onb-r{margin-top:10px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.95);color:#0a0a14;font-size:calc(14px*var(--fs));opacity:0;transform:translateY(8px);transition:opacity .4s,transform .5s var(--spring)}
 #intro .onb-r.on{opacity:1;transform:none}
 #intro .onb-r b{display:block;font-size:calc(16px*var(--fs))}
+
+/* ===== v14: smart calendar + richer Ask ===== */
+.wmid{display:flex;align-items:center;justify-content:center;gap:8px}
+.wmid{min-width:0;flex:1}.wmid b,.tdy{white-space:nowrap}#wstrip.cl8 .tdy{font-size:13px}
+.calb{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);flex:none;transition:background .25s,color .25s,transform .35s var(--spring)}
+.calb .ico{width:16px;height:16px}
+.cl8 .calb{background:var(--blue);color:#fff;transform:rotate(8deg)}
+#wstrip.cl8 .wdays{display:none}
+.cl8w{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--spring)}
+#wstrip.cl8 .cl8w{grid-template-rows:1fr}
+.cl8i{overflow:hidden;min-height:0}
+.c8h,.c8g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.c8h{margin:10px 0 4px}
+.c8h span{text-align:center;font-size:11px;font-weight:600;color:var(--sub)}
+.c8d{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:46px;border-radius:14px;background:color-mix(in srgb,var(--card) 94%,transparent);color:var(--txt);overflow:hidden;transition:background .2s,transform .25s var(--spring)}
+.c8d:active{transform:scale(.94)}
+.c8d b{font-size:var(--t2);font-weight:600;line-height:1}
+.c8d.td b{color:var(--blue)}
+.c8d.td{box-shadow:inset 0 0 0 1.5px var(--blue)}
+.c8d.on{background:var(--blue);color:#fff}.c8d.on b{color:#fff}.c8d.on.td{box-shadow:none}
+.c8d .dd{display:flex;gap:3px;height:5px}
+.c8d .dd u{display:block;width:5px;height:5px;border-radius:50%;text-decoration:none}
+.c8d .dd u.t{background:var(--blue)}.c8d .dd u.d{background:var(--sub);opacity:.5}
+.c8d.on .dd u.t{background:#fff}.c8d.on .dd u.d{background:#fff;opacity:.6}
+.c8d s{position:absolute;left:50%;bottom:0;height:3px;transform:translateX(-50%);border-radius:2px 2px 0 0;background:var(--orange);opacity:.85}
+.c8d.on s{background:#fff}
+.c8a{margin:12px 0 4px}
+.c8ah{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.c8ah b{font-size:var(--t2)}
+.c8add{padding:7px 12px;border-radius:999px;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);font-size:var(--t3);font-weight:600}
+.c8e{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:14px;background:color-mix(in srgb,var(--card) 94%,transparent);margin-bottom:6px;text-align:left;color:var(--txt)}
+.c8e i{width:4px;height:22px;border-radius:2px;background:var(--c,var(--blue));flex:none}
+.c8e span{flex:1;min-width:0;font-size:var(--t2);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c8e em{font-style:normal;font-size:var(--t3);color:var(--sub);white-space:nowrap}
+.c8s{font-size:var(--t3);color:var(--sub);padding:2px 4px}
+.c8m{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:var(--blue);color:#fff;font-size:var(--t3);margin-bottom:8px}
+.c8m button{color:#fff;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.2)}
+#evs8{display:flex;gap:8px;overflow-x:auto;margin:0 0 var(--s1);scrollbar-width:none}
+#evs8::-webkit-scrollbar{display:none}
+#evs8[hidden]{display:none}
+body:not([data-tab=today]) #evs8{display:none}
+#evs8 button{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:color-mix(in srgb,var(--card) 94%,transparent);font-size:var(--t3);font-weight:600;color:var(--txt)}
+#evs8 button i{width:8px;height:8px;border-radius:50%;background:var(--c,var(--blue))}
+#evs8 button em{font-style:normal;color:var(--sub);font-weight:500}
+#ev8 .chips8 button{width:34px;height:34px;padding:0;border-radius:50%;background:var(--c)}
+#ev8 .chips8 button.on{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--c)}
+#ev8 .group .srow input,#ev8 .group .srow select{font:inherit;color:var(--txt);background:transparent;border:0;outline:none;text-align:right}
+#ev8 .group .srow input[type=text]{text-align:left;width:100%}
+#ev8 .pbtn{margin-top:var(--s2)}
+/* Ask: mini charts */
+.ach{display:flex;align-items:flex-end;gap:5px;height:64px;margin-top:16px}
+.ach i{flex:1;min-width:3px;height:var(--h);border-radius:4px 4px 2px 2px;background:color-mix(in srgb,var(--blue) 35%,transparent);transform-origin:50% 100%;animation:achg .6s calc(var(--i)*22ms) var(--spring) both}
+.ach i.hi{background:var(--blue)}
+@keyframes achg{from{transform:scaleY(0)}}
+.acl{display:flex;justify-content:space-between;margin-top:6px;font-size:11px;font-weight:600;color:var(--sub)}
+.acl.all span{flex:1;text-align:center}
+.ahb{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.ahb div{display:grid;grid-template-columns:84px 1fr auto;align-items:center;gap:10px;font-size:var(--t3)}
+.ahb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--txt);font-weight:600}
+.ahb u{display:block;height:8px;border-radius:4px;background:var(--sep);position:relative;overflow:hidden;text-decoration:none}
+.ahb u::after{content:'';position:absolute;inset:0;width:var(--w);border-radius:4px;background:var(--blue);transform-origin:0 50%;animation:ahbg .7s var(--spring) both}
+@keyframes ahbg{from{transform:scaleX(0)}}
+.ahb em{font-style:normal;color:var(--sub);font-weight:600}
 </style>
 </head>
 <body class="v8">
@@ -1233,6 +1296,7 @@ body:not([data-tab=today]) #dl8{display:none}
     <button class="next" id="next" hidden><span class="dot"></span><div><small id="nlab">Next up</small><b id="nt"></b></div><em id="nc"></em></button>
   </section>
   <div id="flt"></div>
+  <div id="evs8" hidden></div>
   <div id="dl8" hidden></div>
   <div id="nx8" hidden></div>
   <main id="list"></main>
@@ -1269,6 +1333,18 @@ body:not([data-tab=today]) #dl8{display:none}
   <div class="a8in"><input id="a8-in" type="text" placeholder="Try “chai 20” or “call Rahul 5pm”" autocomplete="off" enterkeyhint="done"><button id="a8-go" aria-label="Add" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   <button class="a8pv" id="a8-pv" type="button" hidden></button>
   <div class="a8g" id="a8-g"></div>
+</div>
+
+<div class="sheet" id="ev8"><div class="grab"></div><h3 id="ev8-h">New event</h3>
+  <div class="group" style="margin-top:16px">
+    <div class="srow"><input id="ev8-t" type="text" placeholder="Title" maxlength="60" autocomplete="off"></div>
+    <div class="srow"><span>Date</span><input id="ev8-d" type="date"></div>
+    <div class="srow"><span>All day</span><label class="sw"><input type="checkbox" id="ev8-a" checked><i></i></label></div>
+    <div class="srow" id="ev8-tr" hidden><span>Time</span><span><input id="ev8-s" type="time"> to <input id="ev8-e" type="time"></span></div>
+    <div class="srow"><span>Repeat</span><select id="ev8-r"><option value="">Never</option><option value="weekly">Every week</option><option value="monthly">Every month</option><option value="yearly">Every year</option></select></div>
+  </div>
+  <h4>Colour</h4><div class="chips8" id="ev8-c"></div>
+  <button class="pbtn" id="ev8-save" type="button">Save</button><button class="tbtn" id="ev8-del" type="button" hidden>Delete event</button>
 </div>
 
 <div class="sheet" id="sto8"><div class="grab"></div><h3>Storage</h3><div class="m8b"></div></div>
@@ -1603,7 +1679,7 @@ const PACKS={default:{n:'Default'},amoled:{n:'AMOLED',mode:'dark',acc:'#0a84ff',
 function applyBackup(j){
   tasks=j.tasks;Store.save(tasks);saveLog(j.log||[]);
   if(j.money){M=Object.assign({accounts:[],buckets:[],months:{},tx:[],plans:{},udhar:[],loans:[],wish:[],cash:{log:[]},goals:[],subs:[],notes:[]},j.money);saveM()}
-  if(j.habits)jset('tf_habits',j.habits);if(j.focuslog)jset('tf_focuslog',j.focuslog);if(j.settings){S=Object.assign({},DEF,j.settings);S.src=Object.assign({},DEF.src,S.src||{});saveS();applyTheme()}
+  if(j.habits)jset('tf_habits',j.habits);if(j.focuslog)jset('tf_focuslog',j.focuslog);if(j.events)jset('tf_events',j.events);if(j.settings){S=Object.assign({},DEF,j.settings);S.src=Object.assign({},DEF.src,S.src||{});saveS();applyTheme()}
   render();renderSettings();
 }
 async function checkEmptyRestore(){
@@ -1930,7 +2006,7 @@ function reviewAlerts(){
 }
 
 /* ===== backup ===== */
-const backup=()=>JSON.stringify({app:'taskflow',v:7,tasks,log:loadLog(),settings:S,habits:jget('tf_habits',[]),focuslog:jget('tf_focuslog',[]),money:M},null,1);
+const backup=()=>JSON.stringify({app:'taskflow',v:7,tasks,log:loadLog(),settings:S,habits:jget('tf_habits',[]),focuslog:jget('tf_focuslog',[]),events:jget('tf_events',[]),money:M},null,1);
 async function autoBackup(force){
   const fs=FS();if(!fs)return false;
   const td=ymd(new Date());
@@ -1956,7 +2032,7 @@ async function restore(f){
   try{const j=JSON.parse(await f.text());if(!Array.isArray(j.tasks))throw 0;
     if(confirm('Replace your current tasks with this backup ('+j.tasks.length+' tasks)?')){tasks=j.tasks;Store.save(tasks);saveLog(j.log||[]);
       if(j.money){M=Object.assign({accounts:[],buckets:[],months:{},tx:[],plans:{},udhar:[],loans:[],wish:[],cash:{log:[]},goals:[],subs:[],notes:[]},j.money);saveM()}
-      if(j.habits)jset('tf_habits',j.habits);if(j.focuslog)jset('tf_focuslog',j.focuslog);if(j.settings){S=Object.assign({},DEF,j.settings);S.src=Object.assign({},DEF.src,S.src||{});saveS();applyTheme()}render();renderSettings()}}
+      if(j.habits)jset('tf_habits',j.habits);if(j.focuslog)jset('tf_focuslog',j.focuslog);if(j.events)jset('tf_events',j.events);if(j.settings){S=Object.assign({},DEF,j.settings);S.src=Object.assign({},DEF.src,S.src||{});saveS();applyTheme()}render();renderSettings()}}
   catch(_){alert('That file is not a TaskFlow backup.')}
 }
 
@@ -3081,13 +3157,14 @@ function revealRings(root){
 }
 /* ===== what's new, flip card ===== */
 const CHANGES=[
+ {v:'2026.12.14.01',t:'Smart calendar and a smarter Ask',i:['A calendar icon on Tasks turns the day strip into a full month with tasks, events and spending','Add events (with time, colour and repeat), long-press a date to add one, and move tasks by picking a date','Ask in search now shows mini charts and answers more questions: free time, tasks finished, where your money goes, streak, next exam and more']},
  {v:'2026.12.13.01',t:'Day Line, storage and a warmer welcome',i:['Tasks has a Day Line: your day as a line with a glowing now dot','Settings has a Storage card that shows what uses space, with safe tidy-up options','First launch is now a short welcome with the globe, your name and a typing demo','Home warns you when phone storage is almost full']},
  {v:'2026.12.12.01',t:'Fixes',i:['Wallet add button is back','Saving a card now retries and shrinks photos if the phone is short on space, and shows the real reason if it still fails','The app now warns you if phone storage is full instead of failing silently']},
  {v:'2026.12.11.01',t:'Alive and physical',i:['Finishing a task sends a ripple up to your progress ring','Pull down on Home and the globe spins up','Press and hold a task or Home tile to peek at it with quick actions','Focus timer is now a full-screen scene with a glowing orb','Money orbit: your folders as planets, tap one to open it','Notes corkboard: drag notes around freely','Wallet cards lift, flip and tilt like real cards','Each action now has its own haptic feel']},
  {v:'2026.12.10.01',t:'One-screen Home',i:['Home is now one full screen: Next up, money today with a 7-day line, streak ring, week pulse and a smart tile that shows what needs you now','The rest of Home opens from More as a frosted sheet','Cleaner, easier-to-read cards and text over the colour background']},
  {v:'2026.12.09.01',t:'A living look',i:['A soft colour mesh drifts behind the app and follows the time of day','Every page has its own small living graphic: globe, radar, orbit, constellation and galaxy','Next up is now a pill that grows into a card when a task is close']},
  {v:'2026.12.08.01',t:'Calmer, simpler TaskFlow',i:['One central + button adds a task, expense, income, note or card scan from any page','Money is now three simple pages: Overview, Activity and Plan','Tasks: the view switch and filters sit behind one filter icon, your progress is a small ring by the title and Next up is the first card','Home shows what matters: Next up, money today, quick actions and pinned notes. The rest is under More','Simple and Full mode in Settings, with one calmer look and softer motion']},
- {v:'2026.12.13.01',t:'Wrapped',i:['A Spotify-style Wrapped for every finished month: your tasks, money, best day, top folders and your month personality','Open it from Progress, and see a banner on Home when a new one is ready','Share it as a picture']},
+ {v:'2026.12.14.01',t:'Wrapped',i:['A Spotify-style Wrapped for every finished month: your tasks, money, best day, top folders and your month personality','Open it from Progress, and see a banner on Home when a new one is ready','Share it as a picture']},
  {v:'2026.12.06.01',t:'A more polished look',i:['Money: Safe to spend today up top, accounts as cards, folder progress rings, and closed months that look sealed','Delete sheet shows what is affected, and erasing for good needs a press and hold','Notepad: press and hold a note for quick actions, rings on checklist cards, swipe a row to delete it','Bigger touch targets and new illustrated empty states']},
  {v:'2026.12.05.01',t:'Smarter money and tasks',i:['A recap of last month (spent, where it went, big moments, comparison) before you continue','Overspent months are handled clearly','Each folder shows how it compares with last month','A warning when an account is running low','Tasks can have a time estimate, subtasks show a progress bar and the timeline shows your free gaps','Tapping a checklist card now always opens the note']},
  {v:'2026.12.04.01',t:'3-month memory',i:['TaskFlow keeps your last 3 months of money data (you can choose 3, 6, 12 or forever in Settings) and tidies older months after saving a backup','A one-line summary of each old month stays','Account balances keep their starting point when old months are tidied']},
@@ -5939,6 +6016,7 @@ function pkActions(el){
     return{el:row,acts:[
       t.done?null:{l:'Mark done',i:'check',f:()=>{pushUndo('Task completed');logDone(t);t.done=true;Store.save(tasks);hap8('task');dver++;render();try{dayDone()}catch(e){}}},
       {l:'Tomorrow',i:'cal',f:()=>{pushUndo('Task moved');t.date=ymd(addDays(new Date(),1));t.any=false;Store.save(tasks);dver++;render()}},
+      {l:'Pick a date',i:'cal',f:()=>{CL8.mv=t.id;CL8.open=true;selDay=t.date||ymd(new Date());const d=new Date(selDay+'T00:00:00');CL8.y=d.getFullYear();CL8.m=d.getMonth();if(tab!=='today')setTab('today');dver++;render();window.scrollTo(0,0)}},
       {l:'Open',i:'list',f:()=>{curId=t.id;openSheet('details')}},
       {l:'Delete',i:'trash',del:1,f:()=>{pushUndo('Task deleted');tasks=tasks.filter(x=>x.id!==t.id);Store.save(tasks);hap8('del');dver++;render()}}].filter(Boolean)}}
   const tl=el.closest('#home .t8');
@@ -6211,11 +6289,172 @@ $('#intro').addEventListener('click',e=>{
   else if(b.id==='o-skip'&&introI<ONB.length-1){e.stopImmediatePropagation();closeTop()}
 },true);
 
+
+/* ===== v14: richer Ask + smart calendar with events ===== */
+/* ---------- Ask: charts and more questions ---------- */
+function askFilt(q){
+  const tm=(q.match(/\b(?:on|for|at)\s+([a-z0-9 &]+?)\s*(?:\b(?:today|yesterday|this|last|in|during|past)\b|$)/)||[])[1],term=tm&&!/^(the|me|my|it|a|an|all|everything)$/.test(tm.trim())?tm.trim():'';
+  const bk=M.buckets.find(b=>q.includes(b.name.toLowerCase()))||(term&&M.buckets.find(b=>b.name.toLowerCase().includes(term)||term.includes(b.name.toLowerCase())));
+  return bk?e=>(e.f||'').toLowerCase()===bk.name.toLowerCase():term?e=>(e.d||'').toLowerCase().includes(term)||(e.f||'').toLowerCase().includes(term):null;
+}
+const WD1=['S','M','T','W','T','F','S'];
+function askChart(days,valFn){
+  const n=days.length;let v,l,all=false;
+  if(n<=31){v=days.map(valFn);if(n<=7){l=days.map(d=>WD1[new Date(d+'T00:00:00').getDay()]);all=true}else l=[fmd(days[0]),fmd(days[n-1])]}
+  else{v=[];for(let i=0;i<n;i+=7)v.push(days.slice(i,i+7).reduce((s,d)=>s+valFn(d),0));l=[fmd(days[0]),fmd(days[n-1])]}
+  const mx=Math.max(...v);return{v,l,all,hi:mx>0?v.indexOf(mx):-1};
+}
+const fm8=m=>{const h=Math.floor(m/60)%24,mi=m%60;return S.h24?pad(h)+':'+pad(mi):((h%12)||12)+(mi?':'+pad(mi):'')+(h<12?' am':' pm')};
+const dur8=m=>m>=60?Math.floor(m/60)+'h'+(m%60?' '+m%60+'m':''):m+' min';
+function freeSlots8(ds){
+  const toM=h=>{const p=String(h).split(':');return (+p[0]||0)*60+(+p[1]||0)},busy=[];
+  tasks.filter(t=>t.date===ds&&t.start&&!t.done).forEach(t=>busy.push([toM(t.start),t.end?toM(t.end):toM(t.start)+30]));
+  evOn(ds).filter(e=>e.s).forEach(e=>busy.push([toM(e.s),e.e?toM(e.e):toM(e.s)+60]));
+  busy.sort((a,b)=>a[0]-b[0]);
+  const now=new Date();let cur=Math.max(8*60,ds===ymd(now)?Math.ceil((now.getHours()*60+now.getMinutes())/15)*15:0);const out=[],end=22*60;
+  busy.forEach(b=>{if(b[0]-cur>=45)out.push([cur,Math.min(b[0],end)]);cur=Math.max(cur,b[1])});
+  if(end-cur>=45)out.push([cur,end]);return out.filter(x=>x[1]-x[0]>=45&&x[0]<end);
+}
+{const _aa=askAnswer;askAnswer=function(q0){
+  const q=String(q0).toLowerCase().replace(/[?!.,]/g,' ').replace(/\s+/g,' ').trim();if(q.length<4)return null;
+  const td=ymd(new Date()),tom=ymd(addDays(new Date(),1));
+  /* tasks finished */
+  if(/\b(finish|finished|complete|completed|done)\b/.test(q)&&/\b(tasks?|things|work)\b/.test(q)&&!/\b(not|pending|left|due)\b/.test(q)){
+    const r=askRange(q),L=loadLog(),n=L.filter(x=>x.d>=r.a&&x.d<=r.b).length,pv=r.pa?L.filter(x=>x.d>=r.pa&&x.d<=r.pb).length:null,days=askDays(r.a,r.b),dl=pv>0?Math.round((n-pv)/pv*100):null;
+    return{label:'Tasks finished',big:n+(n===1?' task':' tasks'),sub:r.label,delta:dl==null?'':(dl>=0?'▲ ':'▼ ')+Math.abs(dl)+'% vs '+r.pl,dcls:dl==null?'':dl>=0?'dn':'up',chart:askChart(days,d=>L.filter(x=>x.d===d).length)}}
+  if(/\bstreak\b/.test(q)){const st=stats();return{label:'Streak',big:st.streak+(st.streak===1?' day':' days'),sub:st.streak?'Finish one task today to keep it going':'Finish a task today to start one',chart:{v:st.w.map(x=>x.c),l:st.w.map(x=>WD1[new Date(x.k+'T00:00:00').getDay()]),all:true,hi:6}}}
+  if(/\b(average|avg|per day|daily)\b/.test(q)&&/\b(spend|spent|spending|expense|expenses)\b/.test(q)){
+    const r=askRange(/this|last|today|yesterday|past|week|month/.test(q)?q:q+' this month'),f=askFilt(q),days=askDays(r.a,r.b),x=askSpend(r.a,r.b,f),avg=Math.round(x.s/Math.max(1,days.length));
+    return{label:'Daily average',big:inr(avg),sub:'a day · '+r.label+' · '+inr(x.s)+' in total',chart:askChart(days,d=>sum(spendOnDay(d).filter(e=>!f||f(e)),e=>e.a))}}
+  if(/\b(where|breakdown|category|categories|split)\b/.test(q)&&/\b(money|spend|spent|spending|go|goes|went)\b/.test(q)||/\btop (category|categories|folder)\b/.test(q)){
+    const r=askRange(/this|last|today|yesterday|past|week|month/.test(q)?q:q+' this month'),x=askSpend(r.a,r.b,null),by={};x.items.forEach(e=>{const k=e.f||e.s||'Other';by[k]=(by[k]||0)+e.a});
+    const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,6);if(!rows.length)return{label:'Spending',big:'Nothing yet',sub:'No expenses '+r.label};
+    return{label:'Where it went',big:inr(x.s),sub:r.label,hb:rows.map(([k,v])=>({t:k,v,p:Math.round(v/x.s*100)}))}}
+  if(/\b(free|available|gap|gaps|slot|slots|spare)\b/.test(q)&&/\b(time|today|tomorrow|now|slot|slots|gap|gaps)\b/.test(q)){
+    const ds=/tomorrow/.test(q)?tom:td,F=freeSlots8(ds),tot=F.reduce((s,x)=>s+x[1]-x[0],0);
+    return{label:'Free time '+(ds===td?'today':'tomorrow'),big:F.length?dur8(tot):'Fully booked',sub:F.length?'across '+F.length+(F.length===1?' gap':' gaps')+', between 8 am and 10 pm':'No gap of 45 minutes or more',list:F.slice(0,5).map(x=>({t:fm8(x[0])+' – '+fm8(x[1]),s:'',r:dur8(x[1]-x[0])}))}}
+  if(/\b(next|upcoming|when)\b/.test(q)&&/\b(exam|exams|contest|contests|assignment|assignments|homework|test)\b/.test(q)){
+    const cat=/exam|test/.test(q)?'Exam':/contest/.test(q)?'Contest':/assignment/.test(q)?'Assignment':'Homework';
+    const L=tasks.filter(t=>!t.done&&t.date>=td&&(t.category||'').toLowerCase()===cat.toLowerCase()).sort((a,b)=>(a.date+(a.start||''))<(b.date+(b.start||''))?-1:1);
+    if(!L.length)return{label:'Next '+cat.toLowerCase(),big:'None planned',sub:'No '+cat.toLowerCase()+' on your list'};
+    const t=L[0],d=tDays(t.date);return{label:'Next '+cat.toLowerCase(),big:esc(t.title.slice(0,36)),bigSmall:true,sub:dateTxt(t.date)+(t.start?' · '+timeTxt(t):'')+' · '+(d===0?'today':d===1?'tomorrow':'in '+d+' days'),list:L.slice(1,4).map(x=>({id:x.id,t:x.title,s:dateTxt(x.date),r:'›'}))}}
+  if(/\b(event|events|schedule|agenda|what.?s on|whats on)\b/.test(q)){
+    const r=askRange(/today|tomorrow|week|month|yesterday/.test(q)?q:q+' today'),days=askDays(r.a,r.b).slice(0,31),L=[];
+    days.forEach(d=>{evOn(d).forEach(e=>L.push({t:e.title,s:fmd(d)+(e.s?' · '+fm8((+e.s.split(':')[0])*60+(+e.s.split(':')[1]||0)):' · All day'),r:'›',d}))});
+    return{label:'Events',big:L.length+(L.length===1?' event':' events'),sub:r.label,list:L.slice(0,6)}}
+  /* originals, then add charts */
+  const A=_aa.apply(this,arguments);if(!A)return A;
+  try{
+    if(A.label==='Spent'){const r=askRange(q),f=askFilt(q),eb=r.label==='this week'?ymd(addDays(new Date(r.a+'T00:00:00'),6)):r.b;A.chart=askChart(askDays(r.a,eb),d=>sum(spendOnDay(d).filter(e=>!f||f(e)),e=>e.a))}
+    else if(A.label==='Income'){const r=askRange(q);A.chart=askChart(askDays(r.a,r.b),d=>sum(M.tx.filter(t=>t.kind==='inc'&&t.date===d),t=>+t.amt||0))}
+    else if(A.label==='Tasks'){const days=[...Array(7)].map((_,i)=>ymd(addDays(new Date(),i)));A.chart=askChart(days,d=>tasks.filter(t=>!t.done&&t.date===d&&!t.repeat).length)}
+    else if(A.label==='Money left'){const c=mCalc(mSel),p=c.income>0?Math.min(100,Math.round(c.spent/c.income*100)):0;A.hb=[{t:'Spent',v:c.spent,p}]}
+  }catch(e){console.error(e)}
+  return A;
+}}
+{const _ah=askHTML;askHTML=function(A){
+  let h=_ah(A),extra='';
+  if(A.chart&&A.chart.v&&A.chart.v.length>1){const c=A.chart,mx=Math.max(...c.v);
+    extra=`<div class="ach">${c.v.map((x,i)=>`<i style="--h:${mx>0?Math.max(5,Math.round(x/mx*100)):5}%;--i:${i}" class="${i===c.hi?'hi':''}"></i>`).join('')}</div><div class="acl${c.all?' all':''}">${c.all?c.l.map(x=>`<span>${x}</span>`).join(''):`<span>${c.l[0]}</span><span>${c.l[1]}</span>`}</div>`}
+  if(A.hb)extra=`<div class="ahb">${A.hb.map(x=>`<div><span>${esc(x.t)}</span><u style="--w:${Math.max(3,Math.min(100,x.p))}%"></u><em>${inr(x.v)} · ${x.p}%</em></div>`).join('')}</div>`;
+  if(extra){const i=h.indexOf('class="ask-s"'),j=h.indexOf('</div>',i),k=h.indexOf('</div>',j+6);if(i>0&&k>0)h=h.slice(0,k)+extra+h.slice(k)}
+  return h;
+}}
+askSuggest=function(){return['How much did I spend this week?','Where does my money go?','Tasks I finished this week','When am I free today?','What is due tomorrow?','Biggest expense this month','Average daily spend','What is my streak?','When is my next exam?','Money left this month']};
+{const q=$('#sq');if(q)q.placeholder='Search or ask, e.g. when am I free today?'}
+
+/* ---------- events ---------- */
+const EVC=['#007aff','#ff9f0a','#34c759','#ff375f','#bf5af2','#64d2ff'];
+const EV8=()=>jget('tf_events',[]);
+function evOn(ds,list){
+  list=list||EV8();const d=new Date(ds+'T00:00:00'),dow=d.getDay(),dm=d.getDate(),mo=d.getMonth();
+  return list.filter(e=>{if(e.date===ds)return true;if(!e.rep||ds<e.date)return false;const o=new Date(e.date+'T00:00:00');
+    return e.rep==='weekly'?o.getDay()===dow:e.rep==='monthly'?o.getDate()===dm:e.rep==='yearly'?(o.getDate()===dm&&o.getMonth()===mo):false})
+    .sort((a,b)=>(a.s||'')<(b.s||'')?-1:1);
+}
+let EVE={id:'',col:EVC[0]};
+function ev8Open(id,date){
+  const e=id?EV8().find(x=>x.id===id):null;EVE={id:e?e.id:'',col:e?e.col:EVC[0]};
+  $('#ev8-h').textContent=e?'Edit event':'New event';$('#ev8-t').value=e?e.title:'';$('#ev8-d').value=e?e.date:(date||selDay);
+  $('#ev8-a').checked=e?!e.s:true;$('#ev8-s').value=e&&e.s?e.s:'09:00';$('#ev8-e').value=e&&e.e?e.e:'10:00';$('#ev8-r').value=e&&e.rep?e.rep:'';
+  $('#ev8-tr').hidden=$('#ev8-a').checked;$('#ev8-del').hidden=!e;ev8Cols();openSheet('ev8');
+}
+function ev8Cols(){$('#ev8-c').innerHTML=EVC.map(c=>`<button type="button" style="--c:${c}" data-evc="${c}" class="${EVE.col===c?'on':''}" aria-label="Colour"></button>`).join('')}
+$('#ev8-a').addEventListener('change',()=>{$('#ev8-tr').hidden=$('#ev8-a').checked});
+$('#ev8').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.evc){EVE.col=b.dataset.evc;ev8Cols();buzz(6)}
+  else if(b.id==='ev8-save'){
+    const t=$('#ev8-t').value.trim(),d=$('#ev8-d').value;if(!t){$('#ev8-t').focus();return}if(!d)return;
+    const all=$('#ev8-a').checked,list=EV8(),rec={id:EVE.id||uid(),title:t,date:d,col:EVE.col,s:all?'':$('#ev8-s').value,e:all?'':$('#ev8-e').value,rep:$('#ev8-r').value||''};
+    const i=list.findIndex(x=>x.id===rec.id);if(i>=0)list[i]=rec;else list.push(rec);jset('tf_events',list);
+    selDay=d;const dd=new Date(d+'T00:00:00');CL8.y=dd.getFullYear();CL8.m=dd.getMonth();buzz('ok');closeTop();dver++;render();flash(i>=0?'Event updated':'Event added')}
+  else if(b.id==='ev8-del'){if(!sure('Delete this event?'))return;jset('tf_events',EV8().filter(x=>x.id!==EVE.id));buzz(8);closeTop();dver++;render();flash('Event deleted')}
+});
+SHEETS.ev8='#ev8';
+
+/* ---------- smart calendar: the day strip grows into a month ---------- */
+const CL8={open:false,y:new Date().getFullYear(),m:new Date().getMonth(),mv:null};
+function cal8Mount(){
+  const ws=$('#wstrip');if(!ws||!ws.querySelector('.wk'))return;
+  ws.querySelector('.wmid').insertAdjacentHTML('beforeend',`<button class="calb" id="calbtn8" aria-label="Month calendar" aria-expanded="${CL8.open}">${ic('cal')}</button>`);
+  ws.classList.toggle('cl8',CL8.open);ws.insertAdjacentHTML('beforeend','<div class="cl8w"><div class="cl8i"></div></div>');cal8Draw();
+}
+function cal8Draw(){
+  const ws=$('#wstrip'),host=ws&&ws.querySelector('.cl8i');if(!host)return;
+  const y=CL8.y,m=CL8.m,first=new Date(y,m,1),nd=new Date(y,m+1,0).getDate(),lead=(first.getDay()+6)%7,td=ymd(new Date()),evs=EV8(),sp={};let mx=0;
+  for(let d=1;d<=nd;d++){const ds=ymd(new Date(y,m,d)),a=sum(spendOnDay(ds),e=>e.a);sp[ds]=a;if(a>mx)mx=a}
+  let cells='<i></i>'.repeat(lead);
+  for(let d=1;d<=nd;d++){
+    const dt=new Date(y,m,d),ds=ymd(dt),T=tasks.filter(t=>!t.repeat?t.date===ds:(ds>=t.date&&(()=>{try{return effDays(t).includes(dt.getDay())}catch(e){return false}})())),pend=T.filter(t=>!t.done).length,E=evOn(ds,evs);
+    const dots=[...E.slice(0,3).map(e=>`<u style="background:${e.col}"></u>`),...(pend?['<u class="t"></u>']:T.length?['<u class="d"></u>']:[])].slice(0,4).join('');
+    cells+=`<button class="c8d${ds===selDay?' on':''}${ds===td?' td':''}" data-cd8="${ds}" aria-label="${fmd(ds)}"><b>${d}</b><span class="dd">${dots}</span>${sp[ds]>0?`<s style="width:${Math.max(24,Math.round(sp[ds]/mx*100))}%"></s>`:''}</button>`;
+  }
+  const E=evOn(selDay,evs),spl=spendOnDay(selDay),mvT=CL8.mv&&tasks.find(t=>String(t.id)===String(CL8.mv));
+  host.innerHTML=`<div class="c8h">${'MTWTFSS'.split('').map(x=>`<span>${x}</span>`).join('')}</div><div class="c8g">${cells}</div>
+   <div class="c8a">${mvT?`<div class="c8m"><span>Tap a date to move “${esc(mvT.title.slice(0,28))}”</span><button data-c8x="1">Cancel</button></div>`:''}
+   <div class="c8ah"><b>${fmd(selDay)}</b><button class="c8add" data-c8ev="new">+ Event</button></div>
+   ${E.map(e=>`<button class="c8e" data-c8ev="${e.id}" style="--c:${e.col}"><i></i><span>${esc(e.title)}</span><em>${e.s?fm8((+e.s.split(':')[0])*60+(+e.s.split(':')[1]||0)):'All day'}${e.rep?' · repeats':''}</em></button>`).join('')}
+   ${spl.length?`<div class="c8s">Spent ${inr(sum(spl,e=>e.a))} · ${spl.length} ${spl.length===1?'entry':'entries'}</div>`:''}</div>`;
+  const b=ws.querySelector('.wmid b');if(b&&CL8.open)b.textContent=first.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+}
+{const _ds=drawStrip;drawStrip=function(){_ds.apply(this,arguments);try{cal8Mount()}catch(e){console.error(e)}}}
+function cal8Go(ds){
+  if(CL8.mv){const t=tasks.find(x=>String(x.id)===String(CL8.mv));CL8.mv=null;
+    if(t){pushUndo('Task moved');t.date=ds;t.any=false;Store.save(tasks);selDay=ds;buzz('ok');flash('Moved to '+fmd(ds));dver++;render();return}}
+  selDay=ds;buzz(6);render();
+}
+$('#wstrip').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='calbtn8'){e.stopImmediatePropagation();const ws=$('#wstrip');CL8.open=!CL8.open;const d=new Date(selDay+'T00:00:00');CL8.y=d.getFullYear();CL8.m=d.getMonth();ws.classList.toggle('cl8',CL8.open);b.setAttribute('aria-expanded',CL8.open);cal8Draw();buzz(8);return}
+  if(CL8.open&&(b.id==='ws-prev'||b.id==='ws-next')){e.stopImmediatePropagation();const d=new Date(CL8.y,CL8.m+(b.id==='ws-prev'?-1:1),1),now=new Date();CL8.y=d.getFullYear();CL8.m=d.getMonth();
+    selDay=(d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth())?ymd(now):ymd(d);buzz(6);render();return}
+  if(b.dataset.cd8){e.stopImmediatePropagation();if(Date.now()<(window.__c8lp||0))return;cal8Go(b.dataset.cd8);return}
+  if(b.dataset.c8ev){e.stopImmediatePropagation();ev8Open(b.dataset.c8ev==='new'?'':b.dataset.c8ev,selDay);return}
+  if(b.dataset.c8x){e.stopImmediatePropagation();CL8.mv=null;cal8Draw();return}
+  if(b.id==='ws-today'&&CL8.open){const n=new Date();CL8.y=n.getFullYear();CL8.m=n.getMonth()}
+},true);
+/* press and hold a date to add an event on it */
+{let t0=0,s=null;
+ document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.c8d');if(!c)return;s={d:c.dataset.cd8,x:e.clientX,y:e.clientY};clearTimeout(t0);t0=setTimeout(()=>{if(s){const d=s.d;s=null;window.__c8lp=Date.now()+700;hap8('peek');selDay=d;ev8Open('',d)}},480)},true);
+ const stop=()=>{clearTimeout(t0);s=null};
+ document.addEventListener('pointermove',e=>{if(s&&(Math.abs(e.clientX-s.x)>8||Math.abs(e.clientY-s.y)>8))stop()},true);
+ document.addEventListener('pointerup',stop,true);document.addEventListener('pointercancel',stop,true);
+}
+/* today's events as small chips above the Day Line */
+function evChips8(){
+  const el=$('#evs8');if(!el)return;const L=tab==='today'&&!CL8.open?evOn(selDay):[];
+  if(!L.length){el.hidden=true;return}el.hidden=false;
+  el.innerHTML=L.map(e=>`<button data-evc8="${e.id}" style="--c:${e.col}"><i></i>${esc(e.title)}${e.s?`<em>${fm8((+e.s.split(':')[0])*60+(+e.s.split(':')[1]||0))}</em>`:''}</button>`).join('');
+}
+$('#evs8').addEventListener('click',e=>{const b=e.target.closest('[data-evc8]');if(b){buzz(6);ev8Open(b.dataset.evc8)}});
+{const _c=chrome8;chrome8=function(){_c.apply(this,arguments);try{evChips8()}catch(e){console.error(e)}}}
+
 dver++;try{render();if(tab==='home')renderHome();nxRefresh()}catch(e){console.error(e)}
 </script>
 <script>
 (function(){
-  var BV='2026.12.13.01';window.__BV=BV;
+  var BV='2026.12.14.01';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
