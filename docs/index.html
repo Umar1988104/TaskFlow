@@ -18,8 +18,8 @@ html[data-nat] #splash{display:none!important}
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1');r.setAttribute('data-spd',(s.theme==='dark'||(s.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))?'1':'0')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
 <meta charset="UTF-8">
-<!--var BV='2026.12.15.01'-->
-<meta name="app-version" content="2026.12.15.01">
+<!--var BV='2026.12.15.02'-->
+<meta name="app-version" content="2026.12.15.02">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1310,6 +1310,74 @@ body:not([data-tab=today]) #evs8{display:none}
 #rm8 .group .srow input,#rm8 .group .srow select{font:inherit;color:var(--txt);background:transparent;border:0;outline:none;text-align:right;max-width:60%}
 #rm8 .sub{font-size:var(--t3);color:var(--sub);margin:8px 6px 0}
 #rm8 .pbtn{margin-top:var(--s2)}
+/* ---- security and trust, legal, encrypted backup, Remember as saved messages ---- */
+#st .st-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 10px 2px;gap:6px}
+#st .st-sh{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,#30d158,#0a84ff);box-shadow:0 12px 28px color-mix(in srgb,var(--blue) 30%,transparent);margin-bottom:6px}
+#st .st-sh svg{width:40px;height:40px}
+#st .st-hero p{font-size:calc(13.5px*var(--fs));color:var(--sub);max-width:310px;line-height:1.45}
+.st-p{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0}
+.st-p div{background:var(--card);border-radius:16px;padding:12px 6px;text-align:center;font-size:calc(11.5px*var(--fs));line-height:1.3;color:var(--sub)}
+.st-p b{display:block;font-size:calc(12.5px*var(--fs));color:var(--txt);margin-bottom:3px}
+.st-meter{display:flex;gap:5px;margin:2px 6px 10px}.st-meter i{flex:1;height:6px;border-radius:3px;background:var(--sep)}.st-meter i.on{background:var(--green)}
+.st-r{display:flex;align-items:center;gap:12px;padding:12px 14px;width:100%;text-align:left;color:var(--txt)}
+.st-r+.st-r{border-top:.5px solid var(--sep)}
+.st-d{flex:none;width:10px;height:10px;border-radius:50%;background:var(--orange)}.st-d.on{background:var(--green)}
+.st-r div{flex:1;min-width:0}
+.st-r b{display:block;font-size:calc(15px*var(--fs));font-weight:600}
+.st-r span{display:block;font-size:calc(12.5px*var(--fs));color:var(--sub);margin-top:2px;line-height:1.35}
+.st-r em{flex:none;font-style:normal;font-size:calc(13px*var(--fs));font-weight:600;color:var(--blue)}
+.st-r.red b,.st-r.red em{color:var(--red)}
+.st-n{padding:12px 14px;font-size:calc(13.5px*var(--fs));line-height:1.45}
+.st-n+.st-n{border-top:.5px solid var(--sep)}
+.st-n b{display:block;font-size:calc(14.5px*var(--fs));margin-bottom:2px}.st-n span{color:var(--sub)}
+.st-l{padding:10px 14px;font-size:calc(12.5px*var(--fs));color:var(--sub);display:flex;justify-content:space-between;gap:10px}
+.st-l+.st-l{border-top:.5px solid var(--sep)}.st-l i{font-style:normal;color:var(--txt);text-align:right;overflow-wrap:anywhere}
+#st .pol summary{font-size:calc(14.5px*var(--fs))}
+#lg .seg{margin:12px 0 4px}
+.lg-s{margin-top:16px}.lg-s h5{font-size:calc(15px*var(--fs));font-weight:700;margin:0 4px 4px}
+.lg-s p{font-size:calc(13.5px*var(--fs));line-height:1.55;color:var(--sub);margin:0 4px}
+.lg-d{font-size:calc(12px*var(--fs));color:var(--sub);margin:6px 4px 0}
+#lgok .st-sh{width:64px;height:64px;border-radius:20px;margin:6px auto 10px;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,#30d158,#0a84ff)}
+#lgok .st-sh svg{width:34px;height:34px}
+#lgok h3,#lgok .sm{text-align:center}
+#lgok .st-n{padding:11px 14px}
+#eb .sm{margin:6px 4px 12px;line-height:1.45}
+#eb input[type=password]{font:inherit;font-size:calc(16px*var(--fs));color:var(--txt);background:transparent;border:0;outline:none;text-align:right;flex:1;min-width:0}
+#eb-e{color:var(--red);font-size:calc(13px*var(--fs));min-height:18px;margin:8px 6px 0}
+#eb .pbtn:disabled{opacity:.6}
+/* Remember as saved messages */
+#remember{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+#rm-top{padding:4px 0 2px}
+.rm-s{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--card) 94%,transparent);border-radius:12px;padding:0 12px;height:38px}
+.rm-s svg{width:16px;height:16px;color:var(--sub);flex:none}
+.rm-s input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:calc(15px*var(--fs));color:var(--txt)}
+#rm-f{margin:10px 0 2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#rm-f::-webkit-scrollbar{display:none}
+#rm-f button{flex:none}#rm-f small{opacity:.7;font-size:11px;margin-left:2px}
+.rm-day{display:flex;justify-content:center;margin:16px 0 8px}
+.rm-day span{font-size:calc(11.5px*var(--fs));font-weight:600;color:var(--sub);background:color-mix(in srgb,var(--card) 92%,transparent);padding:4px 11px;border-radius:999px}
+.rm-row{display:flex;justify-content:flex-end;margin:3px 0}
+.rm-bb{max-width:88%;min-width:92px;text-align:left;padding:9px 12px 6px;border-radius:18px 18px 5px 18px;background:color-mix(in srgb,var(--blue) 15%,var(--card));color:var(--txt);cursor:pointer;animation:rmin .3s var(--spring,ease) both;overflow-wrap:anywhere}
+.rm-bb.un{background:var(--card);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--blue) 55%,transparent)}
+.rm-bb b{display:block;font-weight:700;margin-bottom:2px;font-size:calc(15px*var(--fs))}
+.rm-tx{font-size:calc(15.5px*var(--fs));line-height:1.38;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:12;-webkit-box-orient:vertical;overflow:hidden}
+.rm-tx a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+.rm-im{display:block;width:100%;min-width:200px;height:150px;border-radius:12px;background:var(--sep) center/cover no-repeat;margin-bottom:6px}
+.rm-mt{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:6px;margin-top:4px;font-size:calc(10.5px*var(--fs));color:var(--sub)}
+.rm-mt .rg{padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue);font-weight:600}
+.rm-mt .rk{padding:2px 7px;border-radius:999px;background:var(--sep);font-weight:600}
+.rm-more{display:block;margin:10px auto 0;padding:8px 16px;border-radius:999px;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);font-weight:600;font-size:calc(13px*var(--fs))}
+#rmbar{display:none;position:fixed;left:0;right:0;bottom:calc(var(--tabh) + env(safe-area-inset-bottom));z-index:5;background:var(--bar);border-top:.5px solid var(--sep);padding:8px 12px 9px}
+body[data-tab=remember] #rmbar{display:block}
+.kb #rmbar{bottom:0}
+.rmb-in{max-width:520px;margin:0 auto;display:flex;align-items:flex-end;gap:8px}
+.rmb-in button{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.rmb-in svg{width:21px;height:21px}
+#rm-paste{background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue)}
+#rm-send{background:var(--blue);color:#fff;opacity:.35;transition:opacity .15s,transform .15s}
+#rm-send.on{opacity:1}#rm-send:active{transform:scale(.92)}
+#rm-msg{flex:1;min-width:0;resize:none;max-height:120px;height:40px;border:0;outline:0;border-radius:20px;background:var(--card);color:var(--txt);font:inherit;font-size:max(16px,calc(16px*var(--fs)));line-height:1.3;padding:10px 14px;display:block}
+.rm-q{display:flex;gap:8px;margin-top:10px}
+.rm-q button{flex:1;padding:10px 6px;border-radius:12px;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);font-weight:600;font-size:calc(14px*var(--fs))}
 </style>
 </head>
 <body class="v8">
@@ -1337,7 +1405,7 @@ body:not([data-tab=today]) #evs8{display:none}
     <section id="home" hidden><div class="sheet" id="more8"><div class="grab"></div><h3>More</h3><div class="m8b"></div></div></section>
     <section id="notes" hidden></section>
   <section id="settings" hidden></section>
-  <section id="remember" hidden data-noswipe></section>
+  <section id="remember" hidden data-noswipe><div id="rm-top"><div class="rm-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="rm-q" type="search" placeholder="Search saved messages" autocomplete="off" enterkeyhint="search"></div><div id="rm-f" class="rm-d"></div></div><div id="rm-list"></div></section>
 <section id="wallet" hidden data-noswipe></section>
 </div>
 <div class="dock"><div class="dock-in">
@@ -1348,6 +1416,7 @@ body:not([data-tab=today]) #evs8{display:none}
 <div id="mbar"><span id="mbt"></span></div>
 <div id="mpop" hidden><button data-mn="remember">Remember<b class="rmb" hidden></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l2-8h12l2 8M4 13v6h16v-6M4 13h5l1 2h4l1-2h5"/></svg></button><button data-mn="notes">Notepad<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v13a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1zM14 3v5h5M8 12h8M8 16h6"/></svg></button><button data-mn="wallet">Wallet<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5H17a1 1 0 0 1 1 1v1"/><path d="M3.5 7.5v10a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-13a2 2 0 0 1-2-2"/><circle cx="16.5" cy="13.5" r=".9"/></svg></button><button data-mn="progress">Progress<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-5"/></svg></button><button data-mn="settings">Profile<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c.6-3.6 3.8-5.5 7.5-5.5s6.9 1.9 7.5 5.5"/></svg></button></div>
 <div id="stat" hidden></div>
+<div id="rmbar"><div class="rmb-in"><button type="button" id="rm-paste" aria-label="Paste from clipboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9zM8 5.5H6.5a1 1 0 00-1 1V20a1 1 0 001 1h11a1 1 0 001-1V6.5a1 1 0 00-1-1H16"/></svg></button><textarea id="rm-msg" rows="1" maxlength="20000" placeholder="Message yourself. Paste a link or note" autocomplete="off"></textarea><button type="button" id="rm-send" aria-label="Save message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div></div>
 <nav class="tabs">
   <button data-tab="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></button>
   <button data-tab="today"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3M16 2v3M3 9h18M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg><span>Tasks</span></button>
@@ -1601,10 +1670,23 @@ body:not([data-tab=today]) #evs8{display:none}
     <button data-pv="bk"><span class="mi" style="background:#0a84ff">💾</span>Back up now</button>
     <button data-pv="dl"><span class="mi" style="background:#5856d6">⬇</span>Download full backup</button>
     <button data-pv="del"><span class="mi" style="background:#ff3b30">🗑</span>Delete all my data</button></div>
-  <h4>Policies</h4>
-  <details class="pol"><summary>Privacy policy</summary><p>TaskFlow stores everything you enter (tasks, money, profile and settings) only on your device. It does not collect, sell or share your data and has no ads or analytics. The app contacts the internet only to check for updates from the address you provide and, if you enable it, to read public contest schedules. Backups you create are files on your phone that you control. You can export or delete all your data at any time from this screen.</p></details>
-  <details class="pol"><summary>Terms of use</summary><p>TaskFlow is provided as is, without warranty. Keep your own backups, because data on a lost or reset phone cannot be recovered by the developer. Reminders depend on your phone's notification and battery settings. By using the app you agree to use it lawfully and at your own risk.</p></details>
+  <h4>Policies and trust</h4>
+  <div class="mgrid"><button data-pv="st"><span class="mi" style="background:#34c759">🛡</span>Security &amp; Trust</button><button data-pv="lgp"><span class="mi" style="background:#0a84ff">📄</span>Privacy policy</button><button data-pv="lgt"><span class="mi" style="background:#5856d6">📜</span>Terms of use</button></div>
 </div>
+
+<div class="sheet" id="st"><div class="grab"></div><div id="st-b"></div><input type="file" id="st-file" accept=".json,application/json" hidden></div>
+<div class="sheet" id="lg"><div class="grab"></div><h3 id="lg-t">Privacy Policy</h3><div class="seg" id="lg-seg"><button type="button" data-lg="p">Privacy Policy</button><button type="button" data-lg="t">Terms of Use</button></div><div id="lg-b"></div></div>
+<div class="sheet" id="lgok"><div class="grab"></div><div class="st-sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Before you start</h3><p class="sm" style="margin:4px 0 14px">TaskFlow keeps everything on your phone. Here is how it works.</p>
+  <div class="group"><div class="st-n"><b>Your data stays with you</b><span>No account, no server, no ads and no tracking. The developer cannot see what you enter.</span></div>
+  <div class="st-n"><b>You are in control</b><span>Back up, export or delete everything at any time in Settings.</span></div>
+  <div class="st-n"><b>Keep a backup</b><span>If your phone is lost or reset, nobody can recover your data for you.</span></div>
+  <div class="st-n"><b>Used at your own risk</b><span>TaskFlow is free and provided as is. Reminders depend on your phone settings.</span></div></div>
+  <div class="mgrid" style="margin-top:12px"><button type="button" data-lg="p">Privacy Policy</button><button type="button" data-lg="t">Terms of Use</button></div>
+  <button class="pbtn" id="lgok-go" type="button">Agree and continue</button>
+  <p class="sm" style="text-align:center;margin:10px 0 0">By tapping Agree you accept the Terms of Use and Privacy Policy.</p></div>
+<div class="sheet" id="eb"><div class="grab"></div><h3 id="eb-t">Encrypted backup</h3><p class="sm" id="eb-s"></p>
+  <div class="group"><div class="srow"><span>Passphrase</span><input type="password" id="eb-p" autocomplete="new-password" placeholder="At least 8 characters"></div><div class="srow" id="eb-r2"><span>Repeat</span><input type="password" id="eb-p2" autocomplete="new-password" placeholder="Type it again"></div></div>
+  <div id="eb-e"></div><button class="pbtn" id="eb-go" type="button">Save encrypted backup</button></div>
 
 <div class="sheet" id="nw"><div id="nw-h"></div><div id="nw-b"></div><div id="nw-f"></div></div>
 <div class="sheet" id="nq"><div class="grab"></div><h3 id="nq-t"></h3><div id="nq-c" class="nq-c"></div><div class="group" id="nq-a" style="margin-top:12px"></div></div>
@@ -1710,11 +1792,18 @@ const Store={load:()=>jget(KEY,[]),save(t){jset(KEY,t);setTimeout(sync,0)}};
 const DEF={theme:'auto',accent:'#007aff',anim:true,haptics:true,rem:[60,10],snooze:10,name:'',h24:false,ampm:'contest',showDone:true,tags:true,morning:true,morningTime:'07:30',autoBackup:'daily',autoPri:true,lastBackup:'',lastBackupErr:'',wr:{},wrSeen:'',keepMonths:3,autoCarry:true,swipe:'on',confirmDel:true,bkSnooze:'',classCard:true,classRem:true,classMin:10,classNudge:false,addStyle:'button',boxStyle:'comfy',dailyLimit:0,udharBal:false,pin:'',monthStart:1,hideAmt:false,moneyRemind:false,moneyTime:'21:00',noDate:'today',weeklyReview:true,reviewTime:'20:00',pack:'default',calm:false,todHdr:true,accentAuto:false,textSize:'normal',leftHand:false,view:'list',introDone:false,src:{codeforces:true,leetcode:true,codechef:true,atcoder:true}};
 let S=Object.assign({},DEF,jget(SKEY,{}));S.src=Object.assign({},DEF.src,S.src||{});
 const saveS=()=>jset(SKEY,S);
+/* online activity log: only the website name, the time and whether it worked. No paths, no data. */
+const NL_K='tf_netlog';
+(function(){const _f=window.fetch;if(typeof _f!=='function')return;
+  window.fetch=function(u){let h='';try{h=new URL(typeof u==='string'?u:(u&&u.url)||'',location.href).hostname}catch(e){}
+    const p=_f.apply(this,arguments);
+    if(h){const note=ok=>{try{const l=JSON.parse(localStorage.getItem(NL_K)||'[]');l.unshift({t:Date.now(),h:h,ok:ok});localStorage.setItem(NL_K,JSON.stringify(l.slice(0,12)))}catch(e){}};p.then(r=>note(!!(r&&r.ok)),()=>note(false))}
+    return p}})();
 const PACKS={default:{n:'Default'},amoled:{n:'AMOLED',mode:'dark',acc:'#0a84ff',bg:'#000',cd:'#1c1c1e'},paper:{n:'Paper',mode:'light',acc:'#b8733a',bg:'#f6f1e7',cd:'#fffaf0'},midnight:{n:'Midnight',mode:'dark',acc:'#5b8cff',bg:'#0b1020',cd:'#141b33'},sakura:{n:'Sakura',mode:'light',acc:'#e8548a',bg:'#fff1f5',cd:'#fffafc'},sunset:{n:'Sunset',mode:'light',acc:'#ff6a3d',bg:'#fff3ea',cd:'#fffaf5'},forest:{n:'Forest',mode:'dark',acc:'#3ddc84',bg:'#0d1a14',cd:'#14271e'},ocean:{n:'Ocean',mode:'light',acc:'#0a9fd6',bg:'#eaf6fb',cd:'#fbfeff'},mono:{n:'Mono',mode:'light',acc:'#1c1c1e',bg:'#f2f2f2',cd:'#ffffff'},glass:{n:'Glass',bg:'linear-gradient(135deg,#bcd3ff,#ecc9ff 55%,#ffd2de)',cd:'rgba(255,255,255,.75)'}};
 function applyBackup(j){
   tasks=j.tasks;Store.save(tasks);saveLog(j.log||[]);
   if(j.money){M=Object.assign({accounts:[],buckets:[],months:{},tx:[],plans:{},udhar:[],loans:[],wish:[],cash:{log:[]},goals:[],subs:[],notes:[]},j.money);saveM()}
-  if(j.habits)jset('tf_habits',j.habits);if(j.focuslog)jset('tf_focuslog',j.focuslog);if(j.events)jset('tf_events',j.events);if(j.rem)jset('tf_rem',j.rem);if(j.settings){S=Object.assign({},DEF,j.settings);S.src=Object.assign({},DEF.src,S.src||{});saveS();applyTheme()}
+  if(j.habits)jset('tf_habits',j.habits);if(j.focuslog)jset('tf_focuslog',j.focuslog);if(j.events)jset('tf_events',j.events);if(j.rem)jset('tf_rem',j.rem);if(j.settings){S=Object.assign({},DEF,j.settings,(S.pin&&!(j.settings&&j.settings.pin))?{pin:S.pin}:{});S.src=Object.assign({},DEF.src,S.src||{});saveS();applyTheme()}
   render();renderSettings();
 }
 async function checkEmptyRestore(){
@@ -2041,7 +2130,7 @@ function reviewAlerts(){
 }
 
 /* ===== backup ===== */
-const backup=()=>JSON.stringify({app:'taskflow',v:7,tasks,log:loadLog(),settings:S,habits:jget('tf_habits',[]),focuslog:jget('tf_focuslog',[]),events:jget('tf_events',[]),rem:jget('tf_rem',[]),money:M},null,1);
+const backup=full=>JSON.stringify({app:'taskflow',v:7,tasks,log:loadLog(),settings:full?S:Object.assign({},S,{pin:''}),habits:jget('tf_habits',[]),focuslog:jget('tf_focuslog',[]),events:jget('tf_events',[]),rem:jget('tf_rem',[]),money:M},null,1);
 async function autoBackup(force){
   const fs=FS();if(!fs)return false;
   const td=ymd(new Date());
@@ -2062,13 +2151,6 @@ async function shareBackupFile(){
   try{const f=new File([backup()],'taskflow-backup-'+ymd(new Date())+'.json',{type:'application/json'});
     if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return true}
     const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();return true}catch(e){return false}
-}
-async function restore(f){
-  try{const j=JSON.parse(await f.text());if(!Array.isArray(j.tasks))throw 0;
-    if(confirm('Replace your current tasks with this backup ('+j.tasks.length+' tasks)?')){tasks=j.tasks;Store.save(tasks);saveLog(j.log||[]);
-      if(j.money){M=Object.assign({accounts:[],buckets:[],months:{},tx:[],plans:{},udhar:[],loans:[],wish:[],cash:{log:[]},goals:[],subs:[],notes:[]},j.money);saveM()}
-      if(j.habits)jset('tf_habits',j.habits);if(j.focuslog)jset('tf_focuslog',j.focuslog);if(j.events)jset('tf_events',j.events);if(j.rem)jset('tf_rem',j.rem);if(j.settings){S=Object.assign({},DEF,j.settings);S.src=Object.assign({},DEF.src,S.src||{});saveS();applyTheme()}render();renderSettings()}}
-  catch(_){alert('That file is not a TaskFlow backup.')}
 }
 
 /* ===== contests ===== */
@@ -2442,7 +2524,7 @@ function setTab(t,np){
     if(tab==='progress'&&stale('progress'))renderProgress();
     if(tab==='settings'&&stale('settings'))renderSettings();
     if(tab==='wallet')renderWallet();
-    if(tab==='remember'){renderRemember();rmIntake()}
+    if(tab==='remember'){RMV.stick=true;renderRemember();rmIntake()}
     if(tab==='money')$('#money').dataset.fresh='1';
     render();window.scrollTo(0,0);staggerPage();
   };
@@ -2603,7 +2685,7 @@ function renderSettings(){
     grp('Reminders',seg('rem','Default reminders for new tasks',OPTS.map(o=>[o[0],SH[o[0]]]),true)+seg('snooze','Snooze length',[[10,'10 min'],[30,'30 min'],[60,'1 hour']])+k('morning','Morning summary')+(S.morning?`<div class="srow"><span>Summary time</span><input class="tin" type="time" data-k="morningTime" value="${S.morningTime}"></div>`:'')+k('weeklyReview','Weekly review (Sunday)')+(S.weeklyReview?`<div class="srow"><span>Review time</span><input class="tin" type="time" data-k="reviewTime" value="${S.reviewTime}"></div>`:'')+btn('notif','Enable notifications'))+
     grp('Tasks',`<div class="srow"><span>Your name</span><input class="tin" id="s-name" placeholder="Optional" value="${esc(S.name)}"></div>`+k('h24','24-hour time')+k('autoPri','Auto high priority when 1 day is left')+seg('ampm','Times like 7:30 with no am/pm',[['contest','PM for contests'],['pm','Always PM'],['am','Always AM']])+k('showDone','Show completed tasks')+seg('noDate','Tasks with no date go to',[['today','Today'],['anytime','Anytime']])+k('tags','Priority, tags and filters'))+
     grp('Money',seg('keepMonths','Keep money data for',[[3,'3 months'],[6,'6 months'],[12,'12 months'],[0,'Forever']])+`<div class="srow"><span>Money data size</span><span class="v">${storageKB()} KB</span></div>`+k('autoCarry','Start each month from what is left')+k('moneyRemind','Daily reminder to log expenses')+(S.moneyRemind?`<div class="srow"><span>Reminder time</span><input class="tin" type="time" data-k="moneyTime" value="${S.moneyTime}"></div>`:'')+seg('monthStart','Budget month starts on day',[[1,'1'],[5,'5'],[10,'10'],[15,'15'],[20,'20'],[25,'25']])+k('hideAmt','Hide amounts')+seg('dailyLimit','Daily spending limit',[[0,'Off'],[100,'₹100'],[200,'₹200'],[300,'₹300'],[500,'₹500']])+k('udharBal','Count udhar in my budget by default'))+
-    grp('Security',btn('pin',S.pin?'Change or remove the PIN lock':'Set a PIN lock')+btn('privacy','Privacy and data'))+
+    grp('Security',btn('trust','Security & Trust')+btn('pin',S.pin?'Change or remove the PIN lock':'Set a PIN lock')+btn('privacy','Privacy and data'))+
     grp('Contest platforms',Object.keys(SRC).map(n=>sw(`data-src="${n}"`,SRC[n].n,S.src[n])).join(''))+
     grp('Data',seg('autoBackup','Automatic backup to your phone',[['off','Off'],['daily','Daily'],['weekly','Weekly']])+btn('bk-now','Back up now'+(S.lastBackup?' · last '+agoTxt(S.lastBackup):''))+btn('ota-url','Update link: '+esc(S.otaUrl||'not set'))+btn('ota-check','Check for updates now')+btn('whatsnew',"What's new")+`<div class="srow"><span style="font-size:calc(13px*var(--fs));color:var(--sub)">${FS()?(S.lastBackup?'Last saved '+S.lastBackup+' in Documents/TaskFlow':'Not saved yet')+(S.lastBackupErr?' · '+esc(S.lastBackupErr):''):'Automatic backup works in the Android app. Here, use Download backup.'}</span></div>`+btn('dl','Download backup')+btn('cp','Copy backup to clipboard')+`<label class="srow btn" for="bk-file"><span>Restore from file…</span></label><input id="bk-file" type="file" accept=".json,application/json" hidden>`+btn('clear','Delete all tasks and history','danger'))+
     grp('Help',btn('help','Help, feedback and about')+btn('semail','Support email: '+esc(S.supportEmail||'not set'))+btn('intro','Show the welcome screens again'))+
@@ -2618,6 +2700,7 @@ function act(a,b){
   else if(a==='intro'){introI=0;openSheet('intro')}
   else if(a==='privacy')openSheet('pv');else if(a==='help')openSheet('hp');
   else if(a==='semail'){const v=prompt('Email address that should receive feedback from this app',S.supportEmail||'');if(v!==null){S.supportEmail=v.trim();saveS();renderSettings()}}
+  else if(a==='trust')openSheet('st');
   else if(a==='pin')pinFlow();
   else if(a==='dl'){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([backup()],{type:'application/json'}));l.download='taskflow-backup-'+ymd(new Date())+'.json';l.click()}
   else if(a==='cp'){const sp=b.firstElementChild;navigator.clipboard.writeText(backup()).then(()=>{sp.textContent='Copied ✓';setTimeout(()=>sp.textContent='Copy backup to clipboard',1500)}).catch(()=>prompt('Copy this backup:',backup()))}
@@ -3193,6 +3276,7 @@ function revealRings(root){
 }
 /* ===== what's new, flip card ===== */
 const CHANGES=[
+ {v:'2026.12.15.02',t:'Security & Trust, and Remember as saved messages',i:['New Security & Trust screen in Settings: see your protection at a glance, what goes online, and your recent online activity','Full Privacy Policy and Terms of Use, shown once for you to agree to','Stronger app PIN: salted and slowed down, and the app pauses after 5 wrong tries','Encrypted backups locked with your own passphrase, and normal backups no longer contain your PIN','Delete all my data now really deletes everything, including Wallet and Remember','Remember is now a saved-messages chat: type or paste a message or link, search, filter, pin, copy, and turn any message into a task, note, expense or event']},
  {v:'2026.12.15.01',t:'Remember',i:['New Remember page: share anything from other apps to TaskFlow and sort it later into a task, note, expense or event','Quick notes made from the Add sheet are no longer blank','Needs the new Android app build to receive shares']},
  {v:'2026.12.14.01',t:'Smart calendar and a smarter Ask',i:['A calendar icon on Tasks turns the day strip into a full month with tasks, events and spending','Add events (with time, colour and repeat), long-press a date to add one, and move tasks by picking a date','Ask in search now shows mini charts and answers more questions: free time, tasks finished, where your money goes, streak, next exam and more']},
  {v:'2026.12.13.01',t:'Day Line, storage and a warmer welcome',i:['Tasks has a Day Line: your day as a line with a glowing now dot','Settings has a Storage card that shows what uses space, with safe tidy-up options','First launch is now a short welcome with the globe, your name and a typing demo','Home warns you when phone storage is almost full']},
@@ -3546,11 +3630,6 @@ async function exportExpensesCsv(){
   if(fs){try{await askFsPerm();await fs.writeFile({path:'TaskFlow/'+name,data:txt,directory:'DOCUMENTS',encoding:'utf8',recursive:true});flash('Saved '+(rows.length-1)+' entries to Documents/TaskFlow');return}catch(e){}}
   const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));l.download=name;l.click();flash('Exported '+(rows.length-1)+' entries');
 }
-async function wipeAll(reload){
-  try{if(FS())await autoBackup(true)}catch(e){}
-  [KEY,SKEY,LOGKEY,CKEY,MKEY].forEach(k=>localStorage.removeItem(k));
-  if(reload!==false)location.reload();
-}
 $('#pv').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.pl!==undefined){S.lockAfter=+b.dataset.pl;saveS();drawPv();flash('Auto-lock set')}
@@ -3558,10 +3637,10 @@ $('#pv').addEventListener('click',e=>{
   else if(b.dataset.pv==='csv')exportExpensesCsv();
   else if(b.dataset.pv==='bk')act('bk-now',b.firstChild||b);
   else if(b.dataset.pv==='dl')act('dl',b);
-  else if(b.dataset.pv==='del'){
-    if(!confirm('Delete ALL your tasks, money, profile and settings from this phone? A backup file is saved first if possible.'))return;
-    const v=prompt('Type DELETE to confirm');if(v&&v.trim().toUpperCase()==='DELETE')wipeAll();else flash('Nothing was deleted');
-  }
+  else if(b.dataset.pv==='del')wipeAsk();
+  else if(b.dataset.pv==='lgp')lgOpen('p');
+  else if(b.dataset.pv==='lgt')lgOpen('t');
+  else if(b.dataset.pv==='st')openSheet('st');
 });
 /* ===== menu, status line, notepad ===== */
 function toggleMenu(){const m=$('#mpop');m.hidden=!m.hidden}
@@ -3739,6 +3818,39 @@ $('#me-csv').addEventListener('click',exportCsv);
 
 /* PIN lock */
 const hashPin=p=>{let h=5381;for(const c of 'tf'+p)h=((h<<5)+h+c.charCodeAt(0))|0;return String(h)};
+/* stronger PIN: salted, many rounds of SHA-256, and a lockout after wrong tries. Old PINs upgrade the first time they are used. */
+const PF_K='tf_pinfail',IT_PIN=6000;
+const sha256b=(()=>{const K=[],H0=[];let n=0;
+  for(let c=2;n<64;c++){let p=true;for(let d=2;d*d<=c;d++)if(c%d===0){p=false;break}
+    if(p){if(n<8)H0[n]=(Math.pow(c,.5)%1)*4294967296|0;K[n++]=(Math.pow(c,1/3)%1)*4294967296|0}}
+  return function(m){
+    const l=m.length,nb=((l+9+63)>>6)<<6,buf=new Uint8Array(nb);buf.set(m);buf[l]=128;
+    const dv=new DataView(buf.buffer);dv.setUint32(nb-4,(l*8)>>>0);dv.setUint32(nb-8,Math.floor(l/536870912));
+    const h=H0.slice(),w=new Int32Array(64);
+    for(let o=0;o<nb;o+=64){
+      for(let i=0;i<16;i++)w[i]=dv.getInt32(o+i*4);
+      for(let i=16;i<64;i++){const x=w[i-15],y=w[i-2];
+        w[i]=(w[i-16]+(((x>>>7)|(x<<25))^((x>>>18)|(x<<14))^(x>>>3))+w[i-7]+(((y>>>17)|(y<<15))^((y>>>19)|(y<<13))^(y>>>10)))|0}
+      let a=h[0],b=h[1],c=h[2],d=h[3],e=h[4],f=h[5],g=h[6],q=h[7];
+      for(let i=0;i<64;i++){
+        const t1=(q+(((e>>>6)|(e<<26))^((e>>>11)|(e<<21))^((e>>>25)|(e<<7)))+((e&f)^(~e&g))+K[i]+w[i])|0,
+              t2=((((a>>>2)|(a<<30))^((a>>>13)|(a<<19))^((a>>>22)|(a<<10)))+((a&b)^(a&c)^(b&c)))|0;
+        q=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0}
+      h[0]=(h[0]+a)|0;h[1]=(h[1]+b)|0;h[2]=(h[2]+c)|0;h[3]=(h[3]+d)|0;h[4]=(h[4]+e)|0;h[5]=(h[5]+f)|0;h[6]=(h[6]+g)|0;h[7]=(h[7]+q)|0}
+    const out=new Uint8Array(32),ov=new DataView(out.buffer);for(let i=0;i<8;i++)ov.setUint32(i*4,h[i]>>>0);return out}})();
+const hex8=u=>Array.from(u).map(x=>x.toString(16).padStart(2,'0')).join('');
+function pinHash2(p,salt,it){const te=new TextEncoder(),sb=te.encode(salt);let h=sha256b(te.encode(salt+':'+p));const buf=new Uint8Array(32+sb.length);buf.set(sb,32);for(let i=0;i<it;i++){buf.set(h);h=sha256b(buf)}return hex8(h)}
+function pinMake(p){const s=hex8(crypto.getRandomValues(new Uint8Array(8)));return 'v2$'+s+'$'+IT_PIN+'$'+pinHash2(p,s,IT_PIN)}
+function pinWait(){const f=jget(PF_K,{n:0,u:0});return Math.max(0,Math.ceil(((f.u||0)-Date.now())/1000))}
+function pinMsg(){const w=pinWait();if(w>0)return 'Too many wrong tries. Wait '+(w>=60?Math.ceil(w/60)+' min':w+' s')+'.';const n=(jget(PF_K,{n:0}).n)||0;return n&&n<5?'Wrong PIN. '+(5-n)+(5-n===1?' try':' tries')+' left':'Wrong PIN, try again'}
+function pinOk(v){
+  if(pinWait()>0)return false;
+  const s=S.pin||'';let ok=false;
+  if(s.indexOf('v2$')===0){const p=s.split('$'),it=+p[2];ok=p.length===4&&it>=1000&&it<=200000&&pinHash2(v,p[1],it)===p[3]}
+  else ok=!!s&&hashPin(v)===s;
+  const f=jget(PF_K,{n:0,u:0});
+  if(ok){if(f.n||f.u)jset(PF_K,{n:0,u:0});if(s.indexOf('v2$')!==0){S.pin=pinMake(v);saveS()}return true}
+  f.n=(f.n||0)+1;if(f.n>=5)f.u=Date.now()+Math.min(900,30*Math.pow(2,f.n-5))*1000;jset(PF_K,f);return false}
 function showLock(mode,msg){lockMode=mode;lockBuf='';$('#lock').hidden=false;drawLock(msg)}
 function drawLock(msg){
   const t={unlock:'Enter your PIN',set:'Choose a 4-digit PIN',confirm:'Enter it again',check:'Enter your current PIN'}[lockMode];
@@ -3750,10 +3862,11 @@ $('#lock').addEventListener('click',e=>{
   if(k==='<'){lockBuf=lockBuf.slice(0,-1);drawLock();return}
   if(lockBuf.length>=4)return;lockBuf+=k;buzz(6);drawLock();if(lockBuf.length<4)return;
   const v=lockBuf;
-  if(lockMode==='unlock'){if(hashPin(v)===S.pin)$('#lock').hidden=true;else{buzz('err');showLock('unlock','Wrong PIN, try again')}}
-  else if(lockMode==='check'){if(hashPin(v)===S.pin){$('#lock').hidden=true;if(confirm('Remove the PIN lock? Press Cancel to choose a new PIN instead.')){S.pin='';saveS();renderSettings();flash('PIN removed')}else showLock('set')}else showLock('check','Wrong PIN')}
+  if((lockMode==='unlock'||lockMode==='check')&&pinWait()>0){buzz('err');showLock(lockMode,pinMsg());return}
+  if(lockMode==='unlock'){if(pinOk(v))$('#lock').hidden=true;else{buzz('err');showLock('unlock',pinMsg())}}
+  else if(lockMode==='check'){if(pinOk(v)){$('#lock').hidden=true;if(confirm('Remove the PIN lock? Press Cancel to choose a new PIN instead.')){S.pin='';saveS();renderSettings();stRefresh();flash('PIN removed')}else showLock('set')}else showLock('check',pinMsg())}
   else if(lockMode==='set'){lockTmp=v;showLock('confirm')}
-  else if(lockMode==='confirm'){if(v===lockTmp){S.pin=hashPin(v);saveS();$('#lock').hidden=true;renderSettings();flash('PIN lock is on')}else showLock('set','The PINs did not match')}
+  else if(lockMode==='confirm'){if(v===lockTmp){S.pin=pinMake(v);jset(PF_K,{n:0,u:0});saveS();$('#lock').hidden=true;renderSettings();stRefresh();flash('PIN lock is on')}else showLock('set','The PINs did not match')}
 });
 const pinFlow=()=>showLock(S.pin?'check':'set');
 document.addEventListener('visibilitychange',()=>{if(document.hidden)lastHide=Date.now();else if(S.pin&&lastHide&&Date.now()-lastHide>(S.lockAfter===undefined?30:S.lockAfter)*1000&&$('#lock').hidden)showLock('unlock')});
@@ -4281,7 +4394,7 @@ function ntPick(){const ns=tasks.filter(t=>!t.done).sort((a,b)=>(a.date||'9')<(b
 const _openNote=openNote;
 openNote=function(id){
   const n=id&&(M.notes||[]).find(x=>x.id===id);
-  if(n&&n.lock){if(!S.pin){flash('Set a PIN lock in Settings → Security to open locked notes');return}const v=prompt('Enter your PIN to open this note');if(v===null)return;if(hashPin(v)!==S.pin){buzz('err');flash('Wrong PIN');return}}
+  if(n&&n.lock){if(!S.pin){flash('Set a PIN lock in Settings → Security to open locked notes');return}const v=prompt('Enter your PIN to open this note');if(v===null)return;if(!pinOk(v)){buzz('err');flash(pinMsg());return}}
   _openNote.apply(this,arguments);$('#nt-lp').hidden=true;ntBars();
 };
 function ntToTask(){
@@ -4500,7 +4613,7 @@ $('#notes').addEventListener('click',e=>{
 /* editor */
 function nOpen(id,ty){
   let n=id&&M.notes.find(x=>x.id===id);
-  if(n){nNorm(n);if(n.lock){if(!S.pin){flash('Set a PIN lock in Settings, Security to open locked notes');return}const v=prompt('Enter your PIN to open this note');if(v===null)return;if(hashPin(v)!==S.pin){buzz('err');flash('Wrong PIN');return}}}
+  if(n){nNorm(n);if(n.lock){if(!S.pin){flash('Set a PIN lock in Settings, Security to open locked notes');return}const v=prompt('Enter your PIN to open this note');if(v===null)return;if(!pinOk(v)){buzz('err');flash(pinMsg());return}}}
   else n={id:uid(),t:'',ti:'',tx:'',ck:ty==='l'?[{id:uid(),x:'',d:false}]:[],ty:ty||'t',col:0,pin:false,ar:false,lb:[],tl:[],c:Date.now(),u:Date.now()};
   NK.n=n;NK.isNew=!id;NK.doneOpen=false;window.__nkOpen=true;NT=n.id;nFill();openSheet('nk');
   setTimeout(()=>{const f=n.ty==='l'?document.querySelector('#nk-open .nk-ri'):(n.ti||n.tx?null:$('#nk-ti'));if(f&&!id)f.focus()},380);
@@ -6536,17 +6649,52 @@ async function rmIntake(items){
   return n;
 }
 /* ---- the page ---- */
+/* ---- Remember as saved messages: a chat with yourself ---- */
+const RMV={f:'all',q:'',n:60,stick:false};
+const rmQuick=r=>{const u=rmUrl(rmFull(r));return '<div class="rm-q"><button type="button" data-rmq="copy">Copy</button><button type="button" data-rmq="pin">'+(r.pin?'Unpin':'Pin')+'</button>'+(u?'<button type="button" data-rmq="open">Open link</button>':'')+'</div>'};
+function rmLinkify(t){
+  return String(t).split(/(https?:\/\/[^\s]+)/g).map((p,i)=>{
+    if(i%2===0)return esc(p);
+    const m=p.match(/^(.*?)([.,;:!?)\]'"]*)$/),u=m[1],tail=m[2];
+    return '<a data-rmu="1" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(u.length>44?u.slice(0,42)+'…':u)+'</a>'+esc(tail)}).join('');
+}
+function rmDay(ts){
+  const d=new Date(ts),k=ymd(d),now=new Date();
+  if(k===ymd(now))return 'Today';if(k===ymd(addDays(now,-1)))return 'Yesterday';
+  return d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:d.getFullYear()===now.getFullYear()?undefined:'numeric'});
+}
+function rmBubble(r){
+  const body=r.text&&r.sub&&r.text===r.sub?'':r.text,u=rmUrl(rmFull(r)),
+        tm=new Date(r.ts).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:!S.h24});
+  return '<div class="rm-row"><div class="rm-bb'+(r.kept?'':' un')+'" data-rm="'+r.id+'" role="button" tabindex="0">'
+   +(r.img?'<span class="rm-im" data-rmi="'+r.id+'"></span>':'')
+   +(r.sub?'<b>'+esc(r.sub)+'</b>':'')
+   +(body?'<div class="rm-tx">'+rmLinkify(body)+'</div>':'')
+   +'<div class="rm-mt">'+(r.pin?'<span>📌</span>':'')+(u?'<span class="rk">'+esc(rmHost(u))+'</span>':'')+(r.kept?'':'<span class="rg">To sort</span>')+(r.to?'<span class="rk">→ '+esc(r.to)+'</span>':'')+'<span>'+tm+'</span></div></div></div>';
+}
 function renderRemember(){
-  const el=$('#remember');if(!el)return;
-  const L=RM8().slice().sort((a,b)=>b.ts-a.ts),open=L.filter(r=>!r.kept),kept=L.filter(r=>r.kept);
-  const card=r=>{const u=rmUrl(r.text),g=rmGuess(r),body=r.text&&r.sub&&r.text===r.sub?'':r.text;
-    return `<button class="rm-c" data-rm="${r.id}">${r.img?`<span class="rm-i" data-rmi="${r.id}"></span>`:''}<div class="rm-b"><div class="rm-t">${r.sub?`<b>${esc(r.sub)}</b>`:''}${esc(body||(!r.sub&&r.img?'Picture':''))}</div><div class="rm-m"><span>${ago8(r.ts)}</span>${u?`<span class="rk">${esc(rmHost(u))}</span>`:''}${r.kept?'<span class="rk">Kept</span>':`<span class="rg">${esc(g.l)}</span>`}</div></div></button>`};
-  el.innerHTML=!L.length?`<div class="rm-e">${ic('inbox')}<b>Nothing to remember yet</b><span>Save anything from other apps, then decide where it belongs.</span>
-    <div class="rm-h"><div><i>1</i>In WhatsApp, Chrome, Gmail or Photos, tap Share</div><div><i>2</i>Choose TaskFlow</div><div><i>3</i>Come back here and sort it into a task, note, expense or event</div></div></div>`
-   :(open.length?`<h2>To sort <span class="cn">${open.length}</span></h2>`+open.map(card).join(''):'<div class="rm-e"><b>All sorted</b><span>Nothing waiting. New shares will appear here.</span></div>')+(kept.length?`<h2>Kept</h2>`+kept.map(card).join(''):'');
-  el.querySelectorAll('[data-rmi]').forEach(async s=>{try{const d=await RIDB.get(s.dataset.rmi);if(d)s.style.backgroundImage=`url(${d})`}catch(e){}});
+  const box=$('#rm-list');if(!box)return;
+  const all=RM8().slice().sort((a,b)=>a.ts-b.ts),open=all.filter(r=>!r.kept),hasUrl=r=>!!rmUrl(rmFull(r));
+  const F={all:()=>true,sort:r=>!r.kept,link:hasUrl,pin:r=>!!r.pin},q=RMV.q.trim().toLowerCase();
+  let vis=all.filter(F[RMV.f]||F.all);if(q)vis=vis.filter(r=>rmFull(r).toLowerCase().includes(q));
+  $('#rm-top').style.display=all.length?'':'none';
+  $('#rm-f').innerHTML=[['all','All',all.length],['sort','To sort',open.length],['link','Links',all.filter(hasUrl).length],['pin','Pinned',all.filter(F.pin).length]]
+    .map(c=>'<button type="button" data-rmf="'+c[0]+'" class="'+(RMV.f===c[0]?'on':'')+'">'+c[1]+(c[2]?' <small>'+c[2]+'</small>':'')+'</button>').join('');
+  if(!all.length){
+    box.innerHTML='<div class="rm-e">'+ic('inbox')+'<b>Your saved messages</b><span>Type or paste anything you want to keep, like a link, a number or a note to yourself. Use the box below.</span>'
+     +'<div class="rm-h"><div><i>1</i>Copy a message or link in any app</div><div><i>2</i>Open Remember and tap the paste button</div><div><i>3</i>Send it, then turn it into a task, note, expense or event whenever you like</div></div></div>';
+  }else if(!vis.length){
+    box.innerHTML='<div class="rm-e"><b>Nothing here</b><span>'+(q?'No saved message matches your search.':'No messages in this view yet.')+'</span></div>';
+  }else{
+    const shown=vis.slice(-RMV.n);let h='',last='';
+    if(vis.length>shown.length)h+='<button type="button" class="rm-more" data-rmmore="1">Show '+Math.min(60,vis.length-shown.length)+' earlier</button>';
+    for(const r of shown){const dk=ymd(new Date(r.ts));if(dk!==last){h+='<div class="rm-day"><span>'+rmDay(r.ts)+'</span></div>';last=dk}h+=rmBubble(r)}
+    box.innerHTML=h;
+  }
+  box.querySelectorAll('[data-rmi]').forEach(async s=>{try{const d=await RIDB.get(s.dataset.rmi);if(d)s.style.backgroundImage='url('+d+')'}catch(e){}});
   const c=$('#count');if(c&&tab==='remember')c.textContent=open.length?open.length+' to sort':'';
   rmBadge();
+  if(RMV.stick){RMV.stick=false;setTimeout(()=>window.scrollTo(0,document.documentElement.scrollHeight),380)}
 }
 {const _c=chrome8;chrome8=function(){_c.apply(this,arguments);if(tab==='remember'){const c=$('#count');if(c)c.textContent=rmOpen().length?rmOpen().length+' to sort':''}}}
 /* ---- sorting an item ---- */
@@ -6555,7 +6703,7 @@ const RMD=[['task','Task','check'],['note','Note','note'],['exp','Expense','spen
 function rmAmt(t){const m=String(t).replace(/,/g,'').match(/(?:₹|rs\.?|inr)\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:₹|rs\b|rupees)/i);return m?(m[1]||m[2]):''}
 function rmDraw(){
   const r=RM8().find(x=>x.id===RMS.id);if(!r)return;const g=rmGuess(r);RMS.sg=g.k;
-  $('#rm8-b').innerHTML=`${r.img?'<div class="rm-pv" id="rm8-pv"></div>':''}<textarea id="rm8-t" placeholder="Edit the text">${esc(rmFull(r))}</textarea>
+  $('#rm8-b').innerHTML=`${r.img?'<div class="rm-pv" id="rm8-pv"></div>':''}<textarea id="rm8-t" placeholder="Edit the text">${esc(rmFull(r))}</textarea>${rmQuick(r)}
    <h4>Where should this go?</h4><div class="rm-d">${RMD.map(d=>`<button type="button" data-rmd="${d[0]}" class="${RMS.dest===d[0]?'on':''}${g.k===d[0]&&RMS.dest!==d[0]?' sg':''}">${ic(d[2])}${d[1]}</button>`).join('')}</div>
    <div id="rm8-x"></div><button class="pbtn" id="rm8-go" type="button"></button><button class="tbtn" id="rm8-del" type="button">Delete</button>`;
   if(r.img)RIDB.get(r.id).then(d=>{const p=$('#rm8-pv');if(d&&p)p.style.backgroundImage=`url(${d})`}).catch(()=>{});
@@ -6596,7 +6744,7 @@ async function rmFile(){
     const dt=($('#rm8-d').value||ymd(new Date())),tm=($('#rm8-tm')||{}).value||'';
     const ev=EV8();ev.push({id:uid(),title:first||'Event',date:dt,col:EVC[0],s:tm,e:'',rep:''});jset('tf_events',ev);msg='Added to Calendar';
   }else{r.kept=true;r.text=raw;r.sub='';rmSet(list);msg='Kept in Remember'}
-  if(d!=='keep'){if(r.img){r.kept=true;rmSet(list);msg+='. The picture stays in Remember'}else rmSet(list.filter(x=>x.id!==r.id))}
+  if(d!=='keep'){r.kept=true;r.to={task:'Task',note:'Note',exp:'Expense',event:'Event'}[d]||'';rmSet(list);if(r.img)msg+='. The picture stays in Remember'}
   buzz('ok');hap8('task');closeTop();dver++;render();renderRemember();if(tab==='money')renderMoney();if(tab==='notes')renderNotes();flash(msg);
 }
 async function rmDelete(){
@@ -6605,10 +6753,45 @@ async function rmDelete(){
   buzz(8);hap8('del');closeTop();renderRemember();flash('Deleted');
 }
 SHEETS.rm8='#rm8';
-$('#remember').addEventListener('click',e=>{const c=e.target.closest('[data-rm]');if(c){buzz(6);rmOpenSheet(c.dataset.rm)}});
+/* the message box */
+function rmGrow(){const t=$('#rm-msg');t.style.height='auto';t.style.height=Math.min(120,Math.max(40,t.scrollHeight))+'px';$('#rm-send').classList.toggle('on',!!t.value.trim())}
+function rmSend(){
+  const t=$('#rm-msg'),v=(t.value||'').trim();if(!v)return;
+  const list=RM8();list.push({id:'r'+uid(),ts:Date.now(),text:v.slice(0,20000),sub:'',img:false,me:1,kept:true});rmSet(list);
+  t.value='';rmGrow();RMV.f='all';RMV.q='';const q=$('#rm-q');if(q)q.value='';RMV.stick=true;
+  renderRemember();buzz('ok');try{hap8('task')}catch(e){}
+}
+async function rmPaste(){
+  const t=$('#rm-msg');
+  try{const x=await navigator.clipboard.readText();
+    if(x&&x.trim()){t.value=(t.value?t.value.replace(/\s+$/,'')+'\n':'')+x;rmGrow();t.focus();buzz(6)}
+    else flash('Nothing copied yet')}
+  catch(e){t.focus();flash('Press and hold in the box, then tap Paste')}
+}
+function rmQuickDo(k){
+  const list=RM8(),r=list.find(x=>x.id===RMS.id);if(!r)return;
+  if(k==='copy'){const t=(($('#rm8-t')||{}).value)||rmFull(r);
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>flash('Copied')).catch(()=>prompt('Copy this:',t));else prompt('Copy this:',t)}
+  else if(k==='pin'){r.pin=!r.pin;rmSet(list);const b=document.querySelector('#rm8 [data-rmq=pin]');if(b)b.textContent=r.pin?'Unpin':'Pin';renderRemember();flash(r.pin?'Pinned':'Unpinned')}
+  else if(k==='open'){const u=rmUrl(rmFull(r));if(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();a.remove()}}
+}
+$('#rm-msg').addEventListener('input',rmGrow);
+$('#rm-msg').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();rmSend()}});
+$('#rm-msg').addEventListener('focus',()=>document.body.classList.add('kb'));
+$('#rm-msg').addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==$('#rm-msg'))document.body.classList.remove('kb')},150));
+$('#rm-send').addEventListener('click',()=>{rmSend();$('#rm-msg').focus()});
+$('#rm-paste').addEventListener('click',rmPaste);
+$('#rm-q').addEventListener('input',e=>{RMV.q=e.target.value;RMV.n=60;renderRemember()});
+$('#remember').addEventListener('click',e=>{
+  if(e.target.closest('a[data-rmu]'))return;
+  const f=e.target.closest('[data-rmf]');if(f){RMV.f=f.dataset.rmf;RMV.n=60;buzz(6);renderRemember();return}
+  if(e.target.closest('[data-rmmore]')){RMV.n+=60;renderRemember();return}
+  const c=e.target.closest('[data-rm]');if(c){buzz(6);rmOpenSheet(c.dataset.rm)}
+});
 $('#rm8').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.rmd){RMS.dest=b.dataset.rmd;buzz(6);rmExtra()}
+  if(b.dataset.rmq)rmQuickDo(b.dataset.rmq);
+  else if(b.dataset.rmd){RMS.dest=b.dataset.rmd;buzz(6);rmExtra()}
   else if(b.id==='rm8-go')rmFile();else if(b.id==='rm8-del')rmDelete();
 });
 $('#rm8').addEventListener('input',e=>{if(e.target.id==='rm8-t'&&RMS.dest==='exp'){const a=$('#rm8-a');if(a&&!a.dataset.u&&rmAmt(e.target.value))a.value=rmAmt(e.target.value)}if(e.target.id==='rm8-a')e.target.dataset.u=1});
@@ -6621,11 +6804,204 @@ addEventListener('focus',()=>rmIntake());
 window.__rmTest=items=>rmIntake(items);
 setTimeout(()=>{rmBadge();rmIntake()},700);
 
+/* ===== v8.1: Security and Trust, Privacy and Terms, encrypted backups, real delete ===== */
+const POLICY_V='2026-12-10';
+const ST_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>';
+const LEGAL={
+ p:{t:'Privacy Policy',s:[
+  ['In short',"TaskFlow keeps everything you enter on your own phone. There is no account, no server of ours and no analytics. The developer cannot see your data."],
+  ['What the app stores',"Your tasks, events, notes, money entries, Remember messages, Wallet card photos, profile (name, mobile number, email, birthday, college, city) and settings. All of it is saved in the app's private storage on your device. Wallet card photos are encrypted with your Wallet PIN."],
+  ['What we collect',"Nothing. TaskFlow has no sign-in, no advertising, no analytics, no crash reporting and no advertising ID. The developer does not receive any of your data."],
+  ['Internet use',"The app goes online for two things only. First, to check for a new version at the update link set in Settings (hosted on GitHub Pages), when you ask and about every 6 hours. Second, if you switch them on, to read public contest lists from Codeforces, LeetCode, CodeChef and AtCoder. Those sites, and GitHub, can see your IP address in the normal way when they answer, and they have their own privacy policies. The app sends them none of your tasks, money, notes or profile details. A link you tap opens in your browser. You can see every connection the app made on the Security and Trust screen."],
+  ['Phone permissions',"Notifications and alarms: to ring your reminders. Files and Documents: to save backup and export files in Documents/TaskFlow. Photos and camera: only when you choose a picture for your profile, a Wallet card or Remember. Share: so other apps can send text, links and pictures to Remember. TaskFlow does not ask for your contacts, location, microphone or messages."],
+  ['PIN and Wallet',"The app PIN is stored only as a salted one-way hash, and the app pauses after repeated wrong tries. The Wallet PIN protects the key that encrypts your card photos. If you forget the Wallet PIN, those photos cannot be opened, even by the developer."],
+  ['Sharing',"TaskFlow never shares your data on its own. When you use Share, Export or Backup, you choose where the file goes, and from then on that place's rules apply."],
+  ['Backups',"Backups are files you control. A normal backup is a readable file and does not contain your PIN. An encrypted backup needs your passphrase, which cannot be recovered if you forget it. Your phone's own system backup (Google backup), if you have it switched on in phone settings, may also copy app data to your Google account. That is controlled by your phone, not by TaskFlow."],
+  ['Your control',"You can export your expenses, make a backup, or delete everything from Settings, Security and Trust. Uninstalling the app removes the data stored inside it. Backup files you saved in Documents are not removed by uninstalling, so delete them yourself if you no longer want them."],
+  ['Children',"TaskFlow collects nothing from anyone, including children. If a child uses it, a parent or guardian should help choose what to store."],
+  ['Changes',"If this policy changes, the app shows the new version once and asks you to agree again. The date shown above tells you when it last changed."],
+  ['Contact',"Questions or requests: use Help, feedback and about in Settings to email the developer, Mohammad Umar Sikandri."]]},
+ t:{t:'Terms of Use',s:[
+  ['Agreeing to these terms',"By installing or using TaskFlow you agree to these terms and to the Privacy Policy. If you do not agree, please do not use the app."],
+  ['Licence',"TaskFlow is free. You may use it for your own personal purposes and share the app with friends and family. You may not sell it, claim it as your own, or remove the developer's name from it."],
+  ['Your data and backups',"Your data lives only on your phone. You are responsible for keeping backups. If your phone is lost, reset or the app is uninstalled, the developer cannot recover your data."],
+  ['Reminders and accuracy',"Reminders and alarms depend on your phone's notification, battery and alarm settings, so they can be late or missed. Do not rely on TaskFlow for anything where a missed reminder could cause harm, such as medicine or safety. Money features are for personal tracking only. They are not financial advice, and totals, loan and EMI figures can contain mistakes, so check them against your bank or lender."],
+  ['Wallet',"Store only documents that belong to you or that you are allowed to keep. The Wallet is a convenience, not an official or accepted proof of identity. You are responsible for keeping your PIN safe."],
+  ['Acceptable use',"Use TaskFlow lawfully. Do not try to break, copy or reverse engineer it for harmful purposes, or use it to store content that is illegal."],
+  ['Updates and changes',"The app can update itself from the update link in Settings. The developer may add, change or remove features at any time. A backup is saved before an update is applied."],
+  ['No warranty',"TaskFlow is provided as is and as available, without warranties of any kind, to the fullest extent allowed by law."],
+  ['Limit of liability',"To the fullest extent allowed by law, the developer is not responsible for lost data, missed reminders, wrong figures or any other loss that comes from using the app."],
+  ['Ending your use',"You can stop at any time by uninstalling the app. Uninstalling removes the data stored inside it."],
+  ['Governing law',"These terms are governed by the laws of India."],
+  ['Changes to these terms',"If the terms change, the app shows the new version once and asks you to agree again."],
+  ['Contact',"Developer: Mohammad Umar Sikandri. Use Help, feedback and about in Settings to send an email."]]}};
+const LG={v:'p'};
+const lgDate=()=>new Date(POLICY_V+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+function lgOpen(v){LG.v=v;openSheet('lg')}
+function drawLg(){
+  const d=LEGAL[LG.v];$('#lg-t').textContent=d.t;
+  document.querySelectorAll('#lg-seg button').forEach(b=>b.classList.toggle('on',b.dataset.lg===LG.v));
+  $('#lg-b').innerHTML='<p class="lg-d">Last updated '+lgDate()+'</p>'+d.s.map(x=>'<div class="lg-s"><h5>'+esc(x[0])+'</h5><p>'+esc(x[1])+'</p></div>').join('');
+  $('#lg').scrollTop=0;
+}
+function legalGate(){
+  if(S.legalV===POLICY_V||window.__lgShown)return;
+  if(stack.length||!$('#lock').hidden||document.hidden)return;
+  window.__lgShown=true;openSheet('lgok');
+}
+$('#lg').addEventListener('click',e=>{const b=e.target.closest('button[data-lg]');if(b){LG.v=b.dataset.lg;buzz(6);drawLg()}});
+$('#lgok').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.lg)lgOpen(b.dataset.lg);
+  else if(b.id==='lgok-go'){S.legalV=POLICY_V;S.legalAt=Date.now();saveS();buzz('ok');closeTop();flash('Thanks. You can read these any time in Settings')}
+});
+
+/* the Security and Trust screen */
+function stRefresh(){if(stack[stack.length-1]==='st')drawSt()}
+function drawSt(){
+  const el=$('#st-b');if(!el)return;
+  const on=[!!S.pin,!!wPin(),!!S.hideAmt,S.autoBackup!=='off'],n=on.filter(Boolean).length;
+  const upd=otaBase(),uh=upd?rmHost(upd):'',cs=Object.keys(SRC).filter(k=>S.src[k]).map(k=>SRC[k].n);
+  const R=[
+   ['pin','App lock (PIN)',S.pin?'On. The app asks for your PIN when you come back to it.':'Off. Anyone who opens the app can see everything.',S.pin?'Change':'Turn on'],
+   ['wal','Wallet encryption',wPin()?'On. Card photos are encrypted with your Wallet PIN.':'Off. Set a Wallet PIN to encrypt your card photos.',wPin()?'Open':'Set up'],
+   ['hide','Hide amounts',S.hideAmt?'On. Money shows as dots until you tap the eye.':'Off. Amounts are visible on screen.',S.hideAmt?'Turn off':'Turn on'],
+   ['bk','Automatic backup',S.autoBackup!=='off'?'On, '+S.autoBackup+'. Saved in Documents/TaskFlow on this phone.':'Off. A lost or reset phone cannot be recovered.',S.autoBackup!=='off'?'Turn off':'Turn on']];
+  const nl=jget(NL_K,[]),when=t=>new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+  const act=nl.length?nl.slice(0,6).map(x=>'<div class="st-l"><span>'+when(x.t)+'</span><i>'+esc(x.h)+'</i><span>'+(x.ok?'worked':'failed')+'</span></div>').join(''):'<div class="st-n"><span>No online activity recorded yet.</span></div>';
+  const row=(k,t,s,e,c)=>'<button class="st-r'+(c?' '+c:'')+'" type="button" data-st="'+k+'"><div><b>'+t+'</b><span>'+s+'</span></div><em>'+e+'</em></button>';
+  const det=(t,p)=>'<details class="pol"><summary>'+t+'</summary><p>'+p+'</p></details>';
+  el.innerHTML='<div class="st-hero"><div class="st-sh">'+ST_SVG+'</div><h3>Security &amp; Trust</h3><p>TaskFlow has no account, no server and no tracking. What you enter stays on this phone.</p></div>'
+   +'<div class="st-p"><div><b>On your phone</b>No cloud, no sync</div><div><b>No tracking</b>No ads or analytics</div><div><b>You decide</b>Back up or delete anytime</div></div>'
+   +'<h4>Your protection · '+n+' of 4 on</h4><div class="st-meter">'+on.map(x=>'<i class="'+(x?'on':'')+'"></i>').join('')+'</div>'
+   +'<div class="group">'+R.map((r,i)=>'<button class="st-r" type="button" data-st="'+r[0]+'"><i class="st-d'+(on[i]?' on':'')+'"></i><div><b>'+r[1]+'</b><span>'+r[2]+'</span></div><em>'+r[3]+'</em></button>').join('')+'</div>'
+   +'<h4>What goes online</h4><div class="group">'
+   +'<div class="st-n"><b>Update check</b><span>'+(uh?'Asks '+esc(uh)+' for a newer version about every 6 hours. It is a normal web request and sends nothing from your app.':'Off. No update link is set.')+'</span></div>'
+   +'<div class="st-n"><b>Contest times</b><span>'+(cs.length?'Reads public contest lists from '+cs.join(', ')+' to show contest times. You can switch these off in Settings.':'Off. No contest site is switched on.')+'</span></div>'
+   +'<div class="st-n"><b>Everything else</b><span>Tasks, money, notes, Wallet and Remember never leave your phone unless you share or back them up yourself.</span></div></div>'
+   +'<h4>Recent online activity</h4><div class="group">'+act+'</div>'
+   +'<h4>How it is protected</h4>'
+   +det('Where is my data stored?',"In this app's private storage on your phone, which Android keeps away from other apps. Photos for Wallet and Remember are kept in the app's private database. Your phone's own Google backup, if you have turned it on in phone settings, may also copy app data to your Google account. That setting belongs to your phone, not to TaskFlow.")
+   +det('What is encrypted, and what is not?','Wallet card photos use AES-256-GCM with a key protected by your Wallet PIN. Encrypted backups use AES-256-GCM with a key made from your passphrase. Your app PIN is never stored itself, only a salted hash, and the app pauses after 5 wrong tries. Tasks, notes, money and Remember are not encrypted on the phone. They rely on Android\'s app protection, your phone\'s screen lock and the app PIN. Normal backup files in Documents/TaskFlow can be read by anyone who can open that folder, so use an encrypted backup if you store or send it somewhere else. Backups never contain your PIN unless they are encrypted.')
+   +det('Lost, reset or sold phone?','Nobody, including the developer, can recover your data for you. Keep a backup somewhere safe. Before you sell or give away a phone, use Delete all my data.')
+   +det('How do updates work?','The app can update itself from the update link in Settings. Point it only at a repository you control. A backup is saved before an update is applied.')
+   +'<h4>Backups and your data</h4><div class="group">'
+   +row('eb','Encrypted backup','Lock a backup file with your own passphrase','Create')
+   +row('rs','Restore from a file','Choose a backup file, normal or encrypted','Choose')
+   +row('pv','Export, backup and auto-lock','CSV export, full backup and when the app locks','Open')
+   +row('del','Delete all my data','Wipes everything from this phone for good','Delete','red')+'</div>'
+   +'<h4>Documents</h4><div class="group">'+row('lgp','Privacy Policy','Updated '+lgDate(),'Read')+row('lgt','Terms of Use','Updated '+lgDate(),'Read')+'</div>'
+   +'<h4>About this build</h4><div class="group"><div class="st-l"><span>Version</span><i>'+esc(window.__BV)+'</i></div><div class="st-l"><span>Build</span><i>'+(String(BUILD).indexOf('__')===0?'web':esc(BUILD))+'</i></div><div class="st-l"><span>Developer</span><i>Mohammad Umar Sikandri</i></div>'+(S.supportEmail?'<div class="st-l"><span>Support</span><i>'+esc(S.supportEmail)+'</i></div>':'')+'</div>'
+   +'<p class="sm" style="margin:10px 6px 0;text-align:center">TaskFlow collects nothing about you.</p>';
+}
+$('#st').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-st]');if(!b)return;const k=b.dataset.st;buzz(6);
+  if(k==='pin')pinFlow();
+  else if(k==='wal'){closeAll();setTimeout(()=>setTab('wallet'),340)}
+  else if(k==='hide'){S.hideAmt=!S.hideAmt;saveS();dver++;try{render()}catch(x){}drawSt()}
+  else if(k==='bk'){S.autoBackup=S.autoBackup==='off'?'daily':'off';saveS();drawSt()}
+  else if(k==='eb')ebMake();
+  else if(k==='rs')$('#st-file').click();
+  else if(k==='pv')openSheet('pv');
+  else if(k==='lgp')lgOpen('p');else if(k==='lgt')lgOpen('t');
+  else if(k==='del')wipeAsk();
+});
+$('#st-file').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)restore(f);e.target.value=''});
+
+/* encrypted backups: AES-256-GCM, key from a passphrase (PBKDF2, 250,000 rounds) */
+const EB={mode:'make',j:null};
+function ebMake(){EB.mode='make';EB.j=null;openSheet('eb')}
+function ebAsk(j){EB.mode='open';EB.j=j;openSheet('eb')}
+function drawEb(){
+  const mk=EB.mode==='make';
+  $('#eb-t').textContent=mk?'Encrypted backup':'Open encrypted backup';
+  $('#eb-s').textContent=mk?'Your data is locked with a passphrase you choose. If you forget it, nobody can open the file, including you.':'Enter the passphrase you chose when you made this backup.';
+  $('#eb-r2').style.display=mk?'':'none';$('#eb-p').value='';$('#eb-p2').value='';$('#eb-e').textContent='';
+  $('#eb-go').textContent=mk?'Save encrypted backup':'Unlock and restore';$('#eb-go').disabled=false;
+}
+async function ebKey(pw,salt,it,use){const k=await CR().importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return CR().deriveKey({name:'PBKDF2',salt,iterations:it,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,use)}
+async function ebSeal(text,pw){
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),it=250000,key=await ebKey(pw,salt,it,['encrypt']);
+  const ct=await CR().encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(text));
+  return JSON.stringify({app:'taskflow',enc:1,alg:'AES-256-GCM',kdf:'PBKDF2-SHA256',it,salt:B64(salt),iv:B64(iv),ct:B64(ct)});
+}
+async function ebDecrypt(j,pw){
+  if(!j||!j.salt||!j.iv||!j.ct)throw new Error('bad file');
+  const it=Math.min(1e6,Math.max(1e4,+j.it||250000)),key=await ebKey(pw,UB(j.salt),it,['decrypt']);
+  return new TextDecoder().decode(await CR().decrypt({name:'AES-GCM',iv:UB(j.iv)},key,UB(j.ct)));
+}
+async function saveFile8(name,txt){
+  const fs=FS();
+  if(fs){try{await askFsPerm();await fs.writeFile({path:'TaskFlow/'+name,data:txt,directory:'DOCUMENTS',encoding:'utf8',recursive:true});return 'saved in Documents/TaskFlow'}catch(e){}}
+  try{const f=new File([txt],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return 'shared'}
+    const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();a.remove();return 'downloaded'}catch(e){return ''}
+}
+$('#eb-go').addEventListener('click',async()=>{
+  const p=$('#eb-p').value,er=$('#eb-e'),go=$('#eb-go');er.textContent='';
+  if(!CR()){er.textContent='Encryption is not available here. Use the Android app.';return}
+  if(EB.mode==='make'){
+    if(p.length<8){er.textContent='Use at least 8 characters.';return}
+    if(p!==$('#eb-p2').value){er.textContent='The two passphrases do not match.';return}
+    go.disabled=true;go.textContent='Encrypting…';
+    try{const txt=await ebSeal(backup(true),p),how=await saveFile8('taskflow-encrypted-backup-'+ymd(new Date())+'.json',txt);
+      if(how){buzz('ok');closeTop();flash('Encrypted backup '+how)}else er.textContent='Could not save the file. Try again.'}
+    catch(x){er.textContent='Something went wrong. Try again.'}
+    go.disabled=false;go.textContent='Save encrypted backup';
+  }else{
+    if(!p){er.textContent='Enter the passphrase.';return}
+    go.disabled=true;go.textContent='Unlocking…';
+    try{const j=JSON.parse(await ebDecrypt(EB.j,p));if(!j||!Array.isArray(j.tasks))throw new Error('bad');buzz('ok');closeTop();setTimeout(()=>restoreObj(j),380)}
+    catch(x){er.textContent='Wrong passphrase, or the file is damaged.'}
+    go.disabled=false;go.textContent='Unlock and restore';
+  }
+});
+function restoreObj(j){
+  try{if(!j||!Array.isArray(j.tasks))throw new Error('bad');
+    if(confirm('Replace your current tasks, money and settings with this backup ('+j.tasks.length+' tasks)?'))applyBackup(j)}
+  catch(_){alert('That file is not a TaskFlow backup.')}
+}
+async function restore(f){
+  let j;try{j=JSON.parse(await f.text())}catch(_){alert('That file is not a TaskFlow backup.');return}
+  if(j&&j.enc){if(!CR()){alert('Encrypted backups can only be opened in the Android app or a secure browser page.');return}ebAsk(j);return}
+  restoreObj(j);
+}
+
+/* delete everything, for real */
+async function delBackups8(){
+  const fs=FS();if(!fs)return;
+  try{await askFsPerm();const r=await fs.readdir({path:'TaskFlow',directory:'DOCUMENTS'});
+    const names=(r.files||[]).map(f=>f.name||f).filter(n=>/^taskflow-(encrypted-)?backup-.*\.json$/.test(n));
+    for(const n of names)await fs.deleteFile({path:'TaskFlow/'+n,directory:'DOCUMENTS'}).catch(()=>{})}catch(e){}
+}
+const idbDel8=n=>new Promise(ok=>{try{const q=indexedDB.deleteDatabase(n);q.onsuccess=q.onerror=q.onblocked=()=>ok();setTimeout(ok,1500)}catch(e){ok()}});
+async function wipeAll(reload,keepBackup){
+  try{if(keepBackup===false)await delBackups8();else if(FS())await autoBackup(true)}catch(e){}
+  try{if(typeof WDB!=='undefined'&&WDB.db&&WDB.db.close)WDB.db.close()}catch(e){}
+  try{if(RIDB.db)RIDB.db.then(d=>d.close()).catch(()=>{})}catch(e){}
+  try{Object.keys(localStorage).filter(k=>/^(taskflow\.|tf_)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
+  try{Storage.prototype.setItem=function(){}}catch(e){}
+  await Promise.all(['tf_wallet','tf_remember'].map(idbDel8));
+  if(reload!==false)location.reload();
+}
+async function wipeAsk(){
+  if(!confirm('Delete ALL your tasks, money, notes, Wallet cards, Remember messages, profile and settings from this phone? This cannot be undone.'))return;
+  const v=prompt('Type DELETE to confirm');if(!v||v.trim().toUpperCase()!=='DELETE'){flash('Nothing was deleted');return}
+  let keep=true;if(FS())keep=confirm('Keep one last backup file in Documents/TaskFlow?\n\nOK = keep a backup so you can restore later.\nCancel = also delete every backup file on this phone.');
+  flash('Deleting…');await wipeAll(true,keep);
+}
+
+/* wiring */
+Object.assign(SHEETS,{st:'#st',lg:'#lg',lgok:'#lgok',eb:'#eb'});
+{const _ss=showSheets;showSheets=function(){const r=_ss.apply(this,arguments);const t=stack[stack.length-1];
+  if(t==='st')drawSt();else if(t==='lg')drawLg();else if(t==='eb')drawEb();return r}}
+setInterval(legalGate,2500);setTimeout(legalGate,1500);
+
 dver++;try{render();if(tab==='home')renderHome();nxRefresh()}catch(e){console.error(e)}
 </script>
 <script>
 (function(){
-  var BV='2026.12.15.01';window.__BV=BV;
+  var BV='2026.12.15.02';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
