@@ -18,8 +18,8 @@ html[data-nat] #splash{display:none!important}
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1');r.setAttribute('data-spd',(s.theme==='dark'||(s.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))?'1':'0')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
 <meta charset="UTF-8">
-<!--var BV='2026.12.14.01'-->
-<meta name="app-version" content="2026.12.14.01">
+<!--var BV='2026.12.15.01'-->
+<meta name="app-version" content="2026.12.15.01">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1278,6 +1278,38 @@ body:not([data-tab=today]) #evs8{display:none}
 .ahb u::after{content:'';position:absolute;inset:0;width:var(--w);border-radius:4px;background:var(--blue);transform-origin:0 50%;animation:ahbg .7s var(--spring) both}
 @keyframes ahbg{from{transform:scaleX(0)}}
 .ahb em{font-style:normal;color:var(--sub);font-weight:600}
+
+/* ===== v15: Remember ===== */
+.tabs button{position:relative}
+.tabs [data-menu].has-rm::before{content:'';position:absolute;top:7px;left:calc(50% + 7px);width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--bg)}
+#mpop .rmb{margin-left:8px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:700;display:inline-grid;place-items:center;font-style:normal}
+#mpop .rmb[hidden]{display:none}
+.rm-c{display:flex;gap:12px;align-items:flex-start;width:100%;padding:14px;margin-bottom:12px;border-radius:var(--r);background:color-mix(in srgb,var(--card) 94%,transparent);text-align:left;color:var(--txt);animation:rmin .45s var(--spring) both}
+@keyframes rmin{from{opacity:0;transform:translateY(8px)}}
+.rm-i{flex:none;width:64px;height:64px;border-radius:12px;background:var(--sep) center/cover no-repeat}
+.rm-b{flex:1;min-width:0}
+.rm-t{font-size:var(--t2);line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.rm-t b{display:block;font-weight:700;margin-bottom:2px}
+.rm-m{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:var(--t3);color:var(--sub)}
+.rm-m .rg{padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);font-weight:600}
+.rm-m .rk{padding:3px 9px;border-radius:999px;background:var(--sep);color:var(--sub);font-weight:600}
+.rm-e{display:flex;flex-direction:column;align-items:center;text-align:center;padding:36px 24px;gap:10px}
+.rm-e .ico{width:56px;height:56px;color:var(--blue)}
+.rm-e b{font-size:var(--t2)}.rm-e span{font-size:var(--t3);color:var(--sub);max-width:280px;line-height:1.4}
+.rm-h{display:flex;flex-direction:column;gap:12px;margin-top:8px;text-align:left}
+.rm-h div{display:flex;gap:12px;align-items:center;font-size:var(--t3);color:var(--txt)}
+.rm-h i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px}
+#rm8 .rm-pv{height:170px;border-radius:14px;background:var(--sep) center/contain no-repeat;margin:14px 0 4px}
+#rm8 textarea{width:100%;min-height:96px;margin-top:14px;padding:12px 14px;border:0;border-radius:14px;background:color-mix(in srgb,var(--card) 94%,transparent);color:var(--txt);font:inherit;font-size:calc(16px*var(--fs));line-height:1.35;resize:none;outline:none}
+.rm-d{display:flex;flex-wrap:wrap;gap:8px}
+.rm-d button{display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:color-mix(in srgb,var(--card) 94%,transparent);font-size:var(--t3);font-weight:600;color:var(--txt)}
+.rm-d button .ico{width:16px;height:16px;color:var(--blue)}
+.rm-d button.on{background:var(--blue);color:#fff}.rm-d button.on .ico{color:#fff}
+.rm-d button.sg::after{content:'suggested';margin-left:4px;font-size:10px;font-weight:600;opacity:.65}
+#rm8 .group{margin-top:14px}
+#rm8 .group .srow input,#rm8 .group .srow select{font:inherit;color:var(--txt);background:transparent;border:0;outline:none;text-align:right;max-width:60%}
+#rm8 .sub{font-size:var(--t3);color:var(--sub);margin:8px 6px 0}
+#rm8 .pbtn{margin-top:var(--s2)}
 </style>
 </head>
 <body class="v8">
@@ -1305,7 +1337,8 @@ body:not([data-tab=today]) #evs8{display:none}
     <section id="home" hidden><div class="sheet" id="more8"><div class="grab"></div><h3>More</h3><div class="m8b"></div></div></section>
     <section id="notes" hidden></section>
   <section id="settings" hidden></section>
-  <section id="wallet" hidden data-noswipe></section>
+  <section id="remember" hidden data-noswipe></section>
+<section id="wallet" hidden data-noswipe></section>
 </div>
 <div class="dock"><div class="dock-in">
   <div id="qs"><button data-w="anytime">Anytime</button><button data-w="today">Today</button><button data-w="tomorrow">Tomorrow</button><button data-w="daily">Daily</button><button data-w="weekdays">Weekdays</button><button data-w="!high">High priority</button><button data-w="contest">Contest</button><button data-w="homework">Homework</button><button data-w="exam">Exam</button><button data-w="at 7pm">7 pm</button></div>
@@ -1313,7 +1346,7 @@ body:not([data-tab=today]) #evs8{display:none}
   <div class="field"><input id="in" type="text" placeholder="tomorrow 7:30-10:30 contest on Codeforces" enterkeyhint="done" autocomplete="off"><button id="add" aria-label="Add task">+</button></div>
 </div></div>
 <div id="mbar"><span id="mbt"></span></div>
-<div id="mpop" hidden><button data-mn="notes">Notepad<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v13a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1zM14 3v5h5M8 12h8M8 16h6"/></svg></button><button data-mn="wallet">Wallet<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5H17a1 1 0 0 1 1 1v1"/><path d="M3.5 7.5v10a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-13a2 2 0 0 1-2-2"/><circle cx="16.5" cy="13.5" r=".9"/></svg></button><button data-mn="progress">Progress<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-5"/></svg></button><button data-mn="settings">Profile<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c.6-3.6 3.8-5.5 7.5-5.5s6.9 1.9 7.5 5.5"/></svg></button></div>
+<div id="mpop" hidden><button data-mn="remember">Remember<b class="rmb" hidden></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l2-8h12l2 8M4 13v6h16v-6M4 13h5l1 2h4l1-2h5"/></svg></button><button data-mn="notes">Notepad<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v13a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1zM14 3v5h5M8 12h8M8 16h6"/></svg></button><button data-mn="wallet">Wallet<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5H17a1 1 0 0 1 1 1v1"/><path d="M3.5 7.5v10a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-13a2 2 0 0 1-2-2"/><circle cx="16.5" cy="13.5" r=".9"/></svg></button><button data-mn="progress">Progress<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-5"/></svg></button><button data-mn="settings">Profile<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c.6-3.6 3.8-5.5 7.5-5.5s6.9 1.9 7.5 5.5"/></svg></button></div>
 <div id="stat" hidden></div>
 <nav class="tabs">
   <button data-tab="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></button>
@@ -1334,6 +1367,8 @@ body:not([data-tab=today]) #evs8{display:none}
   <button class="a8pv" id="a8-pv" type="button" hidden></button>
   <div class="a8g" id="a8-g"></div>
 </div>
+
+<div class="sheet" id="rm8"><div class="grab"></div><h3>Sort this</h3><div class="m8b" id="rm8-b"></div></div>
 
 <div class="sheet" id="ev8"><div class="grab"></div><h3 id="ev8-h">New event</h3>
   <div class="group" style="margin-top:16px">
@@ -1679,7 +1714,7 @@ const PACKS={default:{n:'Default'},amoled:{n:'AMOLED',mode:'dark',acc:'#0a84ff',
 function applyBackup(j){
   tasks=j.tasks;Store.save(tasks);saveLog(j.log||[]);
   if(j.money){M=Object.assign({accounts:[],buckets:[],months:{},tx:[],plans:{},udhar:[],loans:[],wish:[],cash:{log:[]},goals:[],subs:[],notes:[]},j.money);saveM()}
-  if(j.habits)jset('tf_habits',j.habits);if(j.focuslog)jset('tf_focuslog',j.focuslog);if(j.events)jset('tf_events',j.events);if(j.settings){S=Object.assign({},DEF,j.settings);S.src=Object.assign({},DEF.src,S.src||{});saveS();applyTheme()}
+  if(j.habits)jset('tf_habits',j.habits);if(j.focuslog)jset('tf_focuslog',j.focuslog);if(j.events)jset('tf_events',j.events);if(j.rem)jset('tf_rem',j.rem);if(j.settings){S=Object.assign({},DEF,j.settings);S.src=Object.assign({},DEF.src,S.src||{});saveS();applyTheme()}
   render();renderSettings();
 }
 async function checkEmptyRestore(){
@@ -2006,7 +2041,7 @@ function reviewAlerts(){
 }
 
 /* ===== backup ===== */
-const backup=()=>JSON.stringify({app:'taskflow',v:7,tasks,log:loadLog(),settings:S,habits:jget('tf_habits',[]),focuslog:jget('tf_focuslog',[]),events:jget('tf_events',[]),money:M},null,1);
+const backup=()=>JSON.stringify({app:'taskflow',v:7,tasks,log:loadLog(),settings:S,habits:jget('tf_habits',[]),focuslog:jget('tf_focuslog',[]),events:jget('tf_events',[]),rem:jget('tf_rem',[]),money:M},null,1);
 async function autoBackup(force){
   const fs=FS();if(!fs)return false;
   const td=ymd(new Date());
@@ -2032,7 +2067,7 @@ async function restore(f){
   try{const j=JSON.parse(await f.text());if(!Array.isArray(j.tasks))throw 0;
     if(confirm('Replace your current tasks with this backup ('+j.tasks.length+' tasks)?')){tasks=j.tasks;Store.save(tasks);saveLog(j.log||[]);
       if(j.money){M=Object.assign({accounts:[],buckets:[],months:{},tx:[],plans:{},udhar:[],loans:[],wish:[],cash:{log:[]},goals:[],subs:[],notes:[]},j.money);saveM()}
-      if(j.habits)jset('tf_habits',j.habits);if(j.focuslog)jset('tf_focuslog',j.focuslog);if(j.events)jset('tf_events',j.events);if(j.settings){S=Object.assign({},DEF,j.settings);S.src=Object.assign({},DEF.src,S.src||{});saveS();applyTheme()}render();renderSettings()}}
+      if(j.habits)jset('tf_habits',j.habits);if(j.focuslog)jset('tf_focuslog',j.focuslog);if(j.events)jset('tf_events',j.events);if(j.rem)jset('tf_rem',j.rem);if(j.settings){S=Object.assign({},DEF,j.settings);S.src=Object.assign({},DEF.src,S.src||{});saveS();applyTheme()}render();renderSettings()}}
   catch(_){alert('That file is not a TaskFlow backup.')}
 }
 
@@ -2397,9 +2432,9 @@ function setTab(t,np){
   if(prev==='wallet'&&t!=='wallet')wlLock();
   if(!np&&t!==tab)history.pushState({tab:t,stack:[]},'');
   tab=t;document.body.dataset.tab=t;
-  $('#ttl').textContent={home:'Home',today:'Tasks',upcoming:'Upcoming',money:'Money',progress:'Progress',settings:'Profile',notes:'Notepad',wallet:'Wallet'}[t];
-  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.menu!==undefined?(t==='progress'||t==='settings'||t==='wallet'||t==='notes'):b.dataset.tab===t));
-  $('#dash').hidden=t!=='today';$('#wstrip').hidden=t!=='today';$('#list').hidden=!(t==='today'||t==='upcoming');$('#money').hidden=t!=='money';$('#tseg').hidden=!(t==='today'||t==='upcoming');document.querySelectorAll('#tseg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#progress').hidden=t!=='progress';$('#settings').hidden=t!=='settings';$('#wallet').hidden=t!=='wallet';$('#home').hidden=t!=='home';$('#notes').hidden=t!=='notes';
+  $('#ttl').textContent={home:'Home',today:'Tasks',upcoming:'Upcoming',money:'Money',progress:'Progress',settings:'Profile',notes:'Notepad',wallet:'Wallet',remember:'Remember'}[t];
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.menu!==undefined?(t==='progress'||t==='settings'||t==='wallet'||t==='notes'||t==='remember'):b.dataset.tab===t));
+  $('#dash').hidden=t!=='today';$('#wstrip').hidden=t!=='today';$('#list').hidden=!(t==='today'||t==='upcoming');$('#money').hidden=t!=='money';$('#tseg').hidden=!(t==='today'||t==='upcoming');document.querySelectorAll('#tseg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#progress').hidden=t!=='progress';$('#settings').hidden=t!=='settings';$('#wallet').hidden=t!=='wallet';$('#home').hidden=t!=='home';$('#notes').hidden=t!=='notes';$('#remember').hidden=t!=='remember';
   const dir=setTab.ran?tabDir(prev,t):0;window.scrollTo(0,0);slideIn(dir);if(t!==prev&&setTab.ran)try{pgDots()}catch(e){}lastKey='';switchUntil=performance.now()+520;
   const tok=++setTab.tok;
   const go=()=>{if(tok!==setTab.tok)return;
@@ -2407,6 +2442,7 @@ function setTab(t,np){
     if(tab==='progress'&&stale('progress'))renderProgress();
     if(tab==='settings'&&stale('settings'))renderSettings();
     if(tab==='wallet')renderWallet();
+    if(tab==='remember'){renderRemember();rmIntake()}
     if(tab==='money')$('#money').dataset.fresh='1';
     render();window.scrollTo(0,0);staggerPage();
   };
@@ -3157,6 +3193,7 @@ function revealRings(root){
 }
 /* ===== what's new, flip card ===== */
 const CHANGES=[
+ {v:'2026.12.15.01',t:'Remember',i:['New Remember page: share anything from other apps to TaskFlow and sort it later into a task, note, expense or event','Quick notes made from the Add sheet are no longer blank','Needs the new Android app build to receive shares']},
  {v:'2026.12.14.01',t:'Smart calendar and a smarter Ask',i:['A calendar icon on Tasks turns the day strip into a full month with tasks, events and spending','Add events (with time, colour and repeat), long-press a date to add one, and move tasks by picking a date','Ask in search now shows mini charts and answers more questions: free time, tasks finished, where your money goes, streak, next exam and more']},
  {v:'2026.12.13.01',t:'Day Line, storage and a warmer welcome',i:['Tasks has a Day Line: your day as a line with a glowing now dot','Settings has a Storage card that shows what uses space, with safe tidy-up options','First launch is now a short welcome with the globe, your name and a typing demo','Home warns you when phone storage is almost full']},
  {v:'2026.12.12.01',t:'Fixes',i:['Wallet add button is back','Saving a card now retries and shrinks photos if the phone is short on space, and shows the real reason if it still fails','The app now warns you if phone storage is full instead of failing silently']},
@@ -3164,7 +3201,7 @@ const CHANGES=[
  {v:'2026.12.10.01',t:'One-screen Home',i:['Home is now one full screen: Next up, money today with a 7-day line, streak ring, week pulse and a smart tile that shows what needs you now','The rest of Home opens from More as a frosted sheet','Cleaner, easier-to-read cards and text over the colour background']},
  {v:'2026.12.09.01',t:'A living look',i:['A soft colour mesh drifts behind the app and follows the time of day','Every page has its own small living graphic: globe, radar, orbit, constellation and galaxy','Next up is now a pill that grows into a card when a task is close']},
  {v:'2026.12.08.01',t:'Calmer, simpler TaskFlow',i:['One central + button adds a task, expense, income, note or card scan from any page','Money is now three simple pages: Overview, Activity and Plan','Tasks: the view switch and filters sit behind one filter icon, your progress is a small ring by the title and Next up is the first card','Home shows what matters: Next up, money today, quick actions and pinned notes. The rest is under More','Simple and Full mode in Settings, with one calmer look and softer motion']},
- {v:'2026.12.14.01',t:'Wrapped',i:['A Spotify-style Wrapped for every finished month: your tasks, money, best day, top folders and your month personality','Open it from Progress, and see a banner on Home when a new one is ready','Share it as a picture']},
+ {v:'2026.12.15.01',t:'Wrapped',i:['A Spotify-style Wrapped for every finished month: your tasks, money, best day, top folders and your month personality','Open it from Progress, and see a banner on Home when a new one is ready','Share it as a picture']},
  {v:'2026.12.06.01',t:'A more polished look',i:['Money: Safe to spend today up top, accounts as cards, folder progress rings, and closed months that look sealed','Delete sheet shows what is affected, and erasing for good needs a press and hold','Notepad: press and hold a note for quick actions, rings on checklist cards, swipe a row to delete it','Bigger touch targets and new illustrated empty states']},
  {v:'2026.12.05.01',t:'Smarter money and tasks',i:['A recap of last month (spent, where it went, big moments, comparison) before you continue','Overspent months are handled clearly','Each folder shows how it compares with last month','A warning when an account is running low','Tasks can have a time estimate, subtasks show a progress bar and the timeline shows your free gaps','Tapping a checklist card now always opens the note']},
  {v:'2026.12.04.01',t:'3-month memory',i:['TaskFlow keeps your last 3 months of money data (you can choose 3, 6, 12 or forever in Settings) and tidies older months after saving a backup','A one-line summary of each old month stays','Account balances keep their starting point when old months are tidied']},
@@ -3755,7 +3792,7 @@ function endDrag(){
 document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
 
 /* ===== v7.9: smoothness layer (page slides, sliding pills, list motion, swipes, sheet drag) ===== */
-const TABX={home:0,today:1,upcoming:1,money:2,notes:3,progress:4,settings:4,wallet:4};
+const TABX={home:0,today:1,upcoming:1,money:2,notes:3,progress:4,settings:4,wallet:4,remember:4};
 const EASE='cubic-bezier(.2,.9,.3,1)';
 const NOANIM=()=>S.anim===false||!Element.prototype.animate||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 setTab.tok=0;
@@ -4169,7 +4206,7 @@ function aaCommit(){
   else if(c.type==='expense'){
     const key=c.exp.d.toLowerCase(),prev=M.tx.slice().reverse().find(t=>t.kind==='exp'&&(t.desc||'').toLowerCase()===key&&!t.lid&&!t.ref);
     M.tx.push({id:uid(),amt:c.exp.a,desc:c.exp.d,b:prev?prev.b||'':'',acc:prev?prev.acc||'':'',date:TODAY(),kind:'exp'});saveM();renderMoney();flash('Expense added · '+inr(c.exp.a)+' · '+c.exp.d)}
-  else{M.notes=M.notes||[];M.notes.unshift({id:uid(),t:txt,c:Date.now(),u:Date.now(),pin:false});saveM();flash('Saved as a note')}
+  else{mkNote8('',txt);flash('Saved as a note')}
   buzz('ok');i.value='';AA.ov='';aaPreview();render();
 }
 
@@ -5623,7 +5660,7 @@ function a8Commit(){
   else if(c.type==='expense'){
     const key=c.exp.d.toLowerCase(),prev=M.tx.slice().reverse().find(t=>t.kind==='exp'&&(t.desc||'').toLowerCase()===key&&!t.lid&&!t.ref);
     M.tx.push({id:uid(),amt:c.exp.a,desc:c.exp.d,b:prev?prev.b||'':'',acc:prev?prev.acc||'':'',date:TODAY(),kind:'exp'});saveM();renderMoney();flash('Expense added · '+inr(c.exp.a)+' · '+c.exp.d)}
-  else{M.notes=M.notes||[];M.notes.unshift({id:uid(),t:txt,c:Date.now(),u:Date.now(),pin:false});saveM();flash('Saved as a note')}
+  else{mkNote8('',txt);flash('Saved as a note')}
   buzz('ok');i.value='';AA.ov='';closeAll();render();if(tab==='home')renderHome();if(tab==='notes')renderNotes();
 }
 function openAdd8(){a8Draw();$('#a8-in').value='';AA.ov='';a8Pv();openSheet('add8')}
@@ -6450,11 +6487,145 @@ function evChips8(){
 $('#evs8').addEventListener('click',e=>{const b=e.target.closest('[data-evc8]');if(b){buzz(6);ev8Open(b.dataset.evc8)}});
 {const _c=chrome8;chrome8=function(){_c.apply(this,arguments);try{evChips8()}catch(e){console.error(e)}}}
 
+
+/* ===== v15: Remember, an inbox for everything you share to TaskFlow ===== */
+Object.assign(ICN,{inbox:'<path d="M4 13l2-8h12l2 8M4 13v6h16v-6M4 13h5l1 2h4l1-2h5"/>'});
+/* correct shape for notes made from the quick box (they were being created blank) */
+function mkNote8(title,text){
+  const n={id:uid(),t:'',ti:title||'',tx:text||'',ck:[],ty:'t',col:0,pin:false,ar:false,lb:[],tl:[],c:Date.now(),u:Date.now()};
+  nSync(n);M.notes=M.notes||[];M.notes.unshift(n);saveM();return n;
+}
+const SI=()=>window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.ShareInbox;
+const RM8=()=>jget('tf_rem',[]),rmSet=l=>jset('tf_rem',l);
+/* pictures live in IndexedDB so they never use up the 5 MB data limit */
+const RIDB={db:null,open(){return this.db||(this.db=new Promise((ok,no)=>{const r=indexedDB.open('tf_remember',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))},
+  async tx(m,f){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction('img',m),q=f(t.objectStore('img'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error);t.onabort=()=>no(t.error||new Error('cancelled'))})},
+  put(id,v){return this.tx('readwrite',s=>s.put(v,id))},get(id){return this.tx('readonly',s=>s.get(id))},del(id){return this.tx('readwrite',s=>s.delete(id))}};
+const rmUrl=t=>((t||'').match(/https?:\/\/[^\s]+/i)||[''])[0];
+const rmHost=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+function ago8(ts){const m=Math.max(0,Math.round((Date.now()-ts)/6e4));if(m<1)return 'Just now';if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<24)return h+(h===1?' hour':' hours')+' ago';const d=Math.round(h/24);return d===1?'Yesterday':d<7?d+' days ago':new Date(ts).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}
+const rmFull=r=>[r.sub,r.text].filter(x=>x&&!(x===r.sub&&r.text&&r.text.includes(x))).join('\n').trim();
+function rmGuess(r){
+  const t=rmFull(r);if(!t)return{k:'keep',l:'Keep'};
+  if(rmUrl(t)&&t.replace(rmUrl(t),'').trim().length<40)return{k:'note',l:'Note'};
+  const phone=/(?:\+?\d[\s-]?){9,}/.test(t),short=t.length<=100&&t.split('\n').length<=2;
+  if(!short)return{k:'note',l:'Note'};
+  const c=aaClassify(t);
+  if(c&&c.type==='expense'&&!phone)return{k:'exp',l:'Expense '+inr(c.exp.a)};
+  if(c&&c.type==='task'&&!phone)return{k:'task',l:'Task'};
+  return{k:'note',l:'Note'};
+}
+const rmOpen=()=>RM8().filter(r=>!r.kept);
+function rmBadge(){
+  const n=rmOpen().length,m=document.querySelector('.tabs [data-menu]');if(m)m.classList.toggle('has-rm',n>0);
+  const b=document.querySelector('#mpop .rmb');if(b){b.hidden=!n;b.textContent=n}
+}
+/* take in everything shared from other apps */
+async function rmIntake(items){
+  if(!items){const P=SI();if(!P||!P.take)return 0;try{const r=await P.take();items=(r&&r.items)||[]}catch(e){return 0}}
+  if(!items.length)return 0;
+  const list=RM8();let n=0;
+  for(const it of items){
+    const id='r'+(it.id||uid());if(list.some(x=>x.id===id))continue;
+    const rec={id,ts:it.ts||Date.now(),text:String(it.text||'').trim(),sub:String(it.subject||it.sub||'').trim(),img:false};
+    if(it.img){try{await RIDB.put(id,String(it.img).startsWith('data:')?it.img:'data:image/jpeg;base64,'+it.img);rec.img=true}catch(e){console.error(e)}}
+    if(!rec.text&&!rec.img&&!rec.sub)continue;
+    list.unshift(rec);n++;
+  }
+  if(n){rmSet(list);rmBadge();hap8('task');flash(n===1?'Saved to Remember':n+' items saved to Remember');if(tab==='remember')renderRemember();if(tab==='home'){dver++;renderHome()}}
+  return n;
+}
+/* ---- the page ---- */
+function renderRemember(){
+  const el=$('#remember');if(!el)return;
+  const L=RM8().slice().sort((a,b)=>b.ts-a.ts),open=L.filter(r=>!r.kept),kept=L.filter(r=>r.kept);
+  const card=r=>{const u=rmUrl(r.text),g=rmGuess(r),body=r.text&&r.sub&&r.text===r.sub?'':r.text;
+    return `<button class="rm-c" data-rm="${r.id}">${r.img?`<span class="rm-i" data-rmi="${r.id}"></span>`:''}<div class="rm-b"><div class="rm-t">${r.sub?`<b>${esc(r.sub)}</b>`:''}${esc(body||(!r.sub&&r.img?'Picture':''))}</div><div class="rm-m"><span>${ago8(r.ts)}</span>${u?`<span class="rk">${esc(rmHost(u))}</span>`:''}${r.kept?'<span class="rk">Kept</span>':`<span class="rg">${esc(g.l)}</span>`}</div></div></button>`};
+  el.innerHTML=!L.length?`<div class="rm-e">${ic('inbox')}<b>Nothing to remember yet</b><span>Save anything from other apps, then decide where it belongs.</span>
+    <div class="rm-h"><div><i>1</i>In WhatsApp, Chrome, Gmail or Photos, tap Share</div><div><i>2</i>Choose TaskFlow</div><div><i>3</i>Come back here and sort it into a task, note, expense or event</div></div></div>`
+   :(open.length?`<h2>To sort <span class="cn">${open.length}</span></h2>`+open.map(card).join(''):'<div class="rm-e"><b>All sorted</b><span>Nothing waiting. New shares will appear here.</span></div>')+(kept.length?`<h2>Kept</h2>`+kept.map(card).join(''):'');
+  el.querySelectorAll('[data-rmi]').forEach(async s=>{try{const d=await RIDB.get(s.dataset.rmi);if(d)s.style.backgroundImage=`url(${d})`}catch(e){}});
+  const c=$('#count');if(c&&tab==='remember')c.textContent=open.length?open.length+' to sort':'';
+  rmBadge();
+}
+{const _c=chrome8;chrome8=function(){_c.apply(this,arguments);if(tab==='remember'){const c=$('#count');if(c)c.textContent=rmOpen().length?rmOpen().length+' to sort':''}}}
+/* ---- sorting an item ---- */
+const RMS={id:'',dest:'note'};
+const RMD=[['task','Task','check'],['note','Note','note'],['exp','Expense','spend'],['event','Event','cal'],['keep','Keep','inbox']];
+function rmAmt(t){const m=String(t).replace(/,/g,'').match(/(?:₹|rs\.?|inr)\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:₹|rs\b|rupees)/i);return m?(m[1]||m[2]):''}
+function rmDraw(){
+  const r=RM8().find(x=>x.id===RMS.id);if(!r)return;const g=rmGuess(r);RMS.sg=g.k;
+  $('#rm8-b').innerHTML=`${r.img?'<div class="rm-pv" id="rm8-pv"></div>':''}<textarea id="rm8-t" placeholder="Edit the text">${esc(rmFull(r))}</textarea>
+   <h4>Where should this go?</h4><div class="rm-d">${RMD.map(d=>`<button type="button" data-rmd="${d[0]}" class="${RMS.dest===d[0]?'on':''}${g.k===d[0]&&RMS.dest!==d[0]?' sg':''}">${ic(d[2])}${d[1]}</button>`).join('')}</div>
+   <div id="rm8-x"></div><button class="pbtn" id="rm8-go" type="button"></button><button class="tbtn" id="rm8-del" type="button">Delete</button>`;
+  if(r.img)RIDB.get(r.id).then(d=>{const p=$('#rm8-pv');if(d&&p)p.style.backgroundImage=`url(${d})`}).catch(()=>{});
+  rmExtra();
+}
+function rmExtra(){
+  const d=RMS.dest,t=($('#rm8-t')||{}).value||'',td=ymd(new Date()),x=$('#rm8-x');if(!x)return;
+  document.querySelectorAll('#rm8 [data-rmd]').forEach(b=>b.classList.toggle('on',b.dataset.rmd===d));
+  const fld=(l,h)=>`<div class="srow"><span>${l}</span>${h}</div>`;
+  x.innerHTML=d==='task'?`<div class="group">${fld('Date','<input type="date" id="rm8-d">')}${fld('Time','<input type="time" id="rm8-tm">')}</div><div class="sub">Or write it in the text, like “tomorrow 5pm”.</div>`
+   :d==='exp'?`<div class="group">${fld('Amount','<input type="number" inputmode="decimal" id="rm8-a" placeholder="0" value="'+rmAmt(t)+'">')}${fld('Folder',`<select id="rm8-f"><option value="">No folder</option>${M.buckets.map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('')}</select>`)}</div>`
+   :d==='event'?`<div class="group">${fld('Date',`<input type="date" id="rm8-d" value="${td}">`)}${fld('Time','<input type="time" id="rm8-tm">')}</div><div class="sub">Leave the time empty for an all-day event.</div>`
+   :d==='note'?'<div class="sub">The first line becomes the title.</div>':'<div class="sub">Stays in Remember, in the Kept list.</div>';
+  $('#rm8-go').textContent={task:'Add as task',note:'Save as note',exp:'Add expense',event:'Add event',keep:'Keep it here'}[d];
+}
+function rmOpenSheet(id){const r=RM8().find(x=>x.id===id);if(!r)return;RMS.id=id;RMS.dest=r.kept?'keep':rmGuess(r).k;rmDraw();openSheet('rm8')}
+async function rmFile(){
+  const list=RM8(),r=list.find(x=>x.id===RMS.id);if(!r)return;
+  const raw=($('#rm8-t').value||'').trim(),d=RMS.dest;let msg='';
+  if(!raw&&d!=='keep'){$('#rm8-t').focus();return}
+  const lines=raw.split('\n'),first=(lines[0]||'').slice(0,80);
+  if(d==='task'){
+    $('#in').value=raw.replace(/\s*\n\s*/g,' ').slice(0,140);const tk=addTask(null,null,true),t=tk&&typeof tk==='object'?tk:tasks[tasks.length-1];
+    if(!t){flash('Could not add the task');return}
+    const dt=($('#rm8-d')||{}).value,tm=($('#rm8-tm')||{}).value;
+    if(dt){t.date=dt;t.any=false}if(tm){t.start=tm;const e=new Date(2000,0,1,+tm.slice(0,2),+tm.slice(3,5)+30);t.end=pad(e.getHours())+':'+pad(e.getMinutes());t.any=false}
+    Store.save(tasks);msg='Added to Tasks';
+  }else if(d==='note'){
+    const u=rmUrl(raw);let title=first,body=lines.length>1?lines.slice(1).join('\n'):(lines[0].length>80?lines[0]:'');
+    if(u&&lines.length===1&&raw===u){title=rmHost(u)||'Link';body=u}
+    mkNote8(title,body);msg='Saved to Notes';
+  }else if(d==='exp'){
+    const a=+($('#rm8-a').value||0);if(!(a>0)){$('#rm8-a').focus();flash('Enter the amount');return}
+    const fid=($('#rm8-f')||{}).value||'',bk=M.buckets.find(b=>b.id===fid);
+    const desc=raw.replace(/(?:₹|rs\.?|inr)\s*[\d,.]+|[\d,.]+\s*(?:₹|rs\b|rupees)/ig,'').replace(/\s+/g,' ').trim().slice(0,60)||'Expense';
+    M.tx.push({id:uid(),amt:a,desc,b:fid,acc:bk?bk.acc||'':'',date:TODAY(),kind:'exp'});saveM();msg='Added to Money · '+inr(a);
+  }else if(d==='event'){
+    const dt=($('#rm8-d').value||ymd(new Date())),tm=($('#rm8-tm')||{}).value||'';
+    const ev=EV8();ev.push({id:uid(),title:first||'Event',date:dt,col:EVC[0],s:tm,e:'',rep:''});jset('tf_events',ev);msg='Added to Calendar';
+  }else{r.kept=true;r.text=raw;r.sub='';rmSet(list);msg='Kept in Remember'}
+  if(d!=='keep'){if(r.img){r.kept=true;rmSet(list);msg+='. The picture stays in Remember'}else rmSet(list.filter(x=>x.id!==r.id))}
+  buzz('ok');hap8('task');closeTop();dver++;render();renderRemember();if(tab==='money')renderMoney();if(tab==='notes')renderNotes();flash(msg);
+}
+async function rmDelete(){
+  const r=RM8().find(x=>x.id===RMS.id);if(!r)return;if(!sure('Delete this from Remember?'))return;
+  rmSet(RM8().filter(x=>x.id!==r.id));if(r.img)RIDB.del(r.id).catch(()=>{});
+  buzz(8);hap8('del');closeTop();renderRemember();flash('Deleted');
+}
+SHEETS.rm8='#rm8';
+$('#remember').addEventListener('click',e=>{const c=e.target.closest('[data-rm]');if(c){buzz(6);rmOpenSheet(c.dataset.rm)}});
+$('#rm8').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.rmd){RMS.dest=b.dataset.rmd;buzz(6);rmExtra()}
+  else if(b.id==='rm8-go')rmFile();else if(b.id==='rm8-del')rmDelete();
+});
+$('#rm8').addEventListener('input',e=>{if(e.target.id==='rm8-t'&&RMS.dest==='exp'){const a=$('#rm8-a');if(a&&!a.dataset.u&&rmAmt(e.target.value))a.value=rmAmt(e.target.value)}if(e.target.id==='rm8-a')e.target.dataset.u=1});
+/* ---- ways in ---- */
+{const k=A8.length;A8.push(['rem','inbox','Remember','Save for later, or open your inbox'])}
+{const _g=a8Go;a8Go=function(k){if(k==='rem'){const v=($('#a8-in').value||'').trim();closeAll();setTimeout(()=>{if(v)rmIntake([{id:uid(),ts:Date.now(),text:v}]);else setTab('remember')},340);return}return _g.apply(this,arguments)}}
+{const _s=smart8;smart8=function(a,n){try{if(!window.__rmW&&0){}const c=rmOpen().length;if(c){let w=null;try{w=wrCard()}catch(e){}if(!w)return{i:'inbox',k:'Remember',t:c+(c===1?' thing':' things')+' to sort',s:'Tap to sort them',a:'data-hgo="remember"'}}}catch(e){}return _s.apply(this,arguments)}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)rmIntake()});
+addEventListener('focus',()=>rmIntake());
+window.__rmTest=items=>rmIntake(items);
+setTimeout(()=>{rmBadge();rmIntake()},700);
+
 dver++;try{render();if(tab==='home')renderHome();nxRefresh()}catch(e){console.error(e)}
 </script>
 <script>
 (function(){
-  var BV='2026.12.14.01';window.__BV=BV;
+  var BV='2026.12.15.01';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);

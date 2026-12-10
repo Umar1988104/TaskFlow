@@ -79,9 +79,224 @@ jobs:
                 }
               }, 4000);
               registerPlugin(WalletSecure.class);
+              registerPlugin(ShareInbox.class);
               super.onCreate(savedInstanceState);
             }
           }
+          EOF
+      - name: Add share receiver (Remember)
+        run: |
+          D=android/app/src/main/java/com/taskflow/app
+          cat > $D/ShareActivity.java <<'EOF'
+          package com.taskflow.app;
+
+          import android.app.Activity;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.graphics.Bitmap;
+          import android.graphics.BitmapFactory;
+          import android.net.Uri;
+          import android.os.Bundle;
+          import android.util.Base64;
+          import android.widget.Toast;
+          import org.json.JSONArray;
+          import org.json.JSONObject;
+          import java.io.ByteArrayOutputStream;
+          import java.io.File;
+          import java.io.FileInputStream;
+          import java.io.FileOutputStream;
+          import java.io.InputStream;
+          import java.util.ArrayList;
+
+          public class ShareActivity extends Activity {
+            static final Object LOCK = new Object();
+            static final String FILE = "tf_shares.json";
+
+            @Override
+            protected void onCreate(Bundle b) {
+              super.onCreate(b);
+              int saved = 0;
+              try {
+                saved = handle(getIntent());
+              } catch (Throwable e) {
+                saved = 0;
+              }
+              Toast.makeText(getApplicationContext(), saved > 0 ? "Saved to TaskFlow Remember" : "Nothing to save", Toast.LENGTH_SHORT).show();
+              finish();
+              overridePendingTransition(0, 0);
+            }
+
+            private int handle(Intent i) throws Exception {
+              if (i == null || i.getAction() == null) return 0;
+              String action = i.getAction();
+              String text = i.getStringExtra(Intent.EXTRA_TEXT);
+              String subject = i.getStringExtra(Intent.EXTRA_SUBJECT);
+              ArrayList<Uri> uris = new ArrayList<Uri>();
+              if (Intent.ACTION_SEND.equals(action)) {
+                Uri u = (Uri) i.getParcelableExtra(Intent.EXTRA_STREAM);
+                if (u != null) uris.add(u);
+              } else if (Intent.ACTION_SEND_MULTIPLE.equals(action)) {
+                ArrayList<Uri> l = i.getParcelableArrayListExtra(Intent.EXTRA_STREAM);
+                if (l != null) uris.addAll(l);
+              } else {
+                return 0;
+              }
+              long now = System.currentTimeMillis();
+              JSONArray add = new JSONArray();
+              boolean first = true;
+              int count = 0;
+              for (Uri u : uris) {
+                if (count >= 5) break;
+                String img = image(u);
+                if (img == null) continue;
+                JSONObject o = new JSONObject();
+                o.put("id", now + "-" + count);
+                o.put("ts", now);
+                o.put("text", first && text != null ? text : "");
+                o.put("subject", first && subject != null ? subject : "");
+                o.put("img", img);
+                add.put(o);
+                first = false;
+                count++;
+              }
+              boolean hasText = (text != null && text.trim().length() > 0) || (subject != null && subject.trim().length() > 0);
+              if (add.length() == 0 && hasText) {
+                JSONObject o = new JSONObject();
+                o.put("id", now + "-t");
+                o.put("ts", now);
+                o.put("text", text == null ? "" : text);
+                o.put("subject", subject == null ? "" : subject);
+                o.put("img", "");
+                add.put(o);
+              }
+              if (add.length() == 0) return 0;
+              append(add);
+              return add.length();
+            }
+
+            private String image(Uri u) {
+              InputStream in = null;
+              try {
+                BitmapFactory.Options o = new BitmapFactory.Options();
+                o.inJustDecodeBounds = true;
+                in = getContentResolver().openInputStream(u);
+                BitmapFactory.decodeStream(in, null, o);
+                in.close();
+                int s = 1;
+                while (Math.max(o.outWidth, o.outHeight) / s > 2400) s *= 2;
+                BitmapFactory.Options o2 = new BitmapFactory.Options();
+                o2.inSampleSize = s;
+                in = getContentResolver().openInputStream(u);
+                Bitmap bm = BitmapFactory.decodeStream(in, null, o2);
+                in.close();
+                in = null;
+                if (bm == null) return null;
+                int m = Math.max(bm.getWidth(), bm.getHeight());
+                if (m > 1600) {
+                  float k = 1600f / m;
+                  bm = Bitmap.createScaledBitmap(bm, Math.round(bm.getWidth() * k), Math.round(bm.getHeight() * k), true);
+                }
+                ByteArrayOutputStream bo = new ByteArrayOutputStream();
+                bm.compress(Bitmap.CompressFormat.JPEG, 82, bo);
+                return Base64.encodeToString(bo.toByteArray(), Base64.NO_WRAP);
+              } catch (Throwable e) {
+                try {
+                  if (in != null) in.close();
+                } catch (Throwable x) {
+                }
+                return null;
+              }
+            }
+
+            private static String readAll(File f) throws Exception {
+              FileInputStream in = new FileInputStream(f);
+              ByteArrayOutputStream bo = new ByteArrayOutputStream();
+              byte[] buf = new byte[8192];
+              int n;
+              while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+              in.close();
+              return bo.toString("UTF-8");
+            }
+
+            private void append(JSONArray add) throws Exception {
+              synchronized (LOCK) {
+                File f = new File(getFilesDir(), FILE);
+                JSONArray all = new JSONArray();
+                if (f.exists()) {
+                  try {
+                    all = new JSONArray(readAll(f));
+                  } catch (Throwable e) {
+                    all = new JSONArray();
+                  }
+                }
+                for (int k = 0; k < add.length(); k++) all.put(add.get(k));
+                FileOutputStream out = new FileOutputStream(f);
+                out.write(all.toString().getBytes("UTF-8"));
+                out.close();
+              }
+            }
+
+            /* called by the app: hands over everything saved so far and keeps one safety copy */
+            static JSONArray take(Context c) {
+              synchronized (LOCK) {
+                JSONArray all = new JSONArray();
+                try {
+                  File f = new File(c.getFilesDir(), FILE);
+                  if (f.exists()) {
+                    try {
+                      all = new JSONArray(readAll(f));
+                    } catch (Throwable e) {
+                      all = new JSONArray();
+                    }
+                    File bak = new File(c.getFilesDir(), "tf_shares.bak");
+                    if (bak.exists()) bak.delete();
+                    if (!f.renameTo(bak)) f.delete();
+                  }
+                } catch (Throwable e) {
+                }
+                return all;
+              }
+            }
+          }
+          EOF
+          cat > $D/ShareInbox.java <<'EOF'
+          package com.taskflow.app;
+
+          import com.getcapacitor.JSObject;
+          import com.getcapacitor.Plugin;
+          import com.getcapacitor.PluginCall;
+          import com.getcapacitor.PluginMethod;
+          import com.getcapacitor.annotation.CapacitorPlugin;
+
+          @CapacitorPlugin(name = "ShareInbox")
+          public class ShareInbox extends Plugin {
+            @PluginMethod
+            public void take(final PluginCall call) {
+              JSObject r = new JSObject();
+              try {
+                r.put("items", ShareActivity.take(getContext()));
+              } catch (Throwable e) {
+              }
+              call.resolve(r);
+            }
+          }
+          EOF
+          python3 - <<'EOF'
+          import re
+          p = 'android/app/src/main/AndroidManifest.xml'
+          s = open(p).read()
+          act = ('<activity android:name=".ShareActivity" android:exported="true" android:label="TaskFlow" '
+                 'android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true" '
+                 'android:noHistory="true" android:taskAffinity="">'
+                 '<intent-filter><action android:name="android.intent.action.SEND"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="text/plain"/></intent-filter>'
+                 '<intent-filter><action android:name="android.intent.action.SEND"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="image/*"/></intent-filter>'
+                 '<intent-filter><action android:name="android.intent.action.SEND_MULTIPLE"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="image/*"/></intent-filter>'
+                 '</activity>')
+          if '</application>' not in s:
+              raise SystemExit('Could not find </application> in the manifest')
+          s = s.replace('</application>', act + '</application>', 1)
+          open(p, 'w').write(s)
+          print('Share receiver added to the manifest')
           EOF
       - name: Generate app icon
         run: |
