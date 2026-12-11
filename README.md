@@ -1,92 +1,146 @@
-TaskFlow
+# TaskFlow
 
-TaskFlow is an offline-first planner and personal organizer for students. It combines tasks, a weekly class timetable, reminders, progress reviews, notes, and an expense manager in a mobile-friendly app. Add tasks in plain English or Hinglish and TaskFlow can recognize dates, times, repeats, priorities, tags, and links.
+TaskFlow is an offline-first personal organizer for everyday student life: tasks, money, notes, a card wallet, habits and a place to save things you want to remember. Everything is stored on your own phone. There is no account, no server and no tracking.
+
+Type the way you speak, in English or Hinglish, and TaskFlow understands dates, times, repeats, priorities and tags:
 
 ```text
 kal shaam 7 baje contest !high #cp
+chai 20
+call Rahul tomorrow 5pm
 ```
 
-TaskFlow stores app data locally on the device. It has no account or server-side sync. Contest listings require an internet connection; the rest of the planner can be used offline after the app has loaded.
+The first line becomes a task, the second an expense, the third a task with a reminder.
 
-## Features
+## Highlights
 
-### Tasks and planning
+### Tasks and your day
+- Natural-language entry in English and Hinglish, with dates, times and time ranges
+- Daily, weekly, weekday and custom repeats, priorities, tags, links, checklists and time estimates
+- Anytime tasks, overdue rescue and rescheduling
+- Today and Upcoming lists, a **Day Line** that shows your day with a glowing "now" dot, and a timeline that shows your free gaps
+- A smart month calendar with tasks, events (time, colour, repeat) and spending
+- Focus timer, habit tracker, search, undo, swipe actions and long-press previews
+- **Ask TaskFlow**: type a question such as "how much did I spend on food this week" or "what is due tomorrow" and get an answer from your own data
 
-- Natural-language task entry in English and Hinglish, including dates, times and time ranges
-- Daily, weekly, weekday, and custom-day repeat schedules
-- Priorities, tags, links, descriptions, checklists, and task history
-- Anytime tasks with no deadline, plus overdue-task rescheduling
-- List and timeline views, focus mode, search, undo, swipe actions, and quick add
-- Timetable with reusable period times, multi-day class entry, holidays, cancelled classes, and optional end date
-- Add homework from a class; it is linked to the subject and appears in the task list
+### Money
+- Monthly budgets, accounts, income and spending folders, with plain-text entry ("chai 20")
+- Recurring bills, EMI and loans, split bills, and a lend/borrow (udhar) ledger with due dates and partial payments
+- Itemized plans, folder comparison with last month, low-balance warnings and a month-end forecast
+- A recap and a shareable **Wrapped** for every finished month
+- CSV export, hide-amounts option
 
-### Money and notes
+### Notes, Wallet and Remember
+- Notepad with real checklists, colours, labels, pinning, archive, a 7-day Trash and a drag-around corkboard
+- **Wallet** for cards and documents: scan with the camera (auto crop and sharpen), mark whose card it is, expiry reminders, lock with a Wallet PIN. Card photos are encrypted
+- **Remember**: a saved-messages chat with yourself. Type or paste a message or link, search, filter and pin it. Share text, links and pictures into TaskFlow from other apps, then turn any message into a task, note, expense or event
 
-- Monthly budgets, income, accounts, and spending, savings, and plan buckets
-- Plain-text expense entry, recurring bills and income, daily spending summaries, and optional daily limits
-- Lending and borrowing ledger with due dates, partial payments, and reminders
-- Itemized plans with paid/unpaid tracking, bucket allowances, budget checks, and alerts
-- CSV expense export, PIN lock, hide-amounts option, and backup/restore
-- Notes with checklists, pinning, and sharing
+### Look and feel
+- One-screen Home with Next up, money today and a streak ring
+- A central + button to add a task, expense, income, note or card scan from anywhere
+- Theme packs, accent colours, Simple and Full modes, and an iOS-style profile editor
+- **Smooth mode** removes blur effects on slower phones (Auto by default)
 
-### Reviews and reminders
+## Security and trust
 
-- Weekly review, completion streaks, 17-week activity heatmap, and homework progress by subject
-- Task, class, morning summary, money, and weekly-review reminders
-- Contest listings and countdowns for Codeforces, LeetCode, CodeChef, and AtCoder
+TaskFlow keeps your data on your device and says exactly how. Open **Settings > Security & Trust** to see:
+
+- A protection summary: app PIN, Wallet encryption, hide amounts and automatic backup
+- What the app connects to, and a log of recent online activity (website name and time only)
+- The full Privacy Policy and Terms of Use, shown once for you to agree to
+
+Details:
+
+- **App PIN**: stored as a salted, slowed-down hash. The app pauses after 5 wrong tries. A PIN is a screen lock, not strong encryption.
+- **Wallet**: card photos are encrypted with AES-256-GCM using a key protected by your Wallet PIN.
+- **Backups**: normal backups are readable files and never contain your PIN. **Encrypted backups** are locked with your own passphrase (AES-256-GCM, PBKDF2). If you forget the passphrase, the backup cannot be opened.
+- **Not encrypted at rest**: tasks, notes, money and Remember rely on Android's app protection, your phone's screen lock and the app PIN.
+- **Delete all my data** removes everything TaskFlow stored on the phone, including the Wallet and Remember.
+- **Network use**: only the update check (the update link set in Settings) and, if you switch them on, contest lists from Codeforces, LeetCode, CodeChef and AtCoder. No tasks, money or notes are sent.
+
+Your phone's own Google backup, if you have it switched on in phone settings, may also copy app data to your Google account. That is a phone setting, not part of TaskFlow.
 
 ## Run the web app
 
-The app is a static site in `docs/`; there is no compile step or package install needed to run it in a browser. Serve the folder locally (service workers require `localhost` or HTTPS):
+The app is a static site in `docs/`. There is no compile step. Serve the folder locally (service workers need `localhost` or HTTPS):
 
 ```bash
 cd docs
 python -m http.server 8000
 ```
 
-Then open <http://localhost:8000>. You can also publish `docs/` with GitHub Pages. The included service worker caches the app shell for offline use after the first successful load. Browser notification behavior varies by browser; scheduled Android notifications are provided by the native wrapper.
+Then open <http://localhost:8000>. You can also publish `docs/` with GitHub Pages. A service worker caches the app for offline use after the first load.
 
 ## Build the Android APK with GitHub Actions
 
-The repository includes a **Build Android APK** workflow in `.github/workflows/build-apk.yml`. It generates the Android project during the workflow, so Android Studio is not required on your computer.
+The **Build Android APK** workflow in `.github/workflows/build-apk.yml` generates the Android project, so Android Studio is not required.
 
-1. Push the repository to GitHub.
-2. In the repository, open **Actions** and select **Build Android APK**.
-3. Choose **Run workflow** (or push a version tag such as `v6.1.0`).
-4. When the run completes, download the `TaskFlow-apk` artifact and extract `app-debug.apk`.
-5. Transfer the APK to your Android device and install it. Android may ask you to allow installation from that source.
+### One-time setup: your private signing key
 
-The workflow uses Node.js 22, Java 21, Capacitor 8, and the repository's `signing/debug.keystore`. It uploads the APK artifact for 30 days and also creates a GitHub Release with the APK. The workflow requires GitHub Actions to be enabled and network access to download its build dependencies.
+Releases are signed with a private key that only you hold. Create it once on your PC (keep the file and its password safe, in two places, and never commit them):
 
-On Android 13 and later, allow notifications when prompted. For exact-time reminders, enable **Alarms & reminders** for TaskFlow in Android system settings when that option is available. Delivery can also depend on device battery and notification settings.
+```bash
+keytool -genkeypair -v -keystore taskflow-release.jks -alias taskflow -keyalg RSA -keysize 4096 -validity 36500
+```
 
-### Updating an installed APK
+Turn the file into text (Windows) and copy it:
 
-Install a newer APK over the existing TaskFlow installation to retain its on-device data. Do not uninstall the existing app first, since uninstalling clears its local data. Builds use the included debug signing key for personal/test distribution; it is not a Play Store release key. Keep a backup before changing devices or reinstalling.
+```bash
+powershell -command "[Convert]::ToBase64String([IO.File]::ReadAllBytes('taskflow-release.jks'))" | clip
+```
 
-## Backups and privacy
+In the repository, open **Settings > Secrets and variables > Actions** and add four repository secrets:
 
-Tasks, settings, money records, notes, and related app data are stored on the device using browser storage. On Android, automatic JSON backups can be saved under `Documents/TaskFlow`; the app also offers backup download/share and restore. Backups are ordinary files, so store them somewhere safe. A backup is needed to move data between devices.
+| Secret | Value |
+|---|---|
+| `ANDROID_KEYSTORE_BASE64` | the copied text |
+| `ANDROID_KEYSTORE_PASSWORD` | the keystore password |
+| `ANDROID_KEY_ALIAS` | `taskflow` |
+| `ANDROID_KEY_PASSWORD` | the key password |
 
-TaskFlow does not provide cloud sync. Contest import contacts the contest sites when requested, and the app may check the configured update source. No task or budget information is uploaded by the app as part of normal use.
+If the secrets are missing, the workflow falls back to `signing/debug.keystore` (if it exists) and prints a warning. Once your private key works, delete `signing/debug.keystore`, because that old key is public.
+
+### Build
+
+1. Open **Actions**, select **Build Android APK** and choose **Run workflow** (or push a tag such as `v8.0.0`).
+2. When it finishes, open the newest entry under **Releases** and download the APK.
+3. Install it on your Android device. Android may ask you to allow installs from that source.
+
+The workflow uses Node.js 22, Java 21 and Capacitor 8. It builds a signed release APK, prints the APK checksum and signing certificate fingerprint in the release notes, and attaches the APK to a GitHub Release. Your certificate fingerprint should be identical on every build.
+
+On Android 13 and later, allow notifications when prompted. For exact-time reminders, enable **Alarms & reminders** for TaskFlow in system settings.
+
+### Updating
+
+- **Web changes** (everything in `docs/`) reach installed apps by themselves. The app checks the update link and applies new versions after saving a backup. Push the change to GitHub Pages and the app updates.
+- **Native changes** (icon, permissions, plugins) need a new APK. Install it **over** the existing app. Because the signing key stays the same, your data is kept.
+- If you ever change the signing key, make a backup first, uninstall, install the new APK, then restore.
+
+## Backups
+
+Automatic JSON backups can be saved under `Documents/TaskFlow` on Android. The app also offers backup download or share, encrypted backups and restore (normal or encrypted). Backups are ordinary files, so store them somewhere safe. A backup is needed to move data between phones.
 
 ## Project layout
 
 ```text
 .
 ├── docs/
-│   ├── index.html             # App UI, styles, and application logic
+│   ├── index.html             # App UI, styles and application logic
 │   ├── manifest.webmanifest   # Installable web app metadata
-│   ├── sw.js                  # Offline app-shell cache
-│   └── icon-*.png             # App icons
+│   ├── sw.js                  # Offline app cache
+│   └── icon-*.png             # PWA icons
+├── branding/                  # Logo layers used to build the Android icons and splash
 ├── .github/workflows/
-│   └── build-apk.yml          # Android APK build and release workflow
-├── signing/
-│   └── debug.keystore         # Stable signing key for personal builds
+│   └── build-apk.yml          # Android APK build, signing and release workflow
+├── signing/                   # Remove debug.keystore once your private key is set up
 ├── capacitor.config.json      # Capacitor app configuration
 └── package.json               # Project metadata
 ```
 
 ## Technology
 
-TaskFlow uses vanilla HTML, CSS, and JavaScript in a single application file, with browser `localStorage` for data, a service worker for offline web caching, and Capacitor 8 plus Local Notifications and Filesystem plugins for Android features. There is no frontend framework or checked-in Android project; GitHub Actions creates and builds the native wrapper.
+Vanilla HTML, CSS and JavaScript in a single application file, `localStorage` and IndexedDB for data, a service worker for offline web use, and Capacitor 8 with the Local Notifications and Filesystem plugins for Android. There is no frontend framework and no checked-in Android project: GitHub Actions creates and builds the native wrapper.
+
+## Privacy in one line
+
+TaskFlow collects nothing about you. Read the full Privacy Policy and Terms of Use in the app under **Settings > Security & Trust**.
