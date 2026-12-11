@@ -18,8 +18,8 @@ html[data-nat] #splash{display:none!important}
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1');r.setAttribute('data-spd',(s.theme==='dark'||(s.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))?'1':'0')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
 <meta charset="UTF-8">
-<!--var BV='2026.12.15.02'-->
-<meta name="app-version" content="2026.12.15.02">
+<!--var BV='2026.12.15.03'-->
+<meta name="app-version" content="2026.12.15.03">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1378,6 +1378,49 @@ body[data-tab=remember] #rmbar{display:block}
 #rm-msg{flex:1;min-width:0;resize:none;max-height:120px;height:40px;border:0;outline:0;border-radius:20px;background:var(--card);color:var(--txt);font:inherit;font-size:max(16px,calc(16px*var(--fs)));line-height:1.3;padding:10px 14px;display:block}
 .rm-q{display:flex;gap:8px;margin-top:10px}
 .rm-q button{flex:1;padding:10px 6px;border-radius:12px;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);font-weight:600;font-size:calc(14px*var(--fs))}
+/* ---- profile editor, iOS Contacts style ---- */
+#pf .grab{margin-bottom:2px}
+.pfh{position:sticky;top:-10px;z-index:3;display:flex;align-items:center;justify-content:space-between;margin:0 -16px;padding:6px 12px 8px;background:var(--bg)}
+.pfh b{font-size:calc(17px*var(--fs));font-weight:700}
+.pfb{font-size:calc(17px*var(--fs));color:var(--blue);padding:8px 6px;min-width:70px;text-align:left}
+.pfb.pfd{font-weight:700;text-align:right}
+.pfe{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0 2px}
+.pfe-r{position:relative;width:124px;height:124px;display:grid;place-items:center}
+.pfe-r>svg{position:absolute;inset:2px;width:120px;height:120px}
+.pfe-av .avt{width:100px;height:100px;font-size:52px;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.pfe-cam{position:absolute;right:2px;bottom:4px;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;border:3px solid var(--bg);cursor:pointer}
+.pfe-cam svg{width:17px;height:17px}
+.pfe b{font-size:calc(22px*var(--fs));font-weight:700;margin-top:6px;max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pfe small{color:var(--sub);font-size:calc(13px*var(--fs))}
+.pfm{display:flex;gap:2px;padding:3px;border-radius:11px;background:color-mix(in srgb,var(--sub) 16%,transparent);margin:14px 0 10px}
+.pfm button{flex:1;padding:7px 4px;border-radius:9px;font-size:calc(14px*var(--fs));font-weight:600;color:var(--txt)}
+.pfm button.on{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.pfo{display:flex;gap:10px;flex-wrap:wrap}
+.pfa{flex:1;min-width:140px;text-align:center;padding:12px;border-radius:14px;background:var(--card);color:var(--blue);font-weight:600;cursor:pointer;font-size:calc(15px*var(--fs))}
+.pfa.red{color:var(--red)}
+.pfeg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;background:var(--card);border-radius:16px;padding:10px}
+.pfeg button{aspect-ratio:1;border-radius:12px;font-size:26px;display:grid;place-items:center}
+.pfeg button.on{background:color-mix(in srgb,var(--blue) 18%,transparent);box-shadow:inset 0 0 0 2px var(--blue)}
+.pfsw{display:flex;gap:14px;overflow-x:auto;padding:12px 6px 6px;scrollbar-width:none}.pfsw::-webkit-scrollbar{display:none}
+.pfs{flex:none;width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.pfs.on{outline:3px solid var(--txt);outline-offset:3px}
+.pfg{background:var(--card);border-radius:16px;overflow:hidden}
+.pfr{display:flex;align-items:center;gap:12px;padding:9px 14px}.pfr+.pfr{border-top:.5px solid var(--sep)}
+.pfr>i{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--c);color:#fff}
+.pfr>i svg{width:17px;height:17px}
+.pfr>div{flex:1;min-width:0}
+.pfr span{display:block;font-size:calc(11.5px*var(--fs));color:var(--sub);margin-bottom:1px}
+.pfr input,.pfr textarea{width:100%;border:0;outline:0;background:transparent;color:var(--txt);font:inherit;font-size:max(16px,calc(16px*var(--fs)));padding:0;text-align:left;resize:none;display:block}
+.pfr input[type=date]{min-height:24px}
+.pfc{display:block;text-align:right;font-style:normal;font-size:calc(11px*var(--fs));color:var(--sub);margin-top:2px}
+.rmore{display:block;width:100%;margin:8px 0 4px;padding:11px;border-radius:12px;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);font-weight:600;font-size:calc(14px*var(--fs))}
+/* smooth mode: no blur, for phones that struggle */
+body.lite *,body.lite *::before,body.lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.lite .tabs,body.lite.v8 .tabs,body.lite #mbar{background:var(--bg)!important}
+body.lite #mpop,body.lite .pk-m{background:var(--card)!important}
+body.lite #more8{background:var(--bg)!important}
+body.lite #wlo.vw{background:rgba(10,10,14,.94)}
+body.lite .sheet{background:var(--bg)!important}
 </style>
 </head>
 <body class="v8">
@@ -1623,21 +1666,23 @@ body[data-tab=remember] #rmbar{display:block}
   <button class="pbtn" id="rn-go">Record adjustment</button>
 </div>
 
-<div class="sheet" id="pf"><div class="grab"></div><div id="pf-top"></div>
-  <h4>Avatar</h4><div class="seg wrap" id="pf-emo"></div><div class="seg wrap" id="pf-col" style="margin-top:8px"></div>
-  <h4>About you</h4><div class="opts">
-    <div class="srow"><span>Name</span><input class="tin" id="pf-n" maxlength="40" placeholder="Your name"></div>
-    <div class="srow"><span>Mobile number</span><input class="tin" id="pf-p" type="tel" inputmode="numeric" maxlength="14" placeholder="10 digits"></div>
-    <div class="srow"><span>Email</span><input class="tin" id="pf-e" type="email" maxlength="60" placeholder="you@example.com"></div>
-    <div class="srow"><span>Date of birth</span><input class="tin" id="pf-b" type="date"></div></div>
-  <h4>Education and place</h4><div class="opts">
-    <div class="srow"><span>College or school</span><input class="tin" id="pf-c" maxlength="60" placeholder="Where you study"></div>
-    <div class="srow"><span>Course and year</span><input class="tin" id="pf-k" maxlength="40" placeholder="e.g. B.Tech CSE, 2nd year"></div>
-    <div class="srow"><span>City</span><input class="tin" id="pf-y" maxlength="40" placeholder="Your city"></div></div>
-  <h4>About me</h4><textarea class="tin" id="pf-a" rows="3" maxlength="140" placeholder="A goal or a line about you" style="width:100%;box-sizing:border-box;text-align:left"></textarea>
-  <div class="sm" id="pf-err" style="color:var(--red);margin:8px 6px;min-height:18px"></div>
-  <button class="pbtn" id="pf-save">Save profile</button>
-  <p class="sm" style="margin:10px 6px">Your details stay on this phone and in your backup file. They are never sent anywhere.</p>
+<div class="sheet" id="pf"><div class="grab"></div>
+  <div class="pfh"><button type="button" id="pf-cancel" class="pfb">Cancel</button><b>Edit Profile</b><button type="button" id="pf-save" class="pfb pfd">Done</button></div>
+  <div class="sm" id="pf-err" style="color:var(--red);text-align:center;min-height:0;margin:0 6px"></div>
+  <div id="pf-top"></div><div id="pf-ctl"></div>
+  <h4>About you</h4><div class="pfg">
+    <label class="pfr"><i style="--c:#0a84ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></i><div><span>Name</span><input id="pf-n" maxlength="40" placeholder="Your name" autocomplete="name"></div></label>
+    <label class="pfr"><i style="--c:#34c759"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg></i><div><span>Mobile number</span><input id="pf-p" type="tel" inputmode="numeric" maxlength="14" placeholder="10 digits" autocomplete="tel"></div></label>
+    <label class="pfr"><i style="--c:#ff9500"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></i><div><span>Email</span><input id="pf-e" type="email" maxlength="60" placeholder="you@example.com" autocomplete="email"></div></label>
+    <label class="pfr"><i style="--c:#ff2d55"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16v-6a2 2 0 00-2-2H6a2 2 0 00-2 2zM4 16c2 1.5 3 1.5 4 0s3-1.5 4 0 3 1.5 4 0 2-1.5 4 0M12 12V8M12 5.5v.5"/></svg></i><div><span>Date of birth</span><input id="pf-b" type="date"></div></label>
+  </div>
+  <h4>Education and place</h4><div class="pfg">
+    <label class="pfr"><i style="--c:#5856d6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5l8-2 8 2v16M9 21v-5h6v5M8 9h2M14 9h2M8 12.5h2M14 12.5h2"/></svg></i><div><span>College or school</span><input id="pf-c" maxlength="60" placeholder="Where you study"></div></label>
+    <label class="pfr"><i style="--c:#af52de"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg></i><div><span>Course and year</span><input id="pf-k" maxlength="40" placeholder="e.g. B.Tech CSE, 2nd year"></div></label>
+    <label class="pfr"><i style="--c:#30b0c7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><div><span>City</span><input id="pf-y" maxlength="40" placeholder="Your city"></div></label>
+  </div>
+  <h4>About me</h4><div class="pfg"><label class="pfr" style="align-items:flex-start"><i style="--c:#ff3b30"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v10H9l-4 4z"/></svg></i><div><span>A goal or a line about you</span><textarea id="pf-a" rows="3" maxlength="140" placeholder="Write something short"></textarea><em class="pfc" id="pf-cnt">0/140</em></div></label></div>
+  <p class="sm" style="margin:14px 8px 0;text-align:center">Your details stay on this phone and in your backup file. They are never sent anywhere.</p>
   <input id="pf-file" type="file" accept="image/*" hidden>
 </div>
 
@@ -1833,7 +1878,9 @@ async function checkUpdate(manual){
     }else if(manual)flash('You already have the latest version');
   }catch(e){if(manual)flash("Couldn't check for updates. Check the link and your internet.")}
 }
+function perfLite(){const p=S.perf||'auto';if(p==='on')return true;if(p==='off')return false;const dm=navigator.deviceMemory||8,hc=navigator.hardwareConcurrency||8;return dm<=3||hc<=4}
 function applyTheme(){
+  document.body.classList.toggle('lite',perfLite());
   const pk=PACKS[S.pack]||{};
   const dark=pk.mode?pk.mode==='dark':(S.theme==='dark'||(S.theme==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches));
   document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.dataset.pack=(S.calm&&S.pack==='glass')?'default':(S.pack||'default');
@@ -2255,6 +2302,7 @@ function timelineHTML(){
     freeGaps(items,h0,h1,ds,td,nm,y)+items.map(i=>`<button class="tlb${i.done?' done':''}${i.x?' x':''}${i.v?' virt':''}" ${i.k==='c'?`data-slot="${i.id}"`:`data-id="${i.id}"`} style="--c:${i.c};top:${y(i.s)}px;height:${Math.max(30,(i.e-i.s)*H/60-2)}px;left:calc(48px + (100% - 48px)*${i.col/i.n});width:calc((100% - 48px)/${i.n} - 3px)"><b>${esc(i.title)}</b><span>${i.sub}</span></button>`).join('')+
     (ds===td&&nm>=h0*60&&nm<=h1*60?`<div class="tlnow" style="top:${y(nm)}px"></div>`:'')+`</div>`;
 }
+const RCAP={};
 function render(){
   updScroll();renderGreet();roll();if(tab==='home'&&stale('home'))renderHome();drawDash();drawFlt();drawStrip();
   $('#count').textContent=subtitle();
@@ -2274,7 +2322,8 @@ function render(){
     else if(gr==='Completed'&&S.showDone&&(t.any||t.date>=floor))push('Completed',t)});
   const keys=tab==='upcoming'?Object.keys(g).sort():(other?['Day']:['Overdue','Today','Anytime','Completed']).filter(k=>g[k]);
   if(!keys.length){list.innerHTML=flt.t!=='all'?emptyHTML('search','No matches','Try another filter.'):other?emptyHTML('cal','Nothing planned','No tasks on this day.'):!tasks.length?emptyHTML('list','Nothing planned','Tap the + button to add a task, like “kal shaam 7 baje contest”.'):tab==='upcoming'?emptyHTML('cal','Nothing coming up','Tasks for later days will show here.'):emptyHTML('list','All clear today','Enjoy it, or add something new.');return}
-  list.innerHTML=keys.map(k=>`<h2 class="${k==='Overdue'?'od':''}">${k==='Overdue'?'Overdue<button class="rsb" data-act="resc-od">Reschedule</button>':tab==='upcoming'?dateTxt(k):k==='Day'?fullDate(selDay):k}${k==='Today'||k==='Day'?estSum(g[k]):''}</h2>`+g[k].map(([t,v])=>box(t,k,v)).join('')).join('');
+  let bud=RCAP[tab]||120,more=0;keys.forEach(k=>{const a=g[k];if(bud<=0){more+=a.length;g[k]=[]}else{if(a.length>bud){more+=a.length-bud;g[k]=a.slice(0,bud)}bud-=g[k].length}});
+  list.innerHTML=keys.filter(k=>g[k].length).map(k=>`<h2 class="${k==='Overdue'?'od':''}">${k==='Overdue'?'Overdue<button class="rsb" data-act="resc-od">Reschedule</button>':tab==='upcoming'?dateTxt(k):k==='Day'?fullDate(selDay):k}${k==='Today'||k==='Day'?estSum(g[k]):''}</h2>`+g[k].map(([t,v])=>box(t,k,v)).join('')).join('')+(more?'<button type="button" class="rmore" data-act="more">Show '+Math.min(80,more)+' more</button>':'');
   newId=null;
 }
 /* week strip on Today */
@@ -2330,7 +2379,7 @@ function showNew(t){
   const gt=group(t),want=(gt==='Tomorrow'||gt==='Upcoming')?'upcoming':'today';
   if(want==='today')selDay=ymd(new Date());
   if(want!==tab)setTab(want);else render();
-  const el=list.querySelector('[data-id="'+t.id+'"]');if(el)el.scrollIntoView({block:'center',behavior:'smooth'});
+  const sel='[data-id="'+t.id+'"]';let el=list.querySelector(sel);if(!el){RCAP[tab]=1e9;render();el=list.querySelector(sel)}if(el)el.scrollIntoView({block:'center',behavior:'smooth'});
 }
 function addTask(i,p,defer){
   i=i||inp;p=p||prev;const v=i.value.trim();if(!v)return null;
@@ -2378,6 +2427,7 @@ let sw=null,justSwiped=0,lp=null;
 list.addEventListener('click',e=>{
   if(Date.now()<justSwiped||e.target.closest('a'))return;
   const tb=e.target.closest('.tlb,.tlb0');if(tb){if(tb.dataset.slot){clsCtx={slot:tb.dataset.slot,date:selDay};hwDue=null;openSheet('cls')}else{curId=tb.dataset.id;openSheet('details')}return}
+  if(e.target.closest('[data-act=more]')){RCAP[tab]=(RCAP[tab]||120)+80;render();return}
   if(e.target.closest('[data-act=resc-od]')){openResc(tasks.filter(t=>!t.done&&group(t)==='Overdue').map(t=>t.id));return}
   const row=e.target.closest('.trow');if(!row)return;const t=tasks.find(x=>x.id===row.dataset.id);if(!t)return;
   if(row.classList.contains('virt')||!e.target.closest('.chk')){curId=t.id;openSheet('details')}else toggleDone(t,row);
@@ -2681,7 +2731,8 @@ function renderSettings(){
   const k=(n,l)=>sw(`data-k="${n}"`,l,S[n]);
   $('#settings').innerHTML=settingsTop()+
     grp('Appearance',k('calm','Calm mode')+packRow()+(S.pack==='default'||S.pack==='glass'?seg('theme','Theme',[['auto','Auto'],['dark','Dark'],['light','Light']]):'')+
-      `<div class="srow col"><span>Accent color</span><div class="dots">${SWATCH.map(c=>`<button data-k="accent" data-v="${c}" style="--c:${c}" class="${S.accent===c&&!S.accentAuto?'on':''}" aria-label="Accent color"></button>`).join('')}<button data-k="accentAuto" data-v="1" class="au${S.accentAuto?' on':''}" aria-label="Auto accent from avatar" title="Auto: follow my avatar color"></button></div>${S.accentAuto&&!(S.pf&&S.pf.av&&S.pf.av.c)?'<span class="sm">Auto uses your avatar color. Pick one in your profile.</span>':''}</div>`+k('todHdr','Time-of-day Home header')+seg('boxStyle','Task box style',[['compact','Compact'],['comfy','Comfortable'],['detail','Detailed']])+seg('addStyle','Add tasks with',[['button','Big + button'],['bar','Input bar']])+k('anim','Animations')+k('haptics','Haptic feedback')+seg('textSize','Text size',[['normal','Normal'],['large','Large'],['xl','Extra large']])+k('leftHand','Left-handed mode')+seg('swipe','Swipe between pages',[['on','On'],['edge','Edges only'],['off','Off']])+k('confirmDel','Ask before deleting'))+
+      `<div class="srow col"><span>Smooth mode</span><div class="seg">${[['auto','Auto'],['on','On'],['off','Off']].map(o=>`<button data-k="perf" data-v="${o[0]}" class="${(S.perf||'auto')===o[0]?'on':''}">${o[1]}</button>`).join('')}</div><small class="sm" style="display:block;margin-top:6px">Turns off blur effects so scrolling stays smooth on slower phones. Auto switches it on for them.</small></div>
+      <div class="srow col"><span>Accent color</span><div class="dots">${SWATCH.map(c=>`<button data-k="accent" data-v="${c}" style="--c:${c}" class="${S.accent===c&&!S.accentAuto?'on':''}" aria-label="Accent color"></button>`).join('')}<button data-k="accentAuto" data-v="1" class="au${S.accentAuto?' on':''}" aria-label="Auto accent from avatar" title="Auto: follow my avatar color"></button></div>${S.accentAuto&&!(S.pf&&S.pf.av&&S.pf.av.c)?'<span class="sm">Auto uses your avatar color. Pick one in your profile.</span>':''}</div>`+k('todHdr','Time-of-day Home header')+seg('boxStyle','Task box style',[['compact','Compact'],['comfy','Comfortable'],['detail','Detailed']])+seg('addStyle','Add tasks with',[['button','Big + button'],['bar','Input bar']])+k('anim','Animations')+k('haptics','Haptic feedback')+seg('textSize','Text size',[['normal','Normal'],['large','Large'],['xl','Extra large']])+k('leftHand','Left-handed mode')+seg('swipe','Swipe between pages',[['on','On'],['edge','Edges only'],['off','Off']])+k('confirmDel','Ask before deleting'))+
     grp('Reminders',seg('rem','Default reminders for new tasks',OPTS.map(o=>[o[0],SH[o[0]]]),true)+seg('snooze','Snooze length',[[10,'10 min'],[30,'30 min'],[60,'1 hour']])+k('morning','Morning summary')+(S.morning?`<div class="srow"><span>Summary time</span><input class="tin" type="time" data-k="morningTime" value="${S.morningTime}"></div>`:'')+k('weeklyReview','Weekly review (Sunday)')+(S.weeklyReview?`<div class="srow"><span>Review time</span><input class="tin" type="time" data-k="reviewTime" value="${S.reviewTime}"></div>`:'')+btn('notif','Enable notifications'))+
     grp('Tasks',`<div class="srow"><span>Your name</span><input class="tin" id="s-name" placeholder="Optional" value="${esc(S.name)}"></div>`+k('h24','24-hour time')+k('autoPri','Auto high priority when 1 day is left')+seg('ampm','Times like 7:30 with no am/pm',[['contest','PM for contests'],['pm','Always PM'],['am','Always AM']])+k('showDone','Show completed tasks')+seg('noDate','Tasks with no date go to',[['today','Today'],['anytime','Anytime']])+k('tags','Priority, tags and filters'))+
     grp('Money',seg('keepMonths','Keep money data for',[[3,'3 months'],[6,'6 months'],[12,'12 months'],[0,'Forever']])+`<div class="srow"><span>Money data size</span><span class="v">${storageKB()} KB</span></div>`+k('autoCarry','Start each month from what is left')+k('moneyRemind','Daily reminder to log expenses')+(S.moneyRemind?`<div class="srow"><span>Reminder time</span><input class="tin" type="time" data-k="moneyTime" value="${S.moneyTime}"></div>`:'')+seg('monthStart','Budget month starts on day',[[1,'1'],[5,'5'],[10,'10'],[15,'15'],[20,'20'],[25,'25']])+k('hideAmt','Hide amounts')+seg('dailyLimit','Daily spending limit',[[0,'Off'],[100,'₹100'],[200,'₹200'],[300,'₹300'],[500,'₹500']])+k('udharBal','Count udhar in my budget by default'))+
@@ -3178,9 +3229,11 @@ $('#mm').addEventListener('click',e=>{
 function allocAdj(b,k,d){const mo=M.months[k]=M.months[k]||{};mo.alloc=mo.alloc||{};mo.alloc[b]=(mo.alloc[b]||0)+d}
 let CAL={y:new Date().getFullYear(),m:new Date().getMonth(),sel:ymd(new Date())};
 const kfmt=n=>n>=100000?(n/100000).toFixed(1).replace('.0','')+'L':n>=1000?(n/1000).toFixed(n>=10000?0:1).replace('.0','')+'k':String(Math.round(n));
+let SPD={v:'',m:null};
+function txByDate(){const v=dver+':'+M.tx.length;if(SPD.v!==v||!SPD.m){const m=new Map();for(const t of M.tx){if(t.kind==='inc')continue;let a=m.get(t.date);if(!a)m.set(t.date,a=[]);a.push(t)}SPD={v,m}}return SPD.m}
 function spendOnDay(ds){
   const out=[];
-  M.tx.filter(t=>t.kind!=='inc'&&t.date===ds).forEach(t=>{const b=bkOf(t.b);out.push({d:t.desc||'Expense',a:+t.amt||0,s:'Budget',f:b?b.name:''})});
+  (txByDate().get(ds)||[]).forEach(t=>{const b=bkOf(t.b);out.push({d:t.desc||'Expense',a:+t.amt||0,s:'Budget',f:b?b.name:''})});
   (M.loans||[]).forEach(l=>(l.exp||[]).filter(e=>e.date===ds).forEach(e=>{const f=(l.folders||[]).find(y=>y.id===e.f);out.push({d:e.desc||'Loan expense',a:+e.amt||0,s:'Loan',f:f?f.name:''})}));
   cashLog().filter(e=>e.amt<0&&!e.mv&&e.date===ds).forEach(e=>out.push({d:e.desc||'Cash expense',a:-e.amt,s:'Cash',f:''}));
   return out;
@@ -3276,6 +3329,7 @@ function revealRings(root){
 }
 /* ===== what's new, flip card ===== */
 const CHANGES=[
+ {v:'2026.12.15.03',t:'New profile editor and a faster app',i:['New Edit Profile screen: big avatar with progress ring, photo, emoji or initial, and gradient colours','Contact-style fields with icons, and Cancel and Done at the top','Smooth mode in Settings turns off blur effects on slower phones (Auto by default)','Long task lists now load in pages with a Show more button, so Today and Upcoming open quickly','Money calendar and weekly charts calculate much faster with many expenses']},
  {v:'2026.12.15.02',t:'Security & Trust, and Remember as saved messages',i:['New Security & Trust screen in Settings: see your protection at a glance, what goes online, and your recent online activity','Full Privacy Policy and Terms of Use, shown once for you to agree to','Stronger app PIN: salted and slowed down, and the app pauses after 5 wrong tries','Encrypted backups locked with your own passphrase, and normal backups no longer contain your PIN','Delete all my data now really deletes everything, including Wallet and Remember','Remember is now a saved-messages chat: type or paste a message or link, search, filter, pin, copy, and turn any message into a task, note, expense or event']},
  {v:'2026.12.15.01',t:'Remember',i:['New Remember page: share anything from other apps to TaskFlow and sort it later into a task, note, expense or event','Quick notes made from the Add sheet are no longer blank','Needs the new Android app build to receive shares']},
  {v:'2026.12.14.01',t:'Smart calendar and a smarter Ask',i:['A calendar icon on Tasks turns the day strip into a full month with tasks, events and spending','Add events (with time, colour and repeat), long-press a date to add one, and move tasks by picking a date','Ask in search now shows mini charts and answers more questions: free time, tasks finished, where your money goes, streak, next exam and more']},
@@ -3518,7 +3572,7 @@ $('#rn').addEventListener('input',e=>{if(e.target.id==='rn-a')updRc()});
 let scTick=false;
 function updScroll(){
   const y=window.scrollY||document.documentElement.scrollTop||0,sp=Math.max(0,Math.min(1,(y-8)/72));
-  document.documentElement.style.setProperty('--sp',sp.toFixed(3));
+  const spv=sp.toFixed(3);if(spv!==updScroll.v){updScroll.v=spv;document.documentElement.style.setProperty('--sp',spv)}
   const t=$('#ttl'),m=$('#mbt'),want=(sp>.5&&mctx())||(t?t.textContent:'');if(m&&m.textContent!==want)m.textContent=want;
 }
 addEventListener('scroll',()=>{if(scTick)return;scTick=true;requestAnimationFrame(()=>{scTick=false;updScroll()})},{passive:true});
@@ -3531,48 +3585,76 @@ function burst(chk){
 /* ===== profile, welcome setup, help, privacy ===== */
 const DEV_NAME='Mohammad Umar Sikandri',APP_URL='https://umar1988104.github.io/TaskFlow/';
 const PF_EMO=['🙂','😎','🤓','🧑‍💻','🚀','🦊','🐼','🌟','🎧','⚡'],PF_COL=['#0a84ff','#34c759','#ff9500','#ff2d55','#af52de','#30b0c7','#5856d6','#ff3b30'];
+const PF_G=[['#0a84ff','#5e5ce6'],['#34c759','#30b0c7'],['#ff9f0a','#ff375f'],['#bf5af2','#ff375f'],['#64d2ff','#0a84ff'],['#ffd60a','#ff9f0a'],['#5e5ce6','#bf5af2'],['#ff453a','#ff9f0a'],['#30d158','#a3d835'],['#8e8e93','#48484a']];
+const PF_E2=['🙂','😎','🤓','🧑‍💻','👩‍💻','🚀','🦊','🐼','🐯','🦁','🐨','🐸','🌟','🔥','⚡','🎧','🎮','📚','🎨','🏏','☕','🌈','🌸','🍀'];
+const avBg=a=>a&&a.c?(a.c2?`linear-gradient(145deg,${a.c},${a.c2})`:a.c):'linear-gradient(135deg,var(--blue),color-mix(in srgb,var(--blue) 55%,#8b5cf6))';
 const pfd=()=>{S.pf=S.pf||{};return S.pf};
 function avHTML(cls){
-  const p=pfd(),nm=(S.name||'U').trim();
-  if(p.photo)return `<div class="${cls==='pav'?'pav':'avt'}" style="background-image:url('${p.photo}');background-size:cover;background-position:center"></div>`;
-  if(p.av&&p.av.k==='emoji')return `<div class="${cls==='pav'?'pav':'avt'}" style="background:${p.av.c||PF_COL[0]}">${p.av.e}</div>`;
-  const c=p.av&&p.av.c;return `<div class="${cls==='pav'?'pav':'avt'}"${c?` style="background:${c}"`:` style="background:linear-gradient(135deg,var(--blue),color-mix(in srgb,var(--blue) 55%,#8b5cf6))"`}>${esc(nm.charAt(0).toUpperCase()||'U')}</div>`;
+  const p=pfd(),nm=(S.name||'U').trim(),k=cls==='pav'?'pav':'avt';
+  if(p.photo)return `<div class="${k}" style="background-image:url('${p.photo}');background-size:cover;background-position:center"></div>`;
+  if(p.av&&p.av.k==='emoji')return `<div class="${k}" style="background:${avBg(p.av.c?p.av:{c:PF_COL[0]})}">${p.av.e}</div>`;
+  return `<div class="${k}" style="background:${avBg(p.av)}">${esc(nm.charAt(0).toUpperCase()||'U')}</div>`;
 }
 function pfPct(){const p=pfd(),f=[S.name,p.phone,p.email,p.dob,p.college,p.course,p.city,p.about,(p.photo||(p.av&&p.av.k))?'1':''];return Math.round(f.filter(Boolean).length/f.length*100)}
 function pfLine(){const p=pfd();return [p.email,p.phone].filter(Boolean).join(' · ')||'Add your details'}
 function okPhone(v){let d=String(v||'').replace(/\D/g,'');if(d.length===12&&d.startsWith('91'))d=d.slice(2);return /^[6-9]\d{9}$/.test(d)?d:null}
 const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 function chkContact(ph,em){if(ph&&!okPhone(ph))return 'Enter a valid 10-digit mobile number';if(em&&!okEmail(em))return 'Enter a valid email address';return ''}
-let PFA={k:'initial',e:'',c:'',photo:''};
+let PFA={k:'initial',e:'',c:'',c2:'',photo:'',_ph:'',m:'initial'};
 function openProfile(){
-  const p=pfd();PFA={k:(p.av&&p.av.k)||'initial',e:(p.av&&p.av.e)||'',c:(p.av&&p.av.c)||'',photo:p.photo||''};
+  const p=pfd(),a=p.av||{};PFA={k:a.k||'initial',e:a.e||'',c:a.c||'',c2:a.c2||'',photo:p.photo||'',_ph:'',m:p.photo?'photo':(a.k==='emoji'?'emoji':'initial')};
   $('#pf-n').value=S.name||'';$('#pf-p').value=p.phone||'';$('#pf-e').value=p.email||'';$('#pf-b').value=p.dob||'';$('#pf-c').value=p.college||'';$('#pf-k').value=p.course||'';$('#pf-y').value=p.city||'';$('#pf-a').value=p.about||'';$('#pf-err').textContent='';
-  openSheet('pf');
+  $('#pf-cnt').textContent=$('#pf-a').value.length+'/140';
+  openSheet('pf');$('#pf').scrollTop=0;
 }
-function drawPf(){
-  const nm=$('#pf-n').value.trim()||S.name||'U',inner=PFA.photo?`<div class="avt" style="background-image:url('${PFA.photo}');background-size:cover;background-position:center"></div>`:PFA.k==='emoji'?`<div class="avt" style="background:${PFA.c||PF_COL[0]}">${PFA.e}</div>`:`<div class="avt" style="background:${PFA.c||'var(--blue)'}">${esc(nm.charAt(0).toUpperCase())}</div>`;
-  $('#pf-top').innerHTML=`<div class="pfx">${inner}<b>${esc($('#pf-n').value.trim()||S.name||'Your profile')}</b><div class="pcb"><i style="width:${pfPct()}%"></i></div><span class="sm">${pfPct()}% complete</span></div>`;
-  $('#pf-emo').innerHTML=`<button data-pe="initial" class="${PFA.k==='initial'&&!PFA.photo?'on':''}">Aa</button>`+PF_EMO.map(e=>`<button data-pe="${e}" class="${PFA.k==='emoji'&&PFA.e===e&&!PFA.photo?'on':''}">${e}</button>`).join('')+`<label class="chipbtn" for="pf-file" style="padding:8px 12px">Photo</label>`;
-  $('#pf-col').innerHTML=PF_COL.map(c=>`<button data-pc="${c}" class="${PFA.c===c?'on':''}" style="background:${c};width:34px;height:34px;border-radius:50%;padding:0${PFA.c===c?';outline:3px solid var(--txt);outline-offset:2px':''}" aria-label="Color"></button>`).join('');
+function pfAv(){
+  const nm=$('#pf-n').value.trim()||S.name||'U';
+  if(PFA.photo)return `<div class="avt" style="background-image:url('${PFA.photo}');background-size:cover;background-position:center"></div>`;
+  const bg=avBg(PFA.c?{c:PFA.c,c2:PFA.c2}:null);
+  return PFA.k==='emoji'?`<div class="avt" style="background:${bg}">${PFA.e||'🙂'}</div>`:`<div class="avt" style="background:${bg}">${esc(nm.charAt(0).toUpperCase())}</div>`;
 }
+function drawPfTop(){
+  const pct=pfPct(),C=2*Math.PI*54,nm=$('#pf-n').value.trim()||S.name||'Your name';
+  $('#pf-top').innerHTML=`<div class="pfe"><div class="pfe-r"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="var(--sep)" stroke-width="5"/><circle cx="60" cy="60" r="54" fill="none" stroke="var(--blue)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pct/100)).toFixed(1)}" transform="rotate(-90 60 60)"/></svg><div class="pfe-av">${pfAv()}</div><label class="pfe-cam" for="pf-file" aria-label="Choose a photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></label></div><b>${esc(nm)}</b><small>${pct}% complete</small></div>`;
+}
+function drawPfCtl(){
+  const m=PFA.m,sw=PF_G.map((g,i)=>`<button type="button" data-pg="${i}" class="pfs${PFA.c===g[0]?' on':''}" style="background:linear-gradient(145deg,${g[0]},${g[1]})" aria-label="Colour ${i+1}"></button>`).join('');
+  let h=`<div class="pfm"><button type="button" data-pm="photo" class="${m==='photo'?'on':''}">Photo</button><button type="button" data-pm="emoji" class="${m==='emoji'?'on':''}">Emoji</button><button type="button" data-pm="initial" class="${m==='initial'?'on':''}">Initial</button></div>`;
+  if(m==='photo')h+=`<div class="pfo"><label class="pfa" for="pf-file">${PFA.photo?'Choose another photo':'Choose a photo'}</label>${PFA.photo?'<button type="button" class="pfa red" data-pm="rm">Remove photo</button>':''}</div>`;
+  else{
+    if(m==='emoji')h+=`<div class="pfeg">${PF_E2.map(e=>`<button type="button" data-pe="${e}" class="${PFA.e===e?'on':''}">${e}</button>`).join('')}</div>`;
+    h+=`<div class="pfsw">${sw}</div>`;
+  }
+  $('#pf-ctl').innerHTML=h;
+}
+function drawPf(){drawPfTop();drawPfCtl()}
 $('#pf').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.pe!==undefined){if(b.dataset.pe==='initial'){PFA.k='initial';PFA.e=''}else{PFA.k='emoji';PFA.e=b.dataset.pe;if(!PFA.c)PFA.c=PF_COL[0]}PFA.photo='';drawPf()}
-  else if(b.dataset.pc){PFA.c=b.dataset.pc;drawPf()}
+  if(b.dataset.pm){const m=b.dataset.pm;
+    if(m==='rm'){PFA.photo='';PFA._ph='';PFA.m=PFA.k==='emoji'?'emoji':'initial'}
+    else if(m==='photo'){PFA.m='photo';if(!PFA.photo&&PFA._ph)PFA.photo=PFA._ph}
+    else{if(PFA.photo){PFA._ph=PFA.photo;PFA.photo=''}PFA.m=m;PFA.k=m;if(m==='emoji'){if(!PFA.e)PFA.e='🙂';if(!PFA.c){PFA.c=PF_G[0][0];PFA.c2=PF_G[0][1]}}}
+    buzz(6);drawPf()}
+  else if(b.dataset.pe){PFA.e=b.dataset.pe;buzz(6);drawPf()}
+  else if(b.dataset.pg!==undefined){const g=PF_G[+b.dataset.pg];if(g){PFA.c=g[0];PFA.c2=g[1];buzz(6);drawPf()}}
+  else if(b.id==='pf-cancel')closeTop();
   else if(b.id==='pf-save'){
-    const n=$('#pf-n').value.trim(),ph=$('#pf-p').value.trim(),em=$('#pf-e').value.trim(),dob=$('#pf-b').value,err=$('#pf-err');
-    if(!n){err.textContent='Please enter your name';$('#pf-n').focus();return}
-    const ce=chkContact(ph,em);if(ce){err.textContent=ce;(ph&&!okPhone(ph)?$('#pf-p'):$('#pf-e')).focus();return}
-    if(dob&&(dob>ymd(new Date())||dob<'1900-01-01')){err.textContent='Enter a valid date of birth';$('#pf-b').focus();return}
+    const n=$('#pf-n').value.trim(),ph=$('#pf-p').value.trim(),em=$('#pf-e').value.trim(),dob=$('#pf-b').value,err=$('#pf-err'),bad=(m,el)=>{err.textContent=m;err.style.minHeight='18px';buzz('err');el.focus();$('#pf').scrollTop=0};
+    if(!n){bad('Please enter your name',$('#pf-n'));return}
+    const ce=chkContact(ph,em);if(ce){bad(ce,ph&&!okPhone(ph)?$('#pf-p'):$('#pf-e'));return}
+    if(dob&&(dob>ymd(new Date())||dob<'1900-01-01')){bad('Enter a valid date of birth',$('#pf-b'));return}
     const p=pfd();S.name=n;p.phone=ph?okPhone(ph):'';p.email=em;p.dob=dob;p.college=$('#pf-c').value.trim();p.course=$('#pf-k').value.trim();p.city=$('#pf-y').value.trim();p.about=$('#pf-a').value.trim();
-    p.av=PFA.k==='initial'&&!PFA.c?null:{k:PFA.k,e:PFA.e,c:PFA.c};p.photo=PFA.photo||'';
+    p.av=PFA.k==='initial'&&!PFA.c?null:{k:PFA.k,e:PFA.e,c:PFA.c,c2:PFA.c2||''};p.photo=PFA.photo||'';
     saveS();applyTheme();renderSettings();render();closeTop();flash('Profile saved');
   }
 });
-$('#pf').addEventListener('input',e=>{if(e.target.id==='pf-n')drawPf()});
+$('#pf').addEventListener('input',e=>{
+  if(e.target.id==='pf-n')drawPfTop();
+  else if(e.target.id==='pf-a')$('#pf-cnt').textContent=e.target.value.length+'/140';
+});
 $('#pf-file').addEventListener('change',e=>{
   const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();
-  r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),z=256,m=Math.min(im.width,im.height),sx=(im.width-m)/2,sy=(im.height-m)/2;c.width=c.height=z;c.getContext('2d').drawImage(im,sx,sy,m,m,0,0,z,z);PFA.photo=c.toDataURL('image/jpeg',.82);PFA.k='initial';drawPf()};im.src=r.result};
+  r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),z=256,m=Math.min(im.width,im.height),sx=(im.width-m)/2,sy=(im.height-m)/2;c.width=c.height=z;c.getContext('2d').drawImage(im,sx,sy,m,m,0,0,z,z);PFA.photo=c.toDataURL('image/jpeg',.82);PFA._ph='';PFA.m='photo';drawPf()};im.src=r.result};
   r.readAsDataURL(f);e.target.value='';
 });
 function maybeWizard(){
@@ -3604,7 +3686,7 @@ const FAQ=[
  ['How do updates work?','If you set an update link in Settings, Data, the app checks it, shows Update ready and restarts into the new version without reinstalling.'],
  ['I changed phones. How do I move my data?','On the old phone use Back up now, copy the file from Documents/TaskFlow to the new phone, then in Settings, Data choose Restore from file.']];
 function drawHp(){
-  $('#hp-v').textContent='Version 7.34 · build '+window.__BV;
+  $('#hp-v').textContent='TaskFlow · version '+window.__BV;
   $('#hp-faq').innerHTML=FAQ.map(q=>`<details class="faq"><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
 }
 $('#hp').addEventListener('click',e=>{
@@ -6845,7 +6927,8 @@ function drawLg(){
   $('#lg').scrollTop=0;
 }
 function legalGate(){
-  if(S.legalV===POLICY_V||window.__lgShown)return;
+  if(S.legalV===POLICY_V){clearInterval(lgIv);return}
+  if(window.__lgShown)return;
   if(stack.length||!$('#lock').hidden||document.hidden)return;
   window.__lgShown=true;openSheet('lgok');
 }
@@ -6995,13 +7078,13 @@ async function wipeAsk(){
 Object.assign(SHEETS,{st:'#st',lg:'#lg',lgok:'#lgok',eb:'#eb'});
 {const _ss=showSheets;showSheets=function(){const r=_ss.apply(this,arguments);const t=stack[stack.length-1];
   if(t==='st')drawSt();else if(t==='lg')drawLg();else if(t==='eb')drawEb();return r}}
-setInterval(legalGate,2500);setTimeout(legalGate,1500);
+const lgIv=setInterval(legalGate,2500);setTimeout(legalGate,1500);
 
 dver++;try{render();if(tab==='home')renderHome();nxRefresh()}catch(e){console.error(e)}
 </script>
 <script>
 (function(){
-  var BV='2026.12.15.02';window.__BV=BV;
+  var BV='2026.12.15.03';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
