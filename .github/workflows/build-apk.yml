@@ -304,26 +304,32 @@ jobs:
           python3 - <<'EOF'
           from PIL import Image, ImageDraw
           import os
-          src = Image.open('docs/icon-512.png').convert('RGBA')
+          B = 'branding/'
+          full = Image.open(B + 'icon-1024.png').convert('RGBA')
+          rounded = Image.open(B + 'icon-rounded-1024.png').convert('RGBA')
+          bg = Image.open(B + 'icon-bg.png').convert('RGB')
+          fg = Image.open(B + 'icon-fg.png').convert('RGBA')
+          mono = Image.open(B + 'icon-mono.png').convert('RGBA')
           R = 'android/app/src/main/res'
           for d, s in {'mdpi': 48, 'hdpi': 72, 'xhdpi': 96, 'xxhdpi': 144, 'xxxhdpi': 192}.items():
               p = R + '/mipmap-' + d
               os.makedirs(p, exist_ok=True)
-              ic = src.resize((s, s), Image.LANCZOS)
-              ic.save(p + '/ic_launcher.png')
+              rounded.resize((s, s), Image.LANCZOS).save(p + '/ic_launcher.png')
               m = Image.new('L', (s * 4, s * 4), 0)
               ImageDraw.Draw(m).ellipse((0, 0, s * 4 - 1, s * 4 - 1), fill=255)
               m = m.resize((s, s), Image.LANCZOS)
-              r = ic.copy()
+              r = full.resize((s, s), Image.LANCZOS)
               r.putalpha(m)
               r.save(p + '/ic_launcher_round.png')
               f = int(s * 108 / 48)
-              inner = int(f * 0.8)
-              fg = Image.new('RGBA', (f, f), (0, 0, 0, 0))
-              fg.paste(src.resize((inner, inner), Image.LANCZOS), ((f - inner) // 2, (f - inner) // 2))
-              fg.save(p + '/ic_launcher_foreground.png')
-          os.makedirs(R + '/values', exist_ok=True)
-          open(R + '/values/ic_launcher_background.xml', 'w').write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#007AFF</color>\n</resources>\n')
+              fg.resize((f, f), Image.LANCZOS).save(p + '/ic_launcher_foreground.png')
+              bg.resize((f, f), Image.LANCZOS).save(p + '/ic_launcher_background.png')
+              mono.resize((f, f), Image.LANCZOS).save(p + '/ic_launcher_monochrome.png')
+          os.makedirs(R + '/mipmap-anydpi-v26', exist_ok=True)
+          xml = '<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n    <background android:drawable="@mipmap/ic_launcher_background"/>\n    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n    <monochrome android:drawable="@mipmap/ic_launcher_monochrome"/>\n</adaptive-icon>\n'
+          for n in ('ic_launcher.xml', 'ic_launcher_round.xml'):
+              open(R + '/mipmap-anydpi-v26/' + n, 'w').write(xml)
+          print('New app icon generated')
           EOF
       - name: Native splash screen
         run: |
@@ -334,7 +340,9 @@ jobs:
           os.makedirs(R + '/drawable', exist_ok=True)
           open(R + '/values/tf_splash.xml', 'w').write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="tf_splash_bg">#F2F2F7</color>\n</resources>\n')
           open(R + '/values-night/tf_splash.xml', 'w').write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="tf_splash_bg">#000000</color>\n</resources>\n')
-          open(R + '/drawable/tf_splash_icon.xml', 'w').write('<?xml version="1.0" encoding="utf-8"?>\n<vector xmlns:android="http://schemas.android.com/apk/res/android"\n    android:width="288dp" android:height="288dp" android:viewportWidth="288" android:viewportHeight="288">\n    <path android:fillColor="#007AFF" android:pathData="M112,84 H176 A28,28 0 0 1 204,112 V176 A28,28 0 0 1 176,204 H112 A28,28 0 0 1 84,176 V112 A28,28 0 0 1 112,84 Z"/>\n    <path android:strokeColor="#FFFFFF" android:strokeWidth="11.25" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M117.75,146.5 L136.5,165.25 L171.5,124"/>\n</vector>\n')
+          import shutil
+          os.makedirs(R + '/drawable-nodpi', exist_ok=True)
+          shutil.copy('branding/splash.png', R + '/drawable-nodpi/tf_splash_icon.png')
           p = R + '/values/styles.xml'
           s = open(p).read()
           block = '<style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">\n        <item name="android:background">@color/tf_splash_bg</item>\n        <item name="windowSplashScreenBackground">@color/tf_splash_bg</item>\n        <item name="windowSplashScreenAnimatedIcon">@drawable/tf_splash_icon</item>\n        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>\n    </style>'
@@ -346,26 +354,95 @@ jobs:
           EOF
       - name: Add notification permissions
         run: sed -i 's#</manifest>#<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/><uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/><uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="32"/><uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/></manifest>#' android/app/src/main/AndroidManifest.xml
-      - name: Use the permanent signing key and bump version
+      - name: Prepare signing key and bump version
+        id: sign
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          mkdir -p ~/.android
-          cp signing/debug.keystore ~/.android/debug.keystore
+          if [ -n "$KS_B64" ] && [ -n "$KS_PASS" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASS" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/taskflow-release.jks"
+            echo "mode=release" >> "$GITHUB_OUTPUT"
+            echo "Signing with your private release key"
+          elif [ -f signing/debug.keystore ]; then
+            mkdir -p ~/.android
+            cp signing/debug.keystore ~/.android/debug.keystore
+            echo "mode=debug" >> "$GITHUB_OUTPUT"
+            echo "::warning::The four ANDROID_ secrets were not found. Falling back to the old public debug key."
+          else
+            echo "::error::No signing key found. Add the four ANDROID_ secrets in Settings, Secrets and variables, Actions."
+            exit 1
+          fi
           sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/" android/app/build.gradle
           sed -i "s/__BUILD__/${{ github.run_number }}/" docs/index.html
+      - name: Add release signing to Gradle
+        if: steps.sign.outputs.mode == 'release'
+        run: |
+          python3 - <<'EOF'
+          p = 'android/app/build.gradle'
+          s = open(p).read()
+          i = s.find('buildTypes')
+          if i < 0:
+              raise SystemExit('Could not find buildTypes in build.gradle')
+          block = "signingConfigs {\n        release {\n            storeFile file(System.getenv('TF_KS_FILE'))\n            storePassword System.getenv('TF_KS_PASS')\n            keyAlias System.getenv('TF_KEY_ALIAS')\n            keyPassword System.getenv('TF_KEY_PASS')\n        }\n    }\n    "
+          s = s[:i] + block + s[i:]
+          j = s.find('release {', s.find('buildTypes'))
+          if j < 0:
+              raise SystemExit('Could not find the release build type')
+          j += len('release {')
+          s = s[:j] + "\n            signingConfig signingConfigs.release" + s[j:]
+          open(p, 'w').write(s)
+          print('Release signing added to build.gradle')
+          EOF
       - name: Sync web files
         run: npx cap sync android
-      - name: Build debug APK
+      - name: Build APK
         working-directory: android
-        run: ./gradlew assembleDebug
+        env:
+          TF_KS_FILE: ${{ runner.temp }}/taskflow-release.jks
+          TF_KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          TF_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          TF_KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ "${{ steps.sign.outputs.mode }}" = "release" ]; then
+            ./gradlew assembleRelease
+          else
+            ./gradlew assembleDebug
+          fi
+      - name: Collect and verify the APK
+        id: apk
+        run: |
+          if [ "${{ steps.sign.outputs.mode }}" = "release" ]; then
+            F=android/app/build/outputs/apk/release/app-release.apk
+          else
+            F=android/app/build/outputs/apk/debug/app-debug.apk
+          fi
+          test -f "$F" || { echo "::error::APK not found at $F"; exit 1; }
+          cp "$F" "TaskFlow-build-${{ github.run_number }}.apk"
+          echo "sha=$(sha256sum "TaskFlow-build-${{ github.run_number }}.apk" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          AP=$(ls -d "$ANDROID_HOME"/build-tools/*/ 2>/dev/null | sort -V | tail -1)apksigner
+          CERT=""
+          if [ -x "$AP" ]; then
+            "$AP" verify --print-certs "TaskFlow-build-${{ github.run_number }}.apk" | tee /tmp/apksigner.txt || true
+            CERT=$(grep -m1 "certificate SHA-256 digest" /tmp/apksigner.txt | awk '{print $NF}')
+          fi
+          echo "cert=$CERT" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: TaskFlow-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: TaskFlow-build-${{ github.run_number }}.apk
           retention-days: 30
           if-no-files-found: error
       - name: Publish the APK to Releases (permanent link)
         env:
           GH_TOKEN: ${{ github.token }}
+          APK_SHA: ${{ steps.apk.outputs.sha }}
+          CERT_SHA: ${{ steps.apk.outputs.cert }}
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk "TaskFlow-build-${{ github.run_number }}.apk"
-          gh release create "build-${{ github.run_number }}" "TaskFlow-build-${{ github.run_number }}.apk" --title "TaskFlow build ${{ github.run_number }}" --notes "Install this APK over your old TaskFlow. Do not uninstall the old app first, or you will lose your data." --target "${{ github.sha }}" --latest
+          NOTES="Install this APK over your old TaskFlow. If Android says it cannot update (only the first build with the private key), open Settings in TaskFlow and make a backup, uninstall the old app, install this one, then restore the backup.
+
+          APK SHA-256: $APK_SHA
+          Signing certificate SHA-256: $CERT_SHA"
+          gh release create "build-${{ github.run_number }}" "TaskFlow-build-${{ github.run_number }}.apk" --title "TaskFlow build ${{ github.run_number }}" --notes "$NOTES" --target "${{ github.sha }}" --latest
