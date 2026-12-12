@@ -18,8 +18,8 @@ html[data-nat] #splash{display:none!important}
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1');r.setAttribute('data-spd',(s.theme==='dark'||(s.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))?'1':'0')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
 <meta charset="UTF-8">
-<!--var BV='2026.12.16.01'-->
-<meta name="app-version" content="2026.12.16.01">
+<!--var BV='2026.12.16.02'-->
+<meta name="app-version" content="2026.12.16.02">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1419,23 +1419,22 @@ body.lite *,body.lite *::before,body.lite *::after{-webkit-backdrop-filter:none!
 body.lite .tabs,body.lite.v8 .tabs,body.lite #mbar{background:var(--bg)!important}
 body.lite #mpop,body.lite .pk-m{background:var(--card)!important}
 body.lite #more8{background:var(--bg)!important}
-/* ===== v12: More hub ===== */
-#mhub{background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5);max-height:84vh}
+/* ===== v12: More hub (calm iOS list) ===== */
+#mhub{background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(40px) saturate(1.8);backdrop-filter:blur(40px) saturate(1.8);max-height:80vh}
 body.lite #mhub{background:var(--bg)}
-#mhub h3{margin:6px 4px 12px}
-.mh-s{position:relative;margin:0 0 6px}
-.mh-s svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--sub);fill:none;stroke-width:2;stroke-linecap:round;pointer-events:none}
-.mh-s input{width:100%;height:42px;border-radius:13px;background:var(--sep);padding:0 14px 0 38px;font-size:calc(16px*var(--fs));color:var(--txt);border:0;outline:0}
-.mh-h{font-size:calc(12px*var(--fs));font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--sub);margin:16px 6px 9px}
-.mh-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.mh-t{position:relative;display:flex;flex-direction:column;align-items:center;gap:9px;padding:16px 4px 13px;border-radius:22px;background:var(--card);box-shadow:0 0 0 .5px var(--sep),0 6px 18px rgba(0,0,0,.05);font-size:calc(13px*var(--fs));font-weight:600;color:var(--txt);text-align:center;line-height:1.15;transition:transform .15s}
-.mh-t:active{transform:scale(.93)}
-.mh-t i{display:grid;place-items:center;width:50px;height:50px;border-radius:16px;font-style:normal;color:#fff;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 78%,#fff),var(--c));box-shadow:0 7px 16px color-mix(in srgb,var(--c) 38%,transparent),inset 0 1px 0 rgba(255,255,255,.4)}
-.mh-t i svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.mh-t .bd{position:absolute;top:9px;right:14px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 2px var(--card)}
-@keyframes mhIn{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
-#mhub.show .mh-t{animation:mhIn .34s both cubic-bezier(.2,.9,.3,1);animation-delay:calc(var(--n)*30ms)}
-.mh-e{text-align:center;color:var(--sub);padding:26px 0 10px;font-size:calc(15px*var(--fs))}
+#mhub h3{font-size:calc(28px*var(--fs));font-weight:700;letter-spacing:-.5px;margin:10px 6px 16px}
+.mh-l{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 0 0 .5px var(--sep)}
+.mh-l+.mh-l{margin-top:12px}
+.mh-r{position:relative;display:flex;align-items:center;gap:14px;width:100%;height:58px;padding:0 16px 0 14px;text-align:left;color:var(--txt);font-size:calc(17px*var(--fs));font-weight:500;letter-spacing:-.2px;transition:background .15s}
+.mh-r+.mh-r::before{content:"";position:absolute;top:0;left:62px;right:0;border-top:.5px solid var(--sep)}
+.mh-r:active{background:color-mix(in srgb,var(--txt) 8%,transparent)}
+.mh-r i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;font-style:normal;color:var(--txt);background:color-mix(in srgb,var(--txt) 6%,transparent)}
+.mh-r i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mh-r span{flex:1;min-width:0}
+.mh-r .bd{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--red);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center}
+.mh-r .ch{flex:none;width:8px;height:14px;fill:none;stroke:var(--sub);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+@keyframes mhIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#mhub.show .mh-r{animation:mhIn .32s both cubic-bezier(.2,.9,.3,1);animation-delay:calc(var(--n)*40ms)}
 
 body.lite #wlo.vw{background:rgba(10,10,14,.94)}
 body.lite .sheet{background:var(--bg)!important}
@@ -1493,7 +1492,6 @@ body.lite .sheet{background:var(--bg)!important}
 
 
 <div class="sheet" id="mhub"><div class="grab"></div><h3>More</h3>
-  <div class="mh-s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="mh-q" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search"></div>
   <div id="mh-b"></div>
 </div>
 <div class="sheet" id="add8"><div class="grab"></div><h3>Add</h3>
@@ -3351,7 +3349,7 @@ function revealRings(root){
 }
 /* ===== what's new, flip card ===== */
 const CHANGES=[
- {v:'2026.12.16.01',t:'A brand new More menu',i:['More is now a clean grid of big colourful tiles instead of a long list','Daily, Money and You groups, with a search box on top','Remember shows a red count for unsorted messages','The Home More bar opens the same menu, with Home extras one tap away']},
+ {v:'2026.12.16.02',t:'A calmer More menu',i:['More is now a quiet iOS-style list with thin line icons and one neutral tone','Only your five pages: Remember, Notepad, Wallet, Progress and Profile','The Home More bar opens the same menu, with the old Home extras one row away']},
  {v:'2026.12.15.03',t:'New profile editor and a faster app',i:['New Edit Profile screen: big avatar with progress ring, photo, emoji or initial, and gradient colours','Contact-style fields with icons, and Cancel and Done at the top','Smooth mode in Settings turns off blur effects on slower phones (Auto by default)','Long task lists now load in pages with a Show more button, so Today and Upcoming open quickly','Money calendar and weekly charts calculate much faster with many expenses']},
  {v:'2026.12.15.02',t:'Security & Trust, and Remember as saved messages',i:['New Security & Trust screen in Settings: see your protection at a glance, what goes online, and your recent online activity','Full Privacy Policy and Terms of Use, shown once for you to agree to','Stronger app PIN: salted and slowed down, and the app pauses after 5 wrong tries','Encrypted backups locked with your own passphrase, and normal backups no longer contain your PIN','Delete all my data now really deletes everything, including Wallet and Remember','Remember is now a saved-messages chat: type or paste a message or link, search, filter, pin, copy, and turn any message into a task, note, expense or event']},
  {v:'2026.12.15.01',t:'Remember',i:['New Remember page: share anything from other apps to TaskFlow and sort it later into a task, note, expense or event','Quick notes made from the Add sheet are no longer blank','Needs the new Android app build to receive shares']},
@@ -6223,7 +6221,7 @@ new MutationObserver(()=>{if(tab==='home'){setVars8()}}).observe(document.body,{
 
 /* ===== v12: the More hub (tiles, search) ===== */
 SHEETS.mhub='#mhub';
-function mhTiles(){
+function mhBuild(){
   const P={
     rem:'<svg viewBox="0 0 24 24"><path d="M4 13l2-8h12l2 8M4 13v6h16v-6M4 13h5l1 2h4l1-2h5"/></svg>',
     note:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v13a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1zM14 3v5h5M8 12h8M8 16h6"/></svg>',
@@ -6233,40 +6231,21 @@ function mhTiles(){
     grid:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>'
   };
   let rn=0;try{rn=rmOpen().length}catch(e){}
-  const G=[['Daily',[
-    ['hx|ft','Focus timer',ic('timer'),'#0a84ff','focus pomodoro timer'],
-    ['hx|hb','Habits',ic('habit'),'#34c759','habit streak routine'],
-    ['tab|remember','Remember',P.rem,'#ff9500','saved messages links inbox',rn],
-    ['tab|notes','Notepad',P.note,'#f5a524','notes checklist keep']]],
-   ['Money',[
-    ['tab|wallet','Wallet',P.wal,'#5856d6','cards aadhaar pan documents'],
-    ['hx|sp','Split bill',ic('split'),'#30b0c7','split bill friends share'],
-    ['hx|rc','Monthly recap',ic('recap'),'#af52de','recap wrapped month summary']]],
-   ['You',[
-    ['tab|progress','Progress',P.prog,'#ff2d55','progress stats streak chart'],
-    ['tab|settings','Profile',P.me,'#8e8e93','profile settings backup privacy']]]];
-  if(tab==='home')G[2][1].push(['sheet|more8','Home extras',P.grid,'#007aff','home widgets pinned']);
-  return G;
-}
-function mhBuild(q){
-  q=(q||'').trim().toLowerCase();let n=0,h='';
-  mhTiles().forEach(g=>{
-    const t=g[1].filter(x=>!q||(x[1]+' '+x[4]).toLowerCase().includes(q));if(!t.length)return;
-    h+='<div class="mh-h">'+g[0]+'</div><div class="mh-g">'+t.map(x=>{
-      const k=x[0].split('|'),at=k[0]==='hx'?' data-hx="'+k[1]+'"':'';
-      return '<button type="button" class="mh-t" style="--c:'+x[3]+';--n:'+(n++)+'" data-mh="'+x[0]+'"'+at+'><i>'+x[2]+'</i><span>'+x[1]+'</span>'+(x[5]?'<b class="bd">'+x[5]+'</b>':'')+'</button>'}).join('')+'</div>';
-  });
-  $('#mh-b').innerHTML=h||'<div class="mh-e">Nothing found</div>';
+  const CH='<svg class="ch" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg>';
+  const G=[[['tab|remember','Remember',P.rem,rn],['tab|notes','Notepad',P.note],['tab|wallet','Wallet',P.wal]],
+           [['tab|progress','Progress',P.prog],['tab|settings','Profile',P.me]]];
+  if(tab==='home')G.push([['sheet|more8','More on Home',P.grid]]);
+  let n=0;
+  $('#mh-b').innerHTML=G.map(g=>'<div class="mh-l">'+g.map(x=>'<button type="button" class="mh-r" style="--n:'+(n++)+'" data-mh="'+x[0]+'"><i>'+x[2]+'</i><span>'+x[1]+'</span>'+(x[3]?'<b class="bd">'+x[3]+'</b>':'')+CH+'</button>').join('')+'</div>').join('');
 }
 function mhOpen(){
   if(stack.includes('mhub'))return;
-  const i=$('#mh-q');i.value='';mhBuild('');openSheet('mhub');
+  mhBuild();openSheet('mhub');
 }
 toggleMenu=function(){
   if(stack.length&&stack[stack.length-1]==='mhub'){closeTop();return}
   if(stack.length){closeAll();setTimeout(mhOpen,340)}else mhOpen();
 };
-$('#mh-q').addEventListener('input',e=>mhBuild(e.target.value));
 addEventListener('click',e=>{
   const t=e.target.closest&&e.target.closest('#mhub [data-mh]');if(!t||t.__re)return;
   e.stopPropagation();e.preventDefault();buzz(8);
@@ -7162,7 +7141,7 @@ dver++;try{render();if(tab==='home')renderHome();nxRefresh()}catch(e){console.er
 </script>
 <script>
 (function(){
-  var BV='2026.12.16.01';window.__BV=BV;
+  var BV='2026.12.16.02';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
