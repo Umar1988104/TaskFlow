@@ -18,8 +18,8 @@ html[data-nat] #splash{display:none!important}
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1');r.setAttribute('data-spd',(s.theme==='dark'||(s.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))?'1':'0')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
 <meta charset="UTF-8">
-<!--var BV='2026.12.15.06'-->
-<meta name="app-version" content="2026.12.15.06">
+<!--var BV='2026.12.15.07'-->
+<meta name="app-version" content="2026.12.15.07">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1587,6 +1587,22 @@ a.rs-p:active{background:rgba(255,255,255,.3)}
 #hub .hbw.gdn{margin-top:12px;background:radial-gradient(130% 150% at 100% 0%,#5ee08a 0%,transparent 58%),linear-gradient(135deg,#127a5c,#0a3f3d);box-shadow:0 12px 28px -8px rgba(18,122,92,.5)}
 #hub .hbw.gdn i{font-size:26px;line-height:1}
 #hub .hbw.gdn em{position:absolute;right:46px;top:16px;width:10px;height:10px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+
+/* ===== v19: import resume ===== */
+.rsi{margin:4px 0 6px;padding:14px;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,#6a46ff 18%,var(--card)),var(--card));box-shadow:var(--shadow)}
+.rsi b{display:block;font-size:calc(16px*var(--fs));font-weight:750;letter-spacing:-.2px}
+.rsi small{display:block;margin:3px 0 12px;color:var(--sub);font-size:calc(13px*var(--fs));line-height:1.4}
+.rsi-b{display:flex;gap:8px}
+.rsi-b button{flex:1;height:44px;border:0;border-radius:14px;font:inherit;font-size:calc(15px*var(--fs));font-weight:700;cursor:pointer;color:var(--txt);background:color-mix(in srgb,var(--txt) 8%,transparent)}
+.rsi-b button:first-child{color:#fff;background:linear-gradient(135deg,#6a46ff,#4e26f2);box-shadow:0 8px 18px -8px rgba(78,38,242,.7)}
+.rsi.busy{opacity:.6;pointer-events:none}
+.rsi.busy b::after{content:' …'}
+.rs-imp{display:block;width:100%;margin-top:14px;height:46px;border:0;border-radius:14px;font:inherit;font-size:calc(15px*var(--fs));font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(135deg,#6a46ff,#4e26f2)}
+#rsp{max-height:90vh}
+#rsp h3{margin:6px 4px 4px;font-size:calc(20px*var(--fs))}
+#rsp p{margin:0 4px 12px;color:var(--sub);font-size:calc(13.5px*var(--fs))}
+#rsp textarea{display:block;width:100%;min-height:240px;padding:12px;border:0;border-radius:14px;font:inherit;font-size:16px;color:var(--txt);background:var(--card);box-shadow:var(--shadow);resize:vertical;outline:0}
+#rsp button{display:block;width:100%;margin-top:12px;height:50px;border:0;border-radius:16px;font:inherit;font-size:calc(16px*var(--fs));font-weight:750;color:#fff;cursor:pointer;background:linear-gradient(135deg,#6a46ff,#4e26f2)}
 </style>
 </head>
 <body class="v8">
@@ -3491,6 +3507,7 @@ function revealRings(root){
 }
 /* ===== what's new, flip card ===== */
 const CHANGES=[
+ {v:'2026.12.15.07',t:'Fill your resume automatically',i:['In Edit Resume, tap Choose file and pick your resume as PDF, Word or text','It reads the file on your phone and fills in links, education, skills, projects and more','Prefer to copy and paste? Use Paste text instead. Check everything, then tap Done']},
  {v:'2026.12.15.06',t:'Bloom Garden: grow a plant',i:['A new plant-growing game. Open More, then Bloom Garden','Water it, tap to cheer it on, and watch it grow through the day and night sky','Finishing tasks and focus sessions in TaskFlow fills your water tank','Unlock six flowers, collect them, and decorate with new pots','Daily gift, daily quests and growth boosts keep it fresh']},
  {v:'2026.12.15.05',t:'Your profile is now a resume',i:['Tap your profile to see a resume page: photo, name, email, phone and links at the top','Summary, education, technical skills, projects, internship, achievements, certificates and goal','Tap Edit at the bottom to fill in everything, and Share to send it as text']},
  {v:'2026.12.15.04',t:'A brand-new More screen',i:['More is now a clean launcher with big tiles for Wallet, Remember, Notepad, Progress and Profile','Live hints on each tile, like notes count, streak and items to sort','The Home More button opens the same launcher, with Home extras one tap away']},
@@ -7327,7 +7344,8 @@ function drawRsEd(){
     let q='';if(k==='links'){const used=RSD.links.map(x=>(x.l||'').toLowerCase());const free=RS_Q.filter(n=>!used.includes(n.toLowerCase()));if(free.length&&RSD.links.length<X.max)q='<div class="rsx-q">'+free.map(n=>'<button type="button" data-rx="addl" data-s="links" data-v="'+n+'">＋ '+n+'</button>').join('')+'</div>'}
     return '<h4>'+X.t+'</h4>'+q+RSD[k].map((it,i)=>'<div class="rsx"><button type="button" class="rsx-x" data-rx="del" data-s="'+k+'" data-i="'+i+'">Remove</button>'+X.f.map(f=>rsFH(k,i,f,it[f[0]])).join('')+'</div>').join('')+(RSD[k].length<X.max?'<button type="button" class="rsx-add" data-rx="add" data-s="'+k+'">＋ '+X.add+'</button>':'')};
   const tx=(h,key,rows,max,ph,hint)=>'<h4>'+h+'</h4><div class="rsx"><textarea rows="'+rows+'" maxlength="'+max+'" data-rt="'+key+'" placeholder="'+esc(ph)+'">'+esc(RSD[key]||'')+'</textarea>'+(hint?'<em class="rsx-h">'+hint+'</em>':'')+'</div>';
-  box.innerHTML=lst('links')+tx('Summary','sum',4,600,'Two or three lines about who you are and what you build')+lst('edu')+lst('skills')+lst('proj')+lst('intern')+tx('Achievements','ach',4,1200,'One achievement per line','One achievement per line')+lst('cert')+tx('Goal','goal',3,300,'What you are aiming for, for example a software internship');
+  const imp='<div class="rsi"><b>✨ Fill this in automatically</b><small>Upload your resume as PDF, Word or text, and it fills this form for you. It is read on your phone and never uploaded.</small><div class="rsi-b"><button type="button" data-ri="file">Choose file</button><button type="button" data-ri="paste">Paste text</button></div></div>';
+  box.innerHTML=imp+lst('links')+tx('Summary','sum',4,600,'Two or three lines about who you are and what you build')+lst('edu')+lst('skills')+lst('proj')+lst('intern')+tx('Achievements','ach',4,1200,'One achievement per line','One achievement per line')+lst('cert')+tx('Goal','goal',3,300,'What you are aiming for, for example a software internship');
 }
 $('#pf-rs').addEventListener('click',e=>{
   const b=e.target.closest('[data-rx]');if(!b)return;const s=b.dataset.s,a=b.dataset.rx;buzz(6);
@@ -7375,7 +7393,7 @@ function drawResume(){
    +(links.length?'<div class="rs-lk">'+links.map(x=>pill('link',x.l||rsShow(x.u),rsHref(x.u))).join('')+'</div>':'')
    +(pct<100?'<div class="rs-pc"><i style="width:'+pct+'%"></i><span>Resume '+pct+'% complete</span></div>':'')+'</div><div class="rs-in">';
   const any=r.sum||r.edu.length||r.skills.length||r.proj.length||r.intern.length||r.ach||r.cert.length||r.goal;
-  if(!any)h+='<div class="rs-c rs-empty"><b>Your resume builds itself</b><span>Tap Edit and add your summary, education, skills, projects and more. Everything you add shows up here like a real resume.</span></div>';
+  if(!any)h+='<div class="rs-c rs-empty"><b>Your resume builds itself</b><span>Tap Edit and add your summary, education, skills, projects and more. Everything you add shows up here like a real resume.</span><button type="button" class="rs-imp" data-rs="import">✨ Import from my resume file</button></div>';
   if(r.sum)h+=card('sum','Summary','#7c7bff','#4e26f2','<p>'+esc(r.sum)+'</p>');
   if(r.edu.length)h+=card('edu','Education','#5ac8fa','#0a84ff',r.edu.map(x=>'<div class="rs-t"><b>'+esc(x.s||x.d)+'</b>'+(x.s&&x.d?'<span>'+esc(x.d)+'</span>':'')+((x.y||x.g)?'<small>'+esc([x.y,x.g].filter(Boolean).join(' · '))+'</small>':'')+'</div>').join(''));
   if(r.skills.length)h+=card('skills','Technical skills','#47d98a','#0a9d58',r.skills.map(x=>'<div class="rs-sk">'+(x.g?'<b>'+esc(x.g)+'</b>':'')+'<div>'+rsChips(x.i).map(c=>'<i>'+esc(c)+'</i>').join('')+'</div></div>').join(''));
@@ -7406,6 +7424,7 @@ function openResume(){drawResume();openSheet('rsm');setTimeout(()=>{const e=$('#
 $('#rsm').addEventListener('click',e=>{
   const b=e.target.closest('[data-rs]');if(!b)return;buzz(6);
   if(b.dataset.rs==='edit')openProfile();
+  else if(b.dataset.rs==='import'){openProfile();$('#rsi-file').click()}
   else if(b.dataset.rs==='share'){const t=rsText();if(navigator.share)navigator.share({text:t}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>flash('Resume copied')).catch(()=>prompt('Copy your resume:',t));else prompt('Copy your resume:',t)}
 });
 
@@ -7673,10 +7692,285 @@ function gdHub(){
   gdLoad();const P=G.plant,s=P&&GSP[P.sp],p=P?Math.min(1,P.gp/s.need):0,rd=G.chest!==gdToday();
   return{ic:P?s.e:'🌱',t:P?(P.done?'Ready to collect!':s.n+' · '+gdStage(p)):'Plant a new seed',sub:'💧 '+G.drops+'  ·  🪙 '+G.coins+'  ·  Lv '+G.lv,dot:rd||(P&&P.done)};
 }
+
+/* ===== v19: import resume (PDF, Word, text) and auto-fill ===== */
+const RS_HEADS={
+ sum:['summary','professional summary','career summary','profile','professional profile','about me','about','personal statement','overview','executive summary'],
+ obj:['objective','career objective','objectives'],
+ goal:['goal','goals','career goal','career goals','aspiration','aspirations'],
+ edu:['education','academic background','academics','academic qualifications','educational qualification','educational qualifications','qualifications','education and training','academic details'],
+ skills:['skills','technical skills','tech skills','key skills','core skills','core competencies','technologies','skill set','technical proficiency','technical expertise','tools and technologies','technical skills and tools','it skills','skills and tools'],
+ proj:['projects','project','academic projects','personal projects','key projects','project work','selected projects','notable projects','technical projects'],
+ intern:['internship','internships','experience','work experience','professional experience','employment','employment history','work history','training','industrial training','internship experience','internships and training','experience and internships'],
+ ach:['achievements','achievement','accomplishments','awards','honors','honours','awards and honors','awards and achievements','achievements and awards','extracurricular activities','extracurriculars','positions of responsibility','leadership','co curricular activities','activities','achievements and positions'],
+ cert:['certifications','certification','certificates','certificate','licenses','licenses and certifications','courses','online courses','courses and certifications','certifications and courses','certifications and achievements'],
+ skip:['languages','language','interests','hobbies','hobbies and interests','references','declaration','personal details','personal information','links','social links','contact','contact details','contact information','strengths','volunteering','profiles','online profiles']
+};
+const RSH={};Object.keys(RS_HEADS).forEach(k=>RS_HEADS[k].forEach(w=>RSH[w]=k));
+const RS_MON='jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec';
+const RS_KH='github\\.com|linkedin\\.com|codolio\\.com|leetcode\\.com|codeforces\\.com|codechef\\.com|hackerrank\\.com|kaggle\\.com|medium\\.com|behance\\.net|dribbble\\.com|geeksforgeeks\\.org|twitter\\.com|x\\.com|instagram\\.com|drive\\.google\\.com|[a-z0-9-]+\\.(?:github\\.io|vercel\\.app|netlify\\.app|onrender\\.com|web\\.app|pages\\.dev|dev|me)';
+const RS_URL=new RegExp('(https?:\\/\\/[^\\s,;)\\]>"]+)|((?:www\\.)?(?:'+RS_KH+')(?:\\/[^\\s,;)\\]>"]*)?)','gi');
+const RS_EM=/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+const RS_PH=/(?:\+?\s?91[\s-]*)?[6-9](?:[\s-]?\d){9}(?!\d)/g;
+const RS_TECH=/\b(html|css|javascript|js|react|node|python|java|c\+\+|sql|mongo\w*|flask|django|tailwind|bootstrap|firebase|git|github|api|ml|tensorflow|pandas|numpy|php|kotlin|android|flutter|express|next|vue|typescript|angular|docker|pwa|capacitor|opencv|keras|pytorch|scikit\S*|mysql|postgres\w*|aws)\b/i;
+const rsT=s=>String(s||'').replace(/^[\s,;:|–—•·-]+|[\s,;:|–—•·-]+$/g,'').replace(/\s+/g,' ');
+function rsHead(t){const k=t.toLowerCase().replace(/&/g,' and ').replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();if(!k||k.length>44)return null;if(RSH[k])return RSH[k];const p=k.split(' and ');if(p.length>1&&p.every(x=>RSH[x]))return RSH[p[0]];return null}
+function rsLines(t){
+  return String(t||'').replace(/\r/g,'').split('\n').map(raw=>{
+    let s=raw.replace(/[\u00a0\t]+/g,' ').replace(/[\u200b-\u200d\ufeff]/g,'').trim(),b=false;
+    const m=s.match(/^(?:[•●▪◦‣∙·➢➤➔✓✔►▶■□\uf0b7\uf0a7\uf076\uf0d8\uf0fc*]|[-–—](?=\s))\s*(.*)$/);
+    if(m){b=true;s=m[1]}
+    return{t:s.replace(/\s+/g,' ').trim(),b};
+  }).filter(x=>x.t);
+}
+function rsSegs(L){const head=[],S={};let cur=null;L.forEach(l=>{const h=!l.b&&l.t.length<46?rsHead(l.t):null;if(h){cur=h;S[h]=S[h]||[]}else if(cur){if(cur!=='skip')S[cur].push(l)}else head.push(l)});return{head,S}}
+function rsUrls(t){const out=[];let m;RS_URL.lastIndex=0;while((m=RS_URL.exec(t))){const pre=t[m.index-1],nx=t[m.index+m[0].length];if(!m[1]&&((pre&&/[@a-z0-9._-]/i.test(pre))||(nx&&/[a-z0-9@_-]/i.test(nx))))continue;const u=m[0].replace(/[.,;:)\]]+$/,'');out.push({u,i:m.index,n:u.length})}return out}
+function rsStrip(t){let s=String(t||'');rsUrls(s).reverse().forEach(x=>{s=s.slice(0,x.i)+' '+s.slice(x.i+x.n)});return rsT(s.replace(RS_EM,' ').replace(RS_PH,' '))}
+const rsBare=u=>u.replace(/^https?:\/\/(www\.)?/i,'').replace(/\/$/,'');
+function rsProfLink(u){
+  const m=rsBare(u).split(/[?#]/)[0].split('/'),h=m[0].toLowerCase(),p=m.slice(1).filter(Boolean);
+  if(/(^|\.)github\.com$/.test(h))return p.length===1;
+  if(/(^|\.)linkedin\.com$/.test(h))return p.length>=1;
+  if(/codolio\.com$/.test(h))return p.length>=1&&p.length<=2;
+  if(/leetcode\.com$/.test(h))return p.length===1||(p.length===2&&/^(u|profile)$/.test(p[0]));
+  if(/(codeforces|codechef|hackerrank|kaggle|medium|behance|dribbble|geeksforgeeks|twitter|instagram|x)\.(com|net|org)$/.test(h))return p.length>=1&&p.length<=2;
+  return false;
+}
+function rsLabel(u){const h=rsBare(u).split('/')[0].toLowerCase(),M={'github.com':'GitHub','linkedin.com':'LinkedIn','codolio.com':'Codolio','leetcode.com':'LeetCode','codeforces.com':'Codeforces','codechef.com':'CodeChef','hackerrank.com':'HackerRank','kaggle.com':'Kaggle','medium.com':'Medium','behance.net':'Behance','dribbble.com':'Dribbble','geeksforgeeks.org':'GeeksforGeeks','twitter.com':'Twitter','x.com':'X','instagram.com':'Instagram'};
+  const k=Object.keys(M).find(x=>h===x||h.endsWith('.'+x));return k?M[k]:'Portfolio'}
+function rsDate(t){
+  const mo='(?:'+RS_MON+')[a-z]*\\.?',yr='[\'’]?(?:19|20)?\\d{2}',end='(?:present|ongoing|current|till date|expected)';
+  let m=t.match(new RegExp('('+mo+'\\s*'+yr+')\\s*(?:-|–|—|to)\\s*('+mo+'\\s*'+yr+'|'+end+')','i'))||t.match(new RegExp('('+mo+')\\s*(?:-|–|—|to)\\s*('+mo+'\\s*(?:19|20)\\d{2})','i'))||t.match(new RegExp('((?:19|20)\\d{2})\\s*(?:-|–|—|to|\\/)\\s*((?:19|20)?\\d{2}|'+end+')','i'));
+  if(m){const f=x=>x.replace(/^./,c=>c.toUpperCase());return{s:f(m[1].trim())+' – '+f(m[2].trim()),m:m[0]}}
+  m=t.match(new RegExp('('+mo+'\\s*(?:19|20)\\d{2})','i'))||t.match(/\b((?:19|20)\d{2})\b/);
+  return m?{s:m[1].replace(/^./,c=>c.toUpperCase()),m:m[0]}:null;
+}
+function rsGrade(t){
+  let m=t.match(/(?:cgpa|gpa|sgpa|cpi)\s*[:\-]?\s*(\d{1,2}(?:\.\d{1,2})?)(?:\s*\/\s*(\d{1,2}))?/i);if(m)return{s:'CGPA '+m[1]+(m[2]?'/'+m[2]:''),m:m[0]};
+  m=t.match(/(\d{2}(?:\.\d{1,2})?)\s*%/)||t.match(/(?:percentage|marks|score)\s*[:\-]?\s*(\d{2}(?:\.\d{1,2})?)\s*%?/i);return m?{s:m[1]+'%',m:m[0]}:null;
+}
+const RS_INST=/\b(university|college|institute|institution|school|academy|iit|nit|iiit|vidyalaya|polytechnic|campus|convent)\b/i;
+const RS_DEG=/\b(b\.?\s?tech|m\.?\s?tech|b\.?\s?e|b\.?\s?sc|m\.?\s?sc|bca|mca|bba|mba|b\.?\s?com|m\.?\s?com|bachelor|master|diploma|ph\.?\s?d|intermediate|higher secondary|senior secondary|secondary|class\s*(?:x|xi|xii|10|11|12)|(?:10|12)th|ssc|hsc|cbse|icse|isc|pcm|pcb|computer science|engineering)\b/i;
+function rsEdu(L){
+  const E=[];let c=null;const push=()=>{if(c&&(c.s||c.d))E.push(c);c=null},mk=()=>({s:'',d:'',y:'',g:''});
+  L.forEach(l=>{
+    let t=rsStrip(l.t);if(!t)return;
+    const dt=rsDate(t),gr=rsGrade(t);let x=t;if(dt)x=x.replace(dt.m,' ');if(gr)x=x.replace(gr.m,' ');x=rsT(x.replace(/\b(cgpa|gpa|sgpa|percentage|marks|score)\b\s*:?/ig,' ').replace(/\(\s*\)|\[\s*\]/g,' '));
+    const inst=RS_INST.test(x),deg=RS_DEG.test(x);
+    if(inst&&c&&c.s)push();else if(!inst&&deg&&c&&c.d)push();
+    if(!c)c=mk();
+    if(inst&&deg){const parts=x.split(/\s*[,|–—]\s*|\s+-\s+/);const ip=parts.find(p=>RS_INST.test(p));c.s=c.s||rsT(ip);const rest=parts.filter(p=>p!==ip),dg=rest.filter(p=>RS_DEG.test(p));c.d=c.d||rsT((dg.length?dg:rest).join(', '))}
+    else if(inst)c.s=c.s||x;
+    else if(deg)c.d=c.d||x;
+    else if(x&&!c.s&&!c.d)c.s=x;
+    else if(x&&!c.d&&x.length<60)c.d=x;
+    if(dt&&!c.y)c.y=dt.s;if(gr&&!c.g)c.g=gr.s;
+  });
+  push();return E.slice(0,6).map(e=>({s:e.s.slice(0,120),d:e.d.slice(0,120),y:e.y,g:e.g}));
+}
+function rsSkills(L){
+  const G=[];let last=null;
+  L.forEach(l=>{
+    const t=rsStrip(l.t);if(!t)return;const cm=/[,;]\s*$/.test(l.t);
+    const m=t.match(/^([A-Za-z][A-Za-z &\/+.\-]{1,30}?)\s*[:：]\s*(.+)$/)||t.match(/^([A-Za-z][A-Za-z &\/+]{1,22}?)\s+[–—]\s+(.+)$/);
+    if(last&&last.cm&&!(m&&m[2].trim())){last.i+=', '+t;last.cm=cm}
+    else if(m&&m[2].trim()){last={g:rsT(m[1]),i:m[2].trim(),cm};G.push(last)}
+    else if(last&&last.loose){last.i+=', '+t;last.cm=cm}
+    else{last={g:'',i:t,loose:1,cm};G.push(last)}
+  });
+  const only=G.length===1;
+  return G.slice(0,10).map(x=>({g:(x.g||(only?'Skills':'Other')).slice(0,120),i:[...new Set(x.i.split(/[,;|•·]/).map(rsT).filter(Boolean))].join(', ').slice(0,500)})).filter(x=>x.i);
+}
+function rsProj(L){
+  const P=[];let c=null;const mk=()=>({n:'',t:'',u:'',dl:[]});
+  const push=()=>{if(c&&(c.n||c.dl.length||c.t))P.push({n:(c.n||'Project '+(P.length+1)).slice(0,120),t:c.t.slice(0,120),u:c.u.slice(0,120),d:c.dl.join('\n').slice(0,500)});c=null};
+  L.forEach(l=>{
+    let t=l.t,pu='';const us=rsUrls(t);
+    if(us.length){const x=us.find(q=>!rsProfLink(q.u))||us[0];pu=rsBare(x.u);t=rsStrip(t).replace(/\s*\b(github|git|live demo|live|demo|link|repo|repository|source code|website)\s*$/i,'')}
+    if(!t||/^(github|git|live|demo|link|links|repo|repository|source|code|view|visit|website|url|deployed)( link| code| demo| repo)?:?$/i.test(t)){if(pu){if(!c)c=mk();if(!c.u)c.u=pu}return}
+    const tm=t.match(/^(?:tech(?:nologies)?(?: stack| used)?|tools?(?: used)?|built with|stack|languages)\s*[:\-–]\s*(.+)$/i);
+    if(tm){if(!c)c=mk();c.t=rsT(tm[1]);if(pu&&!c.u)c.u=pu;return}
+    if(!l.b&&c&&c.dl.length&&/^[a-z0-9(%+]/.test(t)&&!/[.!?]$/.test(c.dl[c.dl.length-1])){c.dl[c.dl.length-1]+=' '+t;return}
+    const title=!l.b&&t.split(' ').length<=12&&t.length<=100&&!/[.!?]$/.test(t)&&(!c||c.dl.length>0||(!c.n&&!c.dl.length&&!c.t));
+    if(title){
+      push();c=mk();c.u=pu;let r=t;const dt=rsDate(r);if(dt)r=r.replace(dt.m,' ');
+      const pm=r.match(/\(([^)]+)\)/);if(pm&&(pm[1].includes(',')||RS_TECH.test(pm[1]))){c.t=rsT(pm[1]);r=r.replace(pm[0],' ')}
+      const parts=rsT(r).split(/\s*\|\s*|\s+[–—]\s+|\s+-\s+|\s*:\s+/);c.n=rsT(parts[0]);
+      const rest=rsT(parts.slice(1).join(', '));if(rest){if(rest.includes(',')||RS_TECH.test(rest))c.t=c.t||rest;else c.dl.push(rest)}
+    }else{if(!c)c=mk();if(pu&&!c.u)c.u=pu;c.dl.push(t)}
+  });
+  push();return P.slice(0,10);
+}
+const RS_ROLE=/\b(intern|trainee|developer|engineer|analyst|associate|assistant|manager|lead|member|volunteer|researcher|consultant|designer|tester|architect|executive|head|coordinator|fellow|apprentice|scientist|programmer)\b/i;
+const RS_ORG=/\b(pvt|ltd|inc|llp|technologies|solutions|labs|systems|corp|company|software|infotech|services|university|institute|foundation|ventures)\b/i;
+function rsIntern(L){
+  const I=[];let c=null;const mk=()=>({h:[],dl:[]});
+  const push=()=>{if(!c)return;const hs=c.h.join(' | '),dt=rsDate(hs);let r=hs;if(dt)r=r.replace(dt.m,' ');
+    const parts=rsT(r).split(/\s*[|–—@]\s*|\s+at\s+|\s+-\s+|\s*,\s*/).map(rsT).filter(Boolean);
+    let role=parts.find(p=>RS_ROLE.test(p))||'',co=parts.find(p=>p!==role&&RS_ORG.test(p))||parts.find(p=>p!==role)||'';
+    if(co||role||c.dl.length)I.push({c:co.slice(0,120),r:role.slice(0,120),y:dt?dt.s:'',d:c.dl.join('\n').slice(0,500)});c=null};
+  L.forEach(l=>{
+    const t=rsStrip(l.t);if(!t)return;
+    if(!l.b&&c&&c.dl.length&&/^[a-z0-9(%+]/.test(t)&&!/[.!?]$/.test(c.dl[c.dl.length-1])){c.dl[c.dl.length-1]+=' '+t;return}
+    const hdr=!l.b&&t.length<=110&&!/[.!?]$/.test(t)&&(RS_ROLE.test(t)||rsDate(t)||RS_ORG.test(t)||t.split(' ').length<=6);
+    if(hdr&&(!c||c.dl.length)){push();c=mk();c.h.push(t)}
+    else if(!l.b&&c&&!c.dl.length&&t.length<=110&&!/[.!?]$/.test(t))c.h.push(t);
+    else{if(!c)c=mk();c.dl.push(t)}
+  });
+  push();return I.slice(0,8);
+}
+function rsItems(L){const A=[];L.forEach(l=>{const t=rsStrip(l.t);if(!t)return;if(!l.b&&A.length&&/^[a-z0-9(%+]/.test(t)&&!/[.!?]$/.test(A[A.length-1]))A[A.length-1]+=' '+t;else A.push(t)});return A}
+function rsAch(L){return rsItems(L).map(x=>x.replace(/\.$/,'')).slice(0,12).join('\n').slice(0,1200)}
+function rsCert(L){
+  return rsItems(L.map(l=>({t:l.t,b:l.b}))).slice(0,12).map(raw=>{
+    const us=rsUrls(raw),u=us.length?rsBare(us[0].u):'';let t=rsStrip(raw);const dt=rsDate(t);if(dt)t=rsT(t.replace(dt.m,' '));
+    const parts=t.split(/\s+[–—|]\s+|\s+-\s+|\s+(?:by|from|issued by|\|)\s+|\s*,\s*(?=[A-Z])/i).map(rsT).filter(Boolean);
+    let nn=parts[0]||t,oo=parts[1]||'';if(!oo){const pm=nn.match(/^(.*?)\s*\(([^)]+)\)\s*$/);if(pm){nn=pm[1];oo=pm[2]}}
+    return{n:nn.slice(0,120),o:oo.slice(0,120),y:dt?dt.s.slice(-4).replace(/\D/g,'')||dt.s:'',u:u.slice(0,120)};
+  }).filter(x=>x.n);
+}
+function rsName(head){
+  for(const l of head.slice(0,8)){
+    const t=rsStrip(l.t).replace(/[|•·,]+/g,' ').replace(/\s+/g,' ').trim();if(!t||/[@\d]/.test(t)||t.length>42)continue;
+    const w=t.split(' ');if(w.length>5||!/^[A-Za-z.'’ -]+$/.test(t))continue;
+    if(/^(resume|curriculum vitae|cv|biodata|profile|contact|summary)$/i.test(t)||rsHead(t))continue;
+    if(w.length>2&&/(university|college|engineer|developer|student|intern|software|b\.?tech)/i.test(t))continue;
+    return t===t.toUpperCase()?t.toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase()):t;
+  }
+  return '';
+}
+function rsCity(head){
+  for(const l of head.slice(0,8)){for(const p of rsStrip(l.t).split(/\s*[|•·]\s*/)){const q=p.trim();if(q.length<=40&&/^[A-Z][A-Za-z.]+(?: [A-Z][A-Za-z.]+){0,2}(?:,\s*[A-Z][A-Za-z.]+(?: [A-Z][A-Za-z.]+){0,2}){1,2}$/.test(q)&&!/university|college|institute/i.test(q))return q}}
+  return '';
+}
+function rsPhone(t){const m=String(t).replace(/[()]/g,' ').match(RS_PH);return m?m[0].replace(/\D/g,'').slice(-10):''}
+function rsParse(raw){
+  const L=rsLines(raw),seg=rsSegs(L),head=seg.head,S=seg.S,all=L.map(x=>x.t).join('\n');
+  const d={name:rsName(head),email:'',phone:'',city:rsCity(head),links:[],sum:'',goal:'',edu:[],skills:[],proj:[],intern:[],ach:'',cert:[]};
+  const em=all.match(RS_EM);if(em)d.email=em[0];
+  d.phone=rsPhone(head.map(x=>x.t).join(' '))||rsPhone(all);
+  const seen={};const addL=u=>{const lb=rsLabel(u);if(!seen[lb]&&d.links.length<8){seen[lb]=1;d.links.push({l:lb,u:rsBare(u).slice(0,120)})}};
+  head.forEach(l=>rsUrls(l.t).forEach(x=>addL(x.u)));
+  L.forEach(l=>rsUrls(l.t).forEach(x=>{if(rsProfLink(x.u))addL(x.u)}));
+  d.edu=rsEdu(S.edu||[]);d.skills=rsSkills(S.skills||[]);d.proj=rsProj(S.proj||[]);d.intern=rsIntern(S.intern||[]);d.ach=rsAch(S.ach||[]);d.cert=rsCert(S.cert||[]);
+  const para=a=>a.map(x=>rsStrip(x.t)).filter(Boolean).join(' ').replace(/\s+/g,' ').trim();
+  let sum=para(S.sum||[]),goal=para(S.goal||[]);const obj=para(S.obj||[]);
+  if(obj){if(sum&&!goal)goal=obj;else if(!sum)sum=obj}
+  if(!sum){const c=head.find(x=>x.t.split(' ').length>=12&&!/@/.test(x.t));if(c)sum=rsStrip(c.t)}
+  d.sum=sum.slice(0,600);d.goal=goal.slice(0,300);
+  return d;
+}
+const rsAny=d=>!!(d.edu.length||d.skills.length||d.proj.length||d.intern.length||d.cert.length||d.ach||d.sum||d.goal||d.links.length||d.email||d.phone);
+/* file readers */
+async function rsUnzip(buf,pick){
+  const v=new DataView(buf),u8=new Uint8Array(buf);let e=-1;
+  for(let i=u8.length-22;i>=Math.max(0,u8.length-65558);i--){if(v.getUint32(i,true)===0x06054b50){e=i;break}}
+  if(e<0)throw new Error('This is not a valid Word file.');
+  const n=v.getUint16(e+10,true);let p=v.getUint32(e+16,true);const out={};
+  for(let k=0;k<n;k++){
+    if(v.getUint32(p,true)!==0x02014b50)break;
+    const meth=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),off=v.getUint32(p+42,true),name=new TextDecoder().decode(u8.subarray(p+46,p+46+nl));
+    if(pick(name)){const lnl=v.getUint16(off+26,true),lxl=v.getUint16(off+28,true),st=off+30+lnl+lxl,data=u8.subarray(st,st+cs);
+      out[name]=new TextDecoder().decode(meth===0?data:new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()))}
+    p+=46+nl+xl+cl;
+  }
+  return out;
+}
+function rsDocxText(xml,rels){
+  const doc=new DOMParser().parseFromString(xml,'application/xml'),out=[];
+  for(const p of doc.getElementsByTagName('w:p')){
+    let skip=false;for(let a=p.parentNode;a;a=a.parentNode)if(a.nodeName==='mc:Fallback'){skip=true;break}
+    if(skip)continue;
+    let s='',pend='';
+    const walk=n=>{for(const c of n.childNodes){const nm=c.nodeName;
+      if(nm==='w:t')s+=c.textContent;else if(nm==='w:tab')s+=' ';else if(nm==='w:br'||nm==='w:cr')s+='\n';
+      else if(nm==='w:instrText'){const m=c.textContent.match(/HYPERLINK\s+"([^"]+)"/i);if(m)pend=m[1]}
+      else if(nm==='w:fldChar'){if(c.getAttribute('w:fldCharType')==='end'&&pend){s+=' '+pend+' ';pend=''}}
+      else if(nm==='w:hyperlink'){walk(c);const id=c.getAttribute('r:id');if(id&&rels[id])s+=' '+rels[id]+' '}
+      else if(nm==='w:r'||nm==='w:smartTag'||nm==='w:sdt'||nm==='w:sdtContent'||nm==='w:fldSimple'||nm==='w:ins'||nm==='w:pPr'&&false)walk(c)}};
+    walk(p);
+    const pr=p.getElementsByTagName('w:pPr')[0],bul=pr&&pr.getElementsByTagName('w:numPr').length>0;
+    s=s.replace(/[ ]+/g,' ').trim();if(s)out.push((bul?'• ':'')+s);
+  }
+  return out.join('\n');
+}
+async function rsDocx(buf){
+  const z=await rsUnzip(buf,n=>/^word\/(document|header\d?)\.xml$/.test(n)||/^word\/_rels\/(document|header\d?)\.xml\.rels$/.test(n));
+  if(!z['word/document.xml'])throw new Error('I could not read that Word file.');
+  const rels=part=>{const o={},r=z['word/_rels/'+part+'.rels'];if(r)for(const m of r.matchAll(/<Relationship\b[^>]*>/g)){const id=(m[0].match(/\bId="([^"]+)"/)||[])[1],tg=(m[0].match(/\bTarget="([^"]+)"/)||[])[1];if(id&&tg&&/Mode="External"/.test(m[0])&&/^(https?:|mailto:)/i.test(tg))o[id]=tg.replace(/^mailto:/i,'')}return o};
+  const hd=Object.keys(z).filter(n=>/header\d?\.xml$/.test(n)&&!n.includes('_rels')).map(n=>rsDocxText(z[n],rels(n.split('/').pop())));
+  return hd.concat([rsDocxText(z['word/document.xml'],rels('document.xml'))]).join('\n');
+}
+var RSPDF=null;
+async function rsPdfLib(){
+  if(RSPDF)return RSPDF;const V='4.4.168';let err;
+  for(const b of['https://cdn.jsdelivr.net/npm/pdfjs-dist@'+V+'/legacy/build/','https://unpkg.com/pdfjs-dist@'+V+'/legacy/build/']){
+    try{const lib=await import(b+'pdf.min.mjs'),w=await(await fetch(b+'pdf.worker.min.mjs')).text();lib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([w],{type:'text/javascript'}));RSPDF=lib;return lib}catch(e){err=e}
+  }
+  throw new Error('NOLIB');
+}
+function rsPdfLines(items,ann){
+  const it=items.filter(i=>typeof i.str==='string'&&i.str!=='').map(i=>({s:i.str,x:i.transform[4],y:i.transform[5],w:i.width||0,h:Math.abs(i.height)||Math.abs(i.transform[3])||10}));
+  it.forEach(i=>{const cx=i.x+i.w/2,cy=i.y+i.h/3,a=ann.find(a=>cx>=a.rect[0]-1&&cx<=a.rect[2]+1&&cy>=a.rect[1]-2&&cy<=a.rect[3]+2);if(a)i.u=a.url});
+  it.sort((a,b)=>b.y-a.y||a.x-b.x);
+  const lines=[];let cur=null;
+  it.forEach(i=>{if(!cur||Math.abs(cur.y-i.y)>Math.max(2.5,i.h*.45)){cur={y:i.y,a:[]};lines.push(cur)}cur.a.push(i)});
+  return lines.map(Ln=>{Ln.a.sort((p,q)=>p.x-q.x);let s='',px=null,pu=null;
+    Ln.a.forEach(i=>{const nu=i.u||null;if(pu&&pu!==nu)s+=' '+pu+' ';if(px!==null&&i.x-px>Math.max(1.2,i.h*.18)&&!/\s$/.test(s)&&!/^\s/.test(i.s))s+=' ';s+=i.s;px=i.x+i.w;pu=nu});
+    if(pu)s+=' '+pu;return s.replace(/\s+/g,' ').trim()});
+}
+async function rsPdf(buf){
+  let lib;try{lib=await rsPdfLib()}catch(e){throw new Error('I could not load the PDF reader. Connect to the internet once and try again, or use Paste text.')}
+  const pdf=await lib.getDocument({data:new Uint8Array(buf),isEvalSupported:false}).promise,out=[];
+  for(let n=1;n<=Math.min(pdf.numPages,6);n++){
+    const pg=await pdf.getPage(n),tc=await pg.getTextContent();let an=[];try{an=(await pg.getAnnotations()).filter(a=>a.subtype==='Link'&&a.url&&a.rect)}catch(e){}
+    out.push(...rsPdfLines(tc.items,an));
+  }
+  const txt=out.join('\n');if(txt.replace(/\s/g,'').length<40)throw new Error('This PDF has no readable text (it may be a scan or photo). Use Paste text instead.');
+  return txt;
+}
+async function rsReadFile(f){
+  const nm=(f.name||'').toLowerCase(),ty=f.type||'';
+  if(nm.endsWith('.pdf')||ty==='application/pdf')return rsPdf(await f.arrayBuffer());
+  if(nm.endsWith('.docx'))return rsDocx(await f.arrayBuffer());
+  if(nm.endsWith('.doc'))throw new Error('Old .doc files are not supported. Save it as DOCX or PDF first.');
+  if(ty.startsWith('image/'))throw new Error('Photos of a resume are not supported. Upload the PDF or Word file instead.');
+  return f.text();
+}
+/* apply to the editor */
+function rsApply(d){
+  const has=Object.keys(RS_SEC).some(k=>k!=='links'&&RSD[k]&&RSD[k].length)||RSD.sum||RSD.ach||RSD.goal;
+  if(has&&!confirm('Replace the sections in your resume with the details found in this file? Your photo stays.'))return;
+  const set=(id,v)=>{const el=$(id);if(el&&v&&!el.value.trim())el.value=v};
+  set('#pf-n',d.name);set('#pf-e',d.email);set('#pf-p',d.phone);set('#pf-y',d.city);
+  d.links.forEach(x=>{const i=RSD.links.findIndex(q=>(q.l||'').toLowerCase()===x.l.toLowerCase());if(i>=0)RSD.links[i]=x;else if(RSD.links.length<RS_SEC.links.max)RSD.links.push(x)});
+  ['edu','skills','proj','intern','cert'].forEach(k=>{if(d[k].length)RSD[k]=d[k]});
+  if(d.sum)RSD.sum=d.sum;if(d.ach)RSD.ach=d.ach;if(d.goal)RSD.goal=d.goal;
+  drawRsEd();
+  const P=[['edu','education'],['skills','skill groups'],['proj','projects'],['intern','internships'],['cert','certificates']].filter(x=>d[x[0]].length).map(x=>d[x[0]].length+' '+x[1]);
+  if(d.links.length)P.unshift(d.links.length+' links');if(d.sum)P.push('summary');if(d.ach)P.push('achievements');if(d.goal)P.push('goal');
+  flash('Filled in: '+(P.join(', ')||'your contact details')+'. Check everything, then tap Done.');
+  const h=$('#pf-rs h4');if(h)setTimeout(()=>h.scrollIntoView({behavior:'smooth',block:'start'}),120);
+}
+async function rsImport(f){
+  if(!f)return;if(f.size>12e6){flash('That file is too large (max 12 MB).');return}
+  const c=$('#pf-rs .rsi');if(c)c.classList.add('busy');flash('Reading your resume…');
+  try{const d=rsParse(await rsReadFile(f));if(!rsAny(d)){flash('I could not find resume details in that file. Try Paste text.');return}rsApply(d)}
+  catch(e){flash((e&&e.message)||'I could not read that file.')}
+  finally{const c2=$('#pf-rs .rsi');if(c2)c2.classList.remove('busy')}
+}
+/* ui: file input, paste sheet, import card */
+{const i=document.createElement('input');i.type='file';i.id='rsi-file';i.hidden=true;i.accept='.pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain';document.body.appendChild(i);
+ i.addEventListener('change',()=>{const f=i.files&&i.files[0];i.value='';rsImport(f)});
+ const p=document.createElement('div');p.className='sheet';p.id='rsp';SHEETS.rsp='#rsp';document.body.appendChild(p);
+ p.innerHTML='<div class="grab"></div><h3>Paste your resume text</h3><p>Open your resume, select everything, copy it, and paste it here. It stays on your phone.</p><textarea id="rsp-t" placeholder="Paste here"></textarea><button type="button" id="rsp-go">Fill my resume</button>';
+ $('#rsp-go').addEventListener('click',()=>{const t=$('#rsp-t').value;if(t.trim().length<30){flash('Paste your resume text first.');return}const d=rsParse(t);if(!rsAny(d)){flash('I could not find resume details in that text.');return}$('#rsp-t').value='';closeTop();setTimeout(()=>rsApply(d),350)});
+}
+$('#pf-rs').addEventListener('click',e=>{const b=e.target.closest('[data-ri]');if(!b)return;buzz(6);if(b.dataset.ri==='file')$('#rsi-file').click();else{openSheet('rsp');setTimeout(()=>$('#rsp-t').focus(),400)}});
 </script>
 <script>
 (function(){
-  var BV='2026.12.15.06';window.__BV=BV;
+  var BV='2026.12.15.07';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
