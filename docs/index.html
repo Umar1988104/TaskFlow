@@ -18,8 +18,8 @@ html[data-nat] #splash{display:none!important}
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1');r.setAttribute('data-spd',(s.theme==='dark'||(s.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))?'1':'0')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
 <meta charset="UTF-8">
-<!--var BV='2026.12.15.04'-->
-<meta name="app-version" content="2026.12.15.04">
+<!--var BV='2026.12.15.05'-->
+<meta name="app-version" content="2026.12.15.05">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1449,6 +1449,88 @@ body.lite #hub{background:var(--bg)}
 @keyframes hbIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
 #hub.show .hbi{animation:hbIn .5s cubic-bezier(.2,.9,.3,1.1) both;animation-delay:calc(var(--i)*55ms + 60ms)}
 @media(prefers-reduced-motion:reduce){#hub.show .hbi{animation:none}}
+
+/* ===== v17: resume profile ===== */
+#rsm{padding:0;max-height:94vh;background:var(--bg)}
+#rsm .ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#rsm .grab{background:rgba(255,255,255,.45);margin:0 auto 14px;position:relative;z-index:1}
+.rs-hero{position:relative;overflow:hidden;padding:12px 18px 22px;text-align:center;color:#fff;border-radius:22px 22px 30px 30px;background:radial-gradient(90% 70% at 100% 0%,rgba(255,255,255,.22),transparent 60%),linear-gradient(165deg,#6a46ff 0%,#3b2bd6 55%,#1d1670 100%)}
+.rs-hero::before{content:'';position:absolute;right:22px;top:34px;width:22px;height:22px;background:#fff;opacity:.9;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.rs-hero::after{content:'';position:absolute;left:-40px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.08)}
+.rs-hero>*{position:relative;z-index:1}
+.rs-av{display:inline-block;padding:4px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 12px 30px -8px rgba(0,0,0,.45)}
+.rs-av .avt{width:104px;height:104px;font-size:52px}
+#rsm.show .rs-av{animation:rsPop .6s cubic-bezier(.2,.9,.3,1.3) both}
+.rs-hero h2{color:#fff!important;margin:12px 0 4px;font-size:calc(27px*var(--fs));font-weight:800;letter-spacing:-.6px;line-height:1.1;overflow-wrap:anywhere}
+.rs-ct,.rs-lk{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.rs-p{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.17);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.3);color:#fff;font-size:calc(14px*var(--fs));font-weight:600;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.rs-p span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a.rs-p:active{background:rgba(255,255,255,.3)}
+.rs-lk .rs-p{background:#fff;color:#2c1fb0;box-shadow:0 6px 14px -6px rgba(0,0,0,.4)}
+.rs-pc{margin:16px auto 0;max-width:230px;height:22px;border-radius:11px;background:rgba(255,255,255,.18);position:relative;overflow:hidden}
+.rs-pc i{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:rgba(255,255,255,.28)}
+.rs-pc span{position:relative;display:block;line-height:22px;font-size:12px;font-weight:700;letter-spacing:.2px}
+.rs-in{padding:4px 16px 8px}
+.rs-c{margin-top:12px;padding:16px;border-radius:20px;background:var(--card);box-shadow:var(--shadow)}
+#rsm.show .rs-c{animation:rsIn .5s cubic-bezier(.2,.9,.3,1.1) both;animation-delay:calc(var(--i)*60ms + 120ms)}
+.rs-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:calc(12.5px*var(--fs));font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--sub)}
+.rs-h i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,var(--c1),var(--c2))}
+.rs-h i .ico{width:17px;height:17px}
+.rs-c p{margin:0;font-size:calc(15.5px*var(--fs));line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.rs-t{position:relative;padding:0 0 14px 18px;border-left:2px solid color-mix(in srgb,var(--blue) 25%,transparent);margin-left:5px}
+.rs-t:last-child{padding-bottom:0}
+.rs-t::before{content:'';position:absolute;left:-6px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px var(--card)}
+.rs-t b{display:block;font-size:calc(16px*var(--fs));font-weight:700;letter-spacing:-.2px;overflow-wrap:anywhere}
+.rs-t span{display:block;margin-top:1px;font-size:calc(14.5px*var(--fs));color:var(--txt)}
+.rs-t small{display:block;margin-top:2px;font-size:calc(13px*var(--fs));color:var(--sub)}
+.rs-t p{margin-top:6px;font-size:calc(14.5px*var(--fs))}
+.rs-sk+.rs-sk{margin-top:12px}
+.rs-sk b{display:block;margin-bottom:6px;font-size:calc(14px*var(--fs));font-weight:700}
+.rs-sk div,.rs-tc{display:flex;flex-wrap:wrap;gap:6px}
+.rs-sk i,.rs-tc i{font-style:normal;padding:6px 11px;border-radius:999px;font-size:calc(13.5px*var(--fs));font-weight:600;color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,transparent)}
+.rs-pj+.rs-pj{margin-top:14px;padding-top:14px;border-top:.5px solid var(--sep)}
+.rs-pt{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rs-pt b{font-size:calc(16px*var(--fs));font-weight:700;overflow-wrap:anywhere}
+.rs-pt a{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);text-decoration:none}
+.rs-pt a .ico{width:15px;height:15px}
+.rs-tc{margin:8px 0}
+.rs-tc i{font-size:12px;padding:4px 9px}
+.rs-ul{margin:0;padding:0;list-style:none}
+.rs-ul li{position:relative;padding:0 0 9px 22px;font-size:calc(15px*var(--fs));line-height:1.45;overflow-wrap:anywhere}
+.rs-ul li:last-child{padding-bottom:0}
+.rs-ul li::before{content:'';position:absolute;left:3px;top:6px;width:10px;height:10px;background:linear-gradient(145deg,#ffd60a,#ff9f0a);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);transform:scale(1.5)}
+.rs-ce{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rs-ce+.rs-ce{margin-top:12px;padding-top:12px;border-top:.5px solid var(--sep)}
+.rs-ce b{display:block;font-size:calc(15px*var(--fs));font-weight:650;overflow-wrap:anywhere}
+.rs-ce small{display:block;margin-top:1px;color:var(--sub);font-size:calc(13px*var(--fs))}
+.rs-ce a{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue)}
+.rs-goal{background:linear-gradient(135deg,color-mix(in srgb,#6a46ff 16%,var(--card)),var(--card))}
+.rs-goal p{font-size:calc(17px*var(--fs));font-weight:650;line-height:1.4;letter-spacing:-.2px}
+.rs-empty{text-align:center;padding:26px 18px}
+.rs-empty b{display:block;font-size:calc(18px*var(--fs));margin-bottom:6px}
+.rs-empty span{color:var(--sub);font-size:calc(14.5px*var(--fs));line-height:1.45}
+.rs-bar{position:sticky;bottom:0;z-index:2;display:flex;gap:10px;margin-top:6px;padding:16px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 60%,transparent)}
+.rs-bar button{border:0;font:inherit;cursor:pointer;height:54px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:9px;transition:transform .15s}
+.rs-bar button:active{transform:scale(.97)}
+.rs-ed{flex:1;color:#fff;font-size:calc(17px*var(--fs));font-weight:700;background:linear-gradient(135deg,#6a46ff,#4e26f2);box-shadow:0 12px 24px -10px rgba(78,38,242,.7)}
+.rs-ed .ico{width:20px;height:20px}
+.rs-sh{width:54px;background:var(--card);color:var(--txt);box-shadow:var(--shadow)}
+.rs-sh .ico{width:22px;height:22px}
+@keyframes rsIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes rsPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#rsm.show .rs-c,#rsm.show .rs-av{animation:none}}
+/* resume editor */
+#pf-rs h4{margin:20px 6px 8px}
+.rsx{position:relative;margin-bottom:10px;padding:12px;border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+.rsx label{display:block;margin-top:10px;font-size:12px;font-weight:600;color:var(--sub)}
+.rsx label:first-of-type{margin-top:0}
+.rsx input,.rsx textarea{display:block;width:100%;margin-top:4px;padding:11px 12px;border:0;border-radius:11px;font:inherit;font-size:16px;color:var(--txt);background:color-mix(in srgb,var(--txt) 6%,transparent);resize:none;outline:0}
+.rsx input:focus,.rsx textarea:focus{box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 55%,transparent)}
+.rsx-x{float:right;margin:-2px -2px 4px 8px;padding:4px 8px;border:0;background:none;color:var(--red);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.rsx-h{display:block;margin-top:6px;font-style:normal;font-size:12px;color:var(--sub)}
+.rsx-add{display:block;width:100%;padding:13px;border:1.5px dashed color-mix(in srgb,var(--blue) 45%,transparent);border-radius:14px;background:none;color:var(--blue);font:inherit;font-weight:650;cursor:pointer}
+.rsx-q{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.rsx-q button{padding:7px 12px;border:0;border-radius:999px;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);font:inherit;font-size:13px;font-weight:650;cursor:pointer}
 </style>
 </head>
 <body class="v8">
@@ -1695,7 +1777,7 @@ body.lite #hub{background:var(--bg)}
 </div>
 
 <div class="sheet" id="pf"><div class="grab"></div>
-  <div class="pfh"><button type="button" id="pf-cancel" class="pfb">Cancel</button><b>Edit Profile</b><button type="button" id="pf-save" class="pfb pfd">Done</button></div>
+  <div class="pfh"><button type="button" id="pf-cancel" class="pfb">Cancel</button><b>Edit Resume</b><button type="button" id="pf-save" class="pfb pfd">Done</button></div>
   <div class="sm" id="pf-err" style="color:var(--red);text-align:center;min-height:0;margin:0 6px"></div>
   <div id="pf-top"></div><div id="pf-ctl"></div>
   <h4>About you</h4><div class="pfg">
@@ -1703,13 +1785,9 @@ body.lite #hub{background:var(--bg)}
     <label class="pfr"><i style="--c:#34c759"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg></i><div><span>Mobile number</span><input id="pf-p" type="tel" inputmode="numeric" maxlength="14" placeholder="10 digits" autocomplete="tel"></div></label>
     <label class="pfr"><i style="--c:#ff9500"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></i><div><span>Email</span><input id="pf-e" type="email" maxlength="60" placeholder="you@example.com" autocomplete="email"></div></label>
     <label class="pfr"><i style="--c:#ff2d55"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16v-6a2 2 0 00-2-2H6a2 2 0 00-2 2zM4 16c2 1.5 3 1.5 4 0s3-1.5 4 0 3 1.5 4 0 2-1.5 4 0M12 12V8M12 5.5v.5"/></svg></i><div><span>Date of birth</span><input id="pf-b" type="date"></div></label>
-  </div>
-  <h4>Education and place</h4><div class="pfg">
-    <label class="pfr"><i style="--c:#5856d6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5l8-2 8 2v16M9 21v-5h6v5M8 9h2M14 9h2M8 12.5h2M14 12.5h2"/></svg></i><div><span>College or school</span><input id="pf-c" maxlength="60" placeholder="Where you study"></div></label>
-    <label class="pfr"><i style="--c:#af52de"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg></i><div><span>Course and year</span><input id="pf-k" maxlength="40" placeholder="e.g. B.Tech CSE, 2nd year"></div></label>
     <label class="pfr"><i style="--c:#30b0c7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><div><span>City</span><input id="pf-y" maxlength="40" placeholder="Your city"></div></label>
   </div>
-  <h4>About me</h4><div class="pfg"><label class="pfr" style="align-items:flex-start"><i style="--c:#ff3b30"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v10H9l-4 4z"/></svg></i><div><span>A goal or a line about you</span><textarea id="pf-a" rows="3" maxlength="140" placeholder="Write something short"></textarea><em class="pfc" id="pf-cnt">0/140</em></div></label></div>
+  <div id="pf-rs"></div>
   <p class="sm" style="margin:14px 8px 0;text-align:center">Your details stay on this phone and in your backup file. They are never sent anywhere.</p>
   <input id="pf-file" type="file" accept="image/*" hidden>
 </div>
@@ -2788,7 +2866,7 @@ function act(a,b){
 $('#settings').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.qt){const a=b.dataset.qt;if(a==='theme'){S.theme=S.theme==='auto'?'dark':S.theme==='dark'?'light':'auto'}else if(a==='anim'){S.anim=S.anim===false}else if(a==='haptics'){S.haptics=S.haptics===false}else if(a==='backup'){act('bk-now',b);return}saveS();applyTheme();renderSettings();return}
-  if(b.dataset.pf){openProfile();return}
+  if(b.dataset.pf){openResume();return}
   if(b.dataset.sgt){S.sgo=S.sgo||{};S.sgo[b.dataset.sgt]=!S.sgo[b.dataset.sgt];saveS();b.parentElement.classList.toggle('open');return}
   if(b.dataset.act){act(b.dataset.act,b);return}
   const k=b.dataset.k;if(!k)return;let v=b.dataset.v;
@@ -3357,6 +3435,7 @@ function revealRings(root){
 }
 /* ===== what's new, flip card ===== */
 const CHANGES=[
+ {v:'2026.12.15.05',t:'Your profile is now a resume',i:['Tap your profile to see a resume page: photo, name, email, phone and links at the top','Summary, education, technical skills, projects, internship, achievements, certificates and goal','Tap Edit at the bottom to fill in everything, and Share to send it as text']},
  {v:'2026.12.15.04',t:'A brand-new More screen',i:['More is now a clean launcher with big tiles for Wallet, Remember, Notepad, Progress and Profile','Live hints on each tile, like notes count, streak and items to sort','The Home More button opens the same launcher, with Home extras one tap away']},
  {v:'2026.12.15.03',t:'New profile editor and a faster app',i:['New Edit Profile screen: big avatar with progress ring, photo, emoji or initial, and gradient colours','Contact-style fields with icons, and Cancel and Done at the top','Smooth mode in Settings turns off blur effects on slower phones (Auto by default)','Long task lists now load in pages with a Show more button, so Today and Upcoming open quickly','Money calendar and weekly charts calculate much faster with many expenses']},
  {v:'2026.12.15.02',t:'Security & Trust, and Remember as saved messages',i:['New Security & Trust screen in Settings: see your protection at a glance, what goes online, and your recent online activity','Full Privacy Policy and Terms of Use, shown once for you to agree to','Stronger app PIN: salted and slowed down, and the app pauses after 5 wrong tries','Encrypted backups locked with your own passphrase, and normal backups no longer contain your PIN','Delete all my data now really deletes everything, including Wallet and Remember','Remember is now a saved-messages chat: type or paste a message or link, search, filter, pin, copy, and turn any message into a task, note, expense or event']},
@@ -3563,7 +3642,7 @@ document.addEventListener('click',e=>{
   if(b=q('[data-log]')){e.stopPropagation();const v=parseFloat(prompt('How many did you finish? It is added to your count.','1'));if(v>0)cntAdd(b.dataset.log,Math.round(v));return}
   if(b=q('[data-hdone]')){e.stopPropagation();const t=tasks.find(x=>x.id===b.dataset.hdone);if(t&&!b.__d){b.__d=1;buzz('ok');b.classList.add('on');const c=b.closest('.hc');if(c)c.classList.add('cdone');burst(b);setTimeout(()=>{pushUndo('Task completed');logDone(t);t.done=true;Store.save(tasks);render()},S.anim===false?0:420)}return}
   if(b=q('[data-hq]')){e.stopPropagation();const k=b.dataset.hq;if(k==='task')$('#fab').click();else if(k==='exp')openExp('');else if(k==='cal'){const n=new Date();CAL={y:n.getFullYear(),m:n.getMonth(),sel:ymd(n)};openSheet('cal')}else if(k==='goals'){GE='';fillGoal(null);openSheet('sg')}else if(k==='subs'){SBE='';fillSub(null);openSheet('sb')}else if(k==='cash')openSheet('cs');else if(k==='notes')setTab('notes');else if(k==='progress')setTab('progress');else if(k==='profile')openProfile();return}
-  if(b=q('.hav')){e.stopPropagation();openProfile();return}
+  if(b=q('.hav')){e.stopPropagation();openResume();return}
   if(b=q('[data-od]')){e.stopPropagation();if(b.dataset.od==='review')setTab('today');else{const td=ymd(new Date()),L=tasks.filter(t=>!t.done&&!t.repeat&&t.date&&!t.any&&t.date<td);pushUndo('Overdue tasks moved');L.forEach(t=>{t.date=td;delete t.fired});Store.save(tasks);render();flash(L.length+(L.length===1?' task':' tasks')+' moved to today')}return}
   if(b=q('[data-hsh]')){e.stopPropagation();const k=b.dataset.hsh;if(k==='today'||k==='money')setTab(k);else if(k==='cs')openSheet('cs');else if(k==='ml'){LE=null;fillLoan(null);openSheet('ml')}else if(k==='sb'){SBE='';fillSub(null);openSheet('sb')}else if(k==='sg'){GE='';fillGoal(null);openSheet('sg')}return}
   if(b=q('[data-hgo]')){e.stopPropagation();setTab(b.dataset.hgo);return}
@@ -3632,8 +3711,8 @@ function chkContact(ph,em){if(ph&&!okPhone(ph))return 'Enter a valid 10-digit mo
 let PFA={k:'initial',e:'',c:'',c2:'',photo:'',_ph:'',m:'initial'};
 function openProfile(){
   const p=pfd(),a=p.av||{};PFA={k:a.k||'initial',e:a.e||'',c:a.c||'',c2:a.c2||'',photo:p.photo||'',_ph:'',m:p.photo?'photo':(a.k==='emoji'?'emoji':'initial')};
-  $('#pf-n').value=S.name||'';$('#pf-p').value=p.phone||'';$('#pf-e').value=p.email||'';$('#pf-b').value=p.dob||'';$('#pf-c').value=p.college||'';$('#pf-k').value=p.course||'';$('#pf-y').value=p.city||'';$('#pf-a').value=p.about||'';$('#pf-err').textContent='';
-  $('#pf-cnt').textContent=$('#pf-a').value.length+'/140';
+  $('#pf-n').value=S.name||'';$('#pf-p').value=p.phone||'';$('#pf-e').value=p.email||'';$('#pf-b').value=p.dob||'';$('#pf-y').value=p.city||'';$('#pf-err').textContent='';
+  RSD=rsGet();drawRsEd();
   openSheet('pf');$('#pf').scrollTop=0;
 }
 function pfAv(){
@@ -3672,9 +3751,10 @@ $('#pf').addEventListener('click',e=>{
     if(!n){bad('Please enter your name',$('#pf-n'));return}
     const ce=chkContact(ph,em);if(ce){bad(ce,ph&&!okPhone(ph)?$('#pf-p'):$('#pf-e'));return}
     if(dob&&(dob>ymd(new Date())||dob<'1900-01-01')){bad('Enter a valid date of birth',$('#pf-b'));return}
-    const p=pfd();S.name=n;p.phone=ph?okPhone(ph):'';p.email=em;p.dob=dob;p.college=$('#pf-c').value.trim();p.course=$('#pf-k').value.trim();p.city=$('#pf-y').value.trim();p.about=$('#pf-a').value.trim();
+    const le=rsLinkErr();if(le){bad(le.m,le.el||$('#pf-n'));return}
+    const p=pfd();S.name=n;p.phone=ph?okPhone(ph):'';p.email=em;p.dob=dob;p.city=$('#pf-y').value.trim();rsSave(p);
     p.av=PFA.k==='initial'&&!PFA.c?null:{k:PFA.k,e:PFA.e,c:PFA.c,c2:PFA.c2||''};p.photo=PFA.photo||'';
-    saveS();applyTheme();renderSettings();render();closeTop();flash('Profile saved');
+    saveS();applyTheme();renderSettings();render();try{drawResume()}catch(e){}closeTop();flash('Resume saved');
   }
 });
 $('#pf').addEventListener('input',e=>{
@@ -7143,10 +7223,136 @@ $('#hub').addEventListener('click',e=>{
   if(k==='widgets'){openSheet('more8');return}
   closeAll();setTimeout(()=>setTab(k),340);
 });
+
+/* ===== v17: resume profile ===== */
+var RSD={};
+const RS_SEC={
+ links:{t:'Links',add:'Add link',max:8,f:[['l','Label','e.g. GitHub'],['u','Link','github.com/yourname','url']]},
+ edu:{t:'Education',add:'Add education',max:6,f:[['s','School or college','e.g. Galgotias University'],['d','Degree and branch','e.g. B.Tech CSE (AI)'],['y','Years','e.g. 2024 – 2028'],['g','Grade (optional)','CGPA or %']]},
+ skills:{t:'Technical skills',add:'Add skill group',max:10,f:[['g','Group','e.g. Languages'],['i','Skills, separated by commas','Python, C++, JavaScript']]},
+ proj:{t:'Projects',add:'Add project',max:10,f:[['n','Project name',''],['t','Tech used, separated by commas','HTML, CSS, JavaScript'],['u','Link (optional)','github.com/you/project','url'],['d','What it does and what you did','','area']]},
+ intern:{t:'Internship',add:'Add internship',max:8,f:[['c','Company',''],['r','Role',''],['y','Period','e.g. Jun – Aug 2026'],['d','What you worked on','','area']]},
+ cert:{t:'Certificates',add:'Add certificate',max:12,f:[['n','Certificate',''],['o','Issued by',''],['y','Year',''],['u','Link (optional)','','url']]}
+};
+const RS_Q=['GitHub','LinkedIn','Codolio','LeetCode','Portfolio'];
+const rsA=x=>Array.isArray(x)?x:[];
+function rsHref(u){u=String(u||'').trim();if(!u)return '';if(/^https?:\/\//i.test(u))return u;if(/^[a-z][a-z0-9+.-]*:/i.test(u))return '';if(/^[^\s\/]+\.[^\s\/]{2,}(\/\S*)?$/.test(u))return 'https://'+u;return ''}
+const rsShow=u=>String(u||'').replace(/^https?:\/\/(www\.)?/i,'').replace(/\/$/,'');
+const rsChips=t=>String(t||'').split(',').map(x=>x.trim()).filter(Boolean);
+function rsGet(){
+  const p=pfd(),r=p.rs||{},o={};
+  Object.keys(RS_SEC).forEach(k=>o[k]=rsA(r[k]).map(x=>Object.assign({},x)));
+  o.sum=r.sum!=null?r.sum:(p.about||'');o.ach=r.ach||'';o.goal=r.goal||'';
+  if(!o.edu.length&&r.sum==null&&(p.college||p.course))o.edu.push({s:p.college||'',d:p.course||''});
+  return o;
+}
+function rsClean(){
+  const c={};
+  Object.keys(RS_SEC).forEach(k=>{c[k]=rsA(RSD[k]).map(it=>{const n={};RS_SEC[k].f.forEach(f=>{n[f[0]]=String(it[f[0]]||'').trim()});return n}).filter(it=>Object.values(it).some(Boolean))});
+  c.sum=String(RSD.sum||'').trim();c.ach=String(RSD.ach||'').split('\n').map(x=>x.trim()).filter(Boolean).join('\n');c.goal=String(RSD.goal||'').trim();
+  return c;
+}
+function rsSave(p){const c=rsClean();p.rs=c;const e=c.edu[0];p.college=e?e.s:'';p.course=e?e.d:'';p.about=c.sum.slice(0,140)}
+function rsLinkErr(){
+  for(const k of['links','proj','cert']){const L=rsA(RSD[k]);for(let i=0;i<L.length;i++){const u=String(L[i].u||'').trim();if(u&&!rsHref(u))return{m:'Check this link: '+u.slice(0,32),el:document.querySelector('#pf-rs [data-s="'+k+'"][data-i="'+i+'"][data-f="u"]')}}}
+  return null;
+}
+/* editor */
+function rsFH(sec,i,f,v){
+  const k=f[0],lab=f[1],ph=f[2]||'',ty=f[3]||'',at='data-s="'+sec+'" data-i="'+i+'" data-f="'+k+'"';
+  return '<label>'+lab+(ty==='area'?'<textarea rows="3" maxlength="500" '+at+' placeholder="'+esc(ph)+'">'+esc(v||'')+'</textarea>':'<input '+at+' maxlength="120" value="'+esc(v||'')+'" placeholder="'+esc(ph)+'"'+(ty==='url'?' inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false"':'')+'>')+'</label>';
+}
+function drawRsEd(){
+  const box=$('#pf-rs');if(!box)return;
+  const lst=k=>{const X=RS_SEC[k];
+    let q='';if(k==='links'){const used=RSD.links.map(x=>(x.l||'').toLowerCase());const free=RS_Q.filter(n=>!used.includes(n.toLowerCase()));if(free.length&&RSD.links.length<X.max)q='<div class="rsx-q">'+free.map(n=>'<button type="button" data-rx="addl" data-s="links" data-v="'+n+'">＋ '+n+'</button>').join('')+'</div>'}
+    return '<h4>'+X.t+'</h4>'+q+RSD[k].map((it,i)=>'<div class="rsx"><button type="button" class="rsx-x" data-rx="del" data-s="'+k+'" data-i="'+i+'">Remove</button>'+X.f.map(f=>rsFH(k,i,f,it[f[0]])).join('')+'</div>').join('')+(RSD[k].length<X.max?'<button type="button" class="rsx-add" data-rx="add" data-s="'+k+'">＋ '+X.add+'</button>':'')};
+  const tx=(h,key,rows,max,ph,hint)=>'<h4>'+h+'</h4><div class="rsx"><textarea rows="'+rows+'" maxlength="'+max+'" data-rt="'+key+'" placeholder="'+esc(ph)+'">'+esc(RSD[key]||'')+'</textarea>'+(hint?'<em class="rsx-h">'+hint+'</em>':'')+'</div>';
+  box.innerHTML=lst('links')+tx('Summary','sum',4,600,'Two or three lines about who you are and what you build')+lst('edu')+lst('skills')+lst('proj')+lst('intern')+tx('Achievements','ach',4,1200,'One achievement per line','One achievement per line')+lst('cert')+tx('Goal','goal',3,300,'What you are aiming for, for example a software internship');
+}
+$('#pf-rs').addEventListener('click',e=>{
+  const b=e.target.closest('[data-rx]');if(!b)return;const s=b.dataset.s,a=b.dataset.rx;buzz(6);
+  if(a==='del'){RSD[s].splice(+b.dataset.i,1);drawRsEd();return}
+  const it=a==='addl'?{l:b.dataset.v}:{};RSD[s].push(it);drawRsEd();
+  const L=document.querySelectorAll('#pf-rs [data-s="'+s+'"][data-i="'+(RSD[s].length-1)+'"]');
+  const t=L[a==='addl'?1:0];if(t){t.focus();setTimeout(()=>t.scrollIntoView({block:'center',behavior:'smooth'}),60)}
+});
+$('#pf-rs').addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.s&&RSD[t.dataset.s])RSD[t.dataset.s][+t.dataset.i][t.dataset.f]=t.value;
+  else if(t.dataset.rt)RSD[t.dataset.rt]=t.value;
+});
+/* resume view */
+{const h=document.createElement('div');h.className='sheet';h.id='rsm';document.body.appendChild(h);SHEETS.rsm='#rsm'}
+const RSI={
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/>',
+  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/>',
+  pin:'<path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3A4 4 0 0011 18.7l1-1"/>',
+  out:'<path d="M7 17L17 7M9 7h8v8"/>',
+  sum:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+  edu:'<path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/>',
+  skills:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+  proj:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+  intern:'<path d="M4 8h16v11H4zM9 8V6a1 1 0 011-1h4a1 1 0 011 1v2M4 13h16"/>',
+  ach:'<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4.5a3 3 0 003 4M16 6h3.5a3 3 0 01-3 4M12 13v4M8.5 20.5h7M10 17h4"/>',
+  cert:'<circle cx="12" cy="9" r="5"/><path d="M8.5 13L7 21l5-3 5 3-1.5-8"/>',
+  goal:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/>',
+  edit:'<path d="M4 20h4L19 9a2.8 2.8 0 00-4-4L4 16z"/>',
+  share:'<path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/>'
+};
+const rsIc=k=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+RSI[k]+'</svg>';
+function drawResume(){
+  const el=$('#rsm');if(!el)return;
+  const p=pfd(),r=rsGet(),nm=(S.name||'').trim()||'Your name',ph=p.phone?'+91 '+p.phone:'';
+  const pill=(ic,t,h)=>h?'<a class="rs-p" href="'+esc(h)+'"'+(/^https?:/.test(h)?' target="_blank" rel="noopener"':'')+'>'+rsIc(ic)+'<span>'+esc(t)+'</span></a>':'<span class="rs-p">'+rsIc(ic)+'<span>'+esc(t)+'</span></span>';
+  const links=r.links.filter(x=>rsHref(x.u));
+  const done=[p.photo||(p.av&&p.av.k),p.email,p.phone,links.length,r.sum,r.edu.length,r.skills.length,r.proj.length,r.intern.length,r.ach,r.cert.length,r.goal].filter(Boolean).length,pct=Math.round(done/12*100);
+  let n=0;
+  const card=(k,title,c1,c2,body,cls)=>'<div class="rs-c'+(cls?' '+cls:'')+'" style="--i:'+(n++)+'"><div class="rs-h"><i style="--c1:'+c1+';--c2:'+c2+'">'+rsIc(k)+'</i>'+title+'</div>'+body+'</div>';
+  let h='<div class="rs-hero"><div class="grab"></div><div class="rs-av">'+avHTML()+'</div><h2>'+esc(nm)+'</h2>'
+   +(p.city?'<div class="rs-ct">'+pill('pin',p.city)+'</div>':'')
+   +((p.email||ph)?'<div class="rs-ct">'+(p.email?pill('mail',p.email,'mailto:'+p.email):'')+(ph?pill('phone',ph,'tel:+91'+p.phone):'')+'</div>':'')
+   +(links.length?'<div class="rs-lk">'+links.map(x=>pill('link',x.l||rsShow(x.u),rsHref(x.u))).join('')+'</div>':'')
+   +(pct<100?'<div class="rs-pc"><i style="width:'+pct+'%"></i><span>Resume '+pct+'% complete</span></div>':'')+'</div><div class="rs-in">';
+  const any=r.sum||r.edu.length||r.skills.length||r.proj.length||r.intern.length||r.ach||r.cert.length||r.goal;
+  if(!any)h+='<div class="rs-c rs-empty"><b>Your resume builds itself</b><span>Tap Edit and add your summary, education, skills, projects and more. Everything you add shows up here like a real resume.</span></div>';
+  if(r.sum)h+=card('sum','Summary','#7c7bff','#4e26f2','<p>'+esc(r.sum)+'</p>');
+  if(r.edu.length)h+=card('edu','Education','#5ac8fa','#0a84ff',r.edu.map(x=>'<div class="rs-t"><b>'+esc(x.s||x.d)+'</b>'+(x.s&&x.d?'<span>'+esc(x.d)+'</span>':'')+((x.y||x.g)?'<small>'+esc([x.y,x.g].filter(Boolean).join(' · '))+'</small>':'')+'</div>').join(''));
+  if(r.skills.length)h+=card('skills','Technical skills','#47d98a','#0a9d58',r.skills.map(x=>'<div class="rs-sk">'+(x.g?'<b>'+esc(x.g)+'</b>':'')+'<div>'+rsChips(x.i).map(c=>'<i>'+esc(c)+'</i>').join('')+'</div></div>').join(''));
+  if(r.proj.length)h+=card('proj','Projects','#ff9f0a','#ff5e3a',r.proj.map(x=>{const u=rsHref(x.u);return '<div class="rs-pj"><div class="rs-pt"><b>'+esc(x.n||'Untitled project')+'</b>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" aria-label="Open project">'+rsIc('out')+'</a>':'')+'</div>'+(x.t?'<div class="rs-tc">'+rsChips(x.t).map(c=>'<i>'+esc(c)+'</i>').join('')+'</div>':'')+(x.d?'<p>'+esc(x.d)+'</p>':'')+'</div>'}).join(''));
+  if(r.intern.length)h+=card('intern','Internship','#bf5af2','#7d3cf0',r.intern.map(x=>'<div class="rs-t"><b>'+esc(x.c||x.r)+'</b>'+(x.c&&x.r?'<span>'+esc(x.r)+'</span>':'')+(x.y?'<small>'+esc(x.y)+'</small>':'')+(x.d?'<p>'+esc(x.d)+'</p>':'')+'</div>').join(''));
+  if(r.ach)h+=card('ach','Achievements','#ffd60a','#ff9f0a','<ul class="rs-ul">'+r.ach.split('\n').map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>');
+  if(r.cert.length)h+=card('cert','Certificates','#ff6b8a','#ff2d55',r.cert.map(x=>{const u=rsHref(x.u);return '<div class="rs-ce"><div><b>'+esc(x.n||'Certificate')+'</b>'+((x.o||x.y)?'<small>'+esc([x.o,x.y].filter(Boolean).join(' · '))+'</small>':'')+'</div>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" aria-label="Open certificate">'+rsIc('out')+'</a>':'')+'</div>'}).join(''));
+  if(r.goal)h+=card('goal','Goal','#6a46ff','#2d1fb8','<p>'+esc(r.goal)+'</p>','rs-goal');
+  h+='</div><div class="rs-bar"><button type="button" class="rs-ed" data-rs="edit">'+rsIc('edit')+'Edit</button><button type="button" class="rs-sh" data-rs="share" aria-label="Share resume">'+rsIc('share')+'</button></div>';
+  el.innerHTML=h;
+}
+function rsText(){
+  const p=pfd(),r=rsGet(),L=[(S.name||'').trim()||'Resume'];
+  const c=[p.city,p.email,p.phone?'+91 '+p.phone:''].filter(Boolean).join(' | ');if(c)L.push(c);
+  r.links.filter(x=>rsHref(x.u)).forEach(x=>L.push((x.l?x.l+': ':'')+rsHref(x.u)));
+  const sec=(t,a)=>{if(a&&a.length){L.push('','== '+t+' ==');a.forEach(x=>L.push(x))}};
+  if(r.sum)sec('Summary',[r.sum]);
+  sec('Education',r.edu.map(x=>[x.s,x.d,x.y,x.g].filter(Boolean).join(' | ')));
+  sec('Technical skills',r.skills.map(x=>(x.g?x.g+': ':'')+x.i));
+  sec('Projects',r.proj.map(x=>[x.n,x.t,x.u,x.d].filter(Boolean).join(' | ')));
+  sec('Internship',r.intern.map(x=>[x.c,x.r,x.y,x.d].filter(Boolean).join(' | ')));
+  sec('Achievements',r.ach?r.ach.split('\n').map(x=>'- '+x):[]);
+  sec('Certificates',r.cert.map(x=>[x.n,x.o,x.y,x.u].filter(Boolean).join(' | ')));
+  if(r.goal)sec('Goal',[r.goal]);
+  return L.join('\n');
+}
+function openResume(){drawResume();openSheet('rsm');setTimeout(()=>{const e=$('#rsm');if(e)e.scrollTop=0},30)}
+$('#rsm').addEventListener('click',e=>{
+  const b=e.target.closest('[data-rs]');if(!b)return;buzz(6);
+  if(b.dataset.rs==='edit')openProfile();
+  else if(b.dataset.rs==='share'){const t=rsText();if(navigator.share)navigator.share({text:t}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>flash('Resume copied')).catch(()=>prompt('Copy your resume:',t));else prompt('Copy your resume:',t)}
+});
 </script>
 <script>
 (function(){
-  var BV='2026.12.15.04';window.__BV=BV;
+  var BV='2026.12.15.05';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
