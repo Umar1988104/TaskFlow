@@ -18,8 +18,8 @@ html[data-nat] #splash{display:none!important}
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1');r.setAttribute('data-spd',(s.theme==='dark'||(s.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))?'1':'0')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
 <meta charset="UTF-8">
-<!--var BV='2026.12.16.02'-->
-<meta name="app-version" content="2026.12.16.02">
+<!--var BV='2026.12.15.04'-->
+<meta name="app-version" content="2026.12.15.04">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1419,25 +1419,36 @@ body.lite *,body.lite *::before,body.lite *::after{-webkit-backdrop-filter:none!
 body.lite .tabs,body.lite.v8 .tabs,body.lite #mbar{background:var(--bg)!important}
 body.lite #mpop,body.lite .pk-m{background:var(--card)!important}
 body.lite #more8{background:var(--bg)!important}
-/* ===== v12: More hub (calm iOS list) ===== */
-#mhub{background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(40px) saturate(1.8);backdrop-filter:blur(40px) saturate(1.8);max-height:80vh}
-body.lite #mhub{background:var(--bg)}
-#mhub h3{font-size:calc(28px*var(--fs));font-weight:700;letter-spacing:-.5px;margin:10px 6px 16px}
-.mh-l{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 0 0 .5px var(--sep)}
-.mh-l+.mh-l{margin-top:12px}
-.mh-r{position:relative;display:flex;align-items:center;gap:14px;width:100%;height:58px;padding:0 16px 0 14px;text-align:left;color:var(--txt);font-size:calc(17px*var(--fs));font-weight:500;letter-spacing:-.2px;transition:background .15s}
-.mh-r+.mh-r::before{content:"";position:absolute;top:0;left:62px;right:0;border-top:.5px solid var(--sep)}
-.mh-r:active{background:color-mix(in srgb,var(--txt) 8%,transparent)}
-.mh-r i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;font-style:normal;color:var(--txt);background:color-mix(in srgb,var(--txt) 6%,transparent)}
-.mh-r i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.mh-r span{flex:1;min-width:0}
-.mh-r .bd{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--red);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center}
-.mh-r .ch{flex:none;width:8px;height:14px;fill:none;stroke:var(--sub);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
-@keyframes mhIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-#mhub.show .mh-r{animation:mhIn .32s both cubic-bezier(.2,.9,.3,1);animation-delay:calc(var(--n)*40ms)}
-
 body.lite #wlo.vw{background:rgba(10,10,14,.94)}
 body.lite .sheet{background:var(--bg)!important}
+
+/* ===== v16: new More hub ===== */
+#hub{background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5);max-height:88vh}
+body.lite #hub{background:var(--bg)}
+#hub button{border:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease}
+#hub button:active{transform:scale(.97)}
+#hub .ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#hub .hbh{display:flex;align-items:center;gap:12px;margin:8px 2px 16px}
+#hub .hbh .avt{width:48px;height:48px;font-size:22px}
+#hub .hbh b{display:block;font-size:calc(21px*var(--fs));font-weight:700;letter-spacing:-.4px;line-height:1.15}
+#hub .hbh span{display:block;color:var(--sub);font-size:calc(13px*var(--fs));margin-top:2px}
+#hub .hbw{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;width:100%;padding:18px;border-radius:22px;color:#fff;text-align:left;background:radial-gradient(130% 150% at 100% 0%,#6a46ff 0%,transparent 58%),linear-gradient(135deg,#201d44,#0c0b1c);box-shadow:0 12px 28px -8px rgba(78,38,242,.45)}
+#hub .hbw::after{content:'';position:absolute;right:18px;top:14px;width:16px;height:16px;background:#fff;opacity:.9;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+#hub .hbw i{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.25)}
+#hub .hbw b{display:block;font-size:calc(18px*var(--fs));font-weight:700;letter-spacing:-.3px}
+#hub .hbw small{display:block;margin-top:2px;color:rgba(255,255,255,.72);font-size:calc(13px*var(--fs))}
+#hub .hbg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+#hub .hbt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:16px 14px 15px;min-height:118px;border-radius:20px;background:var(--card);color:var(--txt);text-align:left;box-shadow:var(--shadow)}
+#hub .hbt i{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:0 8px 16px -6px var(--c2)}
+#hub .hbt b{display:block;font-size:calc(16px*var(--fs));font-weight:650;letter-spacing:-.2px}
+#hub .hbt small{display:block;margin-top:2px;color:var(--sub);font-size:calc(12.5px*var(--fs));line-height:1.3}
+#hub .hbd{position:absolute;top:12px;right:12px;min-width:22px;height:22px;padding:0 7px;border-radius:11px;background:var(--red);color:#fff;font:700 12.5px/22px inherit;text-align:center}
+#hub .hbp{display:flex;gap:12px;margin-top:12px}
+#hub .hbp button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 10px;border-radius:16px;background:var(--card);color:var(--txt);font-size:calc(15px*var(--fs));font-weight:600;box-shadow:var(--shadow)}
+#hub .hbp .ico{width:19px;height:19px;color:var(--sub)}
+@keyframes hbIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+#hub.show .hbi{animation:hbIn .5s cubic-bezier(.2,.9,.3,1.1) both;animation-delay:calc(var(--i)*55ms + 60ms)}
+@media(prefers-reduced-motion:reduce){#hub.show .hbi{animation:none}}
 </style>
 </head>
 <body class="v8">
@@ -1491,9 +1502,6 @@ body.lite .sheet{background:var(--bg)!important}
 <div id="lpo" hidden></div><div id="lpm" hidden></div>
 
 
-<div class="sheet" id="mhub"><div class="grab"></div><h3>More</h3>
-  <div id="mh-b"></div>
-</div>
 <div class="sheet" id="add8"><div class="grab"></div><h3>Add</h3>
   <div class="a8in"><input id="a8-in" type="text" placeholder="Try “chai 20” or “call Rahul 5pm”" autocomplete="off" enterkeyhint="done"><button id="a8-go" aria-label="Add" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   <button class="a8pv" id="a8-pv" type="button" hidden></button>
@@ -3349,7 +3357,7 @@ function revealRings(root){
 }
 /* ===== what's new, flip card ===== */
 const CHANGES=[
- {v:'2026.12.16.02',t:'A calmer More menu',i:['More is now a quiet iOS-style list with thin line icons and one neutral tone','Only your five pages: Remember, Notepad, Wallet, Progress and Profile','The Home More bar opens the same menu, with the old Home extras one row away']},
+ {v:'2026.12.15.04',t:'A brand-new More screen',i:['More is now a clean launcher with big tiles for Wallet, Remember, Notepad, Progress and Profile','Live hints on each tile, like notes count, streak and items to sort','The Home More button opens the same launcher, with Home extras one tap away']},
  {v:'2026.12.15.03',t:'New profile editor and a faster app',i:['New Edit Profile screen: big avatar with progress ring, photo, emoji or initial, and gradient colours','Contact-style fields with icons, and Cancel and Done at the top','Smooth mode in Settings turns off blur effects on slower phones (Auto by default)','Long task lists now load in pages with a Show more button, so Today and Upcoming open quickly','Money calendar and weekly charts calculate much faster with many expenses']},
  {v:'2026.12.15.02',t:'Security & Trust, and Remember as saved messages',i:['New Security & Trust screen in Settings: see your protection at a glance, what goes online, and your recent online activity','Full Privacy Policy and Terms of Use, shown once for you to agree to','Stronger app PIN: salted and slowed down, and the app pauses after 5 wrong tries','Encrypted backups locked with your own passphrase, and normal backups no longer contain your PIN','Delete all my data now really deletes everything, including Wallet and Remember','Remember is now a saved-messages chat: type or paste a message or link, search, filter, pin, copy, and turn any message into a task, note, expense or event']},
  {v:'2026.12.15.01',t:'Remember',i:['New Remember page: share anything from other apps to TaskFlow and sort it later into a task, note, expense or event','Quick notes made from the Add sheet are no longer blank','Needs the new Android app build to receive shares']},
@@ -6210,7 +6218,7 @@ function fill8(){
   try{fill8()}catch(e){console.error(e)}
   el.appendChild(sh);return r}}
 addEventListener('click',e=>{
-  const o=e.target.closest&&e.target.closest('[data-m8open]');if(o){e.stopPropagation();buzz(6);mhOpen();return}
+  const o=e.target.closest&&e.target.closest('[data-m8open]');if(o){e.stopPropagation();buzz(6);openHub();return}
   const c=e.target.closest&&e.target.closest('[data-c8]');if(c){e.stopPropagation();buzz(6);openAdd8();return}
   const t=e.target.closest&&e.target.closest('#more8 [data-hgo],#more8 [data-hq],#more8 [data-hx],#more8 [data-hnote],#more8 [data-qa8],#more8 [data-wrp]');
   if(t&&!t.__re){e.stopPropagation();e.preventDefault();closeAll();setTimeout(()=>{t.__re=1;t.click();t.__re=0},340)}
@@ -6218,42 +6226,6 @@ addEventListener('click',e=>{
 let __rz8;addEventListener('resize',()=>{clearTimeout(__rz8);__rz8=setTimeout(()=>{if(tab==='home'){const el=$('#home');if(el){setVars8();dver++;renderHome()}}},250)});
 new MutationObserver(()=>{if(tab==='home'){setVars8()}}).observe(document.body,{attributes:true,attributeFilter:['data-tab']});
 
-
-/* ===== v12: the More hub (tiles, search) ===== */
-SHEETS.mhub='#mhub';
-function mhBuild(){
-  const P={
-    rem:'<svg viewBox="0 0 24 24"><path d="M4 13l2-8h12l2 8M4 13v6h16v-6M4 13h5l1 2h4l1-2h5"/></svg>',
-    note:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v13a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1zM14 3v5h5M8 12h8M8 16h6"/></svg>',
-    wal:'<svg viewBox="0 0 24 24"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5H17a1 1 0 0 1 1 1v1"/><path d="M3.5 7.5v10a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-13a2 2 0 0 1-2-2"/><circle cx="16.5" cy="13.5" r=".9"/></svg>',
-    prog:'<svg viewBox="0 0 24 24"><path d="M5 20v-8M12 20V4M19 20v-5"/></svg>',
-    me:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c.6-3.6 3.8-5.5 7.5-5.5s6.9 1.9 7.5 5.5"/></svg>',
-    grid:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>'
-  };
-  let rn=0;try{rn=rmOpen().length}catch(e){}
-  const CH='<svg class="ch" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg>';
-  const G=[[['tab|remember','Remember',P.rem,rn],['tab|notes','Notepad',P.note],['tab|wallet','Wallet',P.wal]],
-           [['tab|progress','Progress',P.prog],['tab|settings','Profile',P.me]]];
-  if(tab==='home')G.push([['sheet|more8','More on Home',P.grid]]);
-  let n=0;
-  $('#mh-b').innerHTML=G.map(g=>'<div class="mh-l">'+g.map(x=>'<button type="button" class="mh-r" style="--n:'+(n++)+'" data-mh="'+x[0]+'"><i>'+x[2]+'</i><span>'+x[1]+'</span>'+(x[3]?'<b class="bd">'+x[3]+'</b>':'')+CH+'</button>').join('')+'</div>').join('');
-}
-function mhOpen(){
-  if(stack.includes('mhub'))return;
-  mhBuild();openSheet('mhub');
-}
-toggleMenu=function(){
-  if(stack.length&&stack[stack.length-1]==='mhub'){closeTop();return}
-  if(stack.length){closeAll();setTimeout(mhOpen,340)}else mhOpen();
-};
-addEventListener('click',e=>{
-  const t=e.target.closest&&e.target.closest('#mhub [data-mh]');if(!t||t.__re)return;
-  e.stopPropagation();e.preventDefault();buzz(8);
-  const k=t.dataset.mh.split('|');
-  if(k[0]==='sheet'){openSheet(k[1]);return}
-  closeAll();
-  setTimeout(()=>{if(k[0]==='tab')setTab(k[1]);else{t.__re=1;t.click();t.__re=0}},340);
-},true);
 
 /* ===== v11: alive and physical (ripple, pull, peek, haptics, focus scene, orbit, corkboard, wallet) ===== */
 /* ---- haptic language ---- */
@@ -7138,10 +7110,43 @@ Object.assign(SHEETS,{st:'#st',lg:'#lg',lgok:'#lgok',eb:'#eb'});
 const lgIv=setInterval(legalGate,2500);setTimeout(legalGate,1500);
 
 dver++;try{render();if(tab==='home')renderHome();nxRefresh()}catch(e){console.error(e)}
+
+/* ===== v16: new More hub (replaces the popup menu and the long More sheet) ===== */
+{const h=document.createElement('div');h.className='sheet';h.id='hub';document.body.appendChild(h);SHEETS.hub='#hub'}
+function hubDraw(){
+  const el=$('#hub');if(!el)return;
+  let rm=0,nn=0,st=0;
+  try{rm=rmOpen().length}catch(e){}
+  try{nn=(M.notes||[]).filter(x=>(x.t||'').trim()).length}catch(e){}
+  try{st=stats().streak}catch(e){}
+  let wd=0;try{const b=$('#more8 .m8b');wd=b?b.children.length:0}catch(e){}
+  const U='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg>';
+  const GR='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>';
+  const tile=(i,k,c1,c2,icon,t,sub,badge)=>`<button class="hbt hbi" style="--i:${i};--c1:${c1};--c2:${c2}" data-hb="${k}"><i>${icon}</i><span><b>${t}</b><small>${sub}</small></span>${badge?`<em class="hbd">${badge}</em>`:''}</button>`;
+  const nm=(S.name||'').trim();
+  el.innerHTML=`<div class="grab"></div>
+  <div class="hbh hbi" style="--i:0">${avHTML()}<div><b>${nm?esc(nm):'More'}</b><span>${new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}</span></div></div>
+  <button class="hbw hbi" style="--i:1" data-hb="wallet"><i>${ic('lock')}</i><span><b>Wallet</b><small>Your documents, locked and private</small></span></button>
+  <div class="hbg">
+    ${tile(2,'remember','#ffb340','#ff7a00',ic('inbox'),'Remember',rm?rm+' to sort':'All sorted',rm>0?(rm>99?'99+':rm):0)}
+    ${tile(3,'notes','#ffe066','#f5a300',ic('note'),'Notepad',nn?nn+(nn===1?' note':' notes'):'Write something down')}
+    ${tile(4,'progress','#47d98a','#0a9d58',ic('chart'),'Progress',st?st+'-day streak':'Start your streak')}
+    ${tile(5,'settings','#7c7bff','#4e26f2',U,'Profile','Settings and backup')}
+  </div>
+  <div class="hbp hbi" style="--i:6"><button data-hb="srch">${ic('search')}Search</button>${wd?`<button data-hb="widgets">${GR}Home extras</button>`:''}</div>`;
+}
+function openHub(){hubDraw();openSheet('hub')}
+toggleMenu=function(){if(stack.includes('hub'))closeTop();else openHub()};
+$('#hub').addEventListener('click',e=>{
+  const b=e.target.closest('[data-hb]');if(!b)return;buzz(6);const k=b.dataset.hb;
+  if(k==='srch'){closeTop();setTimeout(()=>$('#sbtn').click(),320);return}
+  if(k==='widgets'){openSheet('more8');return}
+  closeAll();setTimeout(()=>setTab(k),340);
+});
 </script>
 <script>
 (function(){
-  var BV='2026.12.16.02';window.__BV=BV;
+  var BV='2026.12.15.04';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
