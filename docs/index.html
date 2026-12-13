@@ -18,8 +18,8 @@ html[data-nat] #splash{display:none!important}
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1');r.setAttribute('data-spd',(s.theme==='dark'||(s.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))?'1':'0')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
 <meta charset="UTF-8">
-<!--var BV='2026.12.15.08'-->
-<meta name="app-version" content="2026.12.15.08">
+<!--var BV='2026.12.15.10'-->
+<meta name="app-version" content="2026.12.15.10">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1659,6 +1659,72 @@ a.rs-p:active{background:rgba(255,255,255,.3)}
 .hx-ok b{display:block;font-size:calc(16px*var(--fs))}.hx-ok span{font-size:calc(13.5px*var(--fs));color:var(--sub)}
 #home .htiles{padding-top:2px}
 .gd-ok{display:block;width:100%;margin-top:14px;height:50px;border:0;border-radius:16px;font:inherit;font-size:16px;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(135deg,#6a46ff,#4e26f2)}
+
+/* ===== v21: skin, one look for every page ===== */
+.safe,.hh.ph{background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.24),transparent 55%),linear-gradient(160deg,#6a46ff 0%,#3b2bd6 58%,#241a9a 100%)!important;color:#fff!important;border-radius:var(--kr3)!important;box-shadow:var(--kglow)!important}
+.safe small,.safe b,.safe span,.hh.ph *{color:#fff!important}
+.safe small,.safe span{opacity:.86}
+.safe canvas.h8c,.hh.ph canvas.h8c{filter:brightness(0) invert(1);opacity:.6}
+body.calm .safe{background:var(--blue)!important;box-shadow:none!important}
+#next{background:linear-gradient(135deg,var(--brand),var(--brand2))!important;color:#fff!important;box-shadow:var(--kglow)!important;border-radius:18px!important}
+#next *{color:#fff!important}#next small{opacity:.82}
+body.calm #next{background:var(--blue)!important;box-shadow:none!important}
+.nx8.pill{background:linear-gradient(135deg,var(--brand),var(--brand2))!important;box-shadow:var(--kglow)!important}
+body.calm .nx8.pill{background:var(--blue)!important;box-shadow:none!important}
+#dash h2,#progress h2,#notes h2{font-size:calc(19px*var(--fs))!important;font-weight:800!important;letter-spacing:-.3px;text-transform:none!important;color:var(--txt)!important}
+.pgrid .pst,.pc,.revc{border-radius:var(--kr2)!important}
+.pst b{letter-spacing:-.3px}
+.pgrid{border-radius:var(--kr2)!important;overflow:hidden}
+.revc:not(.wrc){background:linear-gradient(135deg,var(--brand),var(--brand2))!important;box-shadow:var(--kglow)!important}
+body.calm .revc:not(.wrc){background:var(--blue)!important;box-shadow:none!important}
+
+/* ===== v22: your card ===== */
+#ucard-slot{margin:20px 0 4px}
+.uc-wrap{display:flex;flex-direction:column;align-items:center}
+.uc-tilt{width:100%;max-width:380px;container-type:inline-size;touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent;will-change:transform;user-select:none;-webkit-user-select:none}
+.uc-card{position:relative;overflow:hidden;aspect-ratio:1.586/1;border-radius:24px;color:#fff;padding:5cqw 5cqw 4.4cqw;display:flex;flex-direction:column;background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:0 22px 44px -18px var(--c2),inset 0 0 0 .5px rgba(255,255,255,.4);backface-visibility:hidden}
+.uc-card.f0{--c1:#7a58ff;--c2:#241a9a}.uc-card.f1{--c1:#13c2c2;--c2:#0b4f8a}.uc-card.f2{--c1:#46e08f;--c2:#0a6b4a}
+.uc-card::before{content:'';position:absolute;right:-12cqw;top:-14cqw;width:46cqw;height:46cqw;border-radius:50%;background:rgba(255,255,255,.1)}
+.uc-card::after{content:'';position:absolute;left:-16cqw;bottom:-22cqw;width:60cqw;height:60cqw;border-radius:50%;background:rgba(255,255,255,.07)}
+.uc-card>*{position:relative;z-index:1}
+.uc-shine{position:absolute!important;inset:0;z-index:2!important;pointer-events:none;background:radial-gradient(circle at var(--mx,28%) var(--my,8%),rgba(255,255,255,.38),transparent 52%),linear-gradient(115deg,transparent 38%,rgba(255,255,255,.16) 50%,transparent 62%);mix-blend-mode:soft-light}
+.uc-top{display:flex;align-items:center;justify-content:space-between;font-size:3.1cqw;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.92}
+.uc-top em{font-style:normal;padding:1.2cqw 2.6cqw;border-radius:99px;background:rgba(255,255,255,.18);letter-spacing:.04em;text-transform:none}
+.uc-id{display:flex;align-items:center;gap:4cqw;margin-top:3.6cqw}
+.uc-id .avt{width:17cqw;height:17cqw;font-size:8cqw;box-shadow:0 0 0 .7cqw rgba(255,255,255,.75)}
+.uc-id b{display:block;font-size:6cqw;font-weight:800;letter-spacing:-.02em;line-height:1.12;overflow-wrap:anywhere}
+.uc-id span{display:block;margin-top:.8cqw;font-size:3.3cqw;opacity:.85;line-height:1.3}
+.uc-ct{display:flex;flex-direction:column;gap:.7cqw;margin-top:auto;font-size:3.2cqw;font-weight:600;opacity:.95}
+.uc-ct span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uc-lk{display:flex;flex-wrap:wrap;gap:1.6cqw;margin-top:2.4cqw}
+.uc-lk i{font-style:normal;padding:1.2cqw 2.8cqw;border-radius:99px;font-size:2.9cqw;font-weight:800;background:#fff;color:#2c1fb0}
+.uc-g4{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;margin-top:3.4cqw}
+.uc-g4 div{padding:2.4cqw 3cqw;border-radius:3.6cqw;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 .4px rgba(255,255,255,.35)}
+.uc-g4 b{display:block;font-size:7cqw;font-weight:800;letter-spacing:-.03em;line-height:1}
+.uc-g4 small{display:block;margin-top:.8cqw;font-size:2.8cqw;opacity:.85;font-weight:600}
+.uc-bars{display:flex;align-items:flex-end;gap:1.6cqw;height:9cqw;margin-top:auto}
+.uc-bars i{flex:1;min-height:1.2cqw;border-radius:1cqw;background:rgba(255,255,255,.75)}
+.uc-gd{display:flex;align-items:center;gap:3.6cqw;margin-top:3cqw}
+.uc-gd>i{flex:none;width:19cqw;height:19cqw;border-radius:5cqw;display:grid;place-items:center;font-style:normal;font-size:11cqw;background:rgba(255,255,255,.2)}
+.uc-gd b{display:block;font-size:5.4cqw;font-weight:800}.uc-gd small{display:block;margin-top:.6cqw;font-size:3.1cqw;opacity:.9}
+.uc-gd u{display:block;height:1.8cqw;margin-top:2cqw;border-radius:1cqw;background:rgba(255,255,255,.25);overflow:hidden}.uc-gd u u{height:100%;margin:0;background:#fff}
+.uc-g3{display:flex;gap:2.2cqw;margin-top:auto}
+.uc-g3 div{flex:1;padding:2cqw 1.6cqw;border-radius:3.4cqw;text-align:center;background:rgba(255,255,255,.16)}
+.uc-g3 b{display:block;font-size:5.2cqw;font-weight:800}.uc-g3 small{display:block;font-size:2.5cqw;opacity:.88;font-weight:600}
+.uc-dots{display:flex;gap:7px;margin-top:12px}.uc-dots i{width:7px;height:7px;border-radius:50%;background:var(--sub);opacity:.35;transition:all .25s}.uc-dots i.on{opacity:1;width:20px;border-radius:4px;background:var(--blue)}
+.uc-hint{margin-top:8px;font-size:calc(12.5px*var(--fs));color:var(--sub)}
+#ucz{max-width:none;max-height:none;height:100%;top:0;padding:0;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:rgba(8,8,28,.8)!important;-webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important;transform:none!important;opacity:0;transition:opacity .25s,visibility .25s}
+#ucz.show{opacity:1}
+#ucz .uc-wrap{width:100%;padding:0 18px}
+#ucz .uc-tilt{max-width:430px}
+#ucz.show .uc-tilt{animation:ucZoom .5s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes ucZoom{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.ucz-x{color:#fff!important;position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top));width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.ucz-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;align-items:center;max-width:92vw}#ucz-ct{order:5}.ucz-bar button{white-space:nowrap}
+.ucz-bar button{border:0;height:46px;padding:0 18px;border-radius:23px;font:inherit;font-size:15px;font-weight:700;color:#fff!important;cursor:pointer;background:rgba(255,255,255,.2)!important}
+.ucz-bar button[data-uz=share]{background:linear-gradient(135deg,#7a58ff,#4e26f2)!important;box-shadow:0 10px 22px -8px rgba(78,38,242,.8)}
+.ucz-bar button.sq{width:46px;padding:0;font-size:24px;line-height:1}
+@media(prefers-reduced-motion:reduce){#ucz.show .uc-tilt{animation:none}}
 </style>
 </head>
 <body class="v8">
@@ -2068,7 +2134,7 @@ const KEY='taskflow.v1',SKEY='taskflow.settings',LOGKEY='taskflow.log',CKEY='tas
 const jget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 var dver=0;const jset=(k,v)=>{dver++;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){try{if(!window.__lsw||Date.now()-window.__lsw>6e4){window.__lsw=Date.now();flash('Phone storage is full. Recent changes may not be saved')}}catch(_){}}};
 const Store={load:()=>jget(KEY,[]),save(t){jset(KEY,t);setTimeout(sync,0)}};
-const DEF={theme:'auto',accent:'#007aff',anim:true,haptics:true,rem:[60,10],snooze:10,name:'',h24:false,ampm:'contest',showDone:true,tags:true,morning:true,morningTime:'07:30',autoBackup:'daily',autoPri:true,lastBackup:'',lastBackupErr:'',wr:{},wrSeen:'',keepMonths:3,autoCarry:true,swipe:'on',confirmDel:true,bkSnooze:'',classCard:true,classRem:true,classMin:10,classNudge:false,addStyle:'button',boxStyle:'comfy',dailyLimit:0,udharBal:false,pin:'',monthStart:1,hideAmt:false,moneyRemind:false,moneyTime:'21:00',noDate:'today',weeklyReview:true,reviewTime:'20:00',pack:'default',calm:false,todHdr:true,accentAuto:false,textSize:'normal',leftHand:false,view:'list',introDone:false,src:{codeforces:true,leetcode:true,codechef:true,atcoder:true}};
+const DEF={theme:'auto',accent:'#6f4cff',anim:true,haptics:true,rem:[60,10],snooze:10,name:'',h24:false,ampm:'contest',showDone:true,tags:true,morning:true,morningTime:'07:30',autoBackup:'daily',autoPri:true,lastBackup:'',lastBackupErr:'',wr:{},wrSeen:'',keepMonths:3,autoCarry:true,swipe:'on',confirmDel:true,bkSnooze:'',classCard:true,classRem:true,classMin:10,classNudge:false,addStyle:'button',boxStyle:'comfy',dailyLimit:0,udharBal:false,pin:'',monthStart:1,hideAmt:false,moneyRemind:false,moneyTime:'21:00',noDate:'today',weeklyReview:true,reviewTime:'20:00',pack:'default',calm:false,todHdr:true,accentAuto:false,textSize:'normal',leftHand:false,view:'list',introDone:false,src:{codeforces:true,leetcode:true,codechef:true,atcoder:true}};
 let S=Object.assign({},DEF,jget(SKEY,{}));S.src=Object.assign({},DEF.src,S.src||{});
 const saveS=()=>jset(SKEY,S);
 /* online activity log: only the website name, the time and whether it worked. No paths, no data. */
@@ -2119,7 +2185,7 @@ function applyTheme(){
   const dark=pk.mode?pk.mode==='dark':(S.theme==='dark'||(S.theme==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches));
   document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.dataset.pack=(S.calm&&S.pack==='glass')?'default':(S.pack||'default');
   document.documentElement.style.setProperty('--fs',({normal:1,large:1.12,xl:1.25})[S.textSize]||1);document.body.classList.toggle('lh',!!S.leftHand);
-  document.documentElement.style.setProperty('--blue',(S.accentAuto&&S.pf&&S.pf.av&&S.pf.av.c)||S.accent);document.body.classList.toggle('calm',!!S.calm);
+  {const ac=(S.accentAuto&&S.pf&&S.pf.av&&S.pf.av.c)||S.accent;document.documentElement.style.setProperty('--blue',dark&&ac==='#6f4cff'?'#8f74ff':ac)}document.body.classList.toggle('calm',!!S.calm);
   const m=document.querySelector('meta[name=theme-color]');if(m){let bg='';try{bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()}catch(e){}m.content=bg||(dark?'#000000':'#f2f2f7')}
   document.body.classList.toggle('noanim',!S.anim);document.body.classList.toggle('bs-compact',S.boxStyle==='compact');document.body.classList.toggle('bs-detail',S.boxStyle==='detail');document.body.dataset.add=S.addStyle;document.body.dataset.mode=S.mode==='simple'?'simple':'full';
 }
@@ -2944,7 +3010,7 @@ function renderProgress(){
 }
 $('#progress').addEventListener('click',e=>{if(e.target.closest('#rv-open')){revOff=0;openSheet('rev')}});
 const packRow=()=>`<div class="srow col"><span>Theme pack</span><div class="packs">${Object.keys(PACKS).map(k=>{const p=PACKS[k];return `<button data-k="pack" data-v="${k}" class="pk${S.pack===k?' on':''}" aria-label="${p.n}"><i style="background:${p.bg||'linear-gradient(135deg,#f2f2f7 50%,#000 50%)'}"><b style="background:${p.cd||'#8e8e93'}"></b></i><small>${p.n}</small></button>`}).join('')}</div></div>`;
-const SWATCH=['#007aff','#af52de','#34c759','#ff9500','#ff2d92','#30b0c7'];
+const SWATCH=['#6f4cff','#007aff','#af52de','#34c759','#ff9500','#ff2d92','#30b0c7'];
 const BUILD='__BUILD__';
 function settingsTop(){
   const nm=S.name||'You',th=S.theme||'auto',tile=(a,ic,l,on)=>`<button class="qt${on?' on':''}" data-qt="${a}"><span>${ic}</span><b>${l}</b></button>`;
@@ -2974,6 +3040,7 @@ function renderSettings(){
     grp('Contest platforms',Object.keys(SRC).map(n=>sw(`data-src="${n}"`,SRC[n].n,S.src[n])).join(''))+
     grp('Data',seg('autoBackup','Automatic backup to your phone',[['off','Off'],['daily','Daily'],['weekly','Weekly']])+btn('bk-now','Back up now'+(S.lastBackup?' · last '+agoTxt(S.lastBackup):''))+btn('ota-url','Update link: '+esc(S.otaUrl||'not set'))+btn('ota-check','Check for updates now')+btn('whatsnew',"What's new")+`<div class="srow"><span style="font-size:calc(13px*var(--fs));color:var(--sub)">${FS()?(S.lastBackup?'Last saved '+S.lastBackup+' in Documents/TaskFlow':'Not saved yet')+(S.lastBackupErr?' · '+esc(S.lastBackupErr):''):'Automatic backup works in the Android app. Here, use Download backup.'}</span></div>`+btn('dl','Download backup')+btn('cp','Copy backup to clipboard')+`<label class="srow btn" for="bk-file"><span>Restore from file…</span></label><input id="bk-file" type="file" accept=".json,application/json" hidden>`+btn('clear','Delete all tasks and history','danger'))+
     grp('Help',btn('help','Help, feedback and about')+btn('semail','Support email: '+esc(S.supportEmail||'not set'))+btn('intro','Show the welcome screens again'))+
+    '<div id="ucard-slot"></div>'+
     `<p class="sm" style="margin:14px 6px 0">TaskFlow 8.0 · version ${window.__BV}</p>`;
 }
 function act(a,b){
@@ -3563,6 +3630,8 @@ function revealRings(root){
 }
 /* ===== what's new, flip card ===== */
 const CHANGES=[
+ {v:'2026.12.15.10',t:'Your smart card',i:['A new card in Settings, right below Help','Tap it to flip between Identity, Stats and Garden, or swipe to switch','Hold it to zoom, then tilt it with your finger or your phone','Share the card as an image, with your contact details hidden unless you choose to show them']},
+ {v:'2026.12.15.09',t:'One look across the app',i:['The whole app now uses the brand violet, with a lighter shade in dark mode','Money and Progress get the same glowing hero cards as Home','The next-task bar and section headings match the new style','You can still pick any other accent colour in Settings']},
  {v:'2026.12.15.08',t:'A new Home and a smarter plant',i:['Home is redesigned: a progress ring, your streak, today\'s tasks and your plant in one hero card','Your plant now grows only when you finish ALL tasks due today. 2 of 3 does not count','Perfect days in a row give bonus growth, and a rain day protects a streak','Water and taps keep your plant happy but no longer make it grow']},
  {v:'2026.12.15.07',t:'Fill your resume automatically',i:['In Edit Resume, tap Choose file and pick your resume as PDF, Word or text','It reads the file on your phone and fills in links, education, skills, projects and more','Prefer to copy and paste? Use Paste text instead. Check everything, then tap Done']},
  {v:'2026.12.15.06',t:'Bloom Garden: grow a plant',i:['A new plant-growing game. Open More, then Bloom Garden','Water it, tap to cheer it on, and watch it grow through the day and night sky','Finishing tasks and focus sessions in TaskFlow fills your water tank','Unlock six flowers, collect them, and decorate with new pots','Daily gift, daily quests and growth boosts keep it fresh']},
@@ -8128,10 +8197,105 @@ renderHome=function(){
   <div class="hx-h">Quick links</div><div class="hgrid">${gi('cal','📅','Calendar')}${gi('goals','🎯','Goals')}${gi('subs','🔁','Subscriptions')}${gi('cash','💵','Cash')}${gi('progress','📊','Progress')}${gi('profile','👤','Profile')}</div>`;
 };
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hgd]');if(b){e.stopPropagation();buzz(6);openGarden()}},true);
+
+/* ===== v21: one-time accent migration to the brand violet ===== */
+if(!S.skin4){if(S.accent==='#007aff'&&!S.accentAuto)S.accent='#6f4cff';S.skin4=1;saveS();applyTheme()}
+
+/* ===== v22: your smart card ===== */
+var UC={f:+(S.ucf||0)%3,contact:false};
+const ucFaces=['Identity','Stats','Garden'];
+function ucFace(i){
+  const p=pfd(),r=rsGet(),nm=(S.name||'').trim()||'Your name';
+  if(i===0){
+    gdLoad();const e=r.edu[0],sub=e?[e.d,e.s].filter(Boolean).join(' · '):[p.course,p.college].filter(Boolean).join(' · ')||'Add your details in Profile';
+    const lk=r.links.filter(x=>rsHref(x.u)).slice(0,4);
+    return '<div class="uc-top"><span>TaskFlow</span><em>Lv '+G.lv+'</em></div><div class="uc-id">'+avHTML('avt')+'<div><b>'+esc(nm)+'</b><span>'+esc(sub)+'</span></div></div>'
+      +'<div class="uc-ct">'+(p.email?'<span>'+esc(p.email)+'</span>':'')+(p.phone?'<span>+91 '+esc(p.phone)+'</span>':'')+'</div>'
+      +(lk.length?'<div class="uc-lk">'+lk.map(x=>'<i>'+esc(x.l||rsShow(x.u))+'</i>').join('')+'</div>':'');
+  }
+  if(i===1){
+    const t=stats(),mx=Math.max(1,...t.w.map(x=>x.c)),open=tasks.filter(x=>!x.done).length;
+    return '<div class="uc-top"><span>This week</span><em>'+esc(nm.split(' ')[0])+'</em></div><div class="uc-g4"><div><b>🔥 '+t.streak+'</b><small>Day streak</small></div><div><b>'+t.week+'</b><small>Done this week</small></div><div><b>'+t.ok+'</b><small>On time</small></div><div><b>'+open+'</b><small>Open tasks</small></div></div><div class="uc-bars">'+t.w.map(x=>'<i style="height:'+Math.max(8,x.c/mx*100)+'%"></i>').join('')+'</div>';
+  }
+  gdLoad();const P=G.plant,sp=P&&GSP[P.sp],gp=P?Math.min(1,P.gp/sp.need):0;
+  return '<div class="uc-top"><span>Bloom Garden</span><em>Lv '+G.lv+'</em></div><div class="uc-gd"><i>'+hxIc()+'</i><div><b>'+(P?esc(sp.n):'No plant yet')+'</b><small>'+(P?(P.done?'In full bloom':gdStage(gp)+' · '+Math.round(gp*100)+'%'):'Plant a seed in the garden')+'</small>'+(P?'<u><u style="width:'+gp*100+'%"></u></u>':'')+'</div></div><div class="uc-g3"><div><b>🔥 '+(G.pd+(G.led.got?1:0))+'</b><small>Perfect days</small></div><div><b>'+G.best+'</b><small>Best streak</small></div><div><b>'+G.bloomed+'</b><small>Flowers</small></div></div>';
+}
+function ucPaint(c){c.className='uc-card f'+UC.f;c.innerHTML=ucFace(UC.f)+'<div class="uc-shine"></div>'}
+function ucSet(i){UC.f=(i+3)%3;S.ucf=UC.f;saveS();document.querySelectorAll('.uc-card').forEach(ucPaint);document.querySelectorAll('.uc-dots i').forEach((d,k)=>d.classList.toggle('on',k===UC.f))}
+function ucFlipTo(card,i){buzz(5);card.style.transition='transform .2s ease-in';card.style.transform='perspective(800px) rotateY(88deg)';setTimeout(()=>{ucSet(i);card.style.transition='none';card.style.transform='perspective(800px) rotateY(-88deg)';requestAnimationFrame(()=>requestAnimationFrame(()=>{card.style.transition='transform .3s cubic-bezier(.2,.9,.3,1.2)';card.style.transform=''}))},200)}
+function ucSlide(t,dir){buzz(5);t.style.transition='transform .16s ease-in';t.style.transform='translateX('+(-dir*120)+'%) rotate('+(-dir*8)+'deg)';setTimeout(()=>{ucSet(UC.f+dir);t.style.transition='none';t.style.transform='translateX('+(dir*120)+'%) rotate('+(dir*8)+'deg)';requestAnimationFrame(()=>requestAnimationFrame(()=>{t.style.transition='transform .34s cubic-bezier(.2,.9,.3,1.15)';t.style.transform=''}))},160)}
+function ucTilt(t,x,y){const r=t.getBoundingClientRect(),px=Math.min(1,Math.max(0,(x-r.left)/r.width)),py=Math.min(1,Math.max(0,(y-r.top)/r.height));t.style.transition='transform .08s linear';t.style.transform='perspective(900px) rotateX('+((.5-py)*22).toFixed(1)+'deg) rotateY('+((px-.5)*26).toFixed(1)+'deg) scale(1.02)';const c=t.firstElementChild;c.style.setProperty('--mx',(px*100).toFixed(0)+'%');c.style.setProperty('--my',(py*100).toFixed(0)+'%')}
+function ucReset(t){t.style.transition='transform .45s cubic-bezier(.2,.9,.3,1.1)';t.style.transform='';const c=t.firstElementChild;c.style.removeProperty('--mx');c.style.removeProperty('--my')}
+function ucBind(t,big){
+  const card=t.firstElementChild;let st=null,tm=0;
+  t.addEventListener('pointerdown',e=>{if(e.button>0)return;st={x:e.clientX,y:e.clientY,sw:0,mv:0,lp:0};clearTimeout(tm);if(big)ucTilt(t,e.clientX,e.clientY);else tm=setTimeout(()=>{if(st&&!st.sw&&!st.mv){st.lp=1;buzz(14);ucZoom()}},430)});
+  t.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;if(Math.abs(dx)>8||Math.abs(dy)>8)st.mv=1;
+    if(!st.sw&&Math.abs(dx)>14&&Math.abs(dx)>Math.abs(dy)*1.4){st.sw=1;clearTimeout(tm);try{t.setPointerCapture(e.pointerId)}catch(_){}}
+    if(st.sw){t.style.transition='none';t.style.transform='translateX('+dx*.7+'px) rotate('+dx*.025+'deg)'}else if(big)ucTilt(t,e.clientX,e.clientY)});
+  t.addEventListener('pointerup',e=>{clearTimeout(tm);if(!st)return;const s=st,dx=e.clientX-s.x;st=null;
+    if(s.sw){if(Math.abs(dx)>55)ucSlide(t,dx<0?1:-1);else ucReset(t)}
+    else if(!s.lp&&!s.mv)ucFlipTo(card,UC.f+1);else if(big)ucReset(t)});
+  t.addEventListener('pointercancel',()=>{clearTimeout(tm);st=null;ucReset(t)});
+  t.addEventListener('pointerleave',()=>{if(big&&!st)ucReset(t)});
+}
+function ucMount(){
+  const sl=$('#ucard-slot');if(!sl)return;
+  sl.innerHTML='<div class="uc-wrap"><div class="uc-tilt" id="uc-t"><div class="uc-card" id="uc-c" role="button" aria-label="Your card. Tap to flip."></div></div><div class="uc-dots">'+ucFaces.map((_,k)=>'<i class="'+(k===UC.f?'on':'')+'"></i>').join('')+'</div><div class="uc-hint">Tap to flip · swipe to switch · hold to zoom</div></div>';
+  ucPaint($('#uc-c'));ucBind($('#uc-t'),false);
+}
+{const z=document.createElement('div');z.className='sheet';z.id='ucz';SHEETS.ucz='#ucz';document.body.appendChild(z);
+ z.innerHTML='<button class="ucz-x" data-uz="close" aria-label="Close">×</button><div class="uc-wrap"><div class="uc-tilt" id="ucz-t"><div class="uc-card" id="ucz-c"></div></div></div><div class="ucz-bar"><button class="sq" data-uz="prev" aria-label="Previous">‹</button><button data-uz="share">Share image</button><button data-uz="contact" id="ucz-ct">Contact: hidden</button><button class="sq" data-uz="next" aria-label="Next">›</button></div>';
+ ucBind($('#ucz-t'),true);
+ z.addEventListener('click',e=>{const b=e.target.closest('[data-uz]');if(!b){if(e.target===z)closeTop();return}buzz(6);const a=b.dataset.uz;
+   if(a==='close')closeTop();else if(a==='prev')ucSlide($('#ucz-t'),-1);else if(a==='next')ucSlide($('#ucz-t'),1);
+   else if(a==='contact'){UC.contact=!UC.contact;b.textContent='Contact: '+(UC.contact?'shown':'hidden')}else if(a==='share')ucShare()});
+ addEventListener('deviceorientation',e=>{if(!z.classList.contains('show')||e.gamma==null)return;const t=$('#ucz-t');if(!t||t.matches(':active'))return;const ry=Math.max(-14,Math.min(14,e.gamma*.35)),rx=Math.max(-12,Math.min(12,((e.beta||45)-45)*-.3));t.style.transition='transform .12s linear';t.style.transform='perspective(900px) rotateX('+rx.toFixed(1)+'deg) rotateY('+ry.toFixed(1)+'deg)'},true);
+}
+function ucZoom(){ucPaint($('#ucz-c'));$('#ucz-t').style.transform='';UC.contact=false;$('#ucz-ct').textContent='Contact: hidden';openSheet('ucz')}
+/* share as an image */
+const ucPal=[['#7a58ff','#241a9a'],['#13c2c2','#0b4f8a'],['#46e08f','#0a6b4a']];
+async function ucImage(){
+  const W=1080,H=680,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d'),p=pfd(),r=rsGet(),nm=(S.name||'').trim()||'Your name',pal=ucPal[UC.f],F='system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+  const rr=(x,y,w,h,q)=>{c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,q);else c.rect(x,y,w,h)};
+  rr(0,0,W,H,64);c.clip();const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,pal[0]);g.addColorStop(1,pal[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle='rgba(255,255,255,.1)';c.beginPath();c.arc(W-60,40,200,0,7);c.fill();c.fillStyle='rgba(255,255,255,.07)';c.beginPath();c.arc(120,H+40,260,0,7);c.fill();
+  c.fillStyle='#fff';c.textBaseline='alphabetic';
+  const txt=(t,x,y,sz,wt,al,o)=>{c.font=wt+' '+sz+'px '+F;c.textAlign=al||'left';c.globalAlpha=o||1;c.fillText(t,x,y);c.globalAlpha=1};
+  const pill=(t,x,y,bg,fg)=>{c.font='800 30px '+F;const w=c.measureText(t).width+44;c.fillStyle=bg;rr(x,y-38,w,56,28);c.fill();c.fillStyle=fg;c.textAlign='left';c.fillText(t,x+22,y+2);c.fillStyle='#fff';return w+14};
+  txt(['TASKFLOW','THIS WEEK','BLOOM GARDEN'][UC.f],64,100,30,800,'left',.9);
+  if(UC.f===0){
+    gdLoad();txt('Lv '+G.lv,W-64,100,30,800,'right',.9);
+    const ax=64,ay=170,ar=96;c.save();c.beginPath();c.arc(ax+ar,ay+ar,ar,0,7);c.clip();
+    let im=null;if(p.photo)im=await new Promise(q=>{const i=new Image();i.onload=()=>q(i);i.onerror=()=>q(null);i.src=p.photo});
+    if(im)c.drawImage(im,ax,ay,ar*2,ar*2);else{const a=p.av||{},ag=c.createLinearGradient(ax,ay,ax+ar*2,ay+ar*2);ag.addColorStop(0,a.c||'#2f7bff');ag.addColorStop(1,a.c2||a.c||'#6a46ff');c.fillStyle=ag;c.fillRect(ax,ay,ar*2,ar*2);c.fillStyle='#fff';c.font='700 96px '+F;c.textAlign='center';c.fillText(a.k==='emoji'&&a.e?a.e:(nm[0]||'?').toUpperCase(),ax+ar,ay+ar+34)}
+    c.restore();c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=6;c.beginPath();c.arc(ax+ar,ay+ar,ar,0,7);c.stroke();
+    txt(nm,290,230,68,800);const e=r.edu[0],sub=e?[e.d,e.s].filter(Boolean).join(' · '):'';if(sub){c.font='500 34px '+F;let q=sub;while(q.length>3&&c.measureText(q).width>720)q=q.slice(0,-2);txt(q===sub?q:q.trimEnd()+'…',290,284,34,500,'left',.88)}
+    let y=440;if(UC.contact){if(p.email){txt(p.email,64,y,34,600);y+=48}if(p.phone){txt('+91 '+p.phone,64,y,34,600)}}
+    let x=64;r.links.filter(l=>rsHref(l.u)).slice(0,4).forEach(l=>{x+=pill(l.l||rsShow(l.u),x,590,'#fff','#2c1fb0')});
+  }else if(UC.f===1){
+    const t=stats(),open=tasks.filter(x=>!x.done).length,cells=[['🔥 '+t.streak,'Day streak'],[t.week,'Done this week'],[t.ok,'On time'],[open,'Open tasks']];
+    cells.forEach((q,i)=>{const x=64+(i%2)*500,y=150+Math.floor(i/2)*170;c.fillStyle='rgba(255,255,255,.16)';rr(x,y,452,150,36);c.fill();c.fillStyle='#fff';txt(String(q[0]),x+34,y+82,70,800);txt(q[1],x+34,y+126,28,600,'left',.85)});
+    const mx=Math.max(1,...t.w.map(x=>x.c));t.w.forEach((d,i)=>{const bh=Math.max(10,d.c/mx*110);c.fillStyle='rgba(255,255,255,.78)';rr(64+i*146,640-bh,118,bh,12);c.fill()});
+  }else{
+    gdLoad();const P=G.plant,sp=P&&GSP[P.sp],gp=P?Math.min(1,P.gp/sp.need):0;
+    c.fillStyle='rgba(255,255,255,.2)';rr(64,150,220,220,56);c.fill();c.font='140px '+F;c.textAlign='center';c.fillStyle='#fff';c.fillText(hxIc(),174,300);
+    txt(P?sp.n:'No plant yet',320,232,64,800);txt(P?(P.done?'In full bloom':gdStage(gp)+' · '+Math.round(gp*100)+'%'):'Plant a seed',320,284,34,500,'left',.9);
+    if(P){c.fillStyle='rgba(255,255,255,.25)';rr(320,318,640,22,11);c.fill();c.fillStyle='#fff';rr(320,318,Math.max(22,640*gp),22,11);c.fill()}
+    [['🔥 '+(G.pd+(G.led.got?1:0)),'Perfect days'],[G.best,'Best streak'],[G.bloomed,'Flowers']].forEach((q,i)=>{const x=64+i*322;c.fillStyle='rgba(255,255,255,.16)';rr(x,470,296,150,36);c.fill();c.fillStyle='#fff';txt(String(q[0]),x+148,550,62,800,'center');txt(q[1],x+148,596,26,600,'center',.85)});
+  }
+  return cv;
+}
+async function ucShare(){
+  try{const cv=await ucImage(),b=await new Promise(q=>cv.toBlob(q,'image/png')),f=new File([b],'taskflow-card.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'My TaskFlow card'});
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='taskflow-card.png';document.body.appendChild(a);a.click();a.remove();flash('Card image saved')}
+  }catch(e){if(e&&e.name!=='AbortError')flash('Could not share the card')}
+}
+{const _rs=renderSettings;renderSettings=function(){const r=_rs.apply(this,arguments);try{ucMount()}catch(e){}return r}}
 </script>
 <script>
 (function(){
-  var BV='2026.12.15.08';window.__BV=BV;
+  var BV='2026.12.15.10';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
