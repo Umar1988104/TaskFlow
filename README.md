@@ -102,7 +102,7 @@ If the secrets are missing, the workflow falls back to `signing/debug.keystore` 
 
 ### Build
 
-1. Open **Actions**, select **Build Android APK** and choose **Run workflow** (or push a tag such as `v8.0.0`).
+1. Open **Actions**, select **Build Android APK** and choose **Run workflow** (or push a tag such as `v2026.12.16`).
 2. When it finishes, open the newest entry under **Releases** and download the APK.
 3. Install it on your Android device. Android may ask you to allow installs from that source.
 

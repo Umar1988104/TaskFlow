@@ -1,6 +1,6 @@
 {
   "name": "taskflow",
-  "version": "6.1.0",
+  "version": "2026.12.16",
   "private": true,
   "description": "Offline, iOS-styled task and reminder app with natural-language input"
 }
