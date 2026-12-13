@@ -18,8 +18,9 @@ html[data-nat] #splash{display:none!important}
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1');r.setAttribute('data-spd',(s.theme==='dark'||(s.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))?'1':'0')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
 <meta charset="UTF-8">
-<!--var BV='2026.12.15.11'-->
-<meta name="app-version" content="2026.12.15.11">
+<!--var BV='2026.12.16.03'-->
+<meta name="app-version" content="2026.12.16.03">
+<script>try{var __o=JSON.parse(localStorage.getItem('taskflow.ota')||'null'),__m=document.querySelector('meta[name=app-version]');if(__o&&__m&&__o.v>__m.content){document.documentElement.classList.add('otaw');setTimeout(function(){document.documentElement.classList.remove('otaw')},3500)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1745,6 +1746,7 @@ body.calm .revc:not(.wrc){background:var(--blue)!important;box-shadow:none!impor
 @media(max-width:350px){.hx-chip{padding:6px 9px}.hx-msg h2{font-size:calc(19px*var(--fs))!important}}
 
 /* ===== v22: Orbit theme ===== */
+html.otaw body{opacity:0}
 :root[data-pack=orbit]{--bg:#0E1015;--card:#181B22;--txt:#fff;--sub:#A7AFBF;--sep:#2A2F3A;--bar:rgba(20,23,29,.98);--shadow:none;--b2:#C8FF4D}
 :root[data-pack=orbit] :is(.mhero,.lhero,.chero,.hh,.ph){background:var(--card)!important;border:1px solid var(--sep);box-shadow:none!important;color:var(--txt)}
 :root[data-pack=orbit] body{background:#0E1015}
@@ -8369,7 +8371,7 @@ async function ucShare(){
 </script>
 <script>
 (function(){
-  var BV='2026.12.15.11';window.__BV=BV;
+  var BV='2026.12.16.03';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
@@ -8383,11 +8385,13 @@ async function ucShare(){
         var tmp=document.createElement('div');tmp.innerHTML=o.body;
         while(tmp.firstChild)document.body.insertBefore(tmp.firstChild,keep[0]);
         run(o.code);
+        document.documentElement.classList.remove('otaw');
         setTimeout(function(){if(localStorage.getItem('taskflow.ota.ok')!==o.v){localStorage.removeItem('taskflow.ota');location.reload()}},5000);
         return;
       }
     }else if(o&&o.v&&o.v<=BV){localStorage.removeItem('taskflow.ota')}
   }catch(e){}
+  document.documentElement.classList.remove('otaw');
   run(document.getElementById('app-src').textContent);
 })();
 </script>
