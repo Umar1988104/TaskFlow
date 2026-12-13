@@ -18,8 +18,8 @@ html[data-nat] #splash{display:none!important}
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1');r.setAttribute('data-spd',(s.theme==='dark'||(s.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))?'1':'0')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
 <meta charset="UTF-8">
-<!--var BV='2026.12.16.04'-->
-<meta name="app-version" content="2026.12.16.04">
+<!--var BV='2026.12.16.05'-->
+<meta name="app-version" content="2026.12.16.05">
 <script>try{var __o=JSON.parse(localStorage.getItem('taskflow.ota')||'null'),__m=document.querySelector('meta[name=app-version]');if(__o&&__m&&__o.v>__m.content){document.documentElement.classList.add('otaw');setTimeout(function(){document.documentElement.classList.remove('otaw')},3500)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
@@ -2177,6 +2177,7 @@ const KEY='taskflow.v1',SKEY='taskflow.settings',LOGKEY='taskflow.log',CKEY='tas
 const jget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 var dver=0;const jset=(k,v)=>{dver++;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){try{if(!window.__lsw||Date.now()-window.__lsw>6e4){window.__lsw=Date.now();flash('Phone storage is full. Recent changes may not be saved')}}catch(_){}}};
 const Store={load:()=>jget(KEY,[]),save(t){jset(KEY,t);setTimeout(sync,0)}};
+const FRESH=(()=>{try{return !localStorage.getItem('taskflow.settings')}catch(e){return false}})();
 const DEF={theme:'auto',accent:'#6f4cff',anim:true,haptics:true,rem:[60,10],snooze:10,name:'',h24:false,ampm:'contest',showDone:true,tags:true,morning:true,morningTime:'07:30',autoBackup:'daily',autoPri:true,lastBackup:'',lastBackupErr:'',wr:{},wrSeen:'',keepMonths:3,autoCarry:true,swipe:'on',confirmDel:true,bkSnooze:'',classCard:true,classRem:true,classMin:10,classNudge:false,addStyle:'button',boxStyle:'comfy',dailyLimit:0,udharBal:false,pin:'',monthStart:1,hideAmt:false,moneyRemind:false,moneyTime:'21:00',noDate:'today',weeklyReview:true,reviewTime:'20:00',pack:'default',calm:false,todHdr:true,accentAuto:false,textSize:'normal',leftHand:false,view:'list',introDone:false,src:{codeforces:true,leetcode:true,codechef:true,atcoder:true}};
 let S=Object.assign({},DEF,jget(SKEY,{}));S.src=Object.assign({},DEF.src,S.src||{});
 const saveS=()=>jset(SKEY,S);
@@ -2191,7 +2192,7 @@ const PACKS={default:{n:'Default'},orbit:{n:'Orbit',mode:'dark',acc:'#C8FF4D',bg
 function applyBackup(j){
   tasks=j.tasks;Store.save(tasks);saveLog(j.log||[]);
   if(j.money){M=Object.assign({accounts:[],buckets:[],months:{},tx:[],plans:{},udhar:[],loans:[],wish:[],cash:{log:[]},goals:[],subs:[],notes:[]},j.money);saveM()}
-  if(j.habits)jset('tf_habits',j.habits);if(j.garden){jset('tf_garden',j.garden);G=null}if(j.focuslog)jset('tf_focuslog',j.focuslog);if(j.events)jset('tf_events',j.events);if(j.rem)jset('tf_rem',j.rem);if(j.settings){S=Object.assign({},DEF,j.settings,(S.pin&&!(j.settings&&j.settings.pin))?{pin:S.pin}:{});S.src=Object.assign({},DEF.src,S.src||{});saveS();applyTheme()}
+  if(j.habits)jset('tf_habits',j.habits);if(j.garden){jset('tf_garden',j.garden);G=null}if(j.focuslog)jset('tf_focuslog',j.focuslog);if(j.events)jset('tf_events',j.events);if(j.rem)jset('tf_rem',j.rem);if(j.settings){const ou=S.otaUrl;S=Object.assign({},DEF,j.settings,(S.pin&&!(j.settings&&j.settings.pin))?{pin:S.pin}:{});S.otaUrl=ou;S.src=Object.assign({},DEF.src,S.src||{});saveS();applyTheme()}
   render();renderSettings();
 }
 async function checkEmptyRestore(){
@@ -2204,9 +2205,9 @@ async function checkEmptyRestore(){
   }catch(e){}
 }
 /* ===== self update (from your GitHub Pages link) ===== */
-const otaBase=()=>{let u=(S.otaUrl||'').trim();if(!u)return '';if(!/^https?:\/\//.test(u))u='https://'+u;return u.replace(/index\.html.*$/,'').replace(/\/?$/,'/')};
+const otaBase=()=>{let u=(S.otaUrl||'').trim();if(!u)return '';if(!/^https?:\/\//.test(u))u='https://'+u;u=u.replace(/index\.html.*$/,'').replace(/\/?$/,'/');return u.toLowerCase()==='https://umar1988104.github.io/taskflow/'?u:''};
 async function checkUpdate(manual){
-  const base=otaBase();if(!base){if(manual)flash('Set your update link first');return}
+  const base=otaBase();if(!base){if(manual)flash('Set the official TaskFlow update link first');return}
   if(!manual&&S.otaT&&Date.now()-S.otaT<216e5)return;
   try{
     const r=await fetch(base+'index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
@@ -2222,7 +2223,9 @@ async function checkUpdate(manual){
   }catch(e){if(manual)flash("Couldn't check for updates. Check the link and your internet.")}
 }
 function perfLite(){const p=S.perf||'auto';if(p==='on')return true;if(p==='off')return false;const dm=navigator.deviceMemory||8,hc=navigator.hardwareConcurrency||8;return dm<=3||hc<=4}
+function dropPackAccent(){if(Object.values(PACKS).some(p=>p.acc&&p.acc===S.accent)){S.accent=DEF.accent;S.accentAuto=DEF.accentAuto}}
 function applyTheme(){
+  if(!(PACKS[S.pack]||{}).acc&&S.accent==='#C8FF4D'){S.accent=DEF.accent;S.accentAuto=DEF.accentAuto}
   document.body.classList.toggle('lite',perfLite());
   const pk=PACKS[S.pack]||{};
   const dark=pk.mode?pk.mode==='dark':(S.theme==='dark'||(S.theme==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches));
@@ -3073,7 +3076,7 @@ function renderSettings(){
   const grp=(h,x)=>`<div class="sgrp${S.sgo&&S.sgo[h]?' open':''}"><button class="sgh" data-sgt="${h}"><span class="sgic" style="background:${(SGI[h]||['⚙️','#8e8e93'])[1]}">${(SGI[h]||['⚙️'])[0]}</span><span class="sgt">${h}</span><i>›</i></button><div class="sgb"><div class="sgi"><div class="group">${x}</div></div></div></div>`;
   const k=(n,l)=>sw(`data-k="${n}"`,l,S[n]);
   $('#settings').innerHTML=settingsTop()+
-    grp('Appearance',k('calm','Calm mode')+packRow()+(S.pack==='default'||S.pack==='glass'?seg('theme','Theme',[['auto','Auto'],['dark','Dark'],['light','Light']]):'')+
+    grp('Appearance',k('calm','Calm mode')+packRow()+seg('theme','Theme',[['auto','Auto'],['dark','Dark'],['light','Light']])+
       `<div class="srow col"><span>Smooth mode</span><div class="seg">${[['auto','Auto'],['on','On'],['off','Off']].map(o=>`<button data-k="perf" data-v="${o[0]}" class="${(S.perf||'auto')===o[0]?'on':''}">${o[1]}</button>`).join('')}</div><small class="sm" style="display:block;margin-top:6px">Turns off blur effects so scrolling stays smooth on slower phones. Auto switches it on for them.</small></div>
       <div class="srow col"><span>Accent color</span><div class="dots">${SWATCH.map(c=>`<button data-k="accent" data-v="${c}" style="--c:${c}" class="${S.accent===c&&!S.accentAuto?'on':''}" aria-label="Accent color"></button>`).join('')}<button data-k="accentAuto" data-v="1" class="au${S.accentAuto?' on':''}" aria-label="Auto accent from avatar" title="Auto: follow my avatar color"></button></div>${S.accentAuto&&!(S.pf&&S.pf.av&&S.pf.av.c)?'<span class="sm">Auto uses your avatar color. Pick one in your profile.</span>':''}</div>`+k('todHdr','Time-of-day Home header')+seg('boxStyle','Task box style',[['compact','Compact'],['comfy','Comfortable'],['detail','Detailed']])+seg('addStyle','Add tasks with',[['button','Big + button'],['bar','Input bar']])+k('anim','Animations')+k('haptics','Haptic feedback')+seg('textSize','Text size',[['normal','Normal'],['large','Large'],['xl','Extra large']])+k('leftHand','Left-handed mode')+seg('swipe','Swipe between pages',[['on','On'],['edge','Edges only'],['off','Off']])+k('confirmDel','Ask before deleting'))+
     grp('Reminders',seg('rem','Default reminders for new tasks',OPTS.map(o=>[o[0],SH[o[0]]]),true)+seg('snooze','Snooze length',[[10,'10 min'],[30,'30 min'],[60,'1 hour']])+k('morning','Morning summary')+(S.morning?`<div class="srow"><span>Summary time</span><input class="tin" type="time" data-k="morningTime" value="${S.morningTime}"></div>`:'')+k('weeklyReview','Weekly review (Sunday)')+(S.weeklyReview?`<div class="srow"><span>Review time</span><input class="tin" type="time" data-k="reviewTime" value="${S.reviewTime}"></div>`:'')+btn('notif','Enable notifications'))+
@@ -3088,7 +3091,7 @@ function renderSettings(){
 }
 function act(a,b){
   if(a==='notif')askPerm();
-  else if(a==='ota-url'){const v=prompt('Your GitHub Pages link, for example https://username.github.io/repo/',S.otaUrl||'');if(v!==null){S.otaUrl=v.trim();S.otaT=0;saveS();renderSettings();if(S.otaUrl)checkUpdate(true)}}
+  else if(a==='ota-url'){const v=prompt('Your GitHub Pages link, for example https://username.github.io/repo/',S.otaUrl||'');if(v!==null){S.otaUrl=v.trim();if(S.otaUrl&&!otaBase()){S.otaUrl='';flash('Only the official TaskFlow link is allowed')}S.otaT=0;saveS();renderSettings();if(S.otaUrl)checkUpdate(true)}}
   else if(a==='ota-check')checkUpdate(true);
   else if(a==='whatsnew'){WN=CHANGES.slice(0,3);openSheet('wn')}
   else if(a==='bk-now'){if(!FS()){act('dl',b);return}askFsPerm().then(()=>autoBackup(true)).then(async ok=>{let how='';if(!ok){ok=await shareBackupFile();how=ok?'Shared ✓':''}b.firstElementChild.textContent=ok?(how||'Saved ✓'):'Could not save: '+(S.lastBackupErr||'unknown error').slice(0,60);setTimeout(renderSettings,ok?1500:6000)})}
@@ -3103,14 +3106,14 @@ function act(a,b){
 }
 $('#settings').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.qt){const a=b.dataset.qt;if(a==='theme'){S.theme=S.theme==='auto'?'dark':S.theme==='dark'?'light':'auto'}else if(a==='anim'){S.anim=S.anim===false}else if(a==='haptics'){S.haptics=S.haptics===false}else if(a==='backup'){act('bk-now',b);return}saveS();applyTheme();renderSettings();return}
+  if(b.dataset.qt){const a=b.dataset.qt;if(a==='theme'){const m=(PACKS[S.pack]||{}).mode;if(m){S.theme=m==='dark'?'light':'dark';S.pack='default';dropPackAccent()}else S.theme=S.theme==='auto'?'dark':S.theme==='dark'?'light':'auto'}else if(a==='anim'){S.anim=S.anim===false}else if(a==='haptics'){S.haptics=S.haptics===false}else if(a==='backup'){act('bk-now',b);return}saveS();applyTheme();renderSettings();return}
   if(b.dataset.pf){openResume();return}
   if(b.dataset.sgt){S.sgo=S.sgo||{};S.sgo[b.dataset.sgt]=!S.sgo[b.dataset.sgt];saveS();b.parentElement.classList.toggle('open');return}
   if(b.dataset.act){act(b.dataset.act,b);return}
   const k=b.dataset.k;if(!k)return;let v=b.dataset.v;
   if(k==='rem'){v=+v;S.rem=S.rem.includes(v)?S.rem.filter(x=>x!==v):S.rem.concat(v).sort((x,y)=>y-x)}
   else S[k]=(k==='snooze'||k==='classMin'||k==='monthStart'||k==='dailyLimit'||k==='keepMonths')?+v:v;if(k==='monthStart')mSel=mkey();
-  if(k==='pack'&&PACKS[v]&&PACKS[v].acc){S.accent=PACKS[v].acc;S.accentAuto=false}if(k==='accent')S.accentAuto=false;if(k==='accentAuto')S.accentAuto=true;
+  if(k==='pack'&&PACKS[v]&&PACKS[v].acc){S.accent=PACKS[v].acc;S.accentAuto=false}else if(k==='pack')dropPackAccent();if(k==='theme'&&(PACKS[S.pack]||{}).mode){S.pack='default';dropPackAccent()}if(k==='accent')S.accentAuto=false;if(k==='accentAuto')S.accentAuto=true;
   buzz(8);saveS();applyTheme();renderSettings();setTimeout(sync,0);render();
   if(k==='autoBackup'&&v!=='off')askFsPerm().then(()=>autoBackup(true)).then(()=>renderSettings());
 });
@@ -4738,7 +4741,7 @@ const DTW=/\b(today|tonight|tomorrow|tmrw|tmr|monday|tuesday|wednesday|thursday|
 function aaClassify(t){
   t=(t||'').trim();if(!t)return null;
   const mAmt=t.match(/^(.*?)\s*(?:₹|rs\.?\s?)\s?(\d+(?:\.\d{1,2})?)\s*$/i)||t.match(/^(.*?)\s+(\d+(?:\.\d{1,2})?)\s*$/)||t.match(/^(?:₹|rs\.?\s?)?(\d+(?:\.\d{1,2})?)\s+(.+)$/i),exp=(()=>{if(!mAmt)return null;const num=/^\d/.test(mAmt[1]||'')&&mAmt[2]&&!/^\d/.test(mAmt[2])?{a:+mAmt[1],d:mAmt[2]}:{a:+mAmt[2],d:mAmt[1]};return num.a>0&&num.d&&num.d.trim()?{a:num.a,d:num.d.trim()}:null})();
-  const isTask=DTW.test(t);
+  const isTask=DTW.test(t)||/\bbaje\b|(^|\s)!(high|med|medium|low)\b/i.test(t)||(!exp&&(/\b(aaj|kal|parso|subah|dopahar|shaam|raat|roz|daily|weekly|monthly|weekdays|every\s+\w+)\b/i.test(t)||/^(buy|call|pay|send|submit|finish|complete|read|study|revise|email|book|attend|clean|renew)\s/i.test(t)));
   const auto=isTask?'task':exp?'expense':'note';
   let type=AA.ov||auto;if(type==='expense'&&!exp)type=auto;
   return{type,exp,auto};
@@ -4974,7 +4977,6 @@ history.replaceState({root:1,tab:'home',stack:[]},'');history.pushState({tab:'ho
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();tick();autoBackup(false);sync();checkUpdate(false)}});
 setInterval(()=>render(),60000);setInterval(tick,15000);
 if(!S.bk2){S.bk2=1;if(S.autoBackup==='weekly')S.autoBackup='daily';saveS()}
-if(!S.nm2){S.nm2=1;if(!S.name)S.name='Umar';saveS()}
 setTab('home',true);tick();sync();setTimeout(()=>autoBackup(false),4000);setTimeout(checkEmptyRestore,1800);setTimeout(checkWhatsNew,2600);setTimeout(()=>checkUpdate(false),7000);
 try{localStorage.setItem('taskflow.ota.ok',window.__BV)}catch(e){}
 if(!S.introDone){S.introDone=true;saveS();if(!tasks.length){introI=0;setTimeout(()=>openSheet('intro'),450)}}
@@ -8274,7 +8276,7 @@ ${nx}
 function orbitHome(){const el=$('#home');if(!el)return;try{setVars8()}catch(e){}el.className='or-home';el.innerHTML='<div class="or">'+orbitHTML()+'</div>'}
 {const _o=renderHome;renderHome=function(){const r=_o.apply(this,arguments);try{if(S.pack==='orbit')orbitHome()}catch(e){console.error(e)}return r}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ormore]');if(b){e.stopPropagation();const x=document.querySelector('.tabs [data-menu]');if(x)x.click()}},true);
-if(!S.orb1){S.orb1=1;S.pack='orbit';S.accent='#C8FF4D';S.accentAuto=false;saveS();applyTheme()}
+if(!S.orb1){S.orb1=1;if(FRESH){S.pack='orbit';S.accent='#C8FF4D';S.accentAuto=false;applyTheme()}saveS()}
 })();
 
 
@@ -8372,7 +8374,7 @@ async function ucShare(){
 </script>
 <script>
 (function(){
-  var BV='2026.12.16.04';window.__BV=BV;
+  var BV='2026.12.16.05';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
