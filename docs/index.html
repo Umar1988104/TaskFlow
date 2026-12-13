@@ -18,8 +18,8 @@ html[data-nat] #splash{display:none!important}
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1');r.setAttribute('data-spd',(s.theme==='dark'||(s.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))?'1':'0')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
 <meta charset="UTF-8">
-<!--var BV='2026.12.15.07'-->
-<meta name="app-version" content="2026.12.15.07">
+<!--var BV='2026.12.15.08'-->
+<meta name="app-version" content="2026.12.15.08">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1603,6 +1603,62 @@ a.rs-p:active{background:rgba(255,255,255,.3)}
 #rsp p{margin:0 4px 12px;color:var(--sub);font-size:calc(13.5px*var(--fs))}
 #rsp textarea{display:block;width:100%;min-height:240px;padding:12px;border:0;border-radius:14px;font:inherit;font-size:16px;color:var(--txt);background:var(--card);box-shadow:var(--shadow);resize:vertical;outline:0}
 #rsp button{display:block;width:100%;margin-top:12px;height:50px;border:0;border-radius:16px;font:inherit;font-size:calc(16px*var(--fs));font-weight:750;color:#fff;cursor:pointer;background:linear-gradient(135deg,#6a46ff,#4e26f2)}
+
+/* ===== v20: design kit (tokens + building blocks) ===== */
+:root{--brand:#6a46ff;--brand2:#4e26f2;--kr1:12px;--kr2:18px;--kr3:26px;--kglow:0 14px 30px -12px rgba(78,38,242,.55);--kspring:cubic-bezier(.2,.9,.3,1.1)}
+.kit-card{background:var(--card);border-radius:var(--kr2);box-shadow:var(--shadow)}
+.kit-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:calc(13px*var(--fs));font-weight:700}
+.kit-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 18px;border-radius:16px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:var(--kglow)}
+@keyframes kitUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes hxRing{from{stroke-dashoffset:239}}
+/* ===== v20: new Home ===== */
+#home.hx{padding-top:2px}
+#home .hx-in{animation:none}
+#home.hx-play .hx-in{animation:kitUp .55s var(--kspring) both;animation-delay:calc(var(--i)*60ms)}
+.hx-hero{position:relative;overflow:hidden;margin-top:6px;padding:16px 16px 14px;border-radius:var(--kr3);color:#fff;background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.24),transparent 55%),linear-gradient(160deg,#6a46ff 0%,#3b2bd6 58%,#241a9a 100%);box-shadow:var(--kglow)}
+.hx-hero::before{content:'';position:absolute;right:20px;top:58px;width:18px;height:18px;background:#fff;opacity:.85;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.hx-hero::after{content:'';position:absolute;left:-50px;bottom:-70px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hx-hero>*{position:relative;z-index:1}
+.hx-top{display:flex;align-items:center;gap:10px}
+.hx-top .hav{flex:none;width:40px;height:40px;border-radius:50%;padding:0;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.hx-top .hav .avt{width:40px;height:40px;font-size:18px}
+.hx-date{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:calc(13.5px*var(--fs));font-weight:600;opacity:.92}
+.hx-chip{flex:none;display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;font-size:calc(13px*var(--fs));font-weight:800;background:rgba(255,255,255,.17);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.3)}
+.hx-mid{display:flex;align-items:center;gap:16px;margin:14px 0 12px}
+.hx-ring{position:relative;flex:none;width:92px;height:92px}
+.hx-ring svg{width:92px;height:92px;transform:rotate(-90deg)}
+.hx-ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.hx-ring .tr{stroke:rgba(255,255,255,.2)}.hx-ring .pg{stroke:#fff;stroke-dasharray:239;filter:drop-shadow(0 0 6px rgba(255,255,255,.55))}
+#home.hx-play .hx-ring .pg{animation:hxRing 1s .25s var(--kspring) both}
+.hx-ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:25px;font-weight:800;letter-spacing:-.5px;line-height:1}
+.hx-ring b small{display:block;margin-top:3px;font-size:11px;font-weight:600;opacity:.8;letter-spacing:.2px}
+.hx-msg{min-width:0}
+.hx-msg h2{margin:0!important;color:#fff!important;font-size:calc(21px*var(--fs))!important;font-weight:800!important;letter-spacing:-.4px;line-height:1.15;overflow-wrap:anywhere}
+.hx-msg p{margin:6px 0 0;font-size:calc(14.5px*var(--fs));line-height:1.38;opacity:.88}
+.hx-gd{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:18px;color:#fff;text-align:left;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hx-gd>i{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:25px;background:rgba(255,255,255,.18)}
+.hx-gd>span{flex:1;min-width:0}
+.hx-gd b{display:block;font-size:calc(15px*var(--fs));font-weight:750}
+.hx-gd small{display:block;margin-top:1px;font-size:calc(12.5px*var(--fs));opacity:.85}
+.hx-pb{display:block;height:6px;margin-top:7px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}.hx-pb u{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#9dffb8,#fff)}
+.hx-suns{flex:none;display:flex;align-items:center;gap:4px;max-width:96px;flex-wrap:wrap;justify-content:flex-end}
+.hx-suns s{display:block;width:13px;height:13px;border-radius:50%;border:1.6px dashed rgba(255,255,255,.8);box-sizing:border-box}
+.hx-suns s.on{border:0;background:#ffd23f;box-shadow:0 0 8px 2px rgba(255,210,63,.7)}
+.hx-suns em{font-style:normal;font-size:11px;font-weight:700;opacity:.85}
+.hx-qa{display:flex;gap:10px;margin-top:12px}
+.hx-add{flex:1;display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border-radius:18px;background:var(--card);color:var(--sub);font-size:calc(16px*var(--fs));font-weight:600;text-align:left;box-shadow:var(--shadow)}
+.hx-add b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#fff;font-size:20px;line-height:1;background:linear-gradient(135deg,var(--brand),var(--brand2))}
+.hx-sq{flex:none;width:52px;height:52px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);font-size:22px;display:grid;place-items:center}
+.hx-h{display:flex;align-items:center;gap:8px;margin:22px 6px 10px;font-size:calc(19px*var(--fs));font-weight:800;letter-spacing:-.3px}
+.hx-h em{font-style:normal;min-width:24px;height:24px;padding:0 8px;border-radius:12px;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--brand);background:color-mix(in srgb,var(--brand) 14%,transparent)}
+.hx-h small{margin-left:auto;font-size:calc(13px*var(--fs));font-weight:600;color:var(--sub)}
+#home .hx-r.done{opacity:.6}
+#home .hx-r.done b{text-decoration:line-through;text-decoration-color:var(--sub)}
+#home .hx-r .chk.on{pointer-events:none}
+.hx-ok{margin:0 0 10px;padding:16px;border-radius:var(--kr2);text-align:center;color:var(--txt);background:linear-gradient(135deg,color-mix(in srgb,#34c759 16%,var(--card)),var(--card));box-shadow:var(--shadow)}
+.hx-ok b{display:block;font-size:calc(16px*var(--fs))}.hx-ok span{font-size:calc(13.5px*var(--fs));color:var(--sub)}
+#home .htiles{padding-top:2px}
+.gd-ok{display:block;width:100%;margin-top:14px;height:50px;border:0;border-radius:16px;font:inherit;font-size:16px;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(135deg,#6a46ff,#4e26f2)}
 </style>
 </head>
 <body class="v8">
@@ -3507,6 +3563,7 @@ function revealRings(root){
 }
 /* ===== what's new, flip card ===== */
 const CHANGES=[
+ {v:'2026.12.15.08',t:'A new Home and a smarter plant',i:['Home is redesigned: a progress ring, your streak, today\'s tasks and your plant in one hero card','Your plant now grows only when you finish ALL tasks due today. 2 of 3 does not count','Perfect days in a row give bonus growth, and a rain day protects a streak','Water and taps keep your plant happy but no longer make it grow']},
  {v:'2026.12.15.07',t:'Fill your resume automatically',i:['In Edit Resume, tap Choose file and pick your resume as PDF, Word or text','It reads the file on your phone and fills in links, education, skills, projects and more','Prefer to copy and paste? Use Paste text instead. Check everything, then tap Done']},
  {v:'2026.12.15.06',t:'Bloom Garden: grow a plant',i:['A new plant-growing game. Open More, then Bloom Garden','Water it, tap to cheer it on, and watch it grow through the day and night sky','Finishing tasks and focus sessions in TaskFlow fills your water tank','Unlock six flowers, collect them, and decorate with new pots','Daily gift, daily quests and growth boosts keep it fresh']},
  {v:'2026.12.15.05',t:'Your profile is now a resume',i:['Tap your profile to see a resume page: photo, name, email, phone and links at the top','Summary, education, technical skills, projects, internship, achievements, certificates and goal','Tap Edit at the bottom to fill in everything, and Share to send it as text']},
@@ -7429,32 +7486,33 @@ $('#rsm').addEventListener('click',e=>{
 });
 
 /* ===== v18: Bloom garden (plant growing game) ===== */
-const GSP={sun:{n:'Sunflower',e:'🌻',need:120,un:0},daisy:{n:'Daisy',e:'🌼',need:150,un:1},tulip:{n:'Tulip',e:'🌷',need:200,un:2},rose:{n:'Rose',e:'🌹',need:260,un:3},sakura:{n:'Cherry blossom',e:'🌸',need:320,un:5},hibiscus:{n:'Hibiscus',e:'🌺',need:400,un:7}};
+const GSP={sun:{n:'Sunflower',e:'🌻',need:80,un:0},daisy:{n:'Daisy',e:'🌼',need:110,un:1},tulip:{n:'Tulip',e:'🌷',need:150,un:2},rose:{n:'Rose',e:'🌹',need:200,un:3},sakura:{n:'Cherry blossom',e:'🌸',need:260,un:5},hibiscus:{n:'Hibiscus',e:'🌺',need:320,un:7}};
 const GRING={sun:{n:16,len:1,wid:.2,rows:2,c1:'#ffe45c',c2:'#ffb000',disk:.42,d1:'#8a5a2b',d2:'#4b2a12',seeds:1},daisy:{n:13,len:.95,wid:.16,rows:2,c1:'#ffffff',c2:'#d9e6ff',disk:.28,d1:'#ffe066',d2:'#ffb300'},sakura:{n:5,len:.95,wid:.5,notch:1,rows:1,c1:'#ffe3ee',c2:'#ff93bd',disk:.12,d1:'#ffd54a',d2:'#ff8fb1',stamen:1},hibiscus:{n:5,len:1.05,wid:.55,rows:1,c1:'#ff8a8a',c2:'#e5173f',disk:.1,d1:'#ffd54a',d2:'#ff9f1c',stamen:2}};
 const GPOT={clay:{n:'Clay',a:'#f59a6b',b:'#c95f37',p:0},mint:{n:'Mint',a:'#9cf0d2',b:'#4fb894',p:40},sunset:{n:'Sunset',a:'#ffd08a',b:'#ff7f5c',p:60},cloud:{n:'Cloud',a:'#f5f7ff',b:'#b6c3f2',p:90},gold:{n:'Gold',a:'#fff0a8',b:'#e3a521',p:150}};
-const GQ=[{id:'w',k:'w',n:5,r:15,t:'Water your plant 5 times'},{id:'c',k:'c',n:30,r:10,t:'Cheer your plant 30 times'},{id:'t',k:'t',n:2,r:25,t:'Finish 2 tasks in TaskFlow'}];
+const GQ=[{id:'p',k:'p',n:1,r:25,t:"Finish all of today's tasks"},{id:'t',k:'t',n:3,r:15,t:'Complete 3 tasks today'},{id:'c',k:'c',n:20,r:10,t:'Cheer your plant 20 times'}];
 const GD={on:0,last:0,W:360,H:640,dpr:1,gp:0,boing:0,rain:0,combo:0,comboT:0,blink:0,joy:0,shake:0,sec:0,parts:[],head:{x:0,y:0},built:0,mk:null};
 var G=null,gdSaveTm=0;
 const gdToday=()=>ymd(new Date());
 const gdCap=()=>G.cap+2*G.tank;
-const gdBoost=()=>G.boost>Date.now();
+const gdBoost=()=>G.fert>0;
 const gdNeed=l=>40+20*l;
 const gdStage=p=>p<.05?'Seed':p<.2?'Sprout':p<.45?'Seedling':p<.7?'Growing':p<1?'Budding':'Full bloom';
-function gdNew(){const t=Date.now();return{lv:1,xp:0,coins:20,drops:8,cap:10,tank:0,regen:t,boost:0,plant:{sp:'sun',gp:0,wat:t,done:false},shelf:{},unl:['sun'],pots:['clay'],pot:'clay',bloomed:0,streak:0,chest:'',day:{d:gdToday(),w:0,c:0,t:0,cl:[]},sync:null,last:t}}
+function gdNew(){const t=Date.now();return{lv:1,xp:0,coins:20,drops:8,cap:10,tank:0,regen:t,boost:0,plant:{sp:'sun',gp:0,wat:t,done:false,at:gdToday()},shelf:{},unl:['sun'],pots:['clay'],pot:'clay',bloomed:0,streak:0,chest:'',day:{d:gdToday(),w:0,c:0,t:0,p:0,cl:[]},sync:null,last:t,v:2,led:{d:'',n:0,done:0,got:0,g:0},pd:0,best:0,rain:0,fert:0,lastP:'',reps:[]}}
 function gdLoad(){
   if(G)return G;
   let g=jget('tf_garden',null);if(!g||typeof g!=='object'||g.coins===undefined)g=gdNew();
-  const b=gdNew();Object.keys(b).forEach(k=>{if(g[k]===undefined)g[k]=b[k]});
+  const oldV=g.v,b=gdNew();Object.keys(b).forEach(k=>{if(g[k]===undefined)g[k]=b[k]});
   if(g.plant&&!GSP[g.plant.sp])g.plant=null;
+  if(oldV!==2){const old={sun:120,daisy:150,tulip:200,rose:260,sakura:320,hibiscus:400};if(g.plant&&old[g.plant.sp]&&!g.plant.done)g.plant.gp=Math.min(GSP[g.plant.sp].need-1,Math.round(g.plant.gp*GSP[g.plant.sp].need/old[g.plant.sp]*10)/10);g.v=2;g.day={d:g.day.d,w:0,c:0,t:0,p:0,cl:[]}}
   G=g;return G;
 }
 function gdSave(){clearTimeout(gdSaveTm);gdSaveTm=setTimeout(gdSaveNow,500)}
 function gdSaveNow(){clearTimeout(gdSaveTm);if(!G)return;G.last=Date.now();try{localStorage.setItem('tf_garden',JSON.stringify(G))}catch(e){}}
 addEventListener('pagehide',gdSaveNow);document.addEventListener('visibilitychange',()=>{if(document.hidden)gdSaveNow()});
-function gdRoll(){const d=gdToday();if(G.day.d!==d)G.day={d,w:0,c:0,t:0,cl:[]}}
+function gdRoll(){const d=gdToday();if(G.day.d!==d)G.day={d,w:0,c:0,t:0,p:0,cl:[]}}
 function gdReg(){const now=Date.now(),cap=gdCap(),per=48e4;if(G.drops>=cap){G.regen=now;return}const n=Math.floor((now-G.regen)/per);if(n>0){G.drops=Math.min(cap,G.drops+n);G.regen=G.drops>=cap?now:G.regen+n*per}}
-function gdOff(){const now=Date.now(),P=G.plant;if(P&&!P.done&&now-P.wat<432e5){const hrs=Math.min(8,(now-G.last)/36e5);if(hrs>=.05){const g=Math.round(hrs*60)/10;gdGrow(g);return g}}return 0}
-function gdGrow(n){const P=G.plant;if(!P||P.done)return;const need=GSP[P.sp].need;P.gp=Math.min(need,P.gp+n*(gdBoost()?2:1));if(P.gp>=need){P.done=true;gdBloom()}}
+function gdOff(){return 0}
+function gdGrow(n){const P=G.plant;if(!P||P.done)return;const need=GSP[P.sp].need;P.gp=Math.min(need,P.gp+n);if(P.gp>=need){P.done=true;gdBloom()}}
 function gdBloom(){
   const P=G.plant,s=GSP[P.sp];G.shelf[P.sp]=(G.shelf[P.sp]||0)+1;G.bloomed++;const c=30+Math.round(s.need/10);G.coins+=c;gdXp(60);
   const nw=Object.keys(GSP).filter(k=>GSP[k].un<=G.bloomed&&!G.unl.includes(k));nw.forEach(k=>G.unl.push(k));
@@ -7473,15 +7531,15 @@ function gdFloat(t,x,y){const o=$('#gd');if(!o)return;const d=document.createEle
 function gdWater(){
   const P=G.plant;if(!P){gdModal('seeds');return}if(P.done){gdCollect();return}
   if(G.drops<1){gdToast('No drops left. Finish a task or wait a little 💧');GD.shake=1;buzz('err');return}
-  G.drops--;P.wat=Date.now();gdGrow(10);G.day.w++;gdXp(5);GD.rain=1.5;GD.boing=1;GD.joy=1.4;buzz(10);
-  gdFloat('+'+(gdBoost()?20:10)+' 🌱',GD.head.x,Math.max(120,GD.head.y-30));gdSave();gdHud();
+  G.drops--;P.wat=Date.now();G.day.w++;if(G.day.w<=5)gdXp(2);GD.rain=1.5;GD.boing=1;GD.joy=1.4;buzz(10);
+  gdFloat('💧 Happy plant',GD.head.x,Math.max(120,GD.head.y-30));gdToast('Watering keeps your plant happy. It grows when you finish all of today\'s tasks ☀️');gdSave();gdHud();
 }
 function gdTap(x,y){
   const P=G.plant;GD.boing=Math.max(GD.boing,.7);GD.joy=1.2;
   for(let i=0;i<3;i++)gdP({k:'heart',x:x+(Math.random()-.5)*30,y:y-6,vx:(Math.random()-.5)*1.2,vy:-1.6-Math.random()*1.2,g:-.01,l:1.1,r:6+Math.random()*4,c:['#ff6b8b','#ff9eb5','#ffd23f'][i%3]});
   gdP({k:'spark',x,y,vx:0,vy:-.6,l:.6,r:9,c:'#fff3a0'});
   GD.combo=GD.comboT>0?GD.combo+1:1;GD.comboT=.7;if(GD.combo>=5&&GD.combo%5===0)gdFloat('×'+GD.combo+' 💖',x,y-24);
-  if(P&&!P.done){if(G.day.c<60)gdGrow(.4);G.day.c++;if(G.day.c%10===0)gdXp(1);if(G.day.c%6===0)gdHud()}
+  G.day.c++;if(G.day.c%10===0&&G.day.c<=60)gdXp(1);if(G.day.c%6===0)gdHud();
   buzz(4);gdSave();
 }
 function gdChest(){
@@ -7492,11 +7550,11 @@ function gdChest(){
 function gdCollect(){G.plant=null;GD.gp=0;gdSave();gdHud();gdModal('seeds')}
 function gdPlantSeed(sp){
   if(G.plant&&!G.plant.done)return;if(!G.unl.includes(sp))return;
-  G.plant={sp,gp:0,wat:Date.now(),done:false};GD.gp=0;gdModal(null);gdToast('Planted '+GSP[sp].e+'  Water it to help it grow');gdSave();gdHud();
+  G.plant={sp,gp:0,wat:Date.now(),done:false,at:gdToday()};GD.gp=0;gdModal(null);gdToast('Planted '+GSP[sp].e+'  Water it to help it grow');gdSave();gdHud();
 }
 function gdNo(){gdToast('Not enough 🪙 yet');buzz('err')}
 function gdBuy(k){
-  if(k==='fert'){if(G.coins<30)return gdNo();G.coins-=30;G.boost=Math.max(Date.now(),G.boost)+36e5;gdToast('⚡ Growth boost on for 1 hour: 2× growth')}
+  if(k==='fert'){if(G.fert>=3)return gdToast('You already have 3 fertilizers');if(G.coins<30)return gdNo();G.coins-=30;G.fert++;gdToast('🧪 Fertilizer ready: your next perfect day grows 2×')}
   else if(k==='tank'){const c=60*(G.tank+1);if(G.tank>=5)return;if(G.coins<c)return gdNo();G.coins-=c;G.tank++;gdToast('💧 Bigger tank! Holds '+gdCap()+' drops')}
   else if(GPOT[k]){if(G.pots.includes(k)){G.pot=k}else{if(G.coins<GPOT[k].p)return gdNo();G.coins-=GPOT[k].p;G.pots.push(k);G.pot=k;gdToast('New pot: '+GPOT[k].n+' 🪴')}}
   gdSave();gdHud();gdModalDraw();
@@ -7510,12 +7568,15 @@ function gdModalDraw(){
     h='<h3>Daily quests</h3><p>Tasks you finish in TaskFlow also fill the water tank.</p>'+GQ.map(q=>{const v=Math.min(q.n,G.day[q.k]),ok=v>=q.n,cl=G.day.cl.includes(q.id);return '<div class="gd-q"><div><b>'+q.t+'</b><div class="gd-bar s"><u style="width:'+(v/q.n*100)+'%"></u></div><small>'+v+' / '+q.n+'</small></div><button data-g="claim" data-v="'+q.id+'"'+(!ok||cl?' disabled':'')+'>'+(cl?'Done ✓':'🪙 '+q.r)+'</button></div>'}).join('');
   }else if(k==='shop'){
     const tc=60*(G.tank+1),row=(ic,t,d,btn,dis,k2)=>'<div class="gd-s"><i>'+ic+'</i><div><b>'+t+'</b><small>'+d+'</small></div><button data-g="buy" data-v="'+k2+'"'+(dis?' disabled':'')+'>'+btn+'</button></div>';
-    h='<h3>Shop</h3><p>You have 🪙 '+G.coins+'</p>'+row('⚡','Growth boost',gdBoost()?'Active: '+Math.ceil((G.boost-Date.now())/6e4)+' min left':'2× growth for 1 hour','🪙 30',0,'fert')+row('💧','Bigger water tank',G.tank>=5?'Fully upgraded':'Holds '+(gdCap()+2)+' drops','🪙 '+tc,G.tank>=5,'tank')
+    h='<h3>Shop</h3><p>You have 🪙 '+G.coins+'</p>'+row('🧪','Fertilizer',(G.fert?'You have '+G.fert+'. ':'')+'Your next perfect day grows 2×','🪙 30',G.fert>=3,'fert')+row('💧','Bigger water tank',G.tank>=5?'Fully upgraded':'Holds '+(gdCap()+2)+' drops','🪙 '+tc,G.tank>=5,'tank')
      +'<h3 style="margin-top:18px;font-size:17px">Pots</h3>'+Object.keys(GPOT).map(x=>{const o=GPOT[x],own=G.pots.includes(x);return '<div class="gd-s"><i style="background:linear-gradient(145deg,'+o.a+','+o.b+')"></i><div><b>'+o.n+'</b><small>'+(own?(G.pot===x?'In use':'Owned'):'New look for your plant')+'</small></div><button data-g="buy" data-v="'+x+'"'+(G.pot===x?' disabled':'')+'>'+(own?(G.pot===x?'Using':'Use'):'🪙 '+o.p)+'</button></div>'}).join('');
   }else if(k==='seeds'){
     const busy=G.plant&&!G.plant.done;
     h='<h3>Seeds</h3><p>'+(busy?'Finish growing your current plant first.':'Pick a seed to plant. Bloom more flowers to unlock new ones.')+'</p><div class="gd-sg">'+Object.keys(GSP).map(x=>{const o=GSP[x],un=G.unl.includes(x),n=G.shelf[x]||0;return '<div class="gd-sc'+(un?'':' lk')+'">'+(n?'<em>×'+n+'</em>':'')+'<i>'+o.e+'</i><b>'+o.n+'</b><small>'+(un?'Needs '+o.need+' growth':'🔒 Bloom '+o.un+' flowers')+'</small><button data-g="plant" data-v="'+x+'"'+(!un||busy?' disabled':'')+'>Plant</button></div>'}).join('')+'</div>';
   }
+  else if(k==='rules'){h='<h3>Your plant has new rules ☀️</h3><p>It now grows from your real day.</p><div class="gd-s"><i>✅</i><div><b>Finish ALL of today\'s tasks</b><small>When every task due today is done, your plant grows. 2 of 3 does not count.</small></div></div><div class="gd-s"><i>🔥</i><div><b>Build a streak</b><small>Perfect days in a row give bonus growth. A rain day protects a streak once.</small></div></div><div class="gd-s"><i>💧</i><div><b>Water and taps</b><small>They keep your plant happy and give you XP, but do not make it grow.</small></div></div><button class="gd-ok" data-g="close">Got it</button>'}
+  else if(k==='report'){const R=G.reps.filter(x=>!x.seen&&x.k!=='perfect'&&x.k!=='rest');R.forEach(x=>x.seen=1);G.reps.forEach(x=>x.seen=1);gdSave();
+    h='<h3>While you were away</h3><p>Here is how your last days went.</p>'+R.slice(-3).map(x=>{const ic=x.k==='rain'?'🌧️':'🌥️',t=x.k==='rain'?'A rain day protected your streak':'Your plant waited',d=x.k==='rain'?x.done+' of '+x.n+' tasks on '+x.d+'. Streak kept.':x.done+' of '+x.n+' tasks on '+x.d+'. Finish all of them next time to grow.';return '<div class="gd-s"><i>'+ic+'</i><div><b>'+t+'</b><small>'+d+'</small></div></div>'}).join('')+'<button class="gd-ok" data-g="close">OK</button>'}
   $('#gd-mb').innerHTML=h;
 }
 function gdHud(){
@@ -7524,10 +7585,13 @@ function gdHud(){
   $('#gd-co').textContent='🪙 '+G.coins;$('#gd-dr').textContent='💧 '+G.drops+'/'+cap;
   $('#gd-nm').innerHTML=P?s.e+' '+s.n+'<em>'+gdStage(p)+'</em>':'Empty pot';
   $('#gd-gb').style.width=(p*100)+'%';
-  const thirst=P&&!P.done&&Date.now()-P.wat>216e5;
-  let sub='Choose a seed to start growing';
-  if(P){sub=P.done?'Fully grown! Tap Collect':thirst?'Your plant is thirsty, give it water':gdBoost()?'⚡ Boost active: '+Math.ceil((G.boost-Date.now())/6e4)+' min left':Math.round(P.gp)+' / '+s.need+' growth'+(G.drops<cap?'  ·  next 💧 in '+Math.max(1,Math.ceil((G.regen+48e4-Date.now())/6e4))+'m':'')}
-  $('#gd-sub').textContent=sub;
+  const led=G.led||{n:0,done:0,got:0},stk=G.pd+(led.got?1:0);let sub;
+  if(!P)sub='Choose a seed to start growing';
+  else if(P.done)sub='Fully grown! Tap Collect';
+  else if(led.got)sub='☀️ Perfect day! Your plant grew today';
+  else if(!led.n)sub='No tasks due today. Add one to help it grow';
+  else sub='☀️ '+led.done+' of '+led.n+' tasks done · '+(led.n-led.done)+' more to grow';
+  $('#gd-sub').textContent=sub+(stk?'  ·  🔥 '+stk:'')+(G.rain?'  ·  🌧️×'+G.rain:'');
   const w=$('#gd-w');w.className='gd-w'+(!P||P.done?' go':G.drops<1?' dry':'');
   $('#gd-wi').textContent=!P?'🌱':P.done?'✨':'💧';$('#gd-wl').textContent=!P?'Plant':P.done?'Collect':'Water';
   const q=GQ.filter(x=>G.day[x.k]>=x.n&&!G.day.cl.includes(x.id)).length;const qb=$('#gd-qb');qb.hidden=!q;qb.textContent=q;
@@ -7582,7 +7646,7 @@ function gdHead(c,sp,x,y,r,open,t){
 }
 function gdDrawPlant(c,cx,by,sc,t){
   const P=G.plant;if(!P)return;const sp=P.sp,need=GSP[sp].need,p=Math.min(1,GD.gp/need);
-  const thirst=P.done?0:Math.min(1,Math.max(0,(Date.now()-P.wat)/36e5-5)/5);
+  const thirst=P.done?0:gdSad();
   const Hs=sc*(10+240*Math.pow(p,.82)),x0=cx,y0=by,lean=thirst*26*sc,sw=Math.sin(t*.0013)*5*sc*Math.min(1,Hs/(120*sc));
   const x1=x0+lean*.4+sw*.4,y1=y0-Hs*.5,x2=x0+lean+sw,y2=y0-Hs;
   const q=u=>({x:(1-u)*(1-u)*x0+2*(1-u)*u*x1+u*u*x2,y:(1-u)*(1-u)*y0+2*(1-u)*u*y1+u*u*y2,a:Math.atan2((2*(1-u)*(x1-x0)+2*u*(x2-x1)),-(2*(1-u)*(y1-y0)+2*u*(y2-y1)))});
@@ -7606,7 +7670,7 @@ function gdDrawPot(c,cx,gy,sc,t,dark){
   c.fillStyle='rgba(255,255,255,.28)';c.beginPath();c.roundRect?c.roundRect(cx-68*sc,top+4*sc,20*sc,rimH-12*sc,6*sc):c.rect(cx-68*sc,top+4*sc,20*sc,rimH-12*sc);c.fill();c.beginPath();c.moveTo(cx-52*sc,top+rimH+8*sc);c.lineTo(cx-40*sc,top+rimH+8*sc);c.lineTo(cx-34*sc,top+rimH+bodyH-8*sc);c.lineTo(cx-42*sc,top+rimH+bodyH-8*sc);c.closePath();c.fill();
   const sg=c.createLinearGradient(0,top,0,top+12*sc);sg.addColorStop(0,'#6b4630');sg.addColorStop(1,'#4a2f1f');c.fillStyle=sg;c.beginPath();c.ellipse(cx,top+5*sc,62*sc,9*sc,0,0,7);c.fill();
   /* face */
-  const P=G.plant,thirst=P&&!P.done&&Date.now()-P.wat>216e5,night=dark>.7,fy=top+rimH+38*sc,joy=GD.joy>0||(P&&P.done);
+  const P=G.plant,thirst=P&&!P.done&&gdSad()>.3,night=dark>.7,fy=top+rimH+38*sc,joy=GD.joy>0||(P&&P.done);
   c.fillStyle='rgba(255,120,150,.5)';[-1,1].forEach(s=>{c.beginPath();c.ellipse(cx+s*36*sc,fy+9*sc,8*sc,5*sc,0,0,7);c.fill()});
   c.strokeStyle='#3a2230';c.fillStyle='#3a2230';c.lineWidth=3*sc;c.lineCap='round';
   [-1,1].forEach(s=>{const ex=cx+s*22*sc;
@@ -7650,6 +7714,11 @@ function gdFrame(ts,dt){
   if(dk>.35)GD.gf.forEach(f=>{f.a+=dt*.0006*f.s;const x=(f.x+Math.sin(f.a)*.06)*W,y=(f.y+Math.cos(f.a*1.3)*.05)*H,al=dk*(.35+.65*Math.abs(Math.sin(t*.002+f.a*3)));const rg=c.createRadialGradient(x,y,0,x,y,12*sc);rg.addColorStop(0,'rgba(255,250,150,'+al+')');rg.addColorStop(1,'rgba(255,250,150,0)');c.fillStyle=rg;c.beginPath();c.arc(x,y,12*sc,0,7);c.fill()});
   if(dk<.5&&G.plant&&GD.gp/GSP[G.plant.sp].need>.7)for(let i=0;i<2;i++){const a=t*.0007+i*3.1,x=W/2+Math.sin(a*1.3+i)*110*sc,y=gy-210*sc+Math.cos(a*1.7)*50*sc,fl=Math.abs(Math.sin(t*.018+i)),col=i?'#ff8fb1':'#ffb347';c.fillStyle=col;[-1,1].forEach(s=>{c.beginPath();c.ellipse(x+s*5*sc*fl,y,6*sc*fl+1,8*sc,s*.5,0,7);c.fill()});c.fillStyle='#3a2230';c.fillRect(x-.8*sc,y-5*sc,1.6*sc,10*sc)}
   if(GD.rain>0){const a=Math.min(1,GD.rain*1.2),hx=GD.head.x,hy=Math.max(150*sc,GD.head.y-80*sc);gdCloud(c,hx-30*sc,hy,1.3*sc,.9*a);if(Math.random()<.9)for(let i=0;i<2;i++)gdP({k:'drop',x:hx-40*sc+Math.random()*80*sc,y:hy+12*sc,vx:0,vy:4+Math.random()*2,g:.12,l:1,r:3.2,c:'rgba(120,205,255,.95)'});if(Math.random()<.35)gdP({k:'ring',x:hx+(Math.random()-.5)*50*sc,y:gy-100*sc,l:.5,r:4,c:'rgba(255,255,255,.7)'})}
+  if(G.plant&&G.led&&G.led.n>0){const L=G.led,n=Math.min(L.n,8),gap=Math.min(36*sc,(W-60)/n),x0=W/2-(n-1)*gap/2,y=H*.285;
+    const rg=c.createRadialGradient(GD.head.x,GD.head.y,5,GD.head.x,GD.head.y,120*sc);rg.addColorStop(0,'rgba(255,230,120,'+(.38*L.done/L.n)+')');rg.addColorStop(1,'rgba(255,230,120,0)');c.fillStyle=rg;c.beginPath();c.arc(GD.head.x,GD.head.y,120*sc,0,7);c.fill();
+    for(let i=0;i<n;i++){const x=x0+i*gap,on=i<L.done,pu=1+Math.sin(t*.004+i)*.06;
+      if(on){const g2=c.createRadialGradient(x,y,2,x,y,22*sc);g2.addColorStop(0,'rgba(255,235,130,.95)');g2.addColorStop(1,'rgba(255,200,60,0)');c.fillStyle=g2;c.beginPath();c.arc(x,y,22*sc*pu,0,7);c.fill();c.fillStyle='#ffd23f';c.beginPath();c.arc(x,y,9*sc*pu,0,7);c.fill();c.strokeStyle='rgba(255,210,60,.9)';c.lineWidth=2*sc;for(let k=0;k<8;k++){const a=k*.785+t*.0006;c.beginPath();c.moveTo(x+Math.cos(a)*13*sc,y+Math.sin(a)*13*sc);c.lineTo(x+Math.cos(a)*18*sc,y+Math.sin(a)*18*sc);c.stroke()}}
+      else{c.strokeStyle='rgba(255,255,255,.8)';c.setLineDash([4*sc,4*sc]);c.lineWidth=2*sc;c.beginPath();c.arc(x,y,10*sc,0,7);c.stroke();c.setLineDash([])}}}
   gdParts(c,dt);
 }
 function gdStep(ts){
@@ -7683,14 +7752,14 @@ function gdStop(){GD.on=0;cancelAnimationFrame(GD.raf);gdSaveNow()}
 }
 {const _ss=showSheets;showSheets=function(){_ss.apply(this,arguments);const o=$('#gd'),on=o&&o.classList.contains('show');if(on&&!GD.on){gdResize();gdStart()}else if(!on&&GD.on)gdStop()}}
 function openGarden(){
-  gdLoad();gdBuild();gdRoll();gdReg();const off=gdOff();gdSync();GD.gp=G.plant?G.plant.gp:0;GD.parts=[];gdHud();gdModal(null);
+  gdLoad();gdBuild();gdRoll();gdReg();const off=0;gdSync();gdLedgerTick();GD.gp=G.plant?G.plant.gp:0;GD.parts=[];gdHud();gdModal(null);
   openSheet('gd');
   const first=!G.seen;
-  setTimeout(()=>{gdResize();if(off>=1)gdToast('🌱 Your plant grew +'+Math.round(off)+' while you were away');else if(first){gdToast('Welcome! Tap Water to help your seed grow 💧');G.seen=1;gdSave();setTimeout(()=>gdToast('Tap your plant to cheer it on 💖'),3900)}},60);
+  setTimeout(()=>{gdResize();if(!G.rules2){G.rules2=1;gdSave();if(!first)gdModal('rules')}else if(gdUnseen())gdModal('report');if(off>=1)gdToast('🌱 Your plant grew +'+Math.round(off)+' while you were away');else if(first){gdToast('Welcome! Finish every task due today and your seed grows ☀️');G.seen=1;gdSave();setTimeout(()=>gdToast('Tap your plant to cheer it on 💖'),3900)}},60);
 }
 function gdHub(){
-  gdLoad();const P=G.plant,s=P&&GSP[P.sp],p=P?Math.min(1,P.gp/s.need):0,rd=G.chest!==gdToday();
-  return{ic:P?s.e:'🌱',t:P?(P.done?'Ready to collect!':s.n+' · '+gdStage(p)):'Plant a new seed',sub:'💧 '+G.drops+'  ·  🪙 '+G.coins+'  ·  Lv '+G.lv,dot:rd||(P&&P.done)};
+  gdLoad();try{gdLedgerTick()}catch(e){}const P=G.plant,s=P&&GSP[P.sp],p=P?Math.min(1,P.gp/s.need):0,rd=G.chest!==gdToday();
+  return{ic:P?s.e:'🌱',t:P?(P.done?'Ready to collect!':s.n+' · '+gdStage(p)):'Plant a new seed',sub:(G.led&&G.led.n?'☀️ '+G.led.done+'/'+G.led.n+' today':'No tasks today')+'  ·  🔥 '+(G.pd+(G.led&&G.led.got?1:0)),dot:rd||(P&&P.done)};
 }
 
 /* ===== v19: import resume (PDF, Word, text) and auto-fill ===== */
@@ -7967,10 +8036,102 @@ async function rsImport(f){
  $('#rsp-go').addEventListener('click',()=>{const t=$('#rsp-t').value;if(t.trim().length<30){flash('Paste your resume text first.');return}const d=rsParse(t);if(!rsAny(d)){flash('I could not find resume details in that text.');return}$('#rsp-t').value='';closeTop();setTimeout(()=>rsApply(d),350)});
 }
 $('#pf-rs').addEventListener('click',e=>{const b=e.target.closest('[data-ri]');if(!b)return;buzz(6);if(b.dataset.ri==='file')$('#rsi-file').click();else{openSheet('rsp');setTimeout(()=>$('#rsp-t').focus(),400)}});
+
+/* ===== v20: the plant grows from your real day ===== */
+const gdDays=(a,b)=>Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5);
+function gdSad(){if(!G||!G.plant||G.plant.done)return 0;const ref=G.lastP||G.plant.at||'';if(!ref)return 0;const d=gdDays(ref,gdToday());return d>=2?Math.min(1,(d-1)/3):0}
+function gdUnseen(){return G.reps.some(x=>!x.seen&&x.k!=='perfect'&&x.k!=='rest')}
+function gdDue(){
+  const td=gdToday(),wd=new Date().getDay(),lg=new Set(loadLog().filter(x=>x.d===td).map(x=>x.id)),out=[];
+  tasks.forEach(t=>{
+    if(t.repeat){const ed=effDays(t),hit=lg.has(t.id);if((t.date===td&&!t.done)||(t.date<td&&ed.includes(wd))||(hit&&ed.includes(wd)))out.push({t,done:hit||(t.date===td&&!!t.done)})}
+    else if(t.date===td)out.push({t,done:!!t.done});
+  });
+  return out;
+}
+function gdSettle(){
+  const o=G.led;if(!o||!o.d||o.d>=gdToday())return;let k;
+  if(o.got){k='perfect';G.pd++;if(G.pd>G.best)G.best=G.pd;if(G.pd%7===0&&G.rain<2)G.rain++;G.lastP=o.d}
+  else if(!o.n)k='rest';
+  else if(G.rain>0){G.rain--;k='rain'}
+  else{k='missed';G.pd=0}
+  G.reps.push({d:o.d,k,n:o.n,done:o.done,g:o.g||0});if(G.reps.length>8)G.reps.shift();
+}
+function gdPerfect(){
+  const L=G.led;if(L.got)return;L.got=1;const n=L.n,P=G.plant;
+  const grow=P&&!P.done,base=6+2*Math.min(n,3),bonus=Math.min(G.pd,7)*.5,mult=grow&&G.fert>0?2:1;
+  const g=Math.round((base+bonus)*mult*10)/10;if(mult===2)G.fert--;
+  L.g=grow?g:0;G.day.p=1;G.lastP=gdToday();G.coins+=10+Math.min(n,5)*2;gdXp(20+n*4);
+  if(grow)gdGrow(g);
+  gdSave();
+  const open=$('#gd')&&$('#gd').classList.contains('show'),msg='☀️ Perfect day! '+(grow?'Your plant grew +'+g:'Everything is done');
+  if(open){gdToast(msg);gdConfetti(40);buzz(14)}else{flash(msg,'See plant',()=>openGarden())}
+}
+function gdLedgerTick(){
+  if(typeof tasks==='undefined'||typeof S==='undefined')return;gdLoad();const td=gdToday();
+  if(G.led.d!==td){gdSettle();G.led={d:td,n:0,done:0,got:0,g:0};gdRoll()}
+  const due=gdDue(),n=due.length,dn=due.filter(x=>x.done).length,ch=n!==G.led.n||dn!==G.led.done;
+  G.led.n=n;G.led.done=dn;
+  if(n>0&&dn===n&&!G.led.got)gdPerfect();
+  if(ch){gdSave();if($('#gd')&&$('#gd').classList.contains('show'))gdHud()}
+}
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{gdLedgerTick()}catch(e){}return r}}
+setInterval(()=>{try{gdLedgerTick()}catch(e){}},30000);setTimeout(()=>{try{gdLedgerTick()}catch(e){}},1500);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)try{gdLedgerTick()}catch(e){}});
+
+/* ===== v20: new Home ===== */
+delete SHEETS.more8;
+const hxIc=()=>{const P=G.plant;if(!P)return '🪴';const p=Math.min(1,P.gp/GSP[P.sp].need);return P.done?GSP[P.sp].e:p<.2?'🌱':p<.5?'🌿':p<.75?'🪴':GSP[P.sp].e};
+var hxLast=0;
+renderHome=function(){
+  const el=$('#home');if(!el)return;
+  try{ensureMonth();syncCarry(mkey())}catch(e){}
+  gdLoad();try{gdLedgerTick()}catch(e){}
+  const td=ymd(new Date()),due=gdDue(),n=due.length,dn=due.filter(x=>x.done).length,left=n-dn,pct=n?Math.round(dn/n*100):0;
+  const P=G.plant,sp=P&&GSP[P.sp],gp=P?Math.min(1,P.gp/sp.need):0,stk=G.pd+(G.led.got?1:0);
+  const play=Date.now()-hxLast>8000;hxLast=Date.now();el.className='hx'+(play?' hx-play':'');
+  let tiles='';const tile=(a,ic,l,v,sub)=>`<button class="ht" data-hsh="${a}"><span>${ic}</span><small>${l}</small><b>${v}</b><em>${sub||''}</em></button>`;
+  try{const c=mCalc(mkey()),ms=S.monthStart||1,d0=new Date();d0.setHours(0,0,0,0);
+    const end=new Date(d0.getFullYear(),d0.getMonth()+(d0.getDate()>=ms?1:0),ms),dl=Math.max(1,Math.round((end-d0)/864e5));
+    if(c.income>0){const pd=c.remaining>0?Math.floor(c.remaining/dl):0;tiles+=tile('money','💰','Money left',inr(c.remaining),c.remaining>0?inr(pd)+' a day':'')}}catch(e){}
+  if(cashLog().length)tiles+=tile('cs','💵','Cash',inr(cashBal()),'in hand');
+  {const cand=[];(M.loans||[]).forEach(l=>{const u=loanDue(l);if(u)cand.push({d:loanDays(u.date),a:l.emi,n:'EMI',k:'ml'})});(M.subs||[]).forEach(x=>cand.push({d:subDays(x),a:x.amt,n:x.name,k:'sb'}));
+    cand.sort((a,b)=>a.d-b.d);const c0=cand[0];if(c0)tiles+=tile(c0.k,c0.k==='ml'?'🏦':'🔁','Next payment',inr(c0.a),c0.n+' · '+(c0.d<0?'overdue':c0.d===0?'today':c0.d===1?'tomorrow':'in '+c0.d+' days'))}
+  {const g=(M.goals||[]).slice().sort((a,b)=>goalPct(b)-goalPct(a)).find(x=>goalPct(x)<100);if(g)tiles+=tile('sg','🎯',g.name,goalPct(g)+'%',inr(Math.max(0,g.target-(g.saved||0)))+' to go')}
+  const ids=new Set(due.map(x=>x.t.id));
+  const soon=tasks.filter(t=>!t.done&&t.date&&!t.any&&!t.repeat&&!ids.has(t.id)&&tDays(t.date)>=1&&tDays(t.date)<=7).sort((a,b)=>a.date<b.date?-1:1).slice(0,4);
+  const od=tasks.filter(t=>!t.done&&!t.repeat&&t.date&&!t.any&&t.date<td);
+  const ws=weekCard(),nm=(S.name||'').trim();
+  const ds=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+  const pn=sp?sp.n.toLowerCase():'';
+  const msg=!n?'No tasks due today. Add one, and your plant will have something to grow for.'
+    :left===0?(P&&!P.done?'Perfect day! Your '+pn+' grew today 🌱':'Perfect day! Everything is done 🎉')
+    :(left===1?'One more task':left+' more tasks')+(P&&!P.done?' and your '+pn+' grows today ☀️':' to finish today.');
+  const suns=n?'<span class="hx-suns">'+due.slice(0,6).map((x,i)=>`<s class="${i<dn?'on':''}"></s>`).join('')+(n>6?'<em>+'+(n-6)+'</em>':'')+'</span>':'';
+  const gstat=!P?'Tap to choose a seed':P.done?'In full bloom · tap to collect':gdStage(gp)+' · '+Math.round(gp*100)+'%';
+  const rows=due.slice().sort((a,b)=>(a.done-b.done)||((a.t.start||'99:99')<(b.t.start||'99:99')?-1:1));
+  const gi=(k,ic,l)=>`<button data-hq="${k}"><span>${ic}</span>${l}</button>`;
+  let i=0;const A=()=>' hx-in" style="--i:'+(i++);
+  el.innerHTML=`<section class="hx-hero${A()}">
+    <div class="hx-top"><button class="hav" data-pf="1" aria-label="Profile">${avHTML('avt')}</button><div class="hx-date">${ds}</div><div class="hx-chip">🔥 ${stk} ${stk===1?'day':'days'}${G.rain?' · 🌧️'+G.rain:''}</div></div>
+    <div class="hx-mid"><div class="hx-ring"><svg viewBox="0 0 92 92"><circle class="tr" cx="46" cy="46" r="38"/><circle class="pg" cx="46" cy="46" r="38" style="stroke-dashoffset:${(239*(1-pct/100)).toFixed(1)}"/></svg><b>${n?dn+'/'+n:'–'}<small>today</small></b></div>
+    <div class="hx-msg"><h2>${greet()}${nm?', '+esc(nm):''}</h2><p>${msg}</p></div></div>
+    <button class="hx-gd" data-hgd="1"><i>${hxIc()}</i><span><b>${P?esc(sp.n):'Plant a seed'}</b><small>${gstat}</small>${P&&!P.done?`<u class="hx-pb"><u style="width:${gp*100}%"></u></u>`:''}</span>${suns}</button>
+  </section>
+  <div class="hx-qa${A()}"><button class="hx-add" data-hq="task"><b>＋</b>Add a task</button><button class="hx-sq" data-hq="exp" aria-label="Add expense">💸</button><button class="hx-sq" data-hq="notes" aria-label="Notepad">📝</button></div>
+  ${wrCard()}${bkCard()}${od.length?`<div class="odc"><div><b>${od.length} overdue ${od.length===1?'task':'tasks'}</b><span>They do not count for your plant, but do not let them pile up</span></div><button data-od="today">Move to today</button><button data-od="review">Review</button></div>`:''}
+  <div class="hx-h${A()}">Today${n?' <em>'+dn+'/'+n+'</em>':''}<small>${n?(left?left+' to go':'All done'):''}</small></div>
+  <div class="hx-l">${rows.length?rows.map(x=>{const t=x.t;return x.done?`<div class="hc hx-r done" data-hid="${t.id}"><span class="chk on"></span><div class="hcm"><b>${esc(t.title)}</b></div></div>`:`<div class="hc hx-r" data-hid="${t.id}"><button class="chk" data-hdone="${t.id}" aria-label="Done"></button><div class="hcm"><b>${esc(t.title)}</b>${dlTag(t)}${cntRow(t)}</div></div>`}).join('')+(n&&!left?'<div class="hx-ok"><b>Perfect day 🎉</b><span>Every task is done. See you tomorrow.</span></div>':''):emptyBox('🎯','No tasks today','Add a task for today. Finish them all to grow your plant.','<button class="chipbtn" data-hq="task">Add a task</button>')}</div>
+  ${tiles?`<div class="hx-h">At a glance</div><div class="htiles">${tiles}</div>`:''}
+  ${ws.html?ws.html:''}
+  ${soon.length?'<div class="hx-h">Coming up</div><div class="group">'+soon.map(t=>{const d=tDays(t.date);return `<button class="cu" data-hid="${t.id}"><span class="cud"><b>${new Date(t.date+'T00:00:00').getDate()}</b>${new Date(t.date+'T00:00:00').toLocaleDateString('en-IN',{month:'short'})}</span><span class="cut">${esc(t.title)}</span><em>${d===0?'today':d===1?'tomorrow':'in '+d+' days'}</em></button>`}).join('')+'</div>':''}
+  <div class="hx-h">Quick links</div><div class="hgrid">${gi('cal','📅','Calendar')}${gi('goals','🎯','Goals')}${gi('subs','🔁','Subscriptions')}${gi('cash','💵','Cash')}${gi('progress','📊','Progress')}${gi('profile','👤','Profile')}</div>`;
+};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hgd]');if(b){e.stopPropagation();buzz(6);openGarden()}},true);
 </script>
 <script>
 (function(){
-  var BV='2026.12.15.07';window.__BV=BV;
+  var BV='2026.12.15.08';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
