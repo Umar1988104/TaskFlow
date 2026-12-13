@@ -18,8 +18,8 @@ html[data-nat] #splash{display:none!important}
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1');r.setAttribute('data-spd',(s.theme==='dark'||(s.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))?'1':'0')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
 <meta charset="UTF-8">
-<!--var BV='2026.12.16.03'-->
-<meta name="app-version" content="2026.12.16.03">
+<!--var BV='2026.12.16.04'-->
+<meta name="app-version" content="2026.12.16.04">
 <script>try{var __o=JSON.parse(localStorage.getItem('taskflow.ota')||'null'),__m=document.querySelector('meta[name=app-version]');if(__o&&__m&&__o.v>__m.content){document.documentElement.classList.add('otaw');setTimeout(function(){document.documentElement.classList.remove('otaw')},3500)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
@@ -1751,7 +1751,7 @@ html.otaw body{opacity:0}
 :root[data-pack=orbit] :is(.mhero,.lhero,.chero,.hh,.ph){background:var(--card)!important;border:1px solid var(--sep);box-shadow:none!important;color:var(--txt)}
 :root[data-pack=orbit] body{background:#0E1015}
 :root[data-pack=orbit] #add,:root[data-pack=orbit] #flt button.on,:root[data-pack=orbit] #ft-pill,:root[data-pack=orbit] #rm-send,:root[data-pack=orbit] #wlo .chipbtn,:root[data-pack=orbit] .a8in button,:root[data-pack=orbit] .aai button,:root[data-pack=orbit] .c8d.on,:root[data-pack=orbit] .c8m,:root[data-pack=orbit] .cadd,:root[data-pack=orbit] .chips8 button.on,:root[data-pack=orbit] .cl8 .calb,:root[data-pack=orbit] .copen,:root[data-pack=orbit] .days button.on,:root[data-pack=orbit] .dstrip button.on,:root[data-pack=orbit] .emic button,:root[data-pack=orbit] .est button.on,:root[data-pack=orbit] .fab,:root[data-pack=orbit] .hh,:root[data-pack=orbit] .mhero,:root[data-pack=orbit] .nk-cap button+button,:root[data-pack=orbit] .nk-lbc button.on,:root[data-pack=orbit] .nk-lbi button,:root[data-pack=orbit] .nk-tabs .lb.on,:root[data-pack=orbit] .nnew,:root[data-pack=orbit] .nw-add button,:root[data-pack=orbit] .odc.bkc button,:root[data-pack=orbit] .pav,:root[data-pack=orbit] .pbtn,:root[data-pack=orbit] .pfe-cam,:root[data-pack=orbit] .pgrid button.on,:root[data-pack=orbit] .qt.on,:root[data-pack=orbit] .revc,:root[data-pack=orbit] .rm-d button.on,:root[data-pack=orbit] .rm-h i,:root[data-pack=orbit] .seg.multi button.on,:root[data-pack=orbit] .td.on b,:root[data-pack=orbit] .ttcard,:root[data-pack=orbit] .wd.on,:root[data-pack=orbit] .wl-chips button.on,:root[data-pack=orbit] .wl-top .wl-plus,:root[data-pack=orbit] body.v8 .tab-add i{color:#0E1015!important}
-.bh.or{display:flex!important;flex-direction:column;gap:12px;height:var(--bhh8,640px);min-height:540px;padding:0!important;background:none!important}
+.or{display:flex;flex-direction:column;gap:12px;height:var(--bhh8,640px);min-height:540px}
 .or *{box-sizing:border-box}.or button{font:inherit;cursor:pointer}
 .or-hd{flex:none;display:flex;justify-content:space-between;align-items:center}.or-hd h2{margin:0;font-size:calc(24px*var(--fs));font-weight:700;color:var(--txt)}.or-hd p{margin:2px 0 0;font-size:calc(13px*var(--fs));color:var(--sub)}
 .or-hd div{display:flex;gap:10px}.or-ib,.or-av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--sep);background:var(--card);color:var(--txt);padding:0}.or-av{background:#C8FF4D;color:#0E1015;font-weight:700;border:0;font-size:16px}
@@ -3673,7 +3673,7 @@ function revealRings(root){
 }
 /* ===== what's new, flip card ===== */
 const CHANGES=[
- {v:'2026.12.16.03',t:'Orbit theme',i:['New Orbit theme in Appearance: deep dark with one lime accent','New Orbit Home with live rings, Next up, Garden, spending and week graphs','Every page follows the Orbit colours']},
+ {v:'2026.12.16.04',t:'Orbit theme and Home',i:['New Orbit theme in Appearance: deep dark with one lime accent','New Orbit Home with live rings, Next up, Garden, spending and week graphs','Every page follows the Orbit colours']},
  {v:'2026.12.15.11',t:'Polish and small-phone fixes',i:['Home, More, Resume and Garden now fit small phones better','The Home card glows gold on a perfect day','The 3-tasks quest counts every task you finish today','Many small spacing and wording fixes']},
  {v:'2026.12.15.10',t:'Your smart card',i:['A new card in Settings, right below Help','Tap it to flip between Identity, Stats and Garden, or swipe to switch','Hold it to zoom, then tilt it with your finger or your phone','Share the card as an image, with your contact details hidden unless you choose to show them']},
  {v:'2026.12.15.09',t:'One look across the app',i:['The whole app now uses the brand violet, with a lighter shade in dark mode','Money and Progress get the same glowing hero cards as Home','The next-task bar and section headings match the new style','You can still pick any other accent colour in Settings']},
@@ -8250,6 +8250,7 @@ if(!S.skin4){if(S.accent==='#007aff'&&!S.accentAuto)S.accent='#6f4cff';S.skin4=1
 const IC={note:'M6 3h9l4 4v13a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1zM9 12h6M9 16h6',wallet:'M3 7a2 2 0 012-2h13a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2zM16 13h2',mark:'M6 3h12v18l-6-4-6 4z',timer:'M12 6a8 8 0 100 16 8 8 0 000-16zM12 10v4l2 1M9 2h6',up:'M6 14l6-6 6 6',search:'M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4'};
 const I=(n,z)=>`<svg width="${z||22}" height="${z||22}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 const ring=(r,col,p)=>{const C=Math.round(6.2832*r);return `<circle cx="80" cy="80" r="${r}" class="or-t"/><circle cx="80" cy="80" r="${r}" class="or-f" stroke="${col}" stroke-dasharray="${C}" stroke-dashoffset="${Math.round(C*(1-Math.max(0,Math.min(1,p))))}"/>`};
+const odTxt=()=>{const k=tasks.filter(t=>!t.done&&!t.repeat&&t.date&&!t.any&&t.date<ymd(new Date())).length;return k?` · <span style="color:#FF9F6B">${k} overdue</span>`:''};
 function orbitHTML(){
   const td=ymd(new Date()),done=loadLog().filter(x=>x.d===td).length,left=tasks.filter(t=>!t.done&&['Overdue','Today'].includes(group(t))).length,tot=done+left,pr=tot?done/tot:0;
   let rem=0,bp=0,sp=0,pts='0,30 100,30';
@@ -8262,17 +8263,17 @@ function orbitHTML(){
   const h=new Date().getHours(),nm=(S.name||'').trim().split(' ')[0],hello=(h<12?'Morning':h<17?'Afternoon':'Evening')+(nm?', '+esc(nm):''),dt=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
   const n=nextInfo8(),nx=n?`<button class="or-nx" data-nx8="${n.t.id}"><b><i></i>${esc(n.t.title)}</b><span>${esc(n.txt)}</span></button>`:`<div class="or-nx"><b><i></i>You’re all caught up</b><span>Clear</span></div>`;
   const lg=(c,k,v)=>`<div><i style="background:${c}"></i><span><span class="or-s">${k}</span><b>${v}</b></span></div>`;
-  return `<div class="or-hd"><div><h2>${hello}</h2><p>${dt}</p></div><div><button class="or-ib" data-orsearch="1" aria-label="Search">${I('search',18)}</button><button class="or-av" data-hgo="settings" aria-label="Profile">${esc((nm||'U')[0].toUpperCase())}</button></div></div>
+  return `<div class="or-hd"><div><h2>${hello}</h2><p>${dt}${odTxt()}</p></div><div><button class="or-av" data-hgo="settings" aria-label="Profile">${esc((nm||'U')[0].toUpperCase())}</button></div></div>
 <button class="or-c or-hero" data-hgo="today" style="width:100%"><svg viewBox="0 0 160 160" role="img" aria-label="Today rings">${ring(70,'#C8FF4D',pr)}${ring(50,'#FFFFFF',bp)}${ring(30,'#7C86A0',Math.min(1,fm/60))}<text x="80" y="87" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">${done}/${tot}</text></svg><div class="or-lg">${lg('#C8FF4D','Tasks done',done+' of '+tot)}${lg('#FFFFFF','Budget left',inr(rem))}${lg('#7C86A0','Focus today',fm+' min')}</div></button>
 ${nx}
 <div class="or-r"><button class="or-c or-g" data-hgd="1"><div class="or-k">Garden</div><svg viewBox="0 0 70 86" aria-hidden="true"><g transform="translate(35 66) scale(${gk.toFixed(2)}) translate(-35 -66)"><g class="or-sw"><path d="M35 66V32" stroke="#C8FF4D" stroke-width="4" stroke-linecap="round"/><path d="M35 44c0-12 10-18 24-18 0 12-10 18-24 18zM35 54c0-9-8-14-20-14 0 9 8 14 20 14z" fill="#C8FF4D"/></g></g><path d="M20 66h30l-4 16H24z" fill="#7C86A0"/></svg><div class="or-v" style="font-size:calc(18px*var(--fs))">${gl}</div><div class="or-s">${esc(gs)}</div></button>
 <div class="or-col"><button class="or-c" data-hgo="money"><div class="or-k">Spend today</div><div class="or-v">${inr(sp)}</div><svg class="or-sp" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}"/></svg></button><button class="or-c" data-hgo="progress"><div class="or-k">This week</div><div class="or-bars">${bars}</div></button></div></div>
-<div class="or-q"><button data-qa8="note">${I('note')}Note</button><button data-hgo="wallet">${I('wallet')}Wallet</button><button data-hgo="remember">${I('mark')}Remember</button><button data-hx="ft">${I('timer')}Focus</button></div>
-<button class="or-more" data-m8open="1">${I('up',18)}More</button>`;
+<div class="or-q"><button data-hq="notes">${I('note')}Note</button><button data-hgo="wallet">${I('wallet')}Wallet</button><button data-hgo="remember">${I('mark')}Remember</button><button data-hx="ft">${I('timer')}Focus</button></div>
+<button class="or-more" data-ormore="1">${I('up',18)}More</button>`;
 }
-function orbitHome(){const el=$('#home'),bh=el&&el.querySelector('.bh');if(!bh)return;bh.classList.add('or');bh.innerHTML=orbitHTML()}
+function orbitHome(){const el=$('#home');if(!el)return;try{setVars8()}catch(e){}el.className='or-home';el.innerHTML='<div class="or">'+orbitHTML()+'</div>'}
 {const _o=renderHome;renderHome=function(){const r=_o.apply(this,arguments);try{if(S.pack==='orbit')orbitHome()}catch(e){console.error(e)}return r}}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-orsearch]');if(b){e.stopPropagation();const x=$('#sbtn');if(x)x.click()}},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ormore]');if(b){e.stopPropagation();const x=document.querySelector('.tabs [data-menu]');if(x)x.click()}},true);
 if(!S.orb1){S.orb1=1;S.pack='orbit';S.accent='#C8FF4D';S.accentAuto=false;saveS();applyTheme()}
 })();
 
@@ -8371,7 +8372,7 @@ async function ucShare(){
 </script>
 <script>
 (function(){
-  var BV='2026.12.16.03';window.__BV=BV;
+  var BV='2026.12.16.04';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
