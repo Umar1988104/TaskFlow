@@ -15,7 +15,7 @@ const jget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==nul
 var dver=0;const jset=(k,v)=>{dver++;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){try{if(!window.__lsw||Date.now()-window.__lsw>6e4){window.__lsw=Date.now();flash('Phone storage is full. Recent changes may not be saved')}}catch(_){}}};
 const Store={load:()=>jget(KEY,[]),save(t){jset(KEY,t);setTimeout(sync,0)}};
 const FRESH=(()=>{try{return !localStorage.getItem('taskflow.settings')}catch(e){return false}})();
-const DEF={theme:'auto',accent:'#6f4cff',anim:true,haptics:true,rem:[60,10],snooze:10,name:'',h24:false,ampm:'contest',showDone:true,tags:true,morning:true,morningTime:'07:30',autoBackup:'daily',autoPri:true,lastBackup:'',lastBackupErr:'',wr:{},wrSeen:'',keepMonths:3,autoCarry:true,swipe:'on',confirmDel:true,bkSnooze:'',addStyle:'button',boxStyle:'comfy',dailyLimit:0,udharBal:false,pin:'',monthStart:1,hideAmt:false,moneyRemind:false,moneyTime:'21:00',noDate:'today',weeklyReview:true,reviewTime:'20:00',pack:'default',calm:false,todHdr:true,accentAuto:false,textSize:'normal',leftHand:false,view:'list',introDone:false,src:{codeforces:true,leetcode:true,codechef:true,atcoder:true}};
+const DEF={theme:'auto',accent:'#6f4cff',anim:true,haptics:true,rem:[60,10],snooze:10,name:'',h24:false,ampm:'contest',showDone:true,tags:true,morning:true,morningTime:'07:30',autoBackup:'daily',autoPri:true,lastBackup:'',lastBackupErr:'',wr:{},wrSeen:'',keepMonths:3,autoCarry:true,swipe:'on',confirmDel:true,bkSnooze:'',addStyle:'button',boxStyle:'comfy',dailyLimit:0,udharBal:false,pin:'',monthStart:1,hideAmt:false,moneyRemind:false,moneyTime:'21:00',noDate:'today',weeklyReview:true,reviewTime:'20:00',pack:'default',design:'orbit',calm:false,todHdr:true,accentAuto:false,textSize:'normal',leftHand:false,view:'list',introDone:false,src:{codeforces:true,leetcode:true,codechef:true,atcoder:true}};
 let S=Object.assign({},DEF,jget(SKEY,{}));S.src=Object.assign({},DEF.src,S.src||{});
 const saveS=()=>jset(SKEY,S);
 /* online activity log: only the website name, the time and whether it worked. No paths, no data. */
@@ -25,10 +25,33 @@ const NL_K='tf_netlog';
     const p=_f.apply(this,arguments);
     if(h){const note=ok=>{try{const l=JSON.parse(localStorage.getItem(NL_K)||'[]');l.unshift({t:Date.now(),h:h,ok:ok});localStorage.setItem(NL_K,JSON.stringify(l.slice(0,12)))}catch(e){}};p.then(r=>note(!!(r&&r.ok)),()=>note(false))}
     return p}})();
-const PACKS={default:{n:'Default'},orbit:{n:'Orbit',mode:'dark',acc:'#C8FF4D',bg:'#0E1015',cd:'#181B22'},amoled:{n:'AMOLED',mode:'dark',acc:'#0a84ff',bg:'#000',cd:'#1c1c1e'},paper:{n:'Paper',mode:'light',acc:'#b8733a',bg:'#f6f1e7',cd:'#fffaf0'},midnight:{n:'Midnight',mode:'dark',acc:'#5b8cff',bg:'#0b1020',cd:'#141b33'},sakura:{n:'Sakura',mode:'light',acc:'#e8548a',bg:'#fff1f5',cd:'#fffafc'},sunset:{n:'Sunset',mode:'light',acc:'#ff6a3d',bg:'#fff3ea',cd:'#fffaf5'},forest:{n:'Forest',mode:'dark',acc:'#3ddc84',bg:'#0d1a14',cd:'#14271e'},ocean:{n:'Ocean',mode:'light',acc:'#0a9fd6',bg:'#eaf6fb',cd:'#fbfeff'},mono:{n:'Mono',mode:'light',acc:'#1c1c1e',bg:'#f2f2f2',cd:'#ffffff'},glass:{n:'Glass',bg:'linear-gradient(135deg,#bcd3ff,#ecc9ff 55%,#ffd2de)',cd:'rgba(255,255,255,.75)'}};
+const PACKS={default:{n:'Default'},amoled:{n:'AMOLED',mode:'dark',acc:'#0a84ff',bg:'#000',cd:'#1c1c1e'},paper:{n:'Paper',mode:'light',acc:'#b8733a',bg:'#f6f1e7',cd:'#fffaf0'},midnight:{n:'Midnight',mode:'dark',acc:'#5b8cff',bg:'#0b1020',cd:'#141b33'},sakura:{n:'Sakura',mode:'light',acc:'#e8548a',bg:'#fff1f5',cd:'#fffafc'},sunset:{n:'Sunset',mode:'light',acc:'#ff6a3d',bg:'#fff3ea',cd:'#fffaf5'},forest:{n:'Forest',mode:'dark',acc:'#3ddc84',bg:'#0d1a14',cd:'#14271e'},ocean:{n:'Ocean',mode:'light',acc:'#0a9fd6',bg:'#eaf6fb',cd:'#fbfeff'},mono:{n:'Mono',mode:'light',acc:'#1c1c1e',bg:'#f2f2f2',cd:'#ffffff'},glass:{n:'Glass',bg:'linear-gradient(135deg,#bcd3ff,#ecc9ff 55%,#ffd2de)',cd:'rgba(255,255,255,.75)'}};
+const isBackupRecord=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+const validBackupTasks=ts=>Array.isArray(ts)&&ts.every(isBackupRecord);
+function validBackupMoney(m){
+  if(!isBackupRecord(m))return false;
+  const arrays=['accounts','buckets','xa','xb','trash','tx','udhar','loans','wish','goals','subs','notes','recur','moves'];
+  if(arrays.some(k=>m[k]!=null&&(!Array.isArray(m[k])||!m[k].every(isBackupRecord))))return false;
+  if(m.months!=null&&(!isBackupRecord(m.months)||Object.values(m.months).some(v=>v!=null&&(!isBackupRecord(v)||(v.alloc!=null&&!isBackupRecord(v.alloc))||(v.cb!=null&&!isBackupRecord(v.cb))))))return false;
+  if(m.plans!=null&&(!isBackupRecord(m.plans)||Object.values(m.plans).some(v=>v!=null&&(!Array.isArray(v)||!v.every(isBackupRecord)))))return false;
+  if(m.cash!=null&&(!isBackupRecord(m.cash)||(m.cash.log!=null&&!validBackupTasks(m.cash.log))))return false;
+  return true;
+}
+function validBackup(j){
+  return isBackupRecord(j)&&validBackupTasks(j.tasks)&&(j.log==null||validBackupTasks(j.log))&&(j.money==null||validBackupMoney(j.money));
+}
 function applyBackup(j){
+  if(!validBackup(j))throw new Error('Invalid backup');
   tasks=j.tasks;Store.save(tasks);saveLog(j.log||[]);
-  if(j.money){M=Object.assign({accounts:[],buckets:[],months:{},tx:[],plans:{},udhar:[],loans:[],wish:[],cash:{log:[]},goals:[],subs:[],notes:[]},j.money);saveM()}
+  if(j.money){
+    M=Object.assign({accounts:[],buckets:[],xa:[],xb:[],trash:[],months:{},tx:[],plans:{},udhar:[],loans:[],wish:[],cash:{log:[]},goals:[],subs:[],notes:[],recur:[],moves:[]},j.money);
+    ['accounts','buckets','xa','xb','trash','tx','udhar','loans','wish','goals','subs','notes','recur','moves'].forEach(k=>{M[k]=M[k]||[]});
+    M.months=M.months||{};
+    M.plans=M.plans||{};M.cash=M.cash||{log:[]};M.cash.log=M.cash.log||[];
+    Object.keys(M.months).forEach(k=>{const mo=M.months[k];if(mo&&typeof mo==='object')mo.alloc=mo.alloc||{}});
+    M.recur=M.recur||[];M.moves=M.moves||[];
+    saveM()
+  }
   if(j.habits)jset('tf_habits',j.habits);if(j.garden){jset('tf_garden',j.garden);G=null}if(j.focuslog)jset('tf_focuslog',j.focuslog);if(j.events)jset('tf_events',j.events);if(j.rem)jset('tf_rem',j.rem);if(j.settings){const ou=S.otaUrl;S=Object.assign({},DEF,j.settings,(S.pin&&!(j.settings&&j.settings.pin))?{pin:S.pin}:{});S.otaUrl=ou;S.src=Object.assign({},DEF.src,S.src||{});saveS();applyTheme()}
   render();renderSettings();
 }
@@ -37,7 +60,7 @@ async function checkEmptyRestore(){
     const td=ymd(new Date());if(S.rsDay===td)return;await askFsPerm();
     const r=await fs.readdir({path:'TaskFlow',directory:'DOCUMENTS'}),names=r.files.map(f=>f.name||f).filter(n=>/^taskflow-backup-.*\.json$/.test(n)).sort();if(!names.length)return;
     const n=names[names.length-1],d=await fs.readFile({path:'TaskFlow/'+n,directory:'DOCUMENTS',encoding:'utf8'}),j=JSON.parse(typeof d.data==='string'?d.data:await d.data.text());
-    if(!Array.isArray(j.tasks))return;S.rsDay=td;saveS();
+    if(!validBackup(j))return;S.rsDay=td;saveS();
     if(confirm('Your data looks empty, but a backup from '+n.replace(/^taskflow-backup-|\.json$/g,'')+' was found on this phone ('+j.tasks.length+' tasks). Restore it now?'))applyBackup(j);
   }catch(e){}
 }
@@ -60,13 +83,13 @@ async function checkUpdate(manual){
   }catch(e){if(manual)flash("Couldn't check for updates. Check the link and your internet.")}
 }
 function perfLite(){const p=S.perf||'auto';if(p==='on')return true;if(p==='off')return false;const dm=navigator.deviceMemory||8,hc=navigator.hardwareConcurrency||8;return dm<=3||hc<=4}
-function dropPackAccent(){if(Object.values(PACKS).some(p=>p.acc&&p.acc===S.accent)){S.accent=DEF.accent;S.accentAuto=DEF.accentAuto}}
+function dropPackAccent(){if(S.accent==='#C8FF4D'||Object.values(PACKS).some(p=>p.acc&&p.acc===S.accent)){S.accent=DEF.accent;S.accentAuto=DEF.accentAuto}}
 function applyTheme(){
-  if(!(PACKS[S.pack]||{}).acc&&S.accent==='#C8FF4D'){S.accent=DEF.accent;S.accentAuto=DEF.accentAuto}
+  if(S.pack==='orbit'){S.pack='default';S.theme='dark';S.accent='#C8FF4D';S.accentAuto=false;S.design='orbit';saveS()}
   document.body.classList.toggle('lite',perfLite());
   const pk=PACKS[S.pack]||{};
   const dark=pk.mode?pk.mode==='dark':(S.theme==='dark'||(S.theme==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches));
-  document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.dataset.pack=(S.calm&&S.pack==='glass')?'default':(S.pack||'default');
+  document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.dataset.pack=(S.calm&&S.pack==='glass')?'default':(PACKS[S.pack]?S.pack:'default');document.documentElement.dataset.design=S.design||'orbit';
   document.documentElement.style.setProperty('--fs',({normal:1,large:1.12,xl:1.25})[S.textSize]||1);document.body.classList.toggle('lh',!!S.leftHand);
   {const ac=(S.accentAuto&&S.pf&&S.pf.av&&S.pf.av.c)||S.accent;document.documentElement.style.setProperty('--blue',dark&&ac==='#6f4cff'?'#8f74ff':ac)}document.body.classList.toggle('calm',!!S.calm);
   const m=document.querySelector('meta[name=theme-color]');if(m){let bg='';try{bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()}catch(e){}m.content=bg||(dark?'#000000':'#f2f2f7')}
@@ -125,10 +148,13 @@ function parse(text){
     :/assignment|submission|submit|project/i.test(s)?'Assignment'
     :/exam|quiz|viva|\btest\b/i.test(s)?'Exam':'Task';
   // time: no am/pm -> 1-6 means PM; 7-11 means PM only for contests
+  let parseError='';
   const conv=(h,m,mer)=>{h=+h;m=+(m||0);
+    if(m>59||h>(mer?12:23)||(mer&&h<1))return null;
     if(mer){mer=mer.toLowerCase();if(mer==='pm'&&h<12)h+=12;if(mer==='am'&&h===12)h=0}
     else if(h>=1&&h<=6)h+=12;else if(h>=7&&h<=11&&(S.ampm==='pm'||(S.ampm==='contest'&&cat==='Contest')))h+=12;
     return pad(h)+':'+pad(m)};
+  const takeTime=(re,read)=>{const x=s.match(re);if(!x)return false;const v=read(x);if(!v||!v.start)parseError='Enter a valid time (for example, 7:30 pm).';else{s=s.replace(x[0],' ');st=v.start;en=v.end||null}return true};
   let st=null,en=null,m;
   const lk=cut(/\s((?:https?:\/\/|www\.)\S+)/i);let link=lk?lk[1].replace(/[.,;)]+$/,''):null;
   if(link&&!/^https?:/i.test(link))link='https://'+link;
@@ -136,12 +162,15 @@ function parse(text){
   if(m=cut(/\s!(high|medium|med|low|h|m|l)(?=[\s,.]|$)/i))pri={h:'high',m:'med',l:'low'}[m[1][0].toLowerCase()];
   else if(m=cut(/\s(high|medium|low)\s+priority(?=[\s,.]|$)/i))pri={h:'high',m:'med',l:'low'}[m[1][0].toLowerCase()];
   for(let k=0;k<6&&(m=cut(/\s#([a-z0-9_-]+)(?=[\s,.]|$)/i));k++)tags.push(m[1].toLowerCase());
-  if(m=cut(/\s(?:from\s+|at\s+|@\s*)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*(?:-|–|to|till|until)\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)?(?=[\s,.])/i)){
-    const mer=m[3]||m[6];st=conv(m[1],m[2],mer);en=conv(m[4],m[5],m[6]||m[3]);
-    if(!m[3]&&!m[6]&&en<=st){const[hh,m2]=en.split(':').map(Number);if(hh<12)en=pad(hh+12)+':'+pad(m2)}
-  }else if(m=cut(/\s(?:at\s+|@\s*)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)(?=[\s,.])/i)){st=conv(m[1],m[2],m[3])}
-  else if(m=cut(/\s(?:at\s+|@\s*)?(\d{1,2}):(\d{2})(?=[\s,.])/i)){st=conv(m[1],m[2])}
-  else if(m=cut(/\sat\s+(\d{1,2})(?=[\s,.])/i)){st=conv(m[1])}
+  if(takeTime(/\s(?:from\s+|at\s+|@\s*)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*(?:-|–|to|till|until)\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)?(?=[\s,.])/i,x=>{
+    const mer=x[3]||x[6],start=conv(x[1],x[2],mer);let end=conv(x[4],x[5],x[6]||x[3]);
+    if(!start||!end)return null;
+    if(!x[3]&&!x[6]&&end<=start){const[hh,mm]=end.split(':').map(Number);if(hh<12)end=pad(hh+12)+':'+pad(mm)}
+    return{start,end}
+  })){}
+  else if(takeTime(/\s(?:at\s+|@\s*)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)(?=[\s,.])/i,x=>({start:conv(x[1],x[2],x[3])}))) {}
+  else if(takeTime(/\s(?:at\s+|@\s*)?(\d{1,2}):(\d{2})(?=[\s,.])/i,x=>({start:conv(x[1],x[2])}))) {}
+  else if(takeTime(/\sat\s+(\d{1,2})(?=[\s,.])/i,x=>({start:conv(x[1])}))) {}
   const anyM=cut(/\s(?:anytime|any time|someday|whenever|no deadline|no date)(?=[\s,.]|$)/i);
   // date + repeat
   let d=null,rp=null,dys=null;
@@ -157,7 +186,17 @@ function parse(text){
     rp='weekly';d=addDays(today,(DOW.indexOf(m[1].slice(0,3).toLowerCase())-today.getDay()+7)%7);
   }else if(cut(/\s(?:every\s*day|daily)(?=[\s,.])/i))rp='daily';
   else if(cut(/\s(?:every\s+week|weekly)(?=[\s,.])/i))rp='weekly';
-  const mk=(dd,mm,yy)=>{let y=yy?(+yy<100?2000+ +yy:+yy):today.getFullYear();let x=new Date(y,mm,+dd);if(!yy&&x<today)x=new Date(y+1,mm,+dd);return x};
+  const mk=(dd,mm,yy)=>{
+    const day=+dd,month=+mm;
+    let y=yy?(+yy<100?2000+ +yy:+yy):today.getFullYear();
+    if(day<1||day>31||month<0||month>11)return null;
+    let x=new Date(y,month,day);
+    if(x.getFullYear()!==y||x.getMonth()!==month||x.getDate()!=day)return null;
+    if(!yy&&x<today)x=new Date(y+1,month,day);
+    if(!yy&&x<today)return null;
+    return x;
+  };
+  const takeDate=(re,read)=>{const x=s.match(re);if(!x)return false;const date=read(x);if(date){s=s.replace(x[0],' ');d=date}else parseError='Enter a valid date.';return true};
   if(d){}else if(cut(/\sday after\s+(?:to+m+o+r+o+w|tmrw)(?=[\s,.])/i))d=addDays(today,2);
   else if(cut(/\s(?:to+m+o+r+o+w|tmrw|tmr)(?=[\s,.])/i))d=addDays(today,1);
   else if(cut(/\s(?:today|tonight)(?=[\s,.])/i))d=today;
@@ -165,9 +204,9 @@ function parse(text){
   else if(m=cut(/\s(?:(next|this|on)\s+)?(sunday|monday|tuesday|wednesday|thursday|friday|saturday|sun|mon|tues?|wed|thur?s?|fri|sat)(?=[\s,.])/i)){
     let diff=(DOW.indexOf(m[2].slice(0,3).toLowerCase())-today.getDay()+7)%7;
     if(diff===0&&m[1]&&m[1].toLowerCase()==='next')diff=7;d=addDays(today,diff);
-  }else if(m=cut(/\s(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?(?=[\s,.])/))d=mk(m[1],m[2]-1,m[3]);
-  else if(m=cut(/\s(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*(?=[\s,.])/i))d=mk(m[1],MON.indexOf(m[2].toLowerCase()));
-  else if(m=cut(/\s(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+(\d{1,2})(?:st|nd|rd|th)?(?=[\s,.])/i))d=mk(m[2],MON.indexOf(m[1].toLowerCase()));
+  }else if(takeDate(/\s(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?(?=[\s,.])/,x=>mk(x[1],x[2]-1,x[3]))){}
+  else if(takeDate(/\s(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*(?=[\s,.])/i,x=>mk(x[1],MON.indexOf(x[2].toLowerCase())))){}
+  else if(takeDate(/\s(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+(\d{1,2})(?:st|nd|rd|th)?(?=[\s,.])/i,x=>mk(x[2],MON.indexOf(x[1].toLowerCase())))){}
   const nowT=pad(now.getHours())+':'+pad(now.getMinutes()),hadD=!!d;
   if(!d){d=today;if(st&&st<nowT)d=addDays(today,rp==='weekly'?7:1)}
   else if(rp==='weekly'&&st&&ymd(d)===ymd(today)&&st<nowT)d=addDays(d,7);
@@ -177,7 +216,7 @@ function parse(text){
     .replace(/^(?:(?:at|on|from|by|due|the|-|,)\s+)+/i,'').replace(/(?:\s+(?:at|on|from|by|due|-|,))+$/i,'').trim();
   title=title?title[0].toUpperCase()+title.slice(1):cat;
   const any=!hadD&&!st&&!rp&&(!!anyM||S.noDate==='anytime');
-  return{title,category:cat,date:any?'':ymd(d),any,start:st,end:en,repeat:rp,days:dys,link,pri,tags};
+  return{title,category:cat,date:any?'':ymd(d),any,start:st,end:en,repeat:rp,days:dys,link,pri,tags,...(parseError?{error:parseError}:{})};
 }
 
 
@@ -187,7 +226,11 @@ function timeTxt(t){if(!t.start)return'All day';const a=t12(t.start);if(!t.end)r
 function dateTxt(ds){if(!ds)return'Anytime';const td=ymd(new Date());if(ds===td)return'Today';if(ds===ymd(addDays(new Date(),1)))return'Tomorrow';
   return new Date(ds+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}
 const fullDate=ds=>!ds?'Anytime':new Date(ds+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
-const endAt=t=>new Date(t.date+'T'+(t.end||t.start||'23:59')+':00');
+const endAt=t=>{
+  const d=new Date(t.date+'T'+(t.end||t.start||'23:59')+':00');
+  if(t.start&&t.end&&t.end<t.start)d.setDate(d.getDate()+1);
+  return d;
+};
 const baseAt=t=>new Date(t.date+'T'+(t.start||'09:00')+':00').getTime();
 function group(t){if(t.done)return'Completed';if(t.any)return t.plan===ymd(new Date())?'Today':'Anytime';if(endAt(t)<new Date())return'Overdue';
   const td=ymd(new Date());if(t.date===td)return'Today';if(t.date===ymd(addDays(new Date(),1)))return'Tomorrow';return'Upcoming'}
@@ -327,7 +370,15 @@ let M=Object.assign({accounts:[],buckets:[],xa:[],xb:[],trash:[],months:{},tx:[]
 const saveM=()=>jset(MKEY,M);
 const inr=n=>S.hideAmt?'₹ ••••':'₹'+(Math.round(+n*100)/100).toLocaleString('en-IN');
 function mkey(d){const x=new Date(d||new Date());if(x.getDate()<(S.monthStart||1))x.setMonth(x.getMonth()-1,1);return x.getFullYear()+'-'+pad(x.getMonth()+1)}
-function mrange(k){const[y,m]=k.split('-').map(Number),sd=S.monthStart||1;return[ymd(new Date(y,m-1,sd)),ymd(new Date(y,m,sd-1))]}
+function mrange(k){
+  const[y,m]=k.split('-').map(Number),sd=Math.max(1,Math.min(31,+S.monthStart||1));
+  const startDays=new Date(y,m,0).getDate();
+  const start=new Date(y,m-1,Math.min(sd,startDays));
+  const nextDays=new Date(y,m+1,0).getDate();
+  const next=new Date(y,m,Math.min(sd,nextDays));
+  const end=new Date(next);end.setDate(end.getDate()-1);
+  return[ymd(start),ymd(end)];
+}
 function moneyAlerts(){const out=[],[hh,mm]=(S.moneyTime||'21:00').split(':').map(Number),now=Date.now();for(let i=0;i<7;i++){const d=addDays(new Date(),i);d.setHours(hh,mm,0,0);if(d.getTime()>now)out.push({id:899600000+i,title:'Log today’s expenses',body:'Add anything you spent today.',at:d.getTime()})}return out}
 
 function udharAlerts(){const out=[],now=Date.now();(M.udhar||[]).filter(u=>!u.done&&u.due).forEach((u,i)=>{const d=new Date(u.due+'T09:00:00').getTime();if(d>now)out.push({id:899700000+i,title:u.dir==='owed'?'Udhar due: '+u.who:'Pay back '+u.who,body:'Open Money, then Udhar, to update it.',at:d})});return out}

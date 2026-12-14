@@ -2,8 +2,8 @@
 const WT=[['aadhaar','Aadhaar','🪪','#e8590c'],['pan','PAN','💳','#1c7ed6'],['voter','Voter ID','🗳️','#7048e8'],['dl','Licence','🚗','#2f9e44'],['passport','Passport','📕','#0b7285'],['college','College ID','🎓','#c2255c'],['atm','Debit / ATM','💳','#364fc7'],['credit','Credit card','💎','#9c36b5'],['ins','Insurance','🛡️','#e67700'],['other','Other','📄','#495057']];
 const wtOf=k=>WT.find(x=>x[0]===k)||WT[9];
 const WDB={db:null,open(){return this.db?Promise.resolve(this.db):new Promise((ok,no)=>{const r=indexedDB.open('tf_wallet',1);r.onupgradeneeded=()=>r.result.createObjectStore('cards',{keyPath:'id'});r.onsuccess=()=>{this.db=r.result;ok(r.result)};r.onerror=()=>no(r.error)})},
-  async tx(m,f){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction('cards',m),q=f(t.objectStore('cards'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)})},
-  all(){return this.tx('readonly',s=>s.getAll())},put(c){return this.tx('readwrite',s=>s.put(c))},del(id){return this.tx('readwrite',s=>s.delete(id))},clear(){return this.tx('readwrite',s=>s.clear())}};
+  async tx(m,f){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction('cards',m);let q;t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error||new Error('Wallet storage transaction failed'));t.onabort=()=>no(t.error||new Error('Wallet storage transaction aborted'));try{q=f(t.objectStore('cards'))}catch(e){t.abort();no(e)}})},
+  all(){return this.tx('readonly',s=>s.getAll())},put(c){return this.tx('readwrite',s=>s.put(c))},putMany(cs){return this.tx('readwrite',s=>cs.forEach(c=>s.put(c)))},del(id){return this.tx('readwrite',s=>s.delete(id))},clear(){return this.tx('readwrite',s=>s.clear())}};
 const WL={cards:[],q:'',f:'all',unlocked:false,buf:'',mode:'',tmp:'',menu:false},WO={open:false},WD={},CS={d:null};
 const wPin=()=>{try{return localStorage.getItem('tf_wpin')||''}catch(e){return ''}};
 const wHash=p=>hashPin('w'+p);
@@ -19,7 +19,8 @@ const wOpen=(key,o)=>CR().decrypt({name:'AES-GCM',iv:UB(o.iv)},key,UB(o.ct));
 async function wlUseRaw(raw){WL.raw=raw;WL.key=await CR().importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt'])}
 async function wlSetKey(pin,raw){const salt=crypto.getRandomValues(new Uint8Array(16)),kek=await wKek(pin,salt,['encrypt']);localStorage.setItem('tf_wkey',JSON.stringify({s:B64(salt),w:await wSeal(kek,raw)}))}
 async function wlUnlock(pin){try{const m=JSON.parse(localStorage.getItem('tf_wkey')||'null');if(!m)return false;const kek=await wKek(pin,UB(m.s),['decrypt']);await wlUseRaw(new Uint8Array(await wOpen(kek,m.w)));return true}catch(e){return false}}
-async function wlPut(c){const{id,u,...rest}=c;await WDB.put({id,u,enc:await wSeal(WL.key,TE.encode(JSON.stringify(rest)))})}
+async function wlRecord(c){const{id,u,...rest}=c;return{id,u,enc:await wSeal(WL.key,TE.encode(JSON.stringify(rest)))}}
+async function wlPut(c){await WDB.put(await wlRecord(c))}
 async function wlCheck(v){
   if(localStorage.getItem('tf_wkey'))return wlUnlock(v);
   if(wHash(v)!==wPin())return false;
@@ -170,18 +171,19 @@ function wlUse(){
 /* v4: expiry reminder task */
 function wlTask(rec){
   const i=tasks.findIndex(t=>t.id===rec.tid);if(i>-1)tasks.splice(i,1);rec.tid='';
-  const ex=rec.exp&&new Date(rec.exp+'T09:00');if(!ex||isNaN(ex)||ex<Date.now()){Store.save(tasks);render();return}
+  const ex=rec.exp&&new Date(rec.exp+'T09:00');if(!ex||isNaN(ex)||ex<Date.now())return null;
   let r=new Date(ex.getTime()-rec.lead*864e5);if(r<Date.now())r=new Date(Date.now()+12e4);
   const e=new Date(r.getTime()+18e5),sd=ymd(r),en=ymd(e)!==sd?'23:59':pad(e.getHours())+':'+pad(e.getMinutes());
   const t={id:uid(),done:false,title:'Renew '+wtOf(rec.type)[1]+' (expires '+fmtD(rec.exp)+')',desc:'From your Wallet',category:'Task',date:sd,start:pad(r.getHours())+':'+pad(r.getMinutes()),end:en,tags:['wallet'],pri:null,rem:[0],fired:[],subs:[]};
-  t.fired=fireTimes(t).filter(f=>f<=Date.now());tasks.push(t);Store.save(tasks);askPerm();render();rec.tid=t.id;
+  t.fired=fireTimes(t).filter(f=>f<=Date.now());tasks.push(t);rec.tid=t.id;return t;
 }
 async function wlSave(){
   wlSnap();
   if(!WD.front){flash('Add the front side first');return}
   const rec={id:WD.id||uid(),type:WD.type,name:(WD.name||'').trim()||wtOf(WD.type)[1],who:(WD.who||'').trim(),front:WD.front,back:WD.back||'',fav:!!WD.fav,num:(WD.num||'').trim(),note:(WD.note||'').trim(),exp:WD.exp||'',lead:+WD.lead||30,tid:WD.tid||'',u:Date.now()};
-  wlTask(rec);
-  try{await wlPut(rec)}catch(e){console.error('wallet save',e);flash('Could not save the card'+(e&&e.name?' ('+e.name+')':'')+(e&&e.name==='QuotaExceededError'?'. Free some phone storage and try again':'. Please try again'));return}
+  const oldTasks=tasks.slice(),reminder=wlTask(rec);
+  try{await wlPut(rec)}catch(e){tasks=oldTasks;Store.save(tasks);render();console.error('wallet save',e);flash('Could not save the card'+(e&&e.name?' ('+e.name+')':'')+(e&&e.name==='QuotaExceededError'?'. Free some phone storage and try again':'. Please try again'));return}
+  Store.save(tasks);if(reminder)askPerm();render();
   flash(rec.tid?'Saved, reminder added to your tasks':'Saved to wallet');wlClose();renderWallet();
 }
 
@@ -235,9 +237,17 @@ async function wlBackup(pw){
   await wlDeliver(new Blob([txt],{type:'application/octet-stream'}),'taskflow-wallet-'+ymd(new Date())+'-'+pad(new Date().getHours())+pad(new Date().getMinutes())+pad(new Date().getSeconds())+'.tfw','application/octet-stream',false);
 }
 async function wlRestore(pw,txt){
-  const d=await wlUnpack(pw,txt);if(!d||!Array.isArray(d.cards))throw 0;let n=0;
-  for(const c of d.cards){if(!c||!c.id||!c.front)continue;if(c.exp&&!tasks.some(t=>t.id===c.tid))wlTask(c);await wlPut(c);n++}
-  return n;
+  const d=await wlUnpack(pw,txt);if(!d||!Array.isArray(d.cards))throw 0;const oldTasks=tasks.slice(),records=[];let reminders=0;
+  try{
+    for(const source of d.cards){
+      if(!source||typeof source.id!=='string'||!source.id||typeof source.front!=='string'||!source.front)continue;
+      const c={...source};if(c.exp&&!tasks.some(t=>t.id===c.tid)&&wlTask(c))reminders++;
+      records.push(await wlRecord(c))
+    }
+    try{await WDB.putMany(records)}catch(e){const err=new Error('Could not write wallet cards');err.name=e&&e.name==='QuotaExceededError'?'QuotaExceededError':'WalletStorageError';throw err}
+  }catch(e){tasks=oldTasks;Store.save(tasks);if(reminders)render();throw e}
+  if(reminders){Store.save(tasks);askPerm();render()}
+  return records.length;
 }
 
 
@@ -272,7 +282,11 @@ async function wlClick(e){
   else if(a==='lock'){wlLock();renderWallet()}
   else if(a==='chpin'){WL.menu=false;WL.mode='old';wlPad()}
   else if(a==='pcancel'){WL.mode='';renderWallet()}
-  else if(a==='reset'){if(confirm('Reset the wallet? This deletes every card and removes the Wallet PIN. It cannot be undone.')){try{await WDB.clear()}catch(_){}try{localStorage.removeItem('tf_wpin')}catch(_){}wlLock();flash('Wallet reset');renderWallet()}}
+  else if(a==='reset'&&confirm('Reset the wallet? This deletes every card and removes the Wallet PIN. It cannot be undone.')){
+    try{await WDB.clear()}catch(e){wlLock();flash('Could not reset the wallet. Please try again.');renderWallet();return}
+    let pinRemoved=true;try{localStorage.removeItem('tf_wpin')}catch(e){pinRemoved=false}try{localStorage.removeItem('tf_wkey')}catch(e){pinRemoved=false}
+    wlLock();flash(pinRemoved?'Wallet reset':'Cards deleted, but the Wallet PIN could not be removed');renderWallet()
+  }
   else if(a==='close')wlClose();
   else if(a==='flip'){const f=$('#wlf');if(f)f.classList.toggle('flip')}
   else if(a==='fav'){const c=WL.cards.find(x=>x.id===WD.id);if(c){c.fav=!c.fav;c.u=Date.now();try{await wlPut(c)}catch(_){}wlView(c.id);flash(c.fav?'Added to favourites':'Removed from favourites')}}
@@ -304,7 +318,7 @@ document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.c
 document.addEventListener('pointermove',e=>{if(CS.d==null)return;const sv=$('#wl-sv');if(!sv){CS.d=null;return}const r=sv.getBoundingClientRect(),W=CS.cv.width,H=CS.cv.height;CS.q[CS.d]={x:Math.min(W,Math.max(0,(e.clientX-r.left)/r.width*W)),y:Math.min(H,Math.max(0,(e.clientY-r.top)/r.height*H))};wlPoly()});
 document.addEventListener('pointerup',()=>{CS.d=null});document.addEventListener('pointercancel',()=>{CS.d=null});
 $('#wl-rf').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;let txt='';try{txt=await f.text()}catch(_){flash('Could not read that file');return}
-  wlAsk('Restore wallet','Enter the password you chose when you made this backup.',false,async pw=>{try{const n=await wlRestore(pw,txt);flash('Restored '+n+' card'+(n===1?'':'s'));wlClose();renderWallet()}catch(_){$('#wl-pe').textContent='Wrong password, or not a wallet backup'}})});
+  wlAsk('Restore wallet','Enter the password you chose when you made this backup.',false,async pw=>{try{const n=await wlRestore(pw,txt);flash('Restored '+n+' card'+(n===1?'':'s'));wlClose();renderWallet()}catch(e){$('#wl-pe').textContent=e&&e.name==='QuotaExceededError'?'Not enough phone storage to restore the wallet':e&&e.name==='WalletStorageError'?'Could not save restored cards. Please try again':'Wrong password, or not a wallet backup'}})});
 if(location.hash==='#wallet')setTimeout(()=>{try{setTab('wallet')}catch(e){}},600);
 document.addEventListener('visibilitychange',()=>{
   const on=WL.unlocked||WO.open;

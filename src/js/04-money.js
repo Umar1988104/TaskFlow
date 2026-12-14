@@ -10,14 +10,14 @@ const nextKey=k=>{const[y,m]=k.split('-').map(Number);return m===12?(y+1)+'-01':
 const MCOL=['#007aff','#34c759','#ff9500','#af52de','#ff2d92','#30b0c7','#ff3b30','#5856d6'];
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 function mCalc(k){
-  const mo=M.months[k]||{income:0,alloc:{}},[a,b]=mrange(k),tx=M.tx.filter(t=>t.date>=a&&t.date<=b),ex=tx.filter(t=>t.kind!=='inc');
+  const mo=M.months[k]||{income:0,alloc:{}},[a,b]=mrange(k),tx=M.tx.filter(t=>t.date>=a&&t.date<=b),ex=tx.filter(t=>t.kind!=='inc');mo.alloc=mo.alloc||{};
   const fam=sum(tx.filter(t=>t.kind==='inc'&&t.fam),t=>t.amt),income=(mo.income||0)+(mo.carry||0)+sum(tx.filter(t=>t.kind==='inc'),t=>t.amt),spent=sum(ex,t=>t.amt);
   const B=allB().filter(b=>actIn(b,k)),A=allA().filter(a=>actIn(a,k)),ids=new Set(B.map(b=>b.id)),bs=B.map(bk=>{const al=+(mo.alloc[bk.id]||0),sp=sum(ex.filter(t=>t.b===bk.id),t=>t.amt);return{bk,al,sp,rem:al-sp}});
   const unb=sum(ex.filter(t=>!t.b||!ids.has(t.b)),t=>t.amt),alloc=sum(bs,x=>x.al);
   return{mo,tx,fam,spent,income,carry:mo.carry||0,remaining:income-spent,bs,unb,alloc,unassigned:income-unb-alloc,accs:A.map(ac=>({ac,bal:ac.ob?obBal(ac,k):sum(bs.filter(x=>x.bk.acc===ac.id),x=>x.rem)}))};
 }
 const chkTxt=un=>Math.abs(un)<.5?'Budget balanced ✓':un>0?inr(un)+' not assigned to a bucket yet':'Over-allocated by '+inr(-un);
-const txRow=t=>t.mv?`<div class="mtx"><span>${esc(t.desc)}<small>${fmd(t.date)} · moved, not spent</small></span><b>${t.amt<0?'−':'+'}${inr(Math.abs(t.amt))}</b></div>`:`<button class="mtx" data-tx="${t.id}"><span>${esc(t.desc||'Expense')}<small>${t.b&&bkOf(t.b)?esc(bkOf(t.b).name)+' · ':''}${fmd(t.date)}</small></span><b>${t.kind==='inc'?'+':''}${inr(t.amt)}</b></button>`;
+const txRow=t=>t.mv||t.lr?`<div class="mtx"><span>${esc(t.desc)}<small>${fmd(t.date)} · ${t.mv?'moved, not spent':'loan receipt'}</small></span><b>${t.amt<0?'−':'+'}${inr(Math.abs(t.amt))}</b></div>`:`<button class="mtx" data-tx="${t.id}"><span>${esc(t.desc||'Expense')}<small>${t.b&&bkOf(t.b)?esc(bkOf(t.b).name)+' · ':''}${fmd(t.date)}</small></span><b>${t.kind==='inc'?'+':''}${inr(t.amt)}</b></button>`;
 const emptyBox=(ic,t,tx,b)=>{const a=t==='Nothing urgent'?'zen':EMO2ART[ic],art=a&&ART[a]?ART[a]:ic;return `<div class="empty" style="margin-top:6px;padding:22px 16px"><div class="eart eart-s">${art}</div><b>${t}</b>${tx||''}${b?'<div style="margin-top:12px">'+b+'</div>':''}</div>`};
 const bkRow=x=>{
   const left=x.al-x.sp,p=x.al>0?x.sp/x.al*100:(x.sp>0?101:0),rc=p>100?'var(--red)':p>=80?'#ff9500':x.bk.color;
@@ -122,8 +122,14 @@ $('#mx').addEventListener('click',e=>{
     if(X.src==='loan'&&X.kind!=='inc'&&!X.id){saveLoanExp();return}
     if(X.src==='cash'&&X.kind!=='inc'&&!X.id){saveCashExp();return}
     const bk=X.kind==='inc'?null:bkOf(X.b);if(bk&&bk.locked&&!X.id&&!confirm('“'+bk.name+'” is locked money. Spend from it anyway?'))return;
-    if(X.kind==='inc'){const old=X.id&&M.tx.find(t=>t.id===X.id);X.ib=X.b||'';X.ia=X.acc||'';X.b='';X.acc='';
+    const old=X.id&&M.tx.find(t=>t.id===X.id);
+    if(X.kind==='inc'){X.ib=X.b||'';X.ia=X.acc||'';X.b='';X.acc='';
       if(old&&old.ib)allocAdj(old.ib,mkey(old.date),-old.amt);if(X.ib)allocAdj(X.ib,mkey(X.date),X.amt)}
+    else if(old&&old.kind==='inc'){
+      if(old.ib)allocAdj(old.ib,mkey(old.date),-old.amt);
+      delete old.ib;delete old.ia;delete old.fam;
+      delete X.ib;delete X.ia;delete X.fam;
+    }
     if(X.id)Object.assign(M.tx.find(t=>t.id===X.id),X);else{X.id=uid();M.tx.push(X)}
     saveM();buzz(10);renderMoney();closeTop();
     if(X.kind==='inc'&&X.ib){const k=bkOf(X.ib);if(k)flash(inr(X.amt)+' added to '+k.name)}
@@ -253,7 +259,7 @@ function updCalc(){
 $('#ml').addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('ml-'))updCalc()});
 function loanCards(){
   return (M.loans||[]).map(l=>{const rec=+l.received||+l.principal||0,sp=sum(l.exp||[],e=>+e.amt||0),tot=loanTotal(l),np=(l.paid||[]).length,u=loanDue(l);
-    return `<button class="mhero lhero" data-ma="lf" data-lid="${l.id}"><small>🏦 ${esc(l.name)}${l.rate?' · '+l.rate+'% interest':''}</small><div class="mtot">${inr(loanLeft(l))}<span>left to repay</span></div><div class="mrow"><div><span>Received</span><b>${inr(rec)}</b></div>${l.dest?`<div><span>Added to</span><b style="font-size:calc(14px*var(--fs))">${esc((accOf(l.dest.acc)||{}).name||'')} · ${esc((bkOf(l.dest.b)||{}).name||'')}</b></div>`:`<div><span>Left to spend</span><b>${inr(rec-sp)}</b></div>`}<div><span>Monthly</span><b>${inr(l.emi)}</b></div><div><span>Total to repay</span><b>${inr(tot)}</b></div></div><div class="mbar"><i style="width:${pct(loanPaidAmt(l),tot)}%"></i></div><div class="mpct"><span>${np}/${+l.months||0} paid</span><span>${u?'Next: '+fmd(ymd(u.date)):'All paid 🎉'}</span></div></button>`}).join('');
+    return `<button class="mhero lhero" data-ma="lf" data-lid="${l.id}"><small>🏦 ${esc(l.name)}${l.rate?' · '+l.rate+'% interest':''}</small><div class="mtot">${inr(loanLeft(l))}<span>left to repay</span></div><div class="mrow"><div><span>Received</span><b>${inr(rec)}</b></div>${l.dest?`<div><span>Added to</span><b style="font-size:calc(14px*var(--fs))">${esc((accOf(l.dest.acc)||{}).name||'No account')} · ${esc((bkOf(l.dest.b)||{}).name||'No folder')}</b></div>`:`<div><span>Left to spend</span><b>${inr(rec-sp)}</b></div>`}<div><span>Monthly</span><b>${inr(l.emi)}</b></div><div><span>Total to repay</span><b>${inr(tot)}</b></div></div><div class="mbar"><i style="width:${pct(loanPaidAmt(l),tot)}%"></i></div><div class="mpct"><span>${np}/${+l.months||0} paid</span><span>${u?'Next: '+fmd(ymd(u.date)):'All paid 🎉'}</span></div></button>`}).join('');
 }
 function saveLoanExp(){
   const l=loanOf(X.ls);if(!l){flash('Choose a loan');return}l.exp=l.exp||[];
@@ -326,7 +332,21 @@ $('#ml').addEventListener('click',e=>{
     const r=readLoan();
     if(!r.n){$('#ml-n').focus();return}if(!(r.em>0)){$('#ml-e').focus();return}if(!r.d){$('#ml-d').focus();return}if(!(r.m>0)){$('#ml-m').focus();return}
     const o={name:r.n,principal:r.p||r.rc,received:r.rc||r.p,rate:r.rt,emi:r.em,day:r.d,months:r.m,start:r.st,total:r.em*r.m};
-    if(LE)Object.assign(M.loans.find(x=>x.id===LE),o);else{
+    if(LE){
+      const old=M.loans.find(x=>x.id===LE);
+      if(old&&old.dest){
+        const receipt=M.tx.find(t=>t.lr===old.id);
+        if(receipt){
+          if(!lkOk(receipt.date))return;
+          const delta=(+o.received||0)-(+receipt.amt||0);
+          if(delta&&old.dest.b&&bkOf(old.dest.b))allocAdj(old.dest.b,mkey(receipt.date),delta);
+          receipt.amt=+o.received||0;receipt.desc='Loan received · '+o.name;receipt.acc=old.dest.acc||'';
+        }else if((+o.received||0)!==(+old.received||+old.principal||0)){
+          flash('The linked loan receipt is missing. Restore it before changing the received amount.');return;
+        }
+      }
+      if(old)Object.assign(old,o);
+    }else{
       const nl=Object.assign({id:uid(),paid:[],folders:[],exp:[]},o),amt=+nl.received||0;
       if(LD.acc&&amt>0){if(!LD.b){flash('Pick a folder in that account');return}
         const k=mkey(),mo=M.months[k]=M.months[k]||{};mo.alloc=mo.alloc||{};mo.alloc[LD.b]=(mo.alloc[LD.b]||0)+amt;

@@ -23,7 +23,7 @@ function renderProgress(){
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#progress .pbars i').forEach(i=>i.style.height=Math.max(4,i.dataset.h)+'%')));
 }
 $('#progress').addEventListener('click',e=>{if(e.target.closest('#rv-open')){revOff=0;openSheet('rev')}});
-const packRow=()=>`<div class="srow col"><span>Theme pack</span><div class="packs">${Object.keys(PACKS).map(k=>{const p=PACKS[k];return `<button data-k="pack" data-v="${k}" class="pk${S.pack===k?' on':''}" aria-label="${p.n}"><i style="background:${p.bg||'linear-gradient(135deg,#f2f2f7 50%,#000 50%)'}"><b style="background:${p.cd||'#8e8e93'}"></b></i><small>${p.n}</small></button>`}).join('')}</div></div>`;
+const packRow=()=>`<div class="srow col"><span>Color theme</span><div class="packs">${Object.keys(PACKS).map(k=>{const p=PACKS[k];return `<button data-k="pack" data-v="${k}" class="pk${S.pack===k?' on':''}" aria-label="${p.n}"><i style="background:${p.bg||'linear-gradient(135deg,#f2f2f7 50%,#000 50%)'}"><b style="background:${p.cd||'#8e8e93'}"></b></i><small>${p.n}</small></button>`}).join('')}</div><small class="sm">Changes colors without changing your layout.</small></div>`;
 const SWATCH=['#6f4cff','#007aff','#af52de','#34c759','#ff9500','#ff2d92','#30b0c7'];
 const BUILD='__BUILD__';
 function settingsTop(){

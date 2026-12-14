@@ -12,6 +12,7 @@ function subtitle(){
   return'';
 }
 function box(t,k,virt){
+  if(virt)t=Object.assign({},t,{done:false,subs:(t.subs||[]).map(s=>Object.assign({},s,{d:false}))});
   const c=PC[t.pri]||'',sb=t.subs||[],dn=sb.filter(x=>x.d).length,sj=t.sid&&subj(t.sid),sl=sj?`<i class="sd" style="background:${sj.color}"></i>${esc(sj.name)} · `:'';
   const ct=t.category==='Contest'&&t.link,pl=ct?(['codeforces','leetcode','codechef','atcoder'].find(p=>(t.tags||[]).includes(p)||t.link.includes(p))||''):'';
   let cd='';if(ct&&!t.done&&t.start){const st=baseAt(t),en=endAt(t).getTime(),n=Date.now();cd=n>=st&&n<en?'Live · '+fmtIn(en-n)+' left':st>n?'Starts in '+fmtIn(st-n):''}
@@ -45,7 +46,7 @@ function timelineHTML(){
   const ts=fl.filter(t=>t.date===ds).map(t=>({t,v:false}));
   if(ds>td)fl.filter(t=>t.repeat&&t.date<ds&&effDays(t).includes(wd)).forEach(t=>ts.push({t,v:true}));
   const mn=x=>+x.slice(0,2)*60+ +x.slice(3,5),items=[];
-  ts.filter(x=>x.t.start).forEach(x=>{const s=mn(x.t.start),e=x.t.end?Math.max(mn(x.t.end),s+30):s+45;items.push({k:'t',id:x.t.id,s,e,title:x.t.title,c:PC[x.t.pri]||'var(--blue)',done:x.t.done,v:x.v,sub:x.t.end?timeTxt(x.t):t12(x.t.start)})});
+  ts.filter(x=>x.t.start).forEach(x=>{const s=mn(x.t.start),e=x.t.end?Math.max(mn(x.t.end),s+30):s+45;items.push({k:'t',id:x.t.id,s,e,title:x.t.title,c:PC[x.t.pri]||'var(--blue)',done:x.v?false:x.t.done,v:x.v,sub:x.t.end?timeTxt(x.t):t12(x.t.start)})});
   const allDay=ts.filter(x=>!x.t.start);
   const ad=allDay.length?`<div class="tlad">${allDay.map(x=>`<button class="chip tlb0" data-id="${x.t.id}" style="--c:var(--blue)">${esc(x.t.title)}</button>`).join('')}</div>`:'';
   if(!items.length)return ad+(allDay.length?'':emptyHTML('cal','Nothing scheduled','No timed tasks on this day.'));
@@ -128,7 +129,7 @@ function preview(i,p){
   i=i||inp;p=p||prev;const v=i.value.trim();
   if(!v){p.classList.remove('show');return}
   const x=parse(v),ch=(t,c)=>`<span class="chip" style="--c:${c}">${t}</span>`;
-  p.innerHTML='<b>'+esc(x.title)+'</b>'+ch(dateTxt(x.date),'var(--blue)')+(x.start?ch(timeTxt(x),'#ff9500'):'')+(x.repeat?ch('↻ '+repTxt(x),'#34c759'):'')+ch(x.category,COLORS[x.category])+(x.pri?ch(PRL[x.pri],PC[x.pri]):'')+x.tags.map(y=>ch('#'+esc(y),'#8e8e93')).join('')+(x.link?ch('Link','#8e8e93'):'');
+  p.innerHTML='<b>'+esc(x.title)+'</b>'+(x.error?ch(esc(x.error),'var(--red)'):ch(dateTxt(x.date),'var(--blue)'))+(!x.error&&x.start?ch(timeTxt(x),'#ff9500'):'')+(!x.error&&x.repeat?ch('↻ '+repTxt(x),'#34c759'):'')+(!x.error?ch(x.category,COLORS[x.category])+(x.pri?ch(PRL[x.pri],PC[x.pri]):'')+x.tags.map(y=>ch('#'+esc(y),'#8e8e93')).join('')+(x.link?ch('Link','#8e8e93'):''):'');
   p.classList.add('show');
 }
 function showNew(t){
@@ -139,7 +140,8 @@ function showNew(t){
 }
 function addTask(i,p,defer){
   i=i||inp;p=p||prev;const v=i.value.trim();if(!v)return null;
-  const t=Object.assign({id:uid(),done:false,desc:'',rem:S.rem.slice(),fired:[],subs:[]},parse(v));
+  const parsed=parse(v);if(parsed.error){flash(parsed.error);return null}
+  const t=Object.assign({id:uid(),done:false,desc:'',rem:S.rem.slice(),fired:[],subs:[]},parsed);
   t.fired=fireTimes(t).filter(f=>f<=Date.now());askPerm();
   tasks.push(t);newId=t.id;Store.save(tasks);i.value='';preview(i,p);buzz(8);
   if(!defer)showNew(t);
@@ -400,7 +402,7 @@ $('#e-cancel').addEventListener('click',closeTop);
 $('#e-save').addEventListener('click',()=>{
   const t=tasks.find(x=>x.id===curId);if(!t)return;
   const title=$('#e-title').value.trim();if(!title){$('#e-title').focus();return}
-  t.title=title;t.desc=$('#e-desc').value.trim();t.date=E.any?'':E.date;t.any=!!E.any;t.start=E.any?null:E.start;t.end=E.start&&!E.any?E.end:null;t.category=E.cat;t.pri=E.pri||null;
+  const oldDate=t.date;t.title=title;t.desc=$('#e-desc').value.trim();t.date=E.any?'':E.date;if(t.done&&t.date!==oldDate)t.done=false;t.any=!!E.any;t.start=E.any?null:E.start;t.end=E.start&&!E.any?E.end:null;t.category=E.cat;t.pri=E.pri||null;
   t.tags=[...new Set($('#e-tags').value.split(/[,\s]+/).map(x=>x.replace(/^#/,'').toLowerCase().replace(/[^a-z0-9_-]/g,'')).filter(Boolean))].slice(0,6);
   t.rem=E.rem.slice().sort((a,b)=>b-a);
   {const tg=Math.round(+$('#e-ct').value||0);if(tg>0){t.cnt={target:tg,done:Math.max(0,Math.min(tg,Math.round(+$('#e-cd').value||0)))};if(t.cnt.done>=tg&&!t.done){logDone(t);t.done=true}}else delete t.cnt}

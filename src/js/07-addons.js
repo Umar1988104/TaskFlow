@@ -362,12 +362,21 @@ function restoreBucket(id){const xs=M.xb||[],i=xs.findIndex(b=>b.id===id);if(i<0
 function eraseBucket(id){
   M.buckets=M.buckets.filter(b=>b.id!==id);M.xb=(M.xb||[]).filter(b=>b.id!==id);
   Object.values(M.months).forEach(m=>{if(m.alloc)delete m.alloc[id];if(m.cb)delete m.cb[id]});delete M.plans[id];
-  M.tx.forEach(t=>{if(t.b===id)t.b='';if(t.ib===id)t.ib=''});
+  M.tx.concat((M.trash||[]).map(z=>z&&z.tx).filter(Boolean)).forEach(t=>{if(t.b===id)t.b='';if(t.ib===id)t.ib=''});
+  (M.recur||[]).forEach(r=>{if(r&&r.b===id)r.b=''});(M.subs||[]).forEach(s=>{if(s&&s.b===id)s.b=''});
+  (M.loans||[]).forEach(l=>{if(l&&l.dest&&l.dest.b===id)l.dest.b=''});
 }
-function eraseAccount(id){(M.xb||[]).filter(b=>b.ea===id).map(b=>b.id).forEach(eraseBucket);M.accounts=M.accounts.filter(a=>a.id!==id);M.xa=(M.xa||[]).filter(a=>a.id!==id);M.tx.forEach(t=>{if(t.acc===id)t.acc='';if(t.ia===id)t.ia=''})}
+function eraseAccount(id){
+  (M.xb||[]).filter(b=>b.ea===id).map(b=>b.id).forEach(eraseBucket);
+  M.accounts=M.accounts.filter(a=>a.id!==id);M.xa=(M.xa||[]).filter(a=>a.id!==id);
+  M.buckets.concat(M.xb||[]).forEach(b=>{if(b.acc===id)b.acc=''});
+  (M.subs||[]).forEach(s=>{if(s&&s.acc===id)s.acc=''});(M.loans||[]).forEach(l=>{if(l&&l.dest&&l.dest.acc===id)l.dest.acc=''});
+  M.tx.concat((M.trash||[]).map(z=>z&&z.tx).filter(Boolean)).forEach(t=>{if(t.acc===id)t.acc='';if(t.ia===id)t.ia=''})
+}
 function restoreTx(zid){
-  const z=(M.trash||[]).find(x=>x.id===zid);if(!z)return;M.trash=M.trash.filter(x=>x.id!==zid);const g=z.tx;M.tx.push(g);
+  const z=(M.trash||[]).find(x=>x.id===zid);if(!z)return false;const g=z.tx;if(!lkOk(g.date))return false;M.trash=M.trash.filter(x=>x.id!==zid);M.tx.push(g);
   if(g.ib)allocAdj(g.ib,mkey(g.date),g.amt);if(g.lid)loanPaid(g);
+  return true;
 }
 let XD=null;
 function openEnd(kind,id){
@@ -404,7 +413,7 @@ function drawTrash(){
 }
 $('#tr').addEventListener('click',e=>{
   const b=e.target.closest('[data-tra]');if(!b)return;const a=b.dataset.tra,tk=b.dataset.tk,id=b.dataset.id;
-  if(a==='restore'){if(tk==='b')restoreBucket(id);else if(tk==='a')restoreAccount(id);else restoreTx(id);saveM();drawTrash();renderMoney();flash('Restored')}
+  if(a==='restore'){if(tk==='b')restoreBucket(id);else if(tk==='a')restoreAccount(id);else if(!restoreTx(id))return;saveM();drawTrash();renderMoney();flash('Restored')}
   else if(a==='erase'){flash('Press and hold the button to erase for good');return;
   }
   else if(a==='emptyt'&&confirm('Erase all deleted entries forever?')){M.trash=[];saveM();drawTrash()}

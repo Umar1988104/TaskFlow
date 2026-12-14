@@ -300,8 +300,9 @@ document.addEventListener('click',e=>{
 /* ===== v10: one-screen bento Home ===== */
 SHEETS.more8='#more8';
 function setVars8(){
-  const hd=$('header'),tb=$('.tabs'),top=hd?hd.getBoundingClientRect().bottom+scrollY:120;
-  const H=Math.max(300,Math.round(innerHeight-top-(tb?tb.offsetHeight:80)-16));
+  const el=$('#home'),tb=$('.tabs');
+  const top=el?el.getBoundingClientRect().top:0,bottom=tb?tb.getBoundingClientRect().top:innerHeight;
+  const H=Math.max(0,Math.round(bottom-top-12));
   document.documentElement.style.setProperty('--bhh8',H+'px');return H;
 }
 function smart8(alerts,notes){

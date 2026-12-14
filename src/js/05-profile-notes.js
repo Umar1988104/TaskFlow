@@ -273,6 +273,8 @@ function todayHTML(c){
 /* expense sheet extras: income toggle, frequent chips */
 function freqList(){const m={};M.tx.filter(t=>t.kind!=='inc'&&t.desc&&!t.ref&&!t.rid&&!t.pid).forEach(t=>{const k=t.desc.toLowerCase()+'|'+t.amt+'|'+t.b;(m[k]=m[k]||{n:0,t}).n++});return Object.values(m).filter(x=>x.n>=2).sort((a,b)=>b.n-a.n).slice(0,6).map(x=>x.t)}
 function drawExtra(){
+  const linked=X.id&&['lid','sid','pid','wid','lr','mv','ref','rid'].some(k=>X[k]);
+  $('#mx-k').hidden=!!linked;
   $('#mx-k').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===(X.kind||'exp')));
   $('#mx-h').textContent=X.kind==='inc'?(X.id?'Edit income':'Add income'):(X.id?'Edit expense':'Add expense');
   $('#mx-bw').hidden=X.kind==='inc';
@@ -312,7 +314,8 @@ $('#mu').addEventListener('click',e=>{
 function applyRecur(){
   const td=ymd(new Date()),[a]=mrange(mkey()),base=new Date(a+'T00:00:00'),sd=S.monthStart||1;let ch=false;
   M.recur.forEach(r=>{const d=new Date(base.getFullYear(),base.getMonth()+(r.day<sd?1:0),r.day),ds=ymd(d);
-    if(ds<=td&&!M.tx.some(t=>t.rid===r.id&&t.date===ds)){M.tx.push({id:uid(),date:ds,amt:r.amt,desc:r.desc,b:r.b||'',acc:'',kind:r.kind||'exp',rid:r.id});ch=true}});
+    const hasOccurrence=t=>t&&t.rid===r.id&&(t.rdate===ds||(!t.rdate&&(t.date===ds||mkey(t.date)===mkey(ds))));
+    if(ds<=td&&!M.tx.some(hasOccurrence)&&!(M.trash||[]).some(z=>hasOccurrence(z&&z.tx))){M.tx.push({id:uid(),date:ds,rdate:ds,amt:r.amt,desc:r.desc,b:r.b||'',acc:'',kind:r.kind||'exp',rid:r.id});ch=true}});
   if(ch)saveM();
 }
 function drawRecur(){

@@ -472,7 +472,7 @@ function insights(){
 /* ---------- 20. planner week view ---------- */
 function weekHTML(){
   const base=dN(selDay),mon=addDays(base,-((base.getDay()+6)%7)),days=[...Array(7)].map((_,i)=>ymd(addDays(mon,i))),td=TODAY();
-  const by=ds=>tasks.filter(t=>t.date===ds&&!t.any).sort((a,b)=>(a.start||'99')<(b.start||'99')?-1:1);
+  const by=ds=>tasks.filter(t=>!t.any&&(t.date===ds||(ds>td&&t.repeat&&t.date<ds&&effDays(t).includes(dN(ds).getDay())))).map(t=>t.date<ds?Object.assign({},t,{date:ds,done:false}):t).sort((a,b)=>(a.start||'99')<(b.start||'99')?-1:1);
   const dot=t=>`<i class="pwdot ${t.done?'dn':t.pri==='high'?'hi':t.pri==='med'?'md':''}"></i>`;
   const head=`${fmd(days[0])} – ${fmd(days[6])}`;
   const grid=days.map(ds=>{const L=by(ds);return `<button class="wkd${ds===td?' td':''}${ds===selDay?' sel':''}" data-wkd="${ds}"><small>${wd(dN(ds)).slice(0,1)}</small><b>${dN(ds).getDate()}</b><span>${L.slice(0,4).map(dot).join('')}${L.length>4?'<em>+'+(L.length-4)+'</em>':''}</span></button>`}).join('');

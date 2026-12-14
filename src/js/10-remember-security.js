@@ -76,9 +76,6 @@ function settingsSto8(){
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sto8]');if(b){e.stopPropagation();buzz(6);drawSto8();openSheet('sto8')}},true);
 /* Home's smart tile warns before storage runs out */
 {const _sm=smart8;smart8=function(a,n){const L=lsStats8();if(L.pct>.85)return{i:'save',k:'Storage',t:'Phone storage is almost full',s:'Tap Settings to tidy up',a:'data-hgo="settings"'};return _sm.apply(this,arguments)}}
-/* a wallet write that aborts now reports why */
-WDB.tx=async function(m,f){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction('cards',m),q=f(t.objectStore('cards'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error||(q&&q.error)||new Error('Write failed'));t.onabort=()=>no(t.error||new Error('Write was cancelled'))})};
-
 /* ---- 2. Onboarding with the globe ---- */
 const ONB=[
   {t:'Hello, I’m TaskFlow',s:'Tasks, money and notes in one calm place. Everything stays on your phone.'},
@@ -628,7 +625,7 @@ $('#eb-go').addEventListener('click',async()=>{
   }
 });
 function restoreObj(j){
-  try{if(!j||!Array.isArray(j.tasks))throw new Error('bad');
+  try{if(!validBackup(j))throw new Error('bad');
     if(confirm('Replace your current tasks, money and settings with this backup ('+j.tasks.length+' tasks)?'))applyBackup(j)}
   catch(_){alert('That file is not a TaskFlow backup.')}
 }
