@@ -18,8 +18,8 @@ html[data-nat] #splash{display:none!important}
 </style>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1');r.setAttribute('data-spd',(s.theme==='dark'||(s.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))?'1':'0')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
-<!--var BV='2026.12.16.07'-->
-<meta name="app-version" content="2026.12.16.07">
+<!--var BV='2026.12.16.08'-->
+<meta name="app-version" content="2026.12.16.08">
 <script>try{var __o=JSON.parse(localStorage.getItem('taskflow.ota')||'null'),__m=document.querySelector('meta[name=app-version]');if(__o&&__m&&__o.v>__m.content){document.documentElement.classList.add('otaw');setTimeout(function(){document.documentElement.classList.remove('otaw')},3500)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
@@ -3841,11 +3841,7 @@ function cntAdd(id,n){
   Store.save(tasks);render();buzz(10);const i=cntInfo(t);
   flash(c.done>=c.target?'🎉 '+t.title+': all '+c.target+' done':c.done+'/'+c.target+' done · '+i.left+' left'+(i.pace?' · '+i.pace:''));
 }
-function homeTasks(){
-  const td=ymd(new Date());
-  return tasks.filter(t=>!t.done&&!(t.repeat&&t.date>td)).map(t=>{const d=t.date&&!t.any?tDays(t.date):999;return{t,d,sc:(t.pri==='high'?-1000:t.pri==='med'?-200:0)+Math.min(d,200)-(t.cnt?50:0)}})
-    .filter(x=>x.d<=14||x.t.cnt||x.t.pri==='high').sort((a,b)=>a.sc-b.sc).slice(0,6).map(x=>x.t);
-}
+
 function weekCard(){
   const agg=off=>{let tot=0;const by={};for(let i=0;i<7;i++){spendOnDay(ymd(new Date(Date.now()-(off+i)*864e5))).forEach(e=>{tot+=e.a;const f=e.f||e.s;by[f]=(by[f]||0)+e.a})}return{tot,by}};
   const a=agg(0),b=agg(7);if(!a.tot&&!b.tot)return{html:''};
@@ -3855,34 +3851,7 @@ function weekCard(){
   const trend=pc===null?'First week of data':(pc===0?'Same as last week':(up?'▲ ':'▼ ')+Math.abs(pc)+'% '+(up?'more':'less')+' than last week');
   return{html:`<button class="wsum${sun?' sun':''}" data-hq="cal"><div class="wsh"><small>${sun?'Your week in review':'This week'}</small><b>${inr(a.tot)}</b></div><div class="wst ${pc===null?'':up?'up':'dn'}">${trend}</div><div class="wsm">${top?'Most on '+esc(top[0])+' '+inr(top[1]):''}${jump&&jump[1]>0&&b.tot>0?' · Biggest jump: '+esc(jump[0])+' +'+inr(jump[1]):''}</div></button>`};
 }
-function renderHome(){
-  const el=$('#home');if(!el)return;
-  const td=ymd(new Date()),tt=tasks.filter(t=>t.date===td),dn=tt.filter(t=>t.done).length,open=tt.length-dn,pct=tt.length?Math.round(dn/tt.length*100):0;
-  const parts=[];let tiles='';
-  const tile=(a,ic,l,v,sub)=>`<button class="ht" data-hsh="${a}"><span>${ic}</span><small>${l}</small><b>${v}</b><em>${sub||''}</em></button>`;
-  tiles+=tile('today','✅','Tasks today',open+' open',dn+' of '+tt.length+' done');
-  try{const c=mCalc(mkey()),ms=S.monthStart||1,d0=new Date();d0.setHours(0,0,0,0);
-    const end=new Date(d0.getFullYear(),d0.getMonth()+(d0.getDate()>=ms?1:0),ms),dl=Math.max(1,Math.round((end-d0)/864e5));
-    if(c.income>0){const pd=c.remaining>0?Math.floor(c.remaining/dl):0;parts.push(c.remaining>0?inr(pd)+' you can spend today':'Budget used up this month');tiles+=tile('money','💰','Money left',inr(c.remaining),c.remaining>0?inr(pd)+' a day':'')}}catch(e){}
-  if(cashLog().length)tiles+=tile('cs','💵','Cash',inr(cashBal()),'in hand');
-  {const cand=[];(M.loans||[]).forEach(l=>{const u=loanDue(l);if(u)cand.push({d:loanDays(u.date),a:l.emi,n:'EMI',k:'ml'})});(M.subs||[]).forEach(x=>cand.push({d:subDays(x),a:x.amt,n:x.name,k:'sb'}));
-    cand.sort((a,b)=>a.d-b.d);const c0=cand[0];if(c0)tiles+=tile(c0.k,c0.k==='ml'?'🏦':'🔁','Next payment',inr(c0.a),c0.n+' · '+(c0.d<0?'overdue':c0.d===0?'today':c0.d===1?'tomorrow':'in '+c0.d+' days'))}
-  {const g=(M.goals||[]).slice().sort((a,b)=>goalPct(b)-goalPct(a)).find(x=>goalPct(x)<100);if(g)tiles+=tile('sg','🎯',g.name,goalPct(g)+'%',inr(Math.max(0,g.target-(g.saved||0)))+' to go')}
-  const L=homeTasks(),ids=new Set(L.map(t=>t.id));
-  const soon=tasks.filter(t=>!t.done&&t.date&&!t.any&&!t.repeat&&!ids.has(t.id)&&tDays(t.date)>=0&&tDays(t.date)<=7).sort((a,b)=>a.date<b.date?-1:1).slice(0,4);
-  const od=tasks.filter(t=>!t.done&&!t.repeat&&t.date&&!t.any&&t.date<td);
-  const ws=weekCard();
-  const ds=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
-  const sub=[open?open+(open===1?' task':' tasks')+' to do today':(tt.length?'All done for today 🎉':'No tasks due today')].concat(parts).join(' · ');
-  const gi=(k,ic,l)=>`<button data-hq="${k}"><span>${ic}</span>${l}</button>`;
-  el.innerHTML=`<div class="hh"><div class="hht"><button class="hav" data-pf="1" aria-label="Profile">${avHTML('avt')}</button><div style="min-width:0;flex:1"><small>${ds}</small><h2>${greet()}${S.name?', '+esc(S.name):''} 👋</h2><p>${sub}</p></div><div class="hring" style="--p:${pct}"><b>${tt.length?dn+'/'+tt.length:'–'}</b><small>today</small></div></div></div>
-  ${wrCard()}${bkCard()}${od.length?`<div class="odc"><div><b>${od.length} overdue ${od.length===1?'task':'tasks'}</b><span>Do not let them pile up</span></div><button data-od="today">Move to today</button><button data-od="review">Review</button></div>`:''}
-  <div class="htiles">${tiles}</div>
-  ${ws.html?ws.html:''}
-  <h2>Focus${L.length?' <em class="cn">'+L.length+'</em>':''}</h2>${L.length?L.map(t=>`<div class="hc" data-hid="${t.id}"><button class="chk" data-hdone="${t.id}" aria-label="Done"></button><div class="hcm"><b>${esc(t.title)}</b>${dlTag(t)}${cntRow(t)}</div></div>`).join(''):emptyBox('🎯','Nothing urgent','Add a task with a date or a counter and it will show up here.','<button class="chipbtn" data-hq="task">Add a task</button>')}
-  ${soon.length?'<h2>Coming up</h2><div class="group">'+soon.map(t=>{const d=tDays(t.date);return `<button class="cu" data-hid="${t.id}"><span class="cud"><b>${new Date(t.date+'T00:00:00').getDate()}</b>${new Date(t.date+'T00:00:00').toLocaleDateString('en-IN',{month:'short'})}</span><span class="cut">${esc(t.title)}</span><em>${d===0?'today':d===1?'tomorrow':'in '+d+' days'}</em></button>`}).join('')+'</div>':''}
-  <h2>Shortcuts</h2><div class="hgrid">${gi('task','➕','Add task')}${gi('exp','💸','Add expense')}${gi('cal','📅','Calendar')}${gi('goals','🎯','Goals')}${gi('subs','🔁','Subscriptions')}${gi('cash','💵','Cash')}${gi('notes','📝','Notepad')}${gi('progress','📊','Progress')}${gi('profile','👤','Profile')}</div>`;
-}
+function renderHome(){}/* drawn by the plant and Orbit designs further down */
 document.addEventListener('click',e=>{
   const q=x=>e.target.closest&&e.target.closest(x);let b;
   if(b=q('[data-inc]')){e.stopPropagation();cntAdd(b.dataset.inc,1);return}
@@ -4544,8 +4513,8 @@ function todHdr(h){
   if(!S.todHdr||S.calm){['--hh1','--hh2','--hhr'].forEach(p=>hh.style.removeProperty(p));return}
   const c=todColors();hh.style.setProperty('--hh1',c[0]);hh.style.setProperty('--hh2',c[1]);hh.style.setProperty('--hhr',c[2]);
 }
-const _renderHome=renderHome;
-renderHome=function(){const r=_renderHome.apply(this,arguments),h=$('#home');bigify(h);todHdr(h);return r};
+
+
 /* 13. Money: the slim top bar shows what is left once you scroll */
 const MC={k:'',v:''};
 function mctx(){
@@ -4772,34 +4741,11 @@ function insights(){
   }catch(e){}
   return out.slice(0,3);
 }
-function emiHTML(){
-  const c=(M.loans||[]).map(l=>({l,u:loanDue(l)})).filter(x=>x.u&&loanDays(x.u.date)<=7).sort((a,b)=>a.u.date-b.u.date)[0];if(!c)return '';
-  const d=loanDays(c.u.date),w=d<0?'overdue by '+(-d)+(d===-1?' day':' days'):d===0?'due today':d===1?'due tomorrow':'due in '+d+' days';
-  return `<div class="emic${d<0?' late':''}"><span class="emic-i">${ic('bank')}</span><div><b>EMI · ${esc(c.l.name)}</b><small>${inr(c.l.emi)} ${w}</small></div><button data-hx="emi|${c.l.id}">Pay EMI</button></div>`;
-}
-function habitsHTML(){
-  const a=HB();if(!a.length)return '';
-  return `<h2>Habits</h2><div class="hbr">${a.map(h=>{const dn=hbDone(h,TODAY()),s=hbStreak(h);return `<button class="hbc${dn?' on':''}" data-hx="hbt|${h.id}|${TODAY()}"><i>${ic('habit')}</i>${esc(h.name.slice(0,18))}${s?`<em>${s}</em>`:''}</button>`}).join('')}<button class="hbm" data-hx="hb">Manage</button></div>`;
-}
-function homeExtras(keep){
-  const h=$('#home'),hh=h&&h.querySelector('.hh');if(!hh)return;
-  const aab=document.createElement('div');aab.className='aab';
-  aab.innerHTML=`<div class="aai"><input id="aa-in" placeholder="Try &quot;chai 20&quot; or &quot;call Rahul 5pm&quot;" autocomplete="off" enterkeyhint="done"><button id="aa-go" aria-label="Add">${ic('plus')}</button></div><button class="aap" id="aa-pv" hidden></button>`;
-  hh.after(aab);
-  if(keep){const i=$('#aa-in');i.value=keep.v;aaPreview();if(keep.f)i.focus()}
-  const ins=insights(),html=emiHTML()+(ins.length?`<div class="ins">${ins.map(x=>`<div class="inscd"><span>${ic(x.i)}</span>${esc(x.t)}</div>`).join('')}</div>`:'')+habitsHTML();
-  if(html){const d=document.createElement('div');d.className='hx';d.innerHTML=html;(h.querySelector('.htiles')||aab).after(d)}
-  const g=h.querySelector('.hgrid');
-  if(g)g.insertAdjacentHTML('beforeend',[['hb','habit','Habits'],['ft','timer','Focus timer'],['sp','split','Split bill'],['rc','recap','Monthly recap'],['rep','repeat','Repeat expense']].map(x=>`<button data-hx="${x[0]}"><span>${ic(x[1])}</span>${x[2]}</button>`).join(''));
-  lineify(h);
-}
-const _renderHome=renderHome;
-renderHome=function(){
-  const o=$('#aa-in'),keep=o?{v:o.value,f:document.activeElement===o}:null;
-  const r=_renderHome.apply(this,arguments);
-  try{homeExtras(keep)}catch(e){console.error(e)}
-  return r;
-};
+
+
+
+
+
 
 /* ---------- 20. planner week view ---------- */
 function weekHTML(){
@@ -5207,24 +5153,8 @@ function moneyExtras(){
 
 const HW=[['tiles','Today at a glance'],['week','Week in review'],['focus','Focus tasks'],['notes','Pinned notes'],['soon','Coming up'],['short','Shortcuts']];
 function homeOrder(){const o=(S.homeOrder||[]).filter(k=>HW.some(w=>w[0]===k));HW.forEach(w=>{if(!o.includes(w[0]))o.push(w[0])});return o}
-function homeLayout(){
-  const el=$('#home');if(!el||el.querySelector('.hwrap'))return;
-  const fixed=c=>c.classList.contains('hh')||c.classList.contains('aab')||c.classList.contains('odc');
-  const W={};let cur=null;
-  [...el.children].forEach(c=>{
-    if(fixed(c)){cur=null;return}
-    if(c.classList.contains('htiles')){W.tiles=[c];cur=null;return}
-    if(c.tagName==='H2'){const t=c.textContent,k=/Focus/.test(t)?'focus':/Coming up/.test(t)?'soon':/Shortcuts/.test(t)?'short':'x'+Object.keys(W).length;W[k]=[c];cur=W[k];return}
-    if(cur){cur.push(c);return}(W.week=W.week||[]).push(c);
-  });
-  const pn=(M.notes||[]).filter(n=>{nNorm(n);return n.pin&&!n.dl&&!n.ar&&!n.lock&&!nEmpty(n)}).slice(0,6);
-  if(pn.length){const h=document.createElement('h2');h.innerHTML='Pinned notes <em class="cn">'+pn.length+'</em>';const d=document.createElement('div');d.className='hpn';
-    d.innerHTML=pn.map(n=>`<button class="hpc" data-hnote="${n.id}" style="--nc:${nCol(n)||'var(--sub)'};${nCol(n)?'background:color-mix(in srgb,'+nCol(n)+' 24%,var(--card))':''}"><i class="nk-tape"></i><b>${esc((n.ti||'').slice(0,40))}</b><span>${n.ty==='l'?esc(n.ck.filter(i=>!i.d).slice(0,3).map(i=>'○ '+i.x).join('\n')):esc((n.tx||'').slice(0,90))}</span></button>`).join('');W.notes=[h,d]}
-  const wrap=document.createElement('div');wrap.className='hwrap';const off=S.homeOff||[],ord=homeOrder().concat(Object.keys(W).filter(k=>!HW.some(w=>w[0]===k)));
-  ord.forEach((k,i)=>{if(!W[k])return;const w=document.createElement('div');w.className='hw';w.dataset.w=k;w.style.order=i;if(off.includes(k))w.hidden=true;W[k].forEach(c=>w.appendChild(c));wrap.appendChild(w)});
-  el.appendChild(wrap);el.insertAdjacentHTML('beforeend','<button class="hcz-b" data-hz="open">Customize Home</button>');
-}
-{const _rh=renderHome;renderHome=function(){const r=_rh.apply(this,arguments);try{homeLayout()}catch(e){}return r}}
+
+
 function hczDraw(){
   const off=S.homeOff||[],o=homeOrder();
   $('#hcz-l').innerHTML=o.map((k,i)=>`<div class="srow"><span>${HW.find(w=>w[0]===k)[1]}</span><span class="hcz-a"><button data-hz="up" data-k="${k}" ${i?'':'disabled'} aria-label="Move up">▲</button><button data-hz="dn" data-k="${k}" ${i<o.length-1?'':'disabled'} aria-label="Move down">▼</button><label class="sw"><input type="checkbox" data-hz="tg" data-k="${k}" ${off.includes(k)?'':'checked'}><i></i></label></span></div>`).join('');
@@ -5358,7 +5288,7 @@ function syncCarry(k){
 const carryCard=k=>{const c=carryOf(k);if(!c)return '';
   return `<div class="empty" style="margin-top:20px"><div class="eart">${ART.wallet}</div><b>Set up ${mname(k)}</b>${mname(c.from)} ended with ${inr(c.carry)}. Continue from there or start new, in a few quick steps.</div><button class="pbtn" data-ma="nw">Set up ${mname(k)}</button>`};
 {const _rm0=renderMoney;renderMoney=function(){try{ensureMonth();syncCarry(mSel)}catch(e){}return _rm0.apply(this,arguments)}}
-{const _rh0=renderHome;renderHome=function(){try{ensureMonth();syncCarry(mkey())}catch(e){}return _rh0.apply(this,arguments)}}
+
 $('#money').addEventListener('click',e=>{
   const b=e.target.closest&&e.target.closest('[data-co]');if(!b)return;e.stopPropagation();const mo=M.months[mSel];if(!mo)return;
   if(b.dataset.co==='ok'){mo.bn=0;saveM();renderMoney()}
@@ -6282,7 +6212,7 @@ $('#money').addEventListener('click',e=>{
 /* ---- Home: greeting, Next up, money today, quick actions, pinned notes, then More ---- */
 /*home8 moved to v10*/
 
-{const _rh8=renderHome;renderHome=function(){const r=_rh8.apply(this,arguments);try{home8()}catch(e){console.error(e)}return r}}
+
 document.addEventListener('click',e=>{
   const m=e.target.closest&&e.target.closest('[data-v8more]');
   if(m){e.stopPropagation();const f=m.parentElement;f.classList.toggle('open');S.homeMore=f.classList.contains('open');saveS();buzz(6);return}
@@ -6410,7 +6340,7 @@ function putRing(card,kind,size,o){
   if(!card||card.querySelector('.h8c'))return;const ring=card.querySelector('.hring'),c=h8canvas(kind,size,o);
   if(ring)ring.replaceWith(c);else card.appendChild(c);
 }
-{const _a=renderHome;renderHome=function(){const r=_a.apply(this,arguments);try{putRing($('#home .hh'),'globe',76)}catch(e){console.error(e)}return r}}
+
 {const _b=renderMoney;renderMoney=function(){const r=_b.apply(this,arguments);try{const s=$('#money .safe');if(s&&!s.querySelector('.h8c'))s.appendChild(h8canvas('wire',88))}catch(e){console.error(e)}return r}}
 {const _c=renderProgress;renderProgress=function(){const r=_c.apply(this,arguments);try{putRing($('#progress .hh.ph'),'stars',92);const w=$('#progress .wrc');if(w&&!w.querySelector('.h8c'))w.appendChild(h8canvas('galaxy',64,{light:1}))}catch(e){console.error(e)}return r}}
 
@@ -6515,16 +6445,9 @@ function home8(){
   keep.forEach(w=>window.__m8items.push(w));
   if(adv&&cz)window.__m8items.push(cz);
 }
-function fill8(){
-  const sh=window.__m8;if(!sh)return;const b=sh.querySelector('.m8b');b.innerHTML='';
-  (window.__m8items||[]).forEach(n=>b.appendChild(n));window.__m8items=[];
-}
+
 /* the More sheet lives inside Home so every Home button keeps working */
-{const _x=renderHome;renderHome=function(){
-  const el=$('#home');let sh=el.querySelector('#more8');if(sh)sh.remove();else{sh=document.createElement('div');sh.className='sheet';sh.id='more8';sh.innerHTML='<div class="grab"></div><h3>More</h3><div class="m8b"></div>'}
-  window.__m8=sh;const r=_x.apply(this,arguments);
-  try{fill8()}catch(e){console.error(e)}
-  el.appendChild(sh);return r}}
+
 addEventListener('click',e=>{
   const o=e.target.closest&&e.target.closest('[data-m8open]');if(o){e.stopPropagation();buzz(6);openHub();return}
   const c=e.target.closest&&e.target.closest('[data-c8]');if(c){e.stopPropagation();buzz(6);openAdd8();return}
@@ -8357,7 +8280,7 @@ async function ucShare(){
 </script>
 <script>
 (function(){
-  var BV='2026.12.16.07';window.__BV=BV;
+  var BV='2026.12.16.08';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
