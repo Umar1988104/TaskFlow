@@ -839,6 +839,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 if(!S.orb1){S.orb1=1;if(FRESH){S.pack='orbit';S.accent='#C8FF4D';S.accentAuto=false;applyTheme()}saveS()}
 /* every Home layer is installed by now: draw the final design once, before the first paint */
 if(tab==='home'){dver++;renderHome()}
+else if(tab==='money')renderMoney();
 })();
 
 

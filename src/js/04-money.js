@@ -30,7 +30,7 @@ function folderList(c){
 }
 function updDots(t){const k=t.children.length,mx=t.scrollWidth-t.clientWidth,i=mx>0?Math.round(t.scrollLeft/mx*(k-1)):0;document.querySelectorAll('.mdots i').forEach((d,j)=>d.classList.toggle('on',j===i))}
 document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('mtop'))updDots(t)},true);
-function renderMoney(){
+function renderMoneyBody(){
   applyRecur();
   const k=mSel,c=mCalc(k),mo=M.months[k],el=$('#money');
   const nav=`<div class="wk"><button id="mo-prev" aria-label="Previous month">‹</button><b>${mlabel(k)}</b><button id="mo-next" aria-label="Next month">›</button></div>`;

@@ -18,8 +18,8 @@ html[data-nat] #splash{display:none!important}
 </style>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1');r.setAttribute('data-spd',(s.theme==='dark'||(s.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))?'1':'0')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
-<!--var BV='2026.12.16.08'-->
-<meta name="app-version" content="2026.12.16.08">
+<!--var BV='2026.12.16.09'-->
+<meta name="app-version" content="2026.12.16.09">
 <script>try{var __o=JSON.parse(localStorage.getItem('taskflow.ota')||'null'),__m=document.querySelector('meta[name=app-version]');if(__o&&__m&&__o.v>__m.content){document.documentElement.classList.add('otaw');setTimeout(function(){document.documentElement.classList.remove('otaw')},3500)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
@@ -3181,6 +3181,112 @@ $('#focus').addEventListener('click',e=>{
   else if(b.id==='f-open'&&f){curId=f.t.id;openSheet('details')}
 });
 
+/* ===== Money screen: everything that draws it, in order ===== */
+function renderMoney(){
+  try{syncCarry(mSel)}catch(e){}
+  const r=renderMoneyBody.apply(this,arguments);      /* 04-money.js */
+  try{moneyForecast()}catch(e){}       /* 06-look.js */
+  try{moneyExtras()}catch(e){}
+  try{money8()}catch(e){console.error(e)}
+  try{const s=$('#money .safe');if(s&&!s.querySelector('.h8c'))s.appendChild(h8canvas('wire',88))}catch(e){console.error(e)}
+  chkTx8();
+  try{orb8()}catch(e){console.error(e)}
+  return r;
+}
+function moneyExtras(){
+  moneyFolderRings();
+  moneyFolderTools();
+  moneyLowBalance();
+  moneySafeToSpend();
+}
+function moneyFolderRings(){
+  const el=$('#money');if(!el||el.hidden)return;
+  {const mo=M.months[mSel],nv=el.querySelector('.wk');if(mo&&mo.cf&&mo.bn&&nv&&!el.querySelector('.cob:not(.lk)'))nv.insertAdjacentHTML('afterend',`<div class="cob"><div><b>Continued from ${mname(mo.cf)}</b><span>${inr(mo.carry||0)} carried over. Add your income when it arrives.</span></div><button data-co="fresh">Start fresh</button><button data-co="ok" aria-label="Dismiss">✕</button></div>`)}
+  const c=mCalc(mSel);
+  el.querySelectorAll('.mb.mbr').forEach(b=>{
+    if(b.querySelector('.mbl'))return;const x=c.bs.find(y=>y.bk.id===b.dataset.bk);if(!x)return;
+    const pc=x.al>0?x.sp/x.al*100:0,over=x.rem<0,cl=over?' o':pc>=85?' w':'';
+    b.innerHTML=`<div class="mbl"><i class="mrg" style="--p:${Math.min(100,Math.round(pc))};--rc:${over?'var(--red)':pc>=85?'var(--orange)':'var(--blue)'}"></i><div><b>${x.bk.color?`<i class="sd" style="background:${x.bk.color}"></i>`:''}${esc(x.bk.name)}${x.bk.locked?' 🔒':''}</b><small>${inr(x.sp)} of ${inr(x.al)}</small></div><span class="${over?'neg':''}">${inr(x.rem)}<em>${over?'over':'left'}</em></span></div><i class="mbp${cl}"><u style="width:${Math.min(100,Math.max(0,pc))}%"></u></i>`;
+  });
+  const fc=el.querySelector('.fcast');if(!fc||el.querySelector('.mdn'))return;
+  const rows=c.bs.filter(x=>x.sp>0).map(x=>({n:x.bk.name,v:x.sp})).concat(c.unb>0?[{n:'No folder',v:c.unb}]:[]).sort((a,b)=>b.v-a.v);
+  const tot=rows.reduce((s,r)=>s+r.v,0);if(!tot)return;
+  let cum=0;const seg=rows.map((r,i)=>{const p=r.v/tot*100,s=`<circle r="15.9155" cx="21" cy="21" fill="none" stroke="${DCOL[i%DCOL.length]}" stroke-width="5" stroke-dasharray="${Math.max(0.1,p-(rows.length>1?1:0))} ${100-p+(rows.length>1?1:0)}" stroke-dashoffset="${25-cum}"/>`;cum+=p;return s}).join('');
+  const lg=rows.slice(0,5).map((r,i)=>`<span><i style="background:${DCOL[i%DCOL.length]}"></i><em>${esc(r.n)}</em><b>${inr(r.v)}</b></span>`).join('')+(rows.length>5?`<span><i style="background:${DCOL[7]}"></i><em>${rows.length-5} more</em></span>`:'');
+  const days=[];for(let i=13;i>=0;i--){const d=ymd(addDays(new Date(),-i));days.push({d,v:M.tx.filter(t=>t.kind!=='inc'&&t.date===d).reduce((s,t)=>s+t.amt,0)})}
+  const mx=Math.max(1,...days.map(x=>x.v)),bars=days.map((x,i)=>`<rect x="${i*10+1}" y="${34-Math.max(x.v?3:1,x.v/mx*32)}" width="7" height="${Math.max(x.v?3:1,x.v/mx*32)}" rx="2" fill="${i===13?'var(--blue)':'color-mix(in srgb,var(--blue) 35%,transparent)'}"/>`).join('');
+  fc.insertAdjacentHTML('afterend',`<div class="mdn"><h4>Where it went</h4><div class="mdn-r"><div class="mdn-d"><svg viewBox="0 0 42 42">${seg}</svg><div><small>Spent</small><b>${inr(tot)}</b></div></div><div class="mdn-l">${lg}</div></div><div class="mdn-b"><small>Last 14 days</small><svg viewBox="0 0 140 36" preserveAspectRatio="none">${bars}</svg></div></div>`);
+}
+function moneyFolderTools(){
+  try{const el=$('#money'),n=(M.xa||[]).filter(a=>!a.sys).length+(M.xb||[]).filter(b=>!b.sys).length+(M.trash||[]).length;if(el&&!el.hidden&&n&&!el.querySelector('.trl'))el.insertAdjacentHTML('beforeend','<button class="trl" data-trash="1">Trash and ended folders ('+n+')</button>')}catch(e){}
+}
+function moneyLowBalance(){
+  try{const el0=$('#money'),nv0=el0&&el0.querySelector('.wk'),lw=lowAccounts()[0];if(el0&&!el0.hidden&&lw&&nv0&&!el0.querySelector('.cob.low'))nv0.insertAdjacentHTML('afterend',`<div class="cob low"><div><b>${esc(lw.n)} is running low</b><span>${lw.bal<0?'Below zero: '+inr(lw.bal):inr(lw.bal)+' left'}${lw.days!==null?' · about '+lw.days+(lw.days===1?' day':' days')+' at your usual spending':''}</span></div></div>`)}catch(e){}
+  try{const el=$('#money'),mo=M.months[mSel],nv=el&&el.querySelector('.wk');if(el&&!el.hidden&&mo&&mo.locked&&nv&&!el.querySelector('.cob.lk'))nv.insertAdjacentHTML('afterend',`<div class="cob lk"><div><b>${mname(mSel)} is closed</b><span>It cannot change by accident. Unlock to edit it.</span></div><button data-lk="1">Unlock</button></div>`)}catch(e){}
+}
+function moneySafeToSpend(){
+  try{
+  const el=$('#money');if(!el||el.hidden)return;const mo=M.months[mSel],nv=el.querySelector('.wk');
+  el.classList.toggle('sealed',!!(mo&&mo.locked));
+  if(nv&&mSel===mkey()&&!el.querySelector('.safe')&&(M.buckets.length||(mo&&(mo.carry||mo.income)))){
+    const c=mCalc(mSel),b=mrange(mSel)[1],left=Math.max(1,Math.round((new Date(b+'T00:00:00')-new Date(ymd(new Date())+'T00:00:00'))/864e5)+1),safe=Math.max(0,sum(c.bs.filter(x=>x.bk.type!=='save'),x=>x.rem))/left;
+    nv.insertAdjacentHTML('afterend',`<div class="safe"><small>Safe to spend today</small><b>${inr(Math.round(safe))}</b><span>${inr(Math.max(0,Math.round(c.remaining)))} left this month · ${left} ${left===1?'day':'days'} to go</span></div>`);
+  }
+}catch(e){}
+}
+function money8(){
+  const el=$('#money');if(!el)return;
+  const mo=M.months[mSel];
+  if(!mo){el.removeAttribute('data-mpg');return}
+  const adv=!isSimple();let cur='o';
+  [...el.children].forEach(c=>{
+    let p=null;
+    if(c.classList.contains('v8seg')||c.classList.contains('v8s')||c.classList.contains('v8pl'))return;
+    if(c.classList.contains('wk'))p='*';
+    else if(c.tagName==='H2'){
+      const t=c.textContent.trim(),nx=c.nextElementSibling;
+      if(/^(Add and move|Plan ahead|People and review)/.test(t))cur='x';
+      else if(/^Folders/.test(t))cur='o';
+      else if(/^Recent/.test(t))cur='a';
+      else if(/goals/i.test(t))cur='p';
+      else if(nx&&nx.querySelector&&nx.querySelector('.mrow2'))cur='a';
+    }
+    else if(c.classList.contains('safe')||c.classList.contains('maccs')||c.classList.contains('cob'))p='o';
+    else if(c.classList.contains('mtop')||c.classList.contains('mdots'))p='p';
+    else if(c.classList.contains('fcast')||c.classList.contains('mdn')){p='a';c.dataset.adv='1'}
+    else if(c.classList.contains('mchip'))p=c.dataset.ma==='budget'?'p':'o';
+    else if(c.classList.contains('trl')||c.classList.contains('mgrid'))p='x';
+    c.dataset.mp=p||cur;
+  });
+  if(!el.querySelector('.v8seg')){
+    const nv=el.querySelector('.wk');
+    const seg=`<div class="seg v8seg" id="m8seg">${[['o','Overview'],['a','Activity'],['p','Plan']].map(x=>`<button data-m8="${x[0]}" class="${M8.pg===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>`;
+    nv.insertAdjacentHTML('afterend',seg);
+    const act=el.querySelector('[data-mp="a"]');
+    const sr=`<button class="v8s" data-ma="all" data-mp="a">${ic('search')}<span>Search and filter expenses</span></button>`;
+    if(act)act.insertAdjacentHTML('beforebegin',sr);else el.insertAdjacentHTML('beforeend',sr);
+    const trn=(M.xa||[]).filter(a=>!a.sys).length+(M.xb||[]).filter(b=>!b.sys).length+(M.trash||[]).length;
+    const rows=[
+      ['budget','wallet','Budget and accounts','',0],['goals','target','Savings goals','',0],['subs','repeat','Subscriptions','',0],['report','chart','Reports','',0],
+      ['move','swap','Move between folders','',1],['xf','cash','Cash and account','',1],['rn','scale','Reconcile balance','',1],['recur','clock','Recurring','',1],
+      ['wish','bag','Planned purchases',(M.wish||[]).length?String((M.wish||[]).length):'',1],['loan','bank','Loans','',1],['udhar','split','Udhar','',1],['cal','cal','Calendar','',1]
+    ];
+    const html=`<div class="group v8pl" data-mp="p">${rows.filter(r=>adv||!r[4]).map(r=>`<button class="v8r" data-ma="${r[0]}"${r[4]?' data-adv="1"':''}>${ic(r[1])}<span>${r[2]}</span>${r[3]?`<em>${r[3]}</em>`:''}<i class="v8c">${CHEV8}</i></button>`).join('')}${trn?`<button class="v8r" data-trash="1" data-adv="1">${ic('trash')}<span>Trash</span><i class="v8c">${CHEV8}</i></button>`:''}</div>`;
+    el.insertAdjacentHTML('beforeend',html);
+  }
+  /* plain text only: no emoji in the headings */
+  const hb=el.querySelector('.mhero.bud small');if(hb)hb.textContent=hb.textContent.replace(/^[^\w]+/,'');
+  el.querySelectorAll('.mb[data-ma="goals"] .mbt span').forEach(s=>{s.textContent=s.textContent.replace(/^🎯\s*/,'')});
+  el.dataset.mpg=M8.pg;
+  try{syncSegs()}catch(e){}
+}
+function orb8(){
+  const el=$('#money');if(!el||el.querySelector('.orb8'))return;const sf=el.querySelector('.safe');if(!sf)return;
+  let c;try{c=mCalc(mSel)}catch(e){return}if(!c.bs.filter(b=>b.al>0||b.sp>0).length)return;
+  const w=Math.min(innerWidth-32,420),card=document.createElement('div');card.className='orb8';card.dataset.mp='o';
+  card.innerHTML=`<div class="orbc"><small>Left this month</small><b>${inr(Math.max(0,c.remaining))}</b></div>`;
+  card.prepend(h8canvas('orbit',w,{h:220}));sf.after(card);
+}
 /* ===== money (Phase 12-13) ===== */
 let mSel=mkey(),bSel='',X=null,K=null,uDir='owed',toastT=0;
 const allB=()=>M.buckets.concat(M.xb||[]),allA=()=>M.accounts.concat(M.xa||[]),actIn=(o,k)=>(!o.sm||k>=o.sm)&&(!o.em||k<o.em);
@@ -3213,7 +3319,7 @@ function folderList(c){
 }
 function updDots(t){const k=t.children.length,mx=t.scrollWidth-t.clientWidth,i=mx>0?Math.round(t.scrollLeft/mx*(k-1)):0;document.querySelectorAll('.mdots i').forEach((d,j)=>d.classList.toggle('on',j===i))}
 document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('mtop'))updDots(t)},true);
-function renderMoney(){
+function renderMoneyBody(){
   applyRecur();
   const k=mSel,c=mCalc(k),mo=M.months[k],el=$('#money');
   const nav=`<div class="wk"><button id="mo-prev" aria-label="Previous month">‹</button><b>${mlabel(k)}</b><button id="mo-next" aria-label="Next month">›</button></div>`;
@@ -4600,8 +4706,7 @@ function forecastCard(){
   const top=el.querySelector('.mtop'),nx=top&&top.nextElementSibling,anchor=nx&&/dot|pag/.test(nx.className)?nx:top;
   if(anchor)anchor.after(d);else el.prepend(d);
 }
-const _renderMoney=renderMoney;
-renderMoney=function(){const r=_renderMoney.apply(this,arguments);try{forecastCard();checkDone()}catch(e){}return r};
+window.moneyForecast=()=>{forecastCard();checkDone()};
 
 /* ---------- habits ---------- */
 const HB=()=>jget('tf_habits',[]),HBS=a=>jset('tf_habits',a);
@@ -5131,25 +5236,8 @@ $('#home').addEventListener('click',async e=>{
 
 /* ===== v7.18: Home widgets, Money donut and envelopes ===== */
 const DCOL=['#0a84ff','#5e5ce6','#64d2ff','#30b0c7','#8e8e93','#c7c7cc','#aeaeb2','#d1d1d6'];
-function moneyExtras(){
-  const el=$('#money');if(!el||el.hidden)return;
-  {const mo=M.months[mSel],nv=el.querySelector('.wk');if(mo&&mo.cf&&mo.bn&&nv&&!el.querySelector('.cob:not(.lk)'))nv.insertAdjacentHTML('afterend',`<div class="cob"><div><b>Continued from ${mname(mo.cf)}</b><span>${inr(mo.carry||0)} carried over. Add your income when it arrives.</span></div><button data-co="fresh">Start fresh</button><button data-co="ok" aria-label="Dismiss">✕</button></div>`)}
-  const c=mCalc(mSel);
-  el.querySelectorAll('.mb.mbr').forEach(b=>{
-    if(b.querySelector('.mbl'))return;const x=c.bs.find(y=>y.bk.id===b.dataset.bk);if(!x)return;
-    const pc=x.al>0?x.sp/x.al*100:0,over=x.rem<0,cl=over?' o':pc>=85?' w':'';
-    b.innerHTML=`<div class="mbl"><i class="mrg" style="--p:${Math.min(100,Math.round(pc))};--rc:${over?'var(--red)':pc>=85?'var(--orange)':'var(--blue)'}"></i><div><b>${x.bk.color?`<i class="sd" style="background:${x.bk.color}"></i>`:''}${esc(x.bk.name)}${x.bk.locked?' 🔒':''}</b><small>${inr(x.sp)} of ${inr(x.al)}</small></div><span class="${over?'neg':''}">${inr(x.rem)}<em>${over?'over':'left'}</em></span></div><i class="mbp${cl}"><u style="width:${Math.min(100,Math.max(0,pc))}%"></u></i>`;
-  });
-  const fc=el.querySelector('.fcast');if(!fc||el.querySelector('.mdn'))return;
-  const rows=c.bs.filter(x=>x.sp>0).map(x=>({n:x.bk.name,v:x.sp})).concat(c.unb>0?[{n:'No folder',v:c.unb}]:[]).sort((a,b)=>b.v-a.v);
-  const tot=rows.reduce((s,r)=>s+r.v,0);if(!tot)return;
-  let cum=0;const seg=rows.map((r,i)=>{const p=r.v/tot*100,s=`<circle r="15.9155" cx="21" cy="21" fill="none" stroke="${DCOL[i%DCOL.length]}" stroke-width="5" stroke-dasharray="${Math.max(0.1,p-(rows.length>1?1:0))} ${100-p+(rows.length>1?1:0)}" stroke-dashoffset="${25-cum}"/>`;cum+=p;return s}).join('');
-  const lg=rows.slice(0,5).map((r,i)=>`<span><i style="background:${DCOL[i%DCOL.length]}"></i><em>${esc(r.n)}</em><b>${inr(r.v)}</b></span>`).join('')+(rows.length>5?`<span><i style="background:${DCOL[7]}"></i><em>${rows.length-5} more</em></span>`:'');
-  const days=[];for(let i=13;i>=0;i--){const d=ymd(addDays(new Date(),-i));days.push({d,v:M.tx.filter(t=>t.kind!=='inc'&&t.date===d).reduce((s,t)=>s+t.amt,0)})}
-  const mx=Math.max(1,...days.map(x=>x.v)),bars=days.map((x,i)=>`<rect x="${i*10+1}" y="${34-Math.max(x.v?3:1,x.v/mx*32)}" width="7" height="${Math.max(x.v?3:1,x.v/mx*32)}" rx="2" fill="${i===13?'var(--blue)':'color-mix(in srgb,var(--blue) 35%,transparent)'}"/>`).join('');
-  fc.insertAdjacentHTML('afterend',`<div class="mdn"><h4>Where it went</h4><div class="mdn-r"><div class="mdn-d"><svg viewBox="0 0 42 42">${seg}</svg><div><small>Spent</small><b>${inr(tot)}</b></div></div><div class="mdn-l">${lg}</div></div><div class="mdn-b"><small>Last 14 days</small><svg viewBox="0 0 140 36" preserveAspectRatio="none">${bars}</svg></div></div>`);
-}
-{const _rm=renderMoney;renderMoney=function(){const r=_rm.apply(this,arguments);try{moneyExtras()}catch(e){}return r}}
+
+
 
 const HW=[['tiles','Today at a glance'],['week','Week in review'],['focus','Focus tasks'],['notes','Pinned notes'],['soon','Coming up'],['short','Shortcuts']];
 function homeOrder(){const o=(S.homeOrder||[]).filter(k=>HW.some(w=>w[0]===k));HW.forEach(w=>{if(!o.includes(w[0]))o.push(w[0])});return o}
@@ -5287,7 +5375,7 @@ function syncCarry(k){
 }
 const carryCard=k=>{const c=carryOf(k);if(!c)return '';
   return `<div class="empty" style="margin-top:20px"><div class="eart">${ART.wallet}</div><b>Set up ${mname(k)}</b>${mname(c.from)} ended with ${inr(c.carry)}. Continue from there or start new, in a few quick steps.</div><button class="pbtn" data-ma="nw">Set up ${mname(k)}</button>`};
-{const _rm0=renderMoney;renderMoney=function(){try{ensureMonth();syncCarry(mSel)}catch(e){}return _rm0.apply(this,arguments)}}
+
 
 $('#money').addEventListener('click',e=>{
   const b=e.target.closest&&e.target.closest('[data-co]');if(!b)return;e.stopPropagation();const mo=M.months[mSel];if(!mo)return;
@@ -5372,7 +5460,7 @@ function histHTML(bk){return folderCmp(bk)+`<div class="seg" style="margin:6px 0
 $('#mb').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hs]');if(!b)return;e.stopPropagation();HS.sc=b.dataset.hs;drawBucket()},true);
 $('#mb').addEventListener('input',e=>{if(e.target.id!=='hs-q')return;HS.q=e.target.value;const bk=bkOf(bSel),l=$('#hs-l');if(bk&&l)l.innerHTML=histList(bk)});
 M.trash=(M.trash||[]).filter(x=>Date.now()-x.at<30*864e5);
-{const _rm3=moneyExtras;moneyExtras=function(){_rm3.apply(this,arguments);try{const el=$('#money'),n=(M.xa||[]).filter(a=>!a.sys).length+(M.xb||[]).filter(b=>!b.sys).length+(M.trash||[]).length;if(el&&!el.hidden&&n&&!el.querySelector('.trl'))el.insertAdjacentHTML('beforeend','<button class="trl" data-trash="1">Trash and ended folders ('+n+')</button>')}catch(e){}}}
+
 
 /* ===== v7.30: new-month wizard, opening balances, month lock ===== */
 function eacc(t){return t.acc||(bkOf(t.b)||{}).acc||''}
@@ -5486,7 +5574,7 @@ function lowAccounts(){
     if(x.bal<lim&&(x.ac.ob||sp>0))out.push({n:x.ac.name,bal:x.bal,days:dly>0?Math.floor(Math.max(0,x.bal)/dly):null})});
   return out;
 }
-{const _rm4=moneyExtras;moneyExtras=function(){_rm4.apply(this,arguments);try{const el0=$('#money'),nv0=el0&&el0.querySelector('.wk'),lw=lowAccounts()[0];if(el0&&!el0.hidden&&lw&&nv0&&!el0.querySelector('.cob.low'))nv0.insertAdjacentHTML('afterend',`<div class="cob low"><div><b>${esc(lw.n)} is running low</b><span>${lw.bal<0?'Below zero: '+inr(lw.bal):inr(lw.bal)+' left'}${lw.days!==null?' · about '+lw.days+(lw.days===1?' day':' days')+' at your usual spending':''}</span></div></div>`)}catch(e){}try{const el=$('#money'),mo=M.months[mSel],nv=el&&el.querySelector('.wk');if(el&&!el.hidden&&mo&&mo.locked&&nv&&!el.querySelector('.cob.lk'))nv.insertAdjacentHTML('afterend',`<div class="cob lk"><div><b>${mname(mSel)} is closed</b><span>It cannot change by accident. Unlock to edit it.</span></div><button data-lk="1">Unlock</button></div>`)}catch(e){}}}
+
 
 /* ===== v7.31: keep only the last few months of money data ===== */
 const keepN=()=>S.keepMonths===undefined?3:+S.keepMonths;
@@ -5574,14 +5662,7 @@ Object.assign(ART,{
   check:L+'<path d="M16 28l7 7 12-14M16 56l7 7 12-14M46 30h34M46 58h34"/></svg>'});
 Object.assign(EMO2ART,{'🪪':'card','🗑️':'trash','⏰':'bell','🗄️':'archive','☑':'check'});
 /* Money: safe-to-spend hero, sealed months, folder rings */
-{const _rm5=moneyExtras;moneyExtras=function(){_rm5.apply(this,arguments);try{
-  const el=$('#money');if(!el||el.hidden)return;const mo=M.months[mSel],nv=el.querySelector('.wk');
-  el.classList.toggle('sealed',!!(mo&&mo.locked));
-  if(nv&&mSel===mkey()&&!el.querySelector('.safe')&&(M.buckets.length||(mo&&(mo.carry||mo.income)))){
-    const c=mCalc(mSel),b=mrange(mSel)[1],left=Math.max(1,Math.round((new Date(b+'T00:00:00')-new Date(ymd(new Date())+'T00:00:00'))/864e5)+1),safe=Math.max(0,sum(c.bs.filter(x=>x.bk.type!=='save'),x=>x.rem))/left;
-    nv.insertAdjacentHTML('afterend',`<div class="safe"><small>Safe to spend today</small><b>${inr(Math.round(safe))}</b><span>${inr(Math.max(0,Math.round(c.remaining)))} left this month · ${left} ${left===1?'day':'days'} to go</span></div>`);
-  }
-}catch(e){}}}
+
 /* Notepad: long-press quick actions */
 let NQID=null;window.__lpt=0;
 (function(){let tm=0,x0=0,y0=0;const cl=()=>{clearTimeout(tm);tm=0};
@@ -6154,53 +6235,8 @@ $('#a8-pv').addEventListener('click',a8Cycle);
 
 /* ---- Money: Overview, Activity, Plan ---- */
 const M8={pg:'o'};
-function money8(){
-  const el=$('#money');if(!el)return;
-  const mo=M.months[mSel];
-  if(!mo){el.removeAttribute('data-mpg');return}
-  const adv=!isSimple();let cur='o';
-  [...el.children].forEach(c=>{
-    let p=null;
-    if(c.classList.contains('v8seg')||c.classList.contains('v8s')||c.classList.contains('v8pl'))return;
-    if(c.classList.contains('wk'))p='*';
-    else if(c.tagName==='H2'){
-      const t=c.textContent.trim(),nx=c.nextElementSibling;
-      if(/^(Add and move|Plan ahead|People and review)/.test(t))cur='x';
-      else if(/^Folders/.test(t))cur='o';
-      else if(/^Recent/.test(t))cur='a';
-      else if(/goals/i.test(t))cur='p';
-      else if(nx&&nx.querySelector&&nx.querySelector('.mrow2'))cur='a';
-    }
-    else if(c.classList.contains('safe')||c.classList.contains('maccs')||c.classList.contains('cob'))p='o';
-    else if(c.classList.contains('mtop')||c.classList.contains('mdots'))p='p';
-    else if(c.classList.contains('fcast')||c.classList.contains('mdn')){p='a';c.dataset.adv='1'}
-    else if(c.classList.contains('mchip'))p=c.dataset.ma==='budget'?'p':'o';
-    else if(c.classList.contains('trl')||c.classList.contains('mgrid'))p='x';
-    c.dataset.mp=p||cur;
-  });
-  if(!el.querySelector('.v8seg')){
-    const nv=el.querySelector('.wk');
-    const seg=`<div class="seg v8seg" id="m8seg">${[['o','Overview'],['a','Activity'],['p','Plan']].map(x=>`<button data-m8="${x[0]}" class="${M8.pg===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>`;
-    nv.insertAdjacentHTML('afterend',seg);
-    const act=el.querySelector('[data-mp="a"]');
-    const sr=`<button class="v8s" data-ma="all" data-mp="a">${ic('search')}<span>Search and filter expenses</span></button>`;
-    if(act)act.insertAdjacentHTML('beforebegin',sr);else el.insertAdjacentHTML('beforeend',sr);
-    const trn=(M.xa||[]).filter(a=>!a.sys).length+(M.xb||[]).filter(b=>!b.sys).length+(M.trash||[]).length;
-    const rows=[
-      ['budget','wallet','Budget and accounts','',0],['goals','target','Savings goals','',0],['subs','repeat','Subscriptions','',0],['report','chart','Reports','',0],
-      ['move','swap','Move between folders','',1],['xf','cash','Cash and account','',1],['rn','scale','Reconcile balance','',1],['recur','clock','Recurring','',1],
-      ['wish','bag','Planned purchases',(M.wish||[]).length?String((M.wish||[]).length):'',1],['loan','bank','Loans','',1],['udhar','split','Udhar','',1],['cal','cal','Calendar','',1]
-    ];
-    const html=`<div class="group v8pl" data-mp="p">${rows.filter(r=>adv||!r[4]).map(r=>`<button class="v8r" data-ma="${r[0]}"${r[4]?' data-adv="1"':''}>${ic(r[1])}<span>${r[2]}</span>${r[3]?`<em>${r[3]}</em>`:''}<i class="v8c">${CHEV8}</i></button>`).join('')}${trn?`<button class="v8r" data-trash="1" data-adv="1">${ic('trash')}<span>Trash</span><i class="v8c">${CHEV8}</i></button>`:''}</div>`;
-    el.insertAdjacentHTML('beforeend',html);
-  }
-  /* plain text only: no emoji in the headings */
-  const hb=el.querySelector('.mhero.bud small');if(hb)hb.textContent=hb.textContent.replace(/^[^\w]+/,'');
-  el.querySelectorAll('.mb[data-ma="goals"] .mbt span').forEach(s=>{s.textContent=s.textContent.replace(/^🎯\s*/,'')});
-  el.dataset.mpg=M8.pg;
-  try{syncSegs()}catch(e){}
-}
-{const _rm8=renderMoney;renderMoney=function(){const r=_rm8.apply(this,arguments);try{money8()}catch(e){console.error(e)}return r}}
+
+
 $('#money').addEventListener('click',e=>{
   const b=e.target.closest&&e.target.closest('[data-m8]');if(!b)return;e.stopPropagation();
   M8.pg=b.dataset.m8;const el=$('#money');el.dataset.mpg=M8.pg;
@@ -6341,7 +6377,7 @@ function putRing(card,kind,size,o){
   if(ring)ring.replaceWith(c);else card.appendChild(c);
 }
 
-{const _b=renderMoney;renderMoney=function(){const r=_b.apply(this,arguments);try{const s=$('#money .safe');if(s&&!s.querySelector('.h8c'))s.appendChild(h8canvas('wire',88))}catch(e){console.error(e)}return r}}
+
 {const _c=renderProgress;renderProgress=function(){const r=_c.apply(this,arguments);try{putRing($('#progress .hh.ph'),'stars',92);const w=$('#progress .wrc');if(w&&!w.querySelector('.h8c'))w.appendChild(h8canvas('galaxy',64,{light:1}))}catch(e){console.error(e)}return r}}
 
 /* ---- 13. Next up: a pill that morphs into a card ---- */
@@ -6594,14 +6630,8 @@ H8F.orbit=function(x,w,t,col,h){
     H8.oh.push({x:px,y:py,r:r+12,id:b.bk.id});
   });
 };
-function orb8(){
-  const el=$('#money');if(!el||el.querySelector('.orb8'))return;const sf=el.querySelector('.safe');if(!sf)return;
-  let c;try{c=mCalc(mSel)}catch(e){return}if(!c.bs.filter(b=>b.al>0||b.sp>0).length)return;
-  const w=Math.min(innerWidth-32,420),card=document.createElement('div');card.className='orb8';card.dataset.mp='o';
-  card.innerHTML=`<div class="orbc"><small>Left this month</small><b>${inr(Math.max(0,c.remaining))}</b></div>`;
-  card.prepend(h8canvas('orbit',w,{h:220}));sf.after(card);
-}
-{const _m=renderMoney;renderMoney=function(){const r=_m.apply(this,arguments);chkTx8();try{orb8()}catch(e){console.error(e)}return r}}
+
+
 $('#money').addEventListener('click',e=>{
   const c=e.target.closest&&e.target.closest('.orb8 canvas');if(!c)return;e.stopPropagation();
   const r=c.getBoundingClientRect(),px=(e.clientX-r.left)*(c.dataset.s/r.width),py=(e.clientY-r.top)*((+c.dataset.h||c.dataset.s)/r.height);
@@ -8183,6 +8213,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 if(!S.orb1){S.orb1=1;if(FRESH){S.pack='orbit';S.accent='#C8FF4D';S.accentAuto=false;applyTheme()}saveS()}
 /* every Home layer is installed by now: draw the final design once, before the first paint */
 if(tab==='home'){dver++;renderHome()}
+else if(tab==='money')renderMoney();
 })();
 
 
@@ -8280,7 +8311,7 @@ async function ucShare(){
 </script>
 <script>
 (function(){
-  var BV='2026.12.16.08';window.__BV=BV;
+  var BV='2026.12.16.09';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);

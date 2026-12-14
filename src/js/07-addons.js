@@ -205,25 +205,8 @@ $('#home').addEventListener('click',async e=>{
 
 /* ===== v7.18: Home widgets, Money donut and envelopes ===== */
 const DCOL=['#0a84ff','#5e5ce6','#64d2ff','#30b0c7','#8e8e93','#c7c7cc','#aeaeb2','#d1d1d6'];
-function moneyExtras(){
-  const el=$('#money');if(!el||el.hidden)return;
-  {const mo=M.months[mSel],nv=el.querySelector('.wk');if(mo&&mo.cf&&mo.bn&&nv&&!el.querySelector('.cob:not(.lk)'))nv.insertAdjacentHTML('afterend',`<div class="cob"><div><b>Continued from ${mname(mo.cf)}</b><span>${inr(mo.carry||0)} carried over. Add your income when it arrives.</span></div><button data-co="fresh">Start fresh</button><button data-co="ok" aria-label="Dismiss">✕</button></div>`)}
-  const c=mCalc(mSel);
-  el.querySelectorAll('.mb.mbr').forEach(b=>{
-    if(b.querySelector('.mbl'))return;const x=c.bs.find(y=>y.bk.id===b.dataset.bk);if(!x)return;
-    const pc=x.al>0?x.sp/x.al*100:0,over=x.rem<0,cl=over?' o':pc>=85?' w':'';
-    b.innerHTML=`<div class="mbl"><i class="mrg" style="--p:${Math.min(100,Math.round(pc))};--rc:${over?'var(--red)':pc>=85?'var(--orange)':'var(--blue)'}"></i><div><b>${x.bk.color?`<i class="sd" style="background:${x.bk.color}"></i>`:''}${esc(x.bk.name)}${x.bk.locked?' 🔒':''}</b><small>${inr(x.sp)} of ${inr(x.al)}</small></div><span class="${over?'neg':''}">${inr(x.rem)}<em>${over?'over':'left'}</em></span></div><i class="mbp${cl}"><u style="width:${Math.min(100,Math.max(0,pc))}%"></u></i>`;
-  });
-  const fc=el.querySelector('.fcast');if(!fc||el.querySelector('.mdn'))return;
-  const rows=c.bs.filter(x=>x.sp>0).map(x=>({n:x.bk.name,v:x.sp})).concat(c.unb>0?[{n:'No folder',v:c.unb}]:[]).sort((a,b)=>b.v-a.v);
-  const tot=rows.reduce((s,r)=>s+r.v,0);if(!tot)return;
-  let cum=0;const seg=rows.map((r,i)=>{const p=r.v/tot*100,s=`<circle r="15.9155" cx="21" cy="21" fill="none" stroke="${DCOL[i%DCOL.length]}" stroke-width="5" stroke-dasharray="${Math.max(0.1,p-(rows.length>1?1:0))} ${100-p+(rows.length>1?1:0)}" stroke-dashoffset="${25-cum}"/>`;cum+=p;return s}).join('');
-  const lg=rows.slice(0,5).map((r,i)=>`<span><i style="background:${DCOL[i%DCOL.length]}"></i><em>${esc(r.n)}</em><b>${inr(r.v)}</b></span>`).join('')+(rows.length>5?`<span><i style="background:${DCOL[7]}"></i><em>${rows.length-5} more</em></span>`:'');
-  const days=[];for(let i=13;i>=0;i--){const d=ymd(addDays(new Date(),-i));days.push({d,v:M.tx.filter(t=>t.kind!=='inc'&&t.date===d).reduce((s,t)=>s+t.amt,0)})}
-  const mx=Math.max(1,...days.map(x=>x.v)),bars=days.map((x,i)=>`<rect x="${i*10+1}" y="${34-Math.max(x.v?3:1,x.v/mx*32)}" width="7" height="${Math.max(x.v?3:1,x.v/mx*32)}" rx="2" fill="${i===13?'var(--blue)':'color-mix(in srgb,var(--blue) 35%,transparent)'}"/>`).join('');
-  fc.insertAdjacentHTML('afterend',`<div class="mdn"><h4>Where it went</h4><div class="mdn-r"><div class="mdn-d"><svg viewBox="0 0 42 42">${seg}</svg><div><small>Spent</small><b>${inr(tot)}</b></div></div><div class="mdn-l">${lg}</div></div><div class="mdn-b"><small>Last 14 days</small><svg viewBox="0 0 140 36" preserveAspectRatio="none">${bars}</svg></div></div>`);
-}
-{const _rm=renderMoney;renderMoney=function(){const r=_rm.apply(this,arguments);try{moneyExtras()}catch(e){}return r}}
+
+
 
 const HW=[['tiles','Today at a glance'],['week','Week in review'],['focus','Focus tasks'],['notes','Pinned notes'],['soon','Coming up'],['short','Shortcuts']];
 function homeOrder(){const o=(S.homeOrder||[]).filter(k=>HW.some(w=>w[0]===k));HW.forEach(w=>{if(!o.includes(w[0]))o.push(w[0])});return o}
@@ -361,7 +344,7 @@ function syncCarry(k){
 }
 const carryCard=k=>{const c=carryOf(k);if(!c)return '';
   return `<div class="empty" style="margin-top:20px"><div class="eart">${ART.wallet}</div><b>Set up ${mname(k)}</b>${mname(c.from)} ended with ${inr(c.carry)}. Continue from there or start new, in a few quick steps.</div><button class="pbtn" data-ma="nw">Set up ${mname(k)}</button>`};
-{const _rm0=renderMoney;renderMoney=function(){try{ensureMonth();syncCarry(mSel)}catch(e){}return _rm0.apply(this,arguments)}}
+
 
 $('#money').addEventListener('click',e=>{
   const b=e.target.closest&&e.target.closest('[data-co]');if(!b)return;e.stopPropagation();const mo=M.months[mSel];if(!mo)return;
@@ -446,7 +429,7 @@ function histHTML(bk){return folderCmp(bk)+`<div class="seg" style="margin:6px 0
 $('#mb').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hs]');if(!b)return;e.stopPropagation();HS.sc=b.dataset.hs;drawBucket()},true);
 $('#mb').addEventListener('input',e=>{if(e.target.id!=='hs-q')return;HS.q=e.target.value;const bk=bkOf(bSel),l=$('#hs-l');if(bk&&l)l.innerHTML=histList(bk)});
 M.trash=(M.trash||[]).filter(x=>Date.now()-x.at<30*864e5);
-{const _rm3=moneyExtras;moneyExtras=function(){_rm3.apply(this,arguments);try{const el=$('#money'),n=(M.xa||[]).filter(a=>!a.sys).length+(M.xb||[]).filter(b=>!b.sys).length+(M.trash||[]).length;if(el&&!el.hidden&&n&&!el.querySelector('.trl'))el.insertAdjacentHTML('beforeend','<button class="trl" data-trash="1">Trash and ended folders ('+n+')</button>')}catch(e){}}}
+
 
 /* ===== v7.30: new-month wizard, opening balances, month lock ===== */
 function eacc(t){return t.acc||(bkOf(t.b)||{}).acc||''}
@@ -560,7 +543,7 @@ function lowAccounts(){
     if(x.bal<lim&&(x.ac.ob||sp>0))out.push({n:x.ac.name,bal:x.bal,days:dly>0?Math.floor(Math.max(0,x.bal)/dly):null})});
   return out;
 }
-{const _rm4=moneyExtras;moneyExtras=function(){_rm4.apply(this,arguments);try{const el0=$('#money'),nv0=el0&&el0.querySelector('.wk'),lw=lowAccounts()[0];if(el0&&!el0.hidden&&lw&&nv0&&!el0.querySelector('.cob.low'))nv0.insertAdjacentHTML('afterend',`<div class="cob low"><div><b>${esc(lw.n)} is running low</b><span>${lw.bal<0?'Below zero: '+inr(lw.bal):inr(lw.bal)+' left'}${lw.days!==null?' · about '+lw.days+(lw.days===1?' day':' days')+' at your usual spending':''}</span></div></div>`)}catch(e){}try{const el=$('#money'),mo=M.months[mSel],nv=el&&el.querySelector('.wk');if(el&&!el.hidden&&mo&&mo.locked&&nv&&!el.querySelector('.cob.lk'))nv.insertAdjacentHTML('afterend',`<div class="cob lk"><div><b>${mname(mSel)} is closed</b><span>It cannot change by accident. Unlock to edit it.</span></div><button data-lk="1">Unlock</button></div>`)}catch(e){}}}
+
 
 /* ===== v7.31: keep only the last few months of money data ===== */
 const keepN=()=>S.keepMonths===undefined?3:+S.keepMonths;
@@ -648,14 +631,7 @@ Object.assign(ART,{
   check:L+'<path d="M16 28l7 7 12-14M16 56l7 7 12-14M46 30h34M46 58h34"/></svg>'});
 Object.assign(EMO2ART,{'🪪':'card','🗑️':'trash','⏰':'bell','🗄️':'archive','☑':'check'});
 /* Money: safe-to-spend hero, sealed months, folder rings */
-{const _rm5=moneyExtras;moneyExtras=function(){_rm5.apply(this,arguments);try{
-  const el=$('#money');if(!el||el.hidden)return;const mo=M.months[mSel],nv=el.querySelector('.wk');
-  el.classList.toggle('sealed',!!(mo&&mo.locked));
-  if(nv&&mSel===mkey()&&!el.querySelector('.safe')&&(M.buckets.length||(mo&&(mo.carry||mo.income)))){
-    const c=mCalc(mSel),b=mrange(mSel)[1],left=Math.max(1,Math.round((new Date(b+'T00:00:00')-new Date(ymd(new Date())+'T00:00:00'))/864e5)+1),safe=Math.max(0,sum(c.bs.filter(x=>x.bk.type!=='save'),x=>x.rem))/left;
-    nv.insertAdjacentHTML('afterend',`<div class="safe"><small>Safe to spend today</small><b>${inr(Math.round(safe))}</b><span>${inr(Math.max(0,Math.round(c.remaining)))} left this month · ${left} ${left===1?'day':'days'} to go</span></div>`);
-  }
-}catch(e){}}}
+
 /* Notepad: long-press quick actions */
 let NQID=null;window.__lpt=0;
 (function(){let tm=0,x0=0,y0=0;const cl=()=>{clearTimeout(tm);tm=0};

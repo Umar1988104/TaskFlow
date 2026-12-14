@@ -118,53 +118,8 @@ $('#a8-pv').addEventListener('click',a8Cycle);
 
 /* ---- Money: Overview, Activity, Plan ---- */
 const M8={pg:'o'};
-function money8(){
-  const el=$('#money');if(!el)return;
-  const mo=M.months[mSel];
-  if(!mo){el.removeAttribute('data-mpg');return}
-  const adv=!isSimple();let cur='o';
-  [...el.children].forEach(c=>{
-    let p=null;
-    if(c.classList.contains('v8seg')||c.classList.contains('v8s')||c.classList.contains('v8pl'))return;
-    if(c.classList.contains('wk'))p='*';
-    else if(c.tagName==='H2'){
-      const t=c.textContent.trim(),nx=c.nextElementSibling;
-      if(/^(Add and move|Plan ahead|People and review)/.test(t))cur='x';
-      else if(/^Folders/.test(t))cur='o';
-      else if(/^Recent/.test(t))cur='a';
-      else if(/goals/i.test(t))cur='p';
-      else if(nx&&nx.querySelector&&nx.querySelector('.mrow2'))cur='a';
-    }
-    else if(c.classList.contains('safe')||c.classList.contains('maccs')||c.classList.contains('cob'))p='o';
-    else if(c.classList.contains('mtop')||c.classList.contains('mdots'))p='p';
-    else if(c.classList.contains('fcast')||c.classList.contains('mdn')){p='a';c.dataset.adv='1'}
-    else if(c.classList.contains('mchip'))p=c.dataset.ma==='budget'?'p':'o';
-    else if(c.classList.contains('trl')||c.classList.contains('mgrid'))p='x';
-    c.dataset.mp=p||cur;
-  });
-  if(!el.querySelector('.v8seg')){
-    const nv=el.querySelector('.wk');
-    const seg=`<div class="seg v8seg" id="m8seg">${[['o','Overview'],['a','Activity'],['p','Plan']].map(x=>`<button data-m8="${x[0]}" class="${M8.pg===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>`;
-    nv.insertAdjacentHTML('afterend',seg);
-    const act=el.querySelector('[data-mp="a"]');
-    const sr=`<button class="v8s" data-ma="all" data-mp="a">${ic('search')}<span>Search and filter expenses</span></button>`;
-    if(act)act.insertAdjacentHTML('beforebegin',sr);else el.insertAdjacentHTML('beforeend',sr);
-    const trn=(M.xa||[]).filter(a=>!a.sys).length+(M.xb||[]).filter(b=>!b.sys).length+(M.trash||[]).length;
-    const rows=[
-      ['budget','wallet','Budget and accounts','',0],['goals','target','Savings goals','',0],['subs','repeat','Subscriptions','',0],['report','chart','Reports','',0],
-      ['move','swap','Move between folders','',1],['xf','cash','Cash and account','',1],['rn','scale','Reconcile balance','',1],['recur','clock','Recurring','',1],
-      ['wish','bag','Planned purchases',(M.wish||[]).length?String((M.wish||[]).length):'',1],['loan','bank','Loans','',1],['udhar','split','Udhar','',1],['cal','cal','Calendar','',1]
-    ];
-    const html=`<div class="group v8pl" data-mp="p">${rows.filter(r=>adv||!r[4]).map(r=>`<button class="v8r" data-ma="${r[0]}"${r[4]?' data-adv="1"':''}>${ic(r[1])}<span>${r[2]}</span>${r[3]?`<em>${r[3]}</em>`:''}<i class="v8c">${CHEV8}</i></button>`).join('')}${trn?`<button class="v8r" data-trash="1" data-adv="1">${ic('trash')}<span>Trash</span><i class="v8c">${CHEV8}</i></button>`:''}</div>`;
-    el.insertAdjacentHTML('beforeend',html);
-  }
-  /* plain text only: no emoji in the headings */
-  const hb=el.querySelector('.mhero.bud small');if(hb)hb.textContent=hb.textContent.replace(/^[^\w]+/,'');
-  el.querySelectorAll('.mb[data-ma="goals"] .mbt span').forEach(s=>{s.textContent=s.textContent.replace(/^🎯\s*/,'')});
-  el.dataset.mpg=M8.pg;
-  try{syncSegs()}catch(e){}
-}
-{const _rm8=renderMoney;renderMoney=function(){const r=_rm8.apply(this,arguments);try{money8()}catch(e){console.error(e)}return r}}
+
+
 $('#money').addEventListener('click',e=>{
   const b=e.target.closest&&e.target.closest('[data-m8]');if(!b)return;e.stopPropagation();
   M8.pg=b.dataset.m8;const el=$('#money');el.dataset.mpg=M8.pg;
@@ -305,7 +260,7 @@ function putRing(card,kind,size,o){
   if(ring)ring.replaceWith(c);else card.appendChild(c);
 }
 
-{const _b=renderMoney;renderMoney=function(){const r=_b.apply(this,arguments);try{const s=$('#money .safe');if(s&&!s.querySelector('.h8c'))s.appendChild(h8canvas('wire',88))}catch(e){console.error(e)}return r}}
+
 {const _c=renderProgress;renderProgress=function(){const r=_c.apply(this,arguments);try{putRing($('#progress .hh.ph'),'stars',92);const w=$('#progress .wrc');if(w&&!w.querySelector('.h8c'))w.appendChild(h8canvas('galaxy',64,{light:1}))}catch(e){console.error(e)}return r}}
 
 /* ---- 13. Next up: a pill that morphs into a card ---- */
@@ -558,14 +513,8 @@ H8F.orbit=function(x,w,t,col,h){
     H8.oh.push({x:px,y:py,r:r+12,id:b.bk.id});
   });
 };
-function orb8(){
-  const el=$('#money');if(!el||el.querySelector('.orb8'))return;const sf=el.querySelector('.safe');if(!sf)return;
-  let c;try{c=mCalc(mSel)}catch(e){return}if(!c.bs.filter(b=>b.al>0||b.sp>0).length)return;
-  const w=Math.min(innerWidth-32,420),card=document.createElement('div');card.className='orb8';card.dataset.mp='o';
-  card.innerHTML=`<div class="orbc"><small>Left this month</small><b>${inr(Math.max(0,c.remaining))}</b></div>`;
-  card.prepend(h8canvas('orbit',w,{h:220}));sf.after(card);
-}
-{const _m=renderMoney;renderMoney=function(){const r=_m.apply(this,arguments);chkTx8();try{orb8()}catch(e){console.error(e)}return r}}
+
+
 $('#money').addEventListener('click',e=>{
   const c=e.target.closest&&e.target.closest('.orb8 canvas');if(!c)return;e.stopPropagation();
   const r=c.getBoundingClientRect(),px=(e.clientX-r.left)*(c.dataset.s/r.width),py=(e.clientY-r.top)*((+c.dataset.h||c.dataset.s)/r.height);

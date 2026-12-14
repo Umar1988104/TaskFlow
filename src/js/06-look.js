@@ -323,8 +323,7 @@ function forecastCard(){
   const top=el.querySelector('.mtop'),nx=top&&top.nextElementSibling,anchor=nx&&/dot|pag/.test(nx.className)?nx:top;
   if(anchor)anchor.after(d);else el.prepend(d);
 }
-const _renderMoney=renderMoney;
-renderMoney=function(){const r=_renderMoney.apply(this,arguments);try{forecastCard();checkDone()}catch(e){}return r};
+window.moneyForecast=()=>{forecastCard();checkDone()};
 
 /* ---------- habits ---------- */
 const HB=()=>jget('tf_habits',[]),HBS=a=>jset('tf_habits',a);
