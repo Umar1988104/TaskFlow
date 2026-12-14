@@ -18,8 +18,8 @@ html[data-nat] #splash{display:none!important}
 </style>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1');r.setAttribute('data-spd',(s.theme==='dark'||(s.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))?'1':'0')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
-<!--var BV='2026.12.16.06'-->
-<meta name="app-version" content="2026.12.16.06">
+<!--var BV='2026.12.16.07'-->
+<meta name="app-version" content="2026.12.16.07">
 <script>try{var __o=JSON.parse(localStorage.getItem('taskflow.ota')||'null'),__m=document.querySelector('meta[name=app-version]');if(__o&&__m&&__o.v>__m.content){document.documentElement.classList.add('otaw');setTimeout(function(){document.documentElement.classList.remove('otaw')},3500)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
@@ -8258,6 +8258,8 @@ function orbitHome(){const el=$('#home');if(!el)return;try{setVars8()}catch(e){}
 {const _o=renderHome;renderHome=function(){const r=_o.apply(this,arguments);try{if(S.pack==='orbit')orbitHome()}catch(e){console.error(e)}return r}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ormore]');if(b){e.stopPropagation();const x=document.querySelector('.tabs [data-menu]');if(x)x.click()}},true);
 if(!S.orb1){S.orb1=1;if(FRESH){S.pack='orbit';S.accent='#C8FF4D';S.accentAuto=false;applyTheme()}saveS()}
+/* every Home layer is installed by now: draw the final design once, before the first paint */
+if(tab==='home'){dver++;renderHome()}
 })();
 
 
@@ -8355,7 +8357,7 @@ async function ucShare(){
 </script>
 <script>
 (function(){
-  var BV='2026.12.16.06';window.__BV=BV;
+  var BV='2026.12.16.07';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
