@@ -11,7 +11,7 @@ const MCOL=['#007aff','#34c759','#ff9500','#af52de','#ff2d92','#30b0c7','#ff3b30
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 function mCalc(k){
   const mo=M.months[k]||{income:0,alloc:{}},[a,b]=mrange(k),tx=M.tx.filter(t=>t.date>=a&&t.date<=b),ex=tx.filter(t=>t.kind!=='inc');mo.alloc=mo.alloc||{};
-  const fam=sum(tx.filter(t=>t.kind==='inc'&&t.fam),t=>t.amt),income=(mo.income||0)+(mo.carry||0)+sum(tx.filter(t=>t.kind==='inc'),t=>t.amt),spent=sum(ex,t=>t.amt);
+  const fam=sum(tx.filter(t=>t.kind==='inc'&&!t.mv&&t.fam),t=>t.amt),income=(mo.income||0)+(mo.carry||0)+sum(tx.filter(t=>t.kind==='inc'&&!t.mv),t=>t.amt),spent=sum(ex,t=>t.amt);
   const B=allB().filter(b=>actIn(b,k)),A=allA().filter(a=>actIn(a,k)),ids=new Set(B.map(b=>b.id)),bs=B.map(bk=>{const al=+(mo.alloc[bk.id]||0),sp=sum(ex.filter(t=>t.b===bk.id),t=>t.amt);return{bk,al,sp,rem:al-sp}});
   const unb=sum(ex.filter(t=>!t.b||!ids.has(t.b)),t=>t.amt),alloc=sum(bs,x=>x.al);
   return{mo,tx,fam,spent,income,carry:mo.carry||0,remaining:income-spent,bs,unb,alloc,unassigned:income-unb-alloc,accs:A.map(ac=>({ac,bal:ac.ob?obBal(ac,k):sum(bs.filter(x=>x.bk.acc===ac.id),x=>x.rem)}))};
@@ -136,7 +136,8 @@ $('#mx').addEventListener('click',e=>{
     if(X.lid)loanPaid(X);if(X.sid)subPaid(X);if(X.wid){M.wish=(M.wish||[]).filter(w=>w.id!==X.wid);saveM();renderMoney()}
     if(bk){const x=mCalc(mSel).bs.find(y=>y.bk.id===bk.id);if(x&&x.al>0){if(x.sp>x.al)flash(bk.name+': over budget by '+inr(x.sp-x.al));else if(x.sp/x.al>=.8)flash(bk.name+': '+Math.round(x.sp*100/x.al)+'% used, '+inr(x.rem)+' left')}}
   }
-  else if(b.id==='mx-del'){const g0=M.tx.find(t=>t.id===X.id);if(g0&&!lkOk(g0.date))return;if(!sure('Delete '+(g0&&g0.desc?'“'+g0.desc+'”':'this '+(g0&&g0.kind==='inc'?'income':'expense'))+(g0?' ('+inr(g0.amt)+')':'')+'?'))return;const gone=M.tx.find(t=>t.id===X.id);if(gone){(M.trash=M.trash||[]).unshift({id:uid(),tx:gone,at:Date.now()});M.trash=M.trash.slice(0,200)}M.tx=M.tx.filter(t=>t.id!==X.id);if(gone&&gone.ib)allocAdj(gone.ib,mkey(gone.date),-gone.amt);if(gone&&gone.lid){const l=(M.loans||[]).find(x=>x.id===gone.lid);if(l)l.paid=(l.paid||[]).filter(p=>p.tx!==gone.id)}saveM();renderMoney();closeTop();flash('Entry deleted','Undo',()=>{M.trash=(M.trash||[]).filter(z=>z.tx.id!==gone.id);M.tx.push(gone);if(gone.ib)allocAdj(gone.ib,mkey(gone.date),gone.amt);if(gone.lid)loanPaid(gone);saveM();renderMoney()})}
+  else if(b.id==='mx-del'){const g0=M.tx.find(t=>t.id===X.id);if(g0&&!lkOk(g0.date))return;if(!sure('Delete '+(g0&&g0.desc?'“'+g0.desc+'”':'this '+(g0&&g0.kind==='inc'?'income':'expense'))+(g0?' ('+inr(g0.amt)+')':'')+'?'))return;const gone=M.tx.find(t=>t.id===X.id);if(gone){(M.trash=M.trash||[]).unshift({id:uid(),tx:gone,at:Date.now()});M.trash=M.trash.slice(0,200)}M.tx=M.tx.filter(t=>t.id!==X.id);if(gone&&gone.ib)allocAdj(gone.ib,mkey(gone.date),-gone.amt);if(gone&&gone.lid){const l=(M.loans||[]).find(x=>x.id===gone.lid);if(l)l.paid=(l.paid||[]).filter(p=>p.tx!==gone.id)}if(gone&&gone.sid){const s=(M.subs||[]).find(x=>x.id===gone.sid);if(s&&gone.spd&&gone.sidNext&&s.next===gone.sidAdvanced)s.next=gone.sidNext}
+    saveM();renderMoney();closeTop();flash('Entry deleted','Undo',()=>{M.trash=(M.trash||[]).filter(z=>z.tx.id!==gone.id);M.tx.push(gone);if(gone.ib)allocAdj(gone.ib,mkey(gone.date),gone.amt);if(gone.lid)loanPaid(gone);if(gone.sid){const s=(M.subs||[]).find(x=>x.id===gone.sid);if(s&&gone.spd&&gone.sidAdvanced&&s.next===gone.sidNext)s.next=gone.sidAdvanced}saveM();renderMoney()})}
 });
 
 /* bucket detail: daily allowance, rule, plan items */
@@ -353,7 +354,13 @@ $('#ml').addEventListener('click',e=>{
         M.tx.push({id:uid(),amt,desc:'Loan received · '+nl.name,b:'',acc:LD.acc,date:ymd(new Date()),kind:'inc',lr:nl.id});nl.dest={acc:LD.acc,b:LD.b}}
       M.loans.push(nl)}
     LE=null;saveM();fillLoan(null);drawLoans();renderMoney();flash('Loan saved')}
-  else if(b.id==='ml-del'&&sure('Delete this loan? Payments already logged stay in your expenses.')){M.loans=M.loans.filter(x=>x.id!==LE);LE=null;saveM();fillLoan(null);drawLoans();renderMoney()}
+  else if(b.id==='ml-del'&&sure('Delete this loan? Payments already logged stay in your expenses.')){
+    const old=M.loans.find(x=>x.id===LE);if(!old)return;
+    const receipt=M.tx.find(t=>t.lr===old.id);
+    if(receipt&&!lkOk(receipt.date))return;
+    M.loans=M.loans.filter(x=>x.id!==LE);
+    if(receipt){if(old.dest&&old.dest.b&&bkOf(old.dest.b))allocAdj(old.dest.b,mkey(receipt.date),-receipt.amt);M.tx=M.tx.filter(t=>t.id!==receipt.id)}
+    LE=null;saveM();fillLoan(null);drawLoans();renderMoney();flash('Loan deleted')}
 });
 /* ===== cash ===== */
 const cashLog=()=>{M.cash=M.cash||{log:[]};M.cash.log=M.cash.log||[];return M.cash.log};
@@ -405,6 +412,7 @@ $('#mm').addEventListener('click',e=>{
     if(!(amt>0)){$('#mm-a').focus();return}
     if(!bk){flash('Choose the account and folder');return}
     const ac=accOf(XF.acc||bk.acc),k=mkey(),x=mCalc(k).bs.find(y=>y.bk.id===bk.id);
+    if(!lkOk(k))return;
     if(to&&x&&amt>x.rem+.001){flash(bk.name+' only has '+inr(x.rem)+' left');return}
     if(!to&&amt>cashBal()+.001){flash('You only have '+inr(cashBal())+' in cash');return}
     const mo=M.months[k]=M.months[k]||{};mo.alloc=mo.alloc||{};const dlt=to?-amt:amt;mo.alloc[bk.id]=(mo.alloc[bk.id]||0)+dlt;
@@ -463,7 +471,7 @@ function fillGoal(g){$('#sg-n').value=g?g.name:'';$('#sg-t').value=g?g.target:''
 $('#sg').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.id==='sg-first'){$('#sg-n').focus()}
-  else if(b.id==='sg-save'){const n=$('#sg-n').value.trim(),t=+$('#sg-t').value||0,a=+$('#sg-a').value||0;if(!n){$('#sg-n').focus();return}if(!(t>0)){$('#sg-t').focus();return}
+  else if(b.id==='sg-save'){const n=$('#sg-n').value.trim(),t=+$('#sg-t').value||0,a=Math.max(0,+$('#sg-a').value||0);if(!n){$('#sg-n').focus();return}if(!(t>0)){$('#sg-t').focus();return}
     const o={name:n,target:t,saved:a,date:$('#sg-d').value||''};M.goals=M.goals||[];
     if(GE)Object.assign(M.goals.find(g=>g.id===GE),o);else M.goals.push(Object.assign({id:uid()},o));
     GE='';saveM();fillGoal(null);drawGoals();renderMoney();flash('Goal saved')}
@@ -617,8 +625,8 @@ function subsAlerts(){
   return out;
 }
 function subPaid(t){
-  const x=(M.subs||[]).find(y=>y.id===t.sid);if(!x||t.spd)return;t.spd=true;
-  x.next=addCycle(x.next,x.cycle,x.dom);saveM();if(stack.includes('sb'))drawSubs();renderMoney();
+  const x=(M.subs||[]).find(y=>y.id===t.sid);if(!x||t.spd)return;t.spd=true;t.sidNext=x.next;
+  x.next=addCycle(x.next,x.cycle,x.dom);t.sidAdvanced=x.next;saveM();if(stack.includes('sb'))drawSubs();renderMoney();
 }
 function fillSub(x){
   $('#sb-n').value=x?x.name:'';$('#sb-a').value=x?x.amt:'';$('#sb-d').value=x?x.next:ymd(new Date());$('#sb-del').hidden=!x;

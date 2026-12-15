@@ -289,9 +289,13 @@ async function wlClick(e){
   }
   else if(a==='close')wlClose();
   else if(a==='flip'){const f=$('#wlf');if(f)f.classList.toggle('flip')}
-  else if(a==='fav'){const c=WL.cards.find(x=>x.id===WD.id);if(c){c.fav=!c.fav;c.u=Date.now();try{await wlPut(c)}catch(_){}wlView(c.id);flash(c.fav?'Added to favourites':'Removed from favourites')}}
+  else if(a==='fav'){const c=WL.cards.find(x=>x.id===WD.id);if(c){const oldFav=c.fav,oldU=c.u;c.fav=!c.fav;c.u=Date.now();try{await wlPut(c)}catch(e){c.fav=oldFav;c.u=oldU;flash(e&&e.name==='QuotaExceededError'?'Not enough phone storage to update the card':'Could not update favourites');return}wlView(c.id);flash(c.fav?'Added to favourites':'Removed from favourites')}}
   else if(a==='edit'){const id=WD.id;wlEdit(id)}
-  else if(a==='del'){const c=WL.cards.find(x=>x.id===WD.id);if(c&&sure('Delete "'+c.name+'" from the wallet?')){try{await WDB.del(c.id)}catch(_){}{const i=tasks.findIndex(t=>t.id===c.tid);if(i>-1){tasks.splice(i,1);Store.save(tasks);render()}}flash('Card deleted');wlClose();renderWallet()}}
+  else if(a==='del'){const c=WL.cards.find(x=>x.id===WD.id);if(c&&sure('Delete "'+c.name+'" from the wallet?')){
+    try{await WDB.del(c.id)}catch(e){flash(e&&e.name==='QuotaExceededError'?'Not enough phone storage to delete the card':'Could not delete the card');return}
+    const i=tasks.findIndex(t=>t.id===c.tid);if(i>-1){tasks.splice(i,1);Store.save(tasks);render()}
+    flash('Card deleted');wlClose();renderWallet()
+  }}
   else if(a==='save')wlSave();
   else if(a==='rmback'){wlSnap();WD.back='';wlEditDraw()}
   else if(a==='share'){const c=WL.cards.find(x=>x.id===WD.id);if(c){WS.c=c.id;WS.sides='front';WS.why='For verification only';wlShareForm()}}

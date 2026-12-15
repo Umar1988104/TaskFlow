@@ -20,6 +20,7 @@ $('#rn').addEventListener('click',e=>{
     if(d===0){flash('It already matches');return}
     if(!RCS.b){flash('Choose a folder for the difference');return}
     const td=ymd(new Date());
+    if(!lkOk(mkey(td)))return;
     if(d>0){allocAdj(RCS.b,mkey(),d);M.tx.push({id:uid(),amt:d,desc:'Balance adjustment',b:'',acc:'',ib:RCS.b,ia:RCS.acc,date:td,kind:'inc',adj:1})}
     else M.tx.push({id:uid(),amt:-d,desc:'Balance adjustment',b:RCS.b,acc:RCS.acc,date:td,kind:'exp',adj:1});
     saveM();renderMoney();closeTop();flash('Balance updated');
