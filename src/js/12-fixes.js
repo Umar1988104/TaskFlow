@@ -10,12 +10,6 @@
 .tfd .tfb{display:flex;gap:8px;margin-top:12px}
 .tfd button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--sep);background:transparent;color:var(--txt);font:inherit;font-weight:600}
 .tfd button.pri{background:var(--blue);border-color:transparent;color:#fff}
-:root[data-pack=glass]{--card:#fff;--bar:rgba(244,247,255,.97)}
-:root[data-pack=glass][data-theme=dark]{--card:#1c2038;--bar:rgba(16,18,36,.97)}
-:root[data-pack=glass] body,:root[data-pack=glass][data-theme=dark] body{background:var(--bg)!important}
-:root[data-pack=glass] *,:root[data-pack=glass] .sheet{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-:root[data-pack=glass] .sheet,:root[data-pack=glass][data-theme=dark] .sheet{background:var(--bg)}
-:root[data-pack=glass] .ht,:root[data-pack=glass][data-theme=dark] .ht{background:var(--card)}
 `;document.head.appendChild(st)}
 function tfCard(title,msg,btns){
   document.querySelectorAll('.tfd').forEach(x=>x.remove());
@@ -30,9 +24,8 @@ function flash(m,label,fn){
   toastShow(m,label,fn);
 }
 window.alert=m=>toastShow(String(m));
-/* themes change colours only: no theme sets its own accent, and there is one Home design */
-Object.values(PACKS).forEach(p=>{delete p.acc});
-function dropPackAccent(){}
+/* Premium design: Dark and Light change mode only; one fixed accent is used everywhere. */
+function dropPackAccent(){S.accent='#0a84ff';S.accentAuto=false}
 if(S.design!=='orbit'){S.design='orbit';saveS()}
 applyTheme();
 /* small in-app cards instead of the phone's own confirm / prompt popups */
@@ -69,40 +62,32 @@ body[data-tab=home]{overflow-x:hidden;overflow-y:auto}
 .or{display:flex;flex-direction:column;gap:12px;height:auto;min-height:0}
 body[data-tab=home] #app{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 .or-hero{height:auto;padding:14px}.or-hero svg{height:116px;max-height:none}
-.hm-al{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:20px;border:1px solid var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--card));color:var(--txt)}
-.hm-al b{display:block;font-size:calc(14px*var(--fs))}.hm-al span{font-size:calc(12px*var(--fs));color:var(--sub)}.hm-al em{font-style:normal;font-size:20px}
-.hm-qa{display:flex;gap:8px}.hm-qa button{flex:1;padding:11px 6px;border-radius:16px;border:1px solid var(--sep);background:var(--card);color:var(--txt);font-weight:600;font-size:calc(13px*var(--fs))}
-.hm-r{display:flex;gap:12px}.hm-r>*{flex:1;min-width:0}
-.hm-h{margin:6px 4px -4px;font-size:calc(12px*var(--fs));letter-spacing:.06em;text-transform:uppercase;color:var(--sub);font-weight:600}
-.hm-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.hm-g button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 2px;border-radius:16px;border:1px solid var(--sep);background:var(--card);color:var(--txt);font-size:calc(11px*var(--fs));font-weight:600}
-.hm-g button span{font-size:22px;line-height:1}
-.hm-r .or-bars{height:34px}
 `;document.head.appendChild(st)}
 const ring=(r,col,p)=>{const C=Math.round(6.2832*r);return `<circle cx="80" cy="80" r="${r}" class="or-t"/><circle cx="80" cy="80" r="${r}" class="or-f" stroke="${col}" stroke-dasharray="${C}" stroke-dashoffset="${Math.round(C*(1-Math.max(0,Math.min(1,p))))}"/>`};
 function orbitHome(){const el=$('#home');if(!el)return;try{setVars8()}catch(e){}el.className='or-home';el.innerHTML='<div class="or">'+orbitHTML()+'</div>'}
 function orbitHTML(){
   const td=ymd(new Date()),done=loadLog().filter(x=>x.d===td).length,left=tasks.filter(t=>!t.done&&['Overdue','Today'].includes(group(t))).length,tot=done+left,pr=tot?done/tot:0;
-  let rem=0,inc=0,sp=0;
-  try{const c=mCalc(mkey());inc=c.income;rem=Math.max(0,c.remaining);sp=M.tx.filter(t=>t.kind!=='inc'&&t.date===td).reduce((a,t)=>a+(+t.amt||0),0)}catch(e){}
+  let rem=0,inc=0,sp=0,pts='0,34 100,34';
+  try{const c=mCalc(mkey());inc=c.income;rem=Math.max(0,c.remaining);sp=M.tx.filter(t=>t.kind!=='inc'&&t.date===td).reduce((a,t)=>a+(+t.amt||0),0);
+    const v=[...Array(7)].map((_,i)=>{const k=ymd(addDays(new Date(),i-6));return M.tx.filter(t=>t.kind!=='inc'&&t.date===k).reduce((a,t)=>a+(+t.amt||0),0)}),mx=Math.max(...v);
+    pts=v.map((x,i)=>(i*100/6).toFixed(1)+','+(mx?34-x/mx*28:34).toFixed(1)).join(' ')
+  }catch(e){}
   const bp=inc>0?rem/inc:0;
   let fm=0;try{fm=jget('tf_focuslog',[]).filter(x=>x.d===td).reduce((a,x)=>a+(+x.min||0),0)}catch(e){}
   const goal=+S.focusGoal||60,k=gdLoad?(()=>{try{return gdLoad()}catch(e){return {lv:1}}})():{lv:1};
   const st=stats(),mxw=Math.max(1,...st.w.map(x=>x.c)),bars=st.w.map((x,i)=>`<i class="${i===6?'td':''}" style="height:${Math.max(12,Math.round(x.c/mxw*100))}%"></i>`).join('');
   const h=new Date().getHours(),nm=(S.name||'').trim().split(' ')[0],hello=(h<12?'Morning':h<17?'Afternoon':'Evening')+(nm?', '+esc(nm):''),dt=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
   const od=tasks.filter(t=>!t.done&&!t.repeat&&t.date&&!t.any&&t.date<td).length;
-  let al='';try{const a=smart8([],[]);if(a)al=`<button class="hm-al" ${a.a}><em>${a.i==='bell'?'🔔':a.i==='recap'?'✨':a.i==='repeat'?'🔁':a.i==='save'?'💾':a.i==='spend'?'💸':'⏱️'}</em><span><b>${esc(a.t)}</b>${esc(a.s||'')}</span></button>`}catch(e){}
   const n=nextInfo8(),nx=n?`<button class="or-nx" data-nx8="${n.t.id}"><b><i></i>${esc(n.t.title)}</b><span>${esc(n.txt)}</span></button>`:`<div class="or-nx"><b><i></i>You’re all caught up</b><span>Clear</span></div>`;
   const lg=(c,t,v)=>`<div><i style="background:${c}"></i><span><span class="or-s">${t}</span><b>${v}</b></span></div>`;
-  const T=(a,ic,l)=>`<button ${a}><span>${ic}</span>${l}</button>`;
+  const qi=paths=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+  let gk=.7,gl='Garden',gs='Tap to open';try{const g=gdLoad(),P=g.plant;if(P&&GSP[P.sp]&&!P.done){const f=Math.min(1,P.gp/GSP[P.sp].need);gk=.6+.4*f;gl='Level '+g.lv;gs=GSP[P.sp].n+' · '+Math.round(f*100)+'%'}else{gl='Level '+g.lv;gs=P&&P.done?'Fully grown':'Plant a seed'}}catch(e){}
   return `<div class="or-hd"><div><h2>${hello}</h2><p>${dt}${od?` · <a data-hgo="today" style="color:#FF9F6B">${od} overdue</a>`:''}</p></div><div><button class="or-av" data-hgo="settings" aria-label="Profile">${esc((nm||'U')[0].toUpperCase())}</button></div></div>
-${al}
 <button class="or-c or-hero" data-hgo="today" style="width:100%"><svg viewBox="0 0 160 160" role="img" aria-label="Today rings">${ring(70,'var(--blue)',pr)}${ring(50,'var(--txt)',bp)}${ring(30,'#7C86A0',Math.min(1,fm/goal))}<text x="80" y="87" text-anchor="middle" fill="var(--txt)" font-size="22" font-weight="700">${done}/${tot}</text></svg><div class="or-lg">${lg('var(--blue)','Tasks done',done+' of '+tot)}${lg('var(--txt)','Money left',inc>0?inr(rem):'Set a budget')}${lg('#7C86A0','Focus',fm+' / '+goal+' min')}</div></button>
 ${nx}
-<div class="hm-qa">${T('data-hq="task"','＋','Task')}${T('data-hq="exp"','＋','Expense')}${T('data-hq="notes"','＋','Note')}</div>
-<div class="hm-r"><button class="or-c" data-hgo="money"><div class="or-k">Spent today</div><div class="or-v">${inr(sp)}</div><div class="or-s">${inc>0?inr(rem)+' left this month':'Tap to set a budget'}</div></button><button class="or-c" data-hgo="progress"><div class="or-k">This week</div><div class="or-bars">${bars}</div><div class="or-s">${st.week} done</div></button></div>
-<div class="hm-h">Everything</div>
-<div class="hm-g">${T('data-hgo="today"','✅','Tasks')}${T('data-hgo="upcoming"','📅','Upcoming')}${T('data-hq="cal"','🗓️','Calendar')}${T('data-hgo="money"','💰','Money')}${T('data-hq="goals"','🎯','Goals')}${T('data-hq="subs"','🔁','Bills')}${T('data-hsh="ml"','🏦','Loans')}${T('data-hq="cash"','💵','Cash')}${T('data-hgo="notes"','📝','Notes')}${T('data-hgo="wallet"','👛','Wallet')}${T('data-hgo="remember"','🔖','Remember')}${T('data-hx="hb"','🔥','Habits')}${T('data-hx="ft"','⏱️','Focus')}${T('data-hgd="1"',hxIc(),'Garden L'+k.lv)}${T('data-hgo="progress"','📈','Progress')}${T('data-hq="profile"','👤','Profile')}</div>`;
+<div class="or-r"><button class="or-c or-g" data-hgd="1"><div class="or-k">Garden</div><svg viewBox="0 0 70 86" aria-hidden="true"><g transform="translate(35 66) scale(${gk.toFixed(2)}) translate(-35 -66)"><g class="or-sw"><path d="M35 66V32" stroke="var(--blue)" stroke-width="4" stroke-linecap="round"/><path d="M35 44c0-12 10-18 24-18 0 12-10 18-24 18zM35 54c0-9-8-14-20-14 0 9 8 14 20 14z" fill="var(--blue)"/></g></g><path d="M20 66h30l-4 16H24z" fill="#7C86A0"/></svg><div class="or-v" style="font-size:calc(18px*var(--fs))">${esc(gl)}</div><div class="or-s">${esc(gs)}</div></button>
+<div class="or-col"><button class="or-c" data-hgo="money"><div class="or-k">Spend today</div><div class="or-v">${inr(sp)}</div><svg class="or-sp" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}"/></svg></button><button class="or-c" data-hgo="progress"><div class="or-k">This week</div><div class="or-bars">${bars}</div></button></div></div>
+<div class="or-q"><button data-hq="notes">${qi('<path d="M6 3h9l4 4v14H6zM15 3v5h5M9 12h6M9 16h6"/>')}Note</button><button data-hgo="wallet">${qi('<path d="M3 7h17v12H3zM16 12h4"/>')}Wallet</button><button data-hgo="remember">${qi('<path d="M6 3h12v18l-6-4-6 4z"/>')}Remember</button><button data-hx="ft">${qi('<circle cx="12" cy="13" r="7"/><path d="M12 10v4l3 2M9 3h6"/>')}Focus</button></div>`;
 }
 renderHome=function(){const el=$('#home');if(!el)return;try{ensureMonth();syncCarry(mkey())}catch(e){}try{orbitHome()}catch(e){console.error(e)}};
 if(tab==='home'){dver++;renderHome()}

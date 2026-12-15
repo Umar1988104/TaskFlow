@@ -805,8 +805,6 @@ renderHome=function(){
 };
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hgd]');if(b){e.stopPropagation();buzz(6);openGarden()}},true);
 
-/* ===== v21: one-time accent migration to the brand violet ===== */
-if(!S.skin4){if(S.accent==='#007aff'&&!S.accentAuto)S.accent='#6f4cff';S.skin4=1;saveS();applyTheme()}
 /* ===== v22: Orbit Home ===== */
 (function(){
 const IC={note:'M6 3h9l4 4v13a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1zM9 12h6M9 16h6',wallet:'M3 7a2 2 0 012-2h13a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2zM16 13h2',mark:'M6 3h12v18l-6-4-6 4z',timer:'M12 6a8 8 0 100 16 8 8 0 000-16zM12 10v4l2 1M9 2h6',up:'M6 14l6-6 6 6',search:'M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4'};
@@ -834,7 +832,7 @@ ${nx}
 }
 function orbitHome(){const el=$('#home');if(!el)return;try{setVars8()}catch(e){}el.className='or-home';el.innerHTML='<div class="or">'+orbitHTML()+'</div>'}
 {const _o=renderHome;renderHome=function(){const r=_o.apply(this,arguments);try{if((S.design||'orbit')==='orbit')orbitHome()}catch(e){console.error(e)}return r}}
-if(!S.orb1){S.orb1=1;if(FRESH){S.pack='default';S.theme='dark';S.accent='#C8FF4D';S.accentAuto=false;applyTheme()}saveS()}
+if(!S.orb1){S.orb1=1;if(FRESH){S.pack='premium';S.theme='dark';S.accent='#0a84ff';S.accentAuto=false;applyTheme()}saveS()}
 /* every Home layer is installed by now: draw the final design once, before the first paint */
 if(tab==='home'){dver++;renderHome()}
 else if(tab==='money')renderMoney();

@@ -15,8 +15,8 @@ const jget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==nul
 var dver=0;const jset=(k,v)=>{dver++;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){try{if(!window.__lsw||Date.now()-window.__lsw>6e4){window.__lsw=Date.now();flash('Phone storage is full. Recent changes may not be saved')}}catch(_){}}};
 const Store={load:()=>jget(KEY,[]),save(t){jset(KEY,t);setTimeout(sync,0)}};
 const FRESH=(()=>{try{return !localStorage.getItem('taskflow.settings')}catch(e){return false}})();
-const DEF={theme:'auto',accent:'#6f4cff',anim:true,haptics:true,rem:[60,10],snooze:10,name:'',h24:false,ampm:'contest',showDone:true,tags:true,morning:true,morningTime:'07:30',autoBackup:'daily',autoPri:true,lastBackup:'',lastBackupErr:'',wr:{},wrSeen:'',keepMonths:3,autoCarry:true,swipe:'on',confirmDel:true,bkSnooze:'',addStyle:'button',boxStyle:'comfy',dailyLimit:0,udharBal:false,pin:'',monthStart:1,hideAmt:false,moneyRemind:false,moneyTime:'21:00',noDate:'today',weeklyReview:true,reviewTime:'20:00',pack:'default',design:'orbit',calm:false,todHdr:true,accentAuto:false,textSize:'normal',leftHand:false,view:'list',introDone:false,src:{codeforces:true,leetcode:true,codechef:true,atcoder:true}};
-let S=Object.assign({},DEF,jget(SKEY,{}));S.src=Object.assign({},DEF.src,S.src||{});
+const DEF={theme:'dark',accent:'#0a84ff',anim:true,haptics:true,rem:[60,10],snooze:10,name:'',h24:false,ampm:'contest',showDone:true,tags:true,morning:true,morningTime:'07:30',autoBackup:'daily',autoPri:true,lastBackup:'',lastBackupErr:'',wr:{},wrSeen:'',keepMonths:3,autoCarry:true,swipe:'on',confirmDel:true,bkSnooze:'',addStyle:'button',boxStyle:'comfy',dailyLimit:0,udharBal:false,pin:'',monthStart:1,hideAmt:false,moneyRemind:false,moneyTime:'21:00',noDate:'today',weeklyReview:true,reviewTime:'20:00',pack:'premium',design:'orbit',calm:false,todHdr:true,accentAuto:false,textSize:'normal',leftHand:false,view:'list',introDone:false,src:{codeforces:true,leetcode:true,codechef:true,atcoder:true}};
+let S=Object.assign({},DEF,jget(SKEY,{}));S.src=Object.assign({},DEF.src,S.src||{});S.pack='premium';S.accent='#0a84ff';S.accentAuto=false;if(!['dark','light'].includes(S.theme))S.theme='dark';
 const saveS=()=>jset(SKEY,S);
 /* online activity log: only the website name, the time and whether it worked. No paths, no data. */
 const NL_K='tf_netlog';
@@ -25,7 +25,6 @@ const NL_K='tf_netlog';
     const p=_f.apply(this,arguments);
     if(h){const note=ok=>{try{const l=JSON.parse(localStorage.getItem(NL_K)||'[]');l.unshift({t:Date.now(),h:h,ok:ok});localStorage.setItem(NL_K,JSON.stringify(l.slice(0,12)))}catch(e){}};p.then(r=>note(!!(r&&r.ok)),()=>note(false))}
     return p}})();
-const PACKS={default:{n:'Default'},amoled:{n:'AMOLED',mode:'dark',acc:'#0a84ff',bg:'#000',cd:'#1c1c1e'},paper:{n:'Paper',mode:'light',acc:'#b8733a',bg:'#f6f1e7',cd:'#fffaf0'},midnight:{n:'Midnight',mode:'dark',acc:'#5b8cff',bg:'#0b1020',cd:'#141b33'},sakura:{n:'Sakura',mode:'light',acc:'#e8548a',bg:'#fff1f5',cd:'#fffafc'},sunset:{n:'Sunset',mode:'light',acc:'#ff6a3d',bg:'#fff3ea',cd:'#fffaf5'},forest:{n:'Forest',mode:'dark',acc:'#3ddc84',bg:'#0d1a14',cd:'#14271e'},ocean:{n:'Ocean',mode:'light',acc:'#0a9fd6',bg:'#eaf6fb',cd:'#fbfeff'},mono:{n:'Mono',mode:'light',acc:'#1c1c1e',bg:'#f2f2f2',cd:'#ffffff'},glass:{n:'Glass',bg:'linear-gradient(135deg,#bcd3ff,#ecc9ff 55%,#ffd2de)',cd:'rgba(255,255,255,.75)'}};
 const isBackupRecord=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const validBackupTasks=ts=>Array.isArray(ts)&&ts.every(isBackupRecord);
 function validBackupMoney(m){
@@ -83,16 +82,15 @@ async function checkUpdate(manual){
   }catch(e){if(manual)flash("Couldn't check for updates. Check the link and your internet.")}
 }
 function perfLite(){const p=S.perf||'auto';if(p==='on')return true;if(p==='off')return false;const dm=navigator.deviceMemory||8,hc=navigator.hardwareConcurrency||8;return dm<=3||hc<=4}
-function dropPackAccent(){if(S.accent==='#C8FF4D'||Object.values(PACKS).some(p=>p.acc&&p.acc===S.accent)){S.accent=DEF.accent;S.accentAuto=DEF.accentAuto}}
+function dropPackAccent(){S.accent='#0a84ff';S.accentAuto=false}
 function applyTheme(){
-  if(S.pack==='orbit'){S.pack='default';S.theme='dark';S.accent='#C8FF4D';S.accentAuto=false;S.design='orbit';saveS()}
+  S.pack='premium';S.accent='#0a84ff';S.accentAuto=false;S.design='orbit';if(!['dark','light'].includes(S.theme))S.theme='dark';
   document.body.classList.toggle('lite',perfLite());
-  const pk=PACKS[S.pack]||{};
-  const dark=pk.mode?pk.mode==='dark':(S.theme==='dark'||(S.theme==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches));
-  document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.dataset.pack=(S.calm&&S.pack==='glass')?'default':(PACKS[S.pack]?S.pack:'default');document.documentElement.dataset.design=S.design||'orbit';
+  const dark=S.theme==='dark';
+  document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.dataset.pack='premium';document.documentElement.dataset.design='orbit';
   document.documentElement.style.setProperty('--fs',({normal:1,large:1.12,xl:1.25})[S.textSize]||1);document.body.classList.toggle('lh',!!S.leftHand);
-  {const ac=(S.accentAuto&&S.pf&&S.pf.av&&S.pf.av.c)||S.accent;document.documentElement.style.setProperty('--blue',dark&&ac==='#6f4cff'?'#8f74ff':ac)}document.body.classList.toggle('calm',!!S.calm);
-  const m=document.querySelector('meta[name=theme-color]');if(m){let bg='';try{bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()}catch(e){}m.content=bg||(dark?'#000000':'#f2f2f7')}
+  document.documentElement.style.setProperty('--blue','#0a84ff');document.body.classList.toggle('calm',!!S.calm);
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#0b1024':'#f4f6fb';
   document.body.classList.toggle('noanim',!S.anim);document.body.classList.toggle('bs-compact',S.boxStyle==='compact');document.body.classList.toggle('bs-detail',S.boxStyle==='detail');document.body.dataset.add=S.addStyle;document.body.dataset.mode=S.mode==='simple'?'simple':'full';
 }
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)}catch(e){}

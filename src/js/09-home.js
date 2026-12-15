@@ -243,7 +243,7 @@ function h8frame(ts){
 }
 function h8kick(){clearTimeout(H8.tm);if(!H8.raf)H8.raf=requestAnimationFrame(h8frame)}
 h8col();
-new MutationObserver(()=>{h8col();Object.values(H8.set).length;H8.set.forEach(c=>delete c.dataset.drawn)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-pack']});
+new MutationObserver(()=>{h8col();Object.values(H8.set).length;H8.set.forEach(c=>delete c.dataset.drawn)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
 /* ---- 10. mesh background ---- */
 function mesh8(){

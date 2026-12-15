@@ -17,8 +17,8 @@ html[data-nat] #splash{display:none!important}
 </style>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
-<!--var BV='2026.12.16.46'-->
-<meta name="app-version" content="2026.12.16.46">
+<!--var BV='2026.12.16.50'-->
+<meta name="app-version" content="2026.12.16.50">
 <script>try{var __o=JSON.parse(localStorage.getItem('taskflow.ota')||'null'),__m=document.querySelector('meta[name=app-version]');if(__o&&__m&&__o.v>__m.content){document.documentElement.classList.add('otaw');setTimeout(function(){document.documentElement.classList.remove('otaw')},3500)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
@@ -26,8 +26,9 @@ html[data-nat] #splash{display:none!important}
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>TaskFlow</title>
 <style>
-:root{--fs:1;--bg:#f2f2f7;--card:#fff;--txt:#111114;--sub:#8a8a8e;--sep:rgba(60,60,67,.14);--blue:#007aff;--red:#ff3b30;--orange:#ff9500;--green:#34c759;--bar:rgba(250,250,252,.96);--tabh:56px;--shadow:0 1px 2px rgba(0,0,0,.04),0 6px 16px rgba(0,0,0,.05)}
-:root[data-theme=dark]{--bg:#000;--card:#1c1c1e;--txt:#f5f5f7;--sub:#8e8e93;--sep:rgba(84,84,88,.5);--bar:rgba(16,16,18,.97);--shadow:none}
+:root{--fs:1;--bg:#f4f6fb;--card:#ffffff;--txt:#101426;--sub:#737d96;--sep:rgba(70,82,125,.12);--blue:#0a84ff;--red:#ff4d5a;--orange:#ff9f43;--green:#35c759;--bar:rgba(248,250,253,.96);--tabh:56px;--shadow:0 10px 24px rgba(39,48,82,.08)}
+:root[data-theme=dark]{--bg:#0b1024;--card:#171e38;--txt:#f7f8ff;--sub:#a1aac2;--sep:rgba(166,176,220,.13);--blue:#0a84ff;--red:#ff5c67;--orange:#ffad5c;--green:#55d88a;--bar:rgba(11,16,36,.97);--shadow:none}
+:root[data-pack=premium]{--blue:#0a84ff}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
 body{font-family:-apple-system,"SF Pro Text","Inter",Roboto,system-ui,sans-serif;background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased}
@@ -138,9 +139,6 @@ textarea.tin{width:100%;text-align:left;resize:none;min-height:70px;line-height:
 .sw i{position:absolute;inset:0;border-radius:16px;background:rgba(120,120,128,.32);transition:background .25s}
 .sw i::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .28s cubic-bezier(.3,1.4,.5,1)}
 .sw input:checked+i{background:var(--green)}.sw input:checked+i::after{transform:translateX(20px)}
-.dots{display:flex;gap:14px}
-.dots button{width:30px;height:30px;border-radius:50%;background:var(--c);outline:2px solid transparent;outline-offset:3px}
-.dots button.on{outline-color:var(--c)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 .stat{background:var(--card);border-radius:16px;padding:14px 6px;text-align:center;box-shadow:var(--shadow)}
 .stat b{display:block;font-size:calc(26px*var(--fs));font-weight:700}.stat span{font-size:calc(12px*var(--fs));color:var(--sub)}
@@ -278,16 +276,6 @@ i.h3{background:color-mix(in srgb,var(--blue) 80%,var(--card))}i.h4{background:v
 .fm{color:var(--sub);font-size:calc(15px*var(--fs))}
 .cbadge{width:34px;height:34px;border-radius:50%;color:#fff;font-weight:700;display:grid;place-items:center;flex:none}
 .copen{flex:none;padding:6px 14px;border-radius:999px;background:var(--blue);color:#fff;font-weight:600;font-size:calc(13px*var(--fs));text-decoration:none}
-:root[data-pack=amoled]{--bg:#000;--card:#0e0e10;--sep:rgba(255,255,255,.12);--bar:rgba(0,0,0,.97)}
-:root[data-pack=paper]{--bg:#f6f1e7;--card:#fffaf0;--txt:#2b2620;--sub:#8c8170;--sep:rgba(60,45,20,.14);--bar:rgba(250,245,234,.97);--shadow:0 1px 2px rgba(60,45,20,.06),0 6px 16px rgba(60,45,20,.07)}
-:root[data-pack=midnight]{--bg:#0b1020;--card:#141b33;--txt:#e8ecff;--sub:#8b93b8;--sep:rgba(150,165,230,.2);--bar:rgba(11,16,32,.97)}
-:root[data-pack=sakura]{--bg:#fff1f5;--card:#fffafc;--txt:#3a2230;--sub:#a8808f;--sep:rgba(120,50,80,.13);--bar:rgba(255,244,248,.97);--shadow:0 1px 2px rgba(150,60,100,.06),0 6px 16px rgba(150,60,100,.08)}
-.packs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px}
-.packs::-webkit-scrollbar{display:none}
-.pk{flex:none;text-align:center;padding:2px}
-.pk i{display:block;width:54px;height:54px;border-radius:16px;position:relative;border:2px solid var(--sep);overflow:hidden}
-.pk i b{position:absolute;left:9px;right:9px;bottom:8px;height:16px;border-radius:6px}
-.pk.on i{border-color:var(--blue)}.pk small{font-size:calc(11px*var(--fs));color:var(--sub);display:block;margin-top:4px}
 .grab{position:relative;touch-action:none}
 .grab::after{content:"";position:absolute;left:-70px;right:-70px;top:-16px;bottom:-16px}
 #sheet{max-height:64vh}#sheet.full{max-height:92vh}
@@ -472,22 +460,6 @@ x-cur{font-size:.58em;font-weight:600;opacity:.8;margin-right:.1em;vertical-alig
 x-dec{font-size:.58em;font-weight:600;opacity:.75;margin-left:.04em;vertical-align:.04em;letter-spacing:0}
 /* 12. drawn empty states */
 .eart-s svg{width:68px;height:68px}
-/* 14. auto accent swatch */
-.dots button.au{background:conic-gradient(#ff3b30,#ff9500,#ffcc00,#34c759,#30b0c7,#0a84ff,#af52de,#ff3b30)}
-.dots button.au.on{outline-color:var(--blue)}
-/* 11. more theme packs */
-:root[data-pack=sunset]{--bg:#fff3ea;--card:#fffaf5;--txt:#3a2218;--sub:#a98472;--sep:rgba(150,70,30,.14);--bar:rgba(255,246,238,.97);--shadow:0 1px 2px rgba(190,90,40,.06),0 6px 16px rgba(190,90,40,.09);--b2:color-mix(in srgb,var(--blue) 55%,#ff2d6f)}
-:root[data-pack=forest]{--bg:#0d1a14;--card:#14271e;--txt:#e6f4ea;--sub:#86a898;--sep:rgba(150,230,190,.16);--bar:rgba(13,26,20,.97);--b2:color-mix(in srgb,var(--blue) 55%,#0ea5a0)}
-:root[data-pack=ocean]{--bg:#eaf6fb;--card:#fbfeff;--txt:#0e2a38;--sub:#6b93a6;--sep:rgba(20,90,130,.14);--bar:rgba(238,248,252,.97);--shadow:0 1px 2px rgba(10,100,150,.06),0 6px 16px rgba(10,100,150,.08);--b2:color-mix(in srgb,var(--blue) 55%,#5b6cff)}
-:root[data-pack=mono]{--bg:#f2f2f2;--card:#fff;--txt:#111;--sub:#8a8a8a;--sep:rgba(0,0,0,.12);--bar:rgba(246,246,246,.97);--shadow:0 1px 2px rgba(0,0,0,.05),0 4px 12px rgba(0,0,0,.05);--b2:color-mix(in srgb,var(--blue) 70%,#666)}
-/* 9. glass theme */
-:root[data-pack=glass]{--bg:#e9efff;--card:rgba(255,255,255,.58);--sep:rgba(255,255,255,.8);--bar:rgba(244,247,255,.6);--shadow:0 8px 28px rgba(80,90,160,.14)}
-:root[data-pack=glass][data-theme=dark]{--bg:#0d1020;--card:rgba(255,255,255,.09);--txt:#f2f4ff;--sub:#9aa2c8;--sep:rgba(255,255,255,.16);--bar:rgba(16,18,36,.6);--shadow:0 8px 28px rgba(0,0,0,.35)}
-:root[data-pack=glass] body{background:radial-gradient(1100px 700px at 10% -5%,#b9d2ff 0,transparent 58%),radial-gradient(900px 700px at 100% 22%,#ecc7ff 0,transparent 58%),radial-gradient(900px 800px at 25% 100%,#ffd0dc 0,transparent 58%),#eef2ff;background-attachment:fixed}
-:root[data-pack=glass][data-theme=dark] body{background:radial-gradient(1100px 700px at 10% -5%,#27408f 0,transparent 58%),radial-gradient(900px 700px at 100% 22%,#5b2a8c 0,transparent 58%),radial-gradient(900px 800px at 25% 100%,#7a2a55 0,transparent 58%),#0d1020;background-attachment:fixed}
-:root[data-pack=glass] :is(.group,.hc,.hmoney,.hgrid button,.qt,.prof,.sgh,.macc,.wsum,.ncard,.odc,.task,.cu){-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid var(--sep)}
-:root[data-pack=glass] .sheet{background:rgba(247,249,255,.8);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6)}
-:root[data-pack=glass][data-theme=dark] .sheet{background:rgba(20,22,42,.82)}
 /* 10. calm mode */
 body.calm{--shadow:none}
 body.calm :is(.mhero,.lhero,.chero,.hh,.ph,#home .hh:not(.ph)){background:var(--blue)!important;box-shadow:none!important}
@@ -505,8 +477,6 @@ body.calm .srow{padding-top:14px;padding-bottom:14px}
 
 /* greeting stays white on the Home header (a global h2 rule made it grey) */
 .hh h2{color:#fff}
-:root[data-pack=glass] .ht{background:rgba(255,255,255,.72);border:1px solid var(--sep)}
-:root[data-pack=glass][data-theme=dark] .ht{background:rgba(255,255,255,.12)}
 /* ===== v7.11 features ===== */
 .ico{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em}
 .ht>span .ico{width:24px;height:24px;color:var(--blue)}
@@ -608,7 +578,6 @@ body.calm .srow{padding-top:14px;padding-bottom:14px}
 .ntl i{font-style:normal;opacity:.7;margin-left:2px}
 /* 23. sticky save bar */
 .pbtn.stk{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 6px);z-index:6;box-shadow:0 -12px 16px 10px var(--bg),0 0 0 6px var(--bg)}
-:root[data-pack=glass] .pbtn.stk{box-shadow:0 8px 20px rgba(0,0,0,.18)}
 body.calm .pbtn.stk{box-shadow:0 -12px 16px 10px var(--bg),0 0 0 6px var(--bg)}
 
 #wstrip.isweek>.wk,#wstrip.isweek>.wdays{display:none}
@@ -1762,6 +1731,8 @@ circle.or-t{fill:none;stroke:var(--sep);stroke-width:14}circle.or-f{fill:none;st
 .or-bars{display:flex;align-items:flex-end;gap:5px;height:30px;margin-top:6px}.or-bars i{flex:1;border-radius:3px;background:var(--sep);transform-origin:bottom;animation:org 1.2s both}.or-bars i.td{background:var(--blue)}@keyframes org{from{transform:scaleY(0)}}
 .or-sw{transform-origin:35px 66px;animation:ors 4s ease-in-out infinite}@keyframes ors{50%{transform:rotate(4deg)}}
 .or-q{flex:none;display:flex;gap:10px;height:clamp(56px,8vh,66px)}.or-q button{flex:1;border-radius:20px;background:var(--card);border:1px solid var(--sep);color:var(--txt);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:calc(12px*var(--fs));padding:0}
+body[data-tab=home] header{display:none}
+body[data-tab=home] #app{padding-top:max(12px,env(safe-area-inset-top))}
 body.noanim .or *,body.lite .or *{animation:none!important}
 @media(max-height:700px){
   .or{gap:10px}.or-hero{height:clamp(136px,22vh,156px)}.or-nx{height:50px}.or-q{height:52px}
@@ -2191,8 +2162,8 @@ const jget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==nul
 var dver=0;const jset=(k,v)=>{dver++;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){try{if(!window.__lsw||Date.now()-window.__lsw>6e4){window.__lsw=Date.now();flash('Phone storage is full. Recent changes may not be saved')}}catch(_){}}};
 const Store={load:()=>jget(KEY,[]),save(t){jset(KEY,t);setTimeout(sync,0)}};
 const FRESH=(()=>{try{return !localStorage.getItem('taskflow.settings')}catch(e){return false}})();
-const DEF={theme:'auto',accent:'#6f4cff',anim:true,haptics:true,rem:[60,10],snooze:10,name:'',h24:false,ampm:'contest',showDone:true,tags:true,morning:true,morningTime:'07:30',autoBackup:'daily',autoPri:true,lastBackup:'',lastBackupErr:'',wr:{},wrSeen:'',keepMonths:3,autoCarry:true,swipe:'on',confirmDel:true,bkSnooze:'',addStyle:'button',boxStyle:'comfy',dailyLimit:0,udharBal:false,pin:'',monthStart:1,hideAmt:false,moneyRemind:false,moneyTime:'21:00',noDate:'today',weeklyReview:true,reviewTime:'20:00',pack:'default',design:'orbit',calm:false,todHdr:true,accentAuto:false,textSize:'normal',leftHand:false,view:'list',introDone:false,src:{codeforces:true,leetcode:true,codechef:true,atcoder:true}};
-let S=Object.assign({},DEF,jget(SKEY,{}));S.src=Object.assign({},DEF.src,S.src||{});
+const DEF={theme:'dark',accent:'#0a84ff',anim:true,haptics:true,rem:[60,10],snooze:10,name:'',h24:false,ampm:'contest',showDone:true,tags:true,morning:true,morningTime:'07:30',autoBackup:'daily',autoPri:true,lastBackup:'',lastBackupErr:'',wr:{},wrSeen:'',keepMonths:3,autoCarry:true,swipe:'on',confirmDel:true,bkSnooze:'',addStyle:'button',boxStyle:'comfy',dailyLimit:0,udharBal:false,pin:'',monthStart:1,hideAmt:false,moneyRemind:false,moneyTime:'21:00',noDate:'today',weeklyReview:true,reviewTime:'20:00',pack:'premium',design:'orbit',calm:false,todHdr:true,accentAuto:false,textSize:'normal',leftHand:false,view:'list',introDone:false,src:{codeforces:true,leetcode:true,codechef:true,atcoder:true}};
+let S=Object.assign({},DEF,jget(SKEY,{}));S.src=Object.assign({},DEF.src,S.src||{});S.pack='premium';S.accent='#0a84ff';S.accentAuto=false;if(!['dark','light'].includes(S.theme))S.theme='dark';
 const saveS=()=>jset(SKEY,S);
 /* online activity log: only the website name, the time and whether it worked. No paths, no data. */
 const NL_K='tf_netlog';
@@ -2201,7 +2172,6 @@ const NL_K='tf_netlog';
     const p=_f.apply(this,arguments);
     if(h){const note=ok=>{try{const l=JSON.parse(localStorage.getItem(NL_K)||'[]');l.unshift({t:Date.now(),h:h,ok:ok});localStorage.setItem(NL_K,JSON.stringify(l.slice(0,12)))}catch(e){}};p.then(r=>note(!!(r&&r.ok)),()=>note(false))}
     return p}})();
-const PACKS={default:{n:'Default'},amoled:{n:'AMOLED',mode:'dark',acc:'#0a84ff',bg:'#000',cd:'#1c1c1e'},paper:{n:'Paper',mode:'light',acc:'#b8733a',bg:'#f6f1e7',cd:'#fffaf0'},midnight:{n:'Midnight',mode:'dark',acc:'#5b8cff',bg:'#0b1020',cd:'#141b33'},sakura:{n:'Sakura',mode:'light',acc:'#e8548a',bg:'#fff1f5',cd:'#fffafc'},sunset:{n:'Sunset',mode:'light',acc:'#ff6a3d',bg:'#fff3ea',cd:'#fffaf5'},forest:{n:'Forest',mode:'dark',acc:'#3ddc84',bg:'#0d1a14',cd:'#14271e'},ocean:{n:'Ocean',mode:'light',acc:'#0a9fd6',bg:'#eaf6fb',cd:'#fbfeff'},mono:{n:'Mono',mode:'light',acc:'#1c1c1e',bg:'#f2f2f2',cd:'#ffffff'},glass:{n:'Glass',bg:'linear-gradient(135deg,#bcd3ff,#ecc9ff 55%,#ffd2de)',cd:'rgba(255,255,255,.75)'}};
 const isBackupRecord=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const validBackupTasks=ts=>Array.isArray(ts)&&ts.every(isBackupRecord);
 function validBackupMoney(m){
@@ -2259,16 +2229,15 @@ async function checkUpdate(manual){
   }catch(e){if(manual)flash("Couldn't check for updates. Check the link and your internet.")}
 }
 function perfLite(){const p=S.perf||'auto';if(p==='on')return true;if(p==='off')return false;const dm=navigator.deviceMemory||8,hc=navigator.hardwareConcurrency||8;return dm<=3||hc<=4}
-function dropPackAccent(){if(S.accent==='#C8FF4D'||Object.values(PACKS).some(p=>p.acc&&p.acc===S.accent)){S.accent=DEF.accent;S.accentAuto=DEF.accentAuto}}
+function dropPackAccent(){S.accent='#0a84ff';S.accentAuto=false}
 function applyTheme(){
-  if(S.pack==='orbit'){S.pack='default';S.theme='dark';S.accent='#C8FF4D';S.accentAuto=false;S.design='orbit';saveS()}
+  S.pack='premium';S.accent='#0a84ff';S.accentAuto=false;S.design='orbit';if(!['dark','light'].includes(S.theme))S.theme='dark';
   document.body.classList.toggle('lite',perfLite());
-  const pk=PACKS[S.pack]||{};
-  const dark=pk.mode?pk.mode==='dark':(S.theme==='dark'||(S.theme==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches));
-  document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.dataset.pack=(S.calm&&S.pack==='glass')?'default':(PACKS[S.pack]?S.pack:'default');document.documentElement.dataset.design=S.design||'orbit';
+  const dark=S.theme==='dark';
+  document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.dataset.pack='premium';document.documentElement.dataset.design='orbit';
   document.documentElement.style.setProperty('--fs',({normal:1,large:1.12,xl:1.25})[S.textSize]||1);document.body.classList.toggle('lh',!!S.leftHand);
-  {const ac=(S.accentAuto&&S.pf&&S.pf.av&&S.pf.av.c)||S.accent;document.documentElement.style.setProperty('--blue',dark&&ac==='#6f4cff'?'#8f74ff':ac)}document.body.classList.toggle('calm',!!S.calm);
-  const m=document.querySelector('meta[name=theme-color]');if(m){let bg='';try{bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()}catch(e){}m.content=bg||(dark?'#000000':'#f2f2f7')}
+  document.documentElement.style.setProperty('--blue','#0a84ff');document.body.classList.toggle('calm',!!S.calm);
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#0b1024':'#f4f6fb';
   document.body.classList.toggle('noanim',!S.anim);document.body.classList.toggle('bs-compact',S.boxStyle==='compact');document.body.classList.toggle('bs-detail',S.boxStyle==='detail');document.body.dataset.add=S.addStyle;document.body.dataset.mode=S.mode==='simple'?'simple':'full';
 }
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)}catch(e){}
@@ -3119,13 +3088,11 @@ function renderProgress(){
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#progress .pbars i').forEach(i=>i.style.height=Math.max(4,i.dataset.h)+'%')));
 }
 $('#progress').addEventListener('click',e=>{if(e.target.closest('#rv-open')){revOff=0;openSheet('rev')}});
-const packRow=()=>`<div class="srow col"><span>Color theme</span><div class="packs">${Object.keys(PACKS).map(k=>{const p=PACKS[k];return `<button data-k="pack" data-v="${k}" class="pk${S.pack===k?' on':''}" aria-label="${p.n}"><i style="background:${p.bg||'linear-gradient(135deg,#f2f2f7 50%,#000 50%)'}"><b style="background:${p.cd||'#8e8e93'}"></b></i><small>${p.n}</small></button>`}).join('')}</div><small class="sm">Changes colors without changing your layout.</small></div>`;
-const SWATCH=['#6f4cff','#007aff','#af52de','#34c759','#ff9500','#ff2d92','#30b0c7'];
 const BUILD='__BUILD__';
 function settingsTop(){
-  const nm=S.name||'You',th=S.theme||'auto',tile=(a,ic,l,on)=>`<button class="qt${on?' on':''}" data-qt="${a}"><span>${ic}</span><b>${l}</b></button>`;
+  const nm=S.name||'You',th=S.theme==='light'?'light':'dark',tile=(a,ic,l,on)=>`<button class="qt${on?' on':''}" data-qt="${a}"><span>${ic}</span><b>${l}</b></button>`;
   return `<button class="prof" data-pf="1">${avHTML('pav')}<div class="pin"><b>${esc(nm)}</b><span>${esc(pfLine())}</span><div class="pcb"><i style="width:${pfPct()}%"></i></div><span>${pfPct()}% complete</span></div><em class="chev">›</em></button>
-  <div class="qts">${tile('theme','🌓',th==='auto'?'Auto':th==='dark'?'Dark':'Light',th!=='auto')}${tile('anim','✨','Motion',S.anim!==false)}${tile('haptics','📳','Haptics',S.haptics!==false)}${tile('backup','💾','Back up',false)}</div>
+  <div class="qts">${tile('theme','🌓',th==='dark'?'Dark':'Light',true)}${tile('anim','✨','Motion',S.anim!==false)}${tile('haptics','📳','Haptics',S.haptics!==false)}${tile('backup','💾','Back up',false)}</div>
   <input class="tin sq" id="s-q" placeholder="Search settings" autocomplete="off">`;
 }
 document.addEventListener('input',e=>{
@@ -3140,9 +3107,9 @@ function renderSettings(){
   const grp=(h,x)=>`<div class="sgrp${S.sgo&&S.sgo[h]?' open':''}"><button class="sgh" data-sgt="${h}"><span class="sgic" style="background:${(SGI[h]||['⚙️','#8e8e93'])[1]}">${(SGI[h]||['⚙️'])[0]}</span><span class="sgt">${h}</span><i>›</i></button><div class="sgb"><div class="sgi"><div class="group">${x}</div></div></div></div>`;
   const k=(n,l)=>sw(`data-k="${n}"`,l,S[n]);
   $('#settings').innerHTML=settingsTop()+
-    grp('Appearance',k('calm','Calm mode')+packRow()+seg('theme','Theme',[['auto','Auto'],['dark','Dark'],['light','Light']])+
-      `<div class="srow col"><span>Smooth mode</span><div class="seg">${[['auto','Auto'],['on','On'],['off','Off']].map(o=>`<button data-k="perf" data-v="${o[0]}" class="${(S.perf||'auto')===o[0]?'on':''}">${o[1]}</button>`).join('')}</div><small class="sm" style="display:block;margin-top:6px">Turns off blur effects so scrolling stays smooth on slower phones. Auto switches it on for them.</small></div>
-      <div class="srow col"><span>Accent color</span><div class="dots">${SWATCH.map(c=>`<button data-k="accent" data-v="${c}" style="--c:${c}" class="${S.accent===c&&!S.accentAuto?'on':''}" aria-label="Accent color"></button>`).join('')}<button data-k="accentAuto" data-v="1" class="au${S.accentAuto?' on':''}" aria-label="Auto accent from avatar" title="Auto: follow my avatar color"></button></div>${S.accentAuto&&!(S.pf&&S.pf.av&&S.pf.av.c)?'<span class="sm">Auto uses your avatar color. Pick one in your profile.</span>':''}</div>`+k('todHdr','Time-of-day Home header')+seg('boxStyle','Task box style',[['compact','Compact'],['comfy','Comfortable'],['detail','Detailed']])+seg('addStyle','Add tasks with',[['button','Big + button'],['bar','Input bar']])+k('anim','Animations')+k('haptics','Haptic feedback')+seg('textSize','Text size',[['normal','Normal'],['large','Large'],['xl','Extra large']])+k('leftHand','Left-handed mode')+seg('swipe','Swipe between pages',[['on','On'],['edge','Edges only'],['off','Off']])+k('confirmDel','Ask before deleting'))+
+    grp('Appearance',k('calm','Calm mode')+seg('theme','Theme',[['dark','Dark'],['light','Light']])+
+      `<div class="srow col"><span>Smooth mode</span><div class="seg">${[['auto','Auto'],['on','On'],['off','Off']].map(o=>`<button data-k="perf" data-v="${o[0]}" class="${(S.perf||'auto')===o[0]?'on':''}">${o[1]}</button>`).join('')}</div><small class="sm" style="display:block;margin-top:6px">Turns off blur effects so scrolling stays smooth on slower phones. Auto switches it on for them.</small></div>`+
+      k('todHdr','Time-of-day Home header')+seg('boxStyle','Task box style',[['compact','Compact'],['comfy','Comfortable'],['detail','Detailed']])+seg('addStyle','Add tasks with',[['button','Big + button'],['bar','Input bar']])+k('anim','Animations')+k('haptics','Haptic feedback')+seg('textSize','Text size',[['normal','Normal'],['large','Large'],['xl','Extra large']])+k('leftHand','Left-handed mode')+seg('swipe','Swipe between pages',[['on','On'],['edge','Edges only'],['off','Off']])+k('confirmDel','Ask before deleting'))+
     grp('Reminders',seg('rem','Default reminders for new tasks',OPTS.map(o=>[o[0],SH[o[0]]]),true)+seg('snooze','Snooze length',[[10,'10 min'],[30,'30 min'],[60,'1 hour']])+k('morning','Morning summary')+(S.morning?`<div class="srow"><span>Summary time</span><input class="tin" type="time" data-k="morningTime" value="${S.morningTime}"></div>`:'')+k('weeklyReview','Weekly review (Sunday)')+(S.weeklyReview?`<div class="srow"><span>Review time</span><input class="tin" type="time" data-k="reviewTime" value="${S.reviewTime}"></div>`:'')+btn('notif','Enable notifications'))+
     grp('Tasks',`<div class="srow"><span>Your name</span><input class="tin" id="s-name" placeholder="Optional" value="${esc(S.name)}"></div>`+k('h24','24-hour time')+k('autoPri','Auto high priority when 1 day is left')+seg('ampm','Times like 7:30 with no am/pm',[['contest','PM for contests'],['pm','Always PM'],['am','Always AM']])+k('showDone','Show completed tasks')+seg('noDate','Tasks with no date go to',[['today','Today'],['anytime','Anytime']])+k('tags','Priority, tags and filters'))+
     grp('Money',seg('keepMonths','Keep money data for',[[3,'3 months'],[6,'6 months'],[12,'12 months'],[0,'Forever']])+`<div class="srow"><span>Money data size</span><span class="v">${storageKB()} KB</span></div>`+k('autoCarry','Start each month from what is left')+k('moneyRemind','Daily reminder to log expenses')+(S.moneyRemind?`<div class="srow"><span>Reminder time</span><input class="tin" type="time" data-k="moneyTime" value="${S.moneyTime}"></div>`:'')+seg('monthStart','Budget month starts on day',[[1,'1'],[5,'5'],[10,'10'],[15,'15'],[20,'20'],[25,'25']])+k('hideAmt','Hide amounts')+seg('dailyLimit','Daily spending limit',[[0,'Off'],[100,'₹100'],[200,'₹200'],[300,'₹300'],[500,'₹500']])+k('udharBal','Count udhar in my budget by default'))+
@@ -3170,14 +3137,13 @@ async function act(a,b){
 }
 $('#settings').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.qt){const a=b.dataset.qt;if(a==='theme'){const m=(PACKS[S.pack]||{}).mode;if(m){S.theme=m==='dark'?'light':'dark';S.pack='default';dropPackAccent()}else S.theme=S.theme==='auto'?'dark':S.theme==='dark'?'light':'auto'}else if(a==='anim'){S.anim=S.anim===false}else if(a==='haptics'){S.haptics=S.haptics===false}else if(a==='backup'){act('bk-now',b);return}saveS();applyTheme();renderSettings();return}
+  if(b.dataset.qt){const a=b.dataset.qt;if(a==='theme'){S.theme=S.theme==='dark'?'light':'dark'}else if(a==='anim'){S.anim=S.anim===false}else if(a==='haptics'){S.haptics=S.haptics===false}else if(a==='backup'){act('bk-now',b);return}saveS();applyTheme();renderSettings();return}
   if(b.dataset.pf){openResume();return}
   if(b.dataset.sgt){S.sgo=S.sgo||{};S.sgo[b.dataset.sgt]=!S.sgo[b.dataset.sgt];saveS();b.parentElement.classList.toggle('open');return}
   if(b.dataset.act){act(b.dataset.act,b);return}
   const k=b.dataset.k;if(!k)return;let v=b.dataset.v;
   if(k==='rem'){v=+v;S.rem=S.rem.includes(v)?S.rem.filter(x=>x!==v):S.rem.concat(v).sort((x,y)=>y-x)}
   else S[k]=(k==='snooze'||k==='monthStart'||k==='dailyLimit'||k==='keepMonths')?+v:v;if(k==='monthStart')mSel=mkey();
-  if(k==='pack'&&PACKS[v]&&PACKS[v].acc){S.accent=PACKS[v].acc;S.accentAuto=false}else if(k==='pack')dropPackAccent();if(k==='theme'&&(PACKS[S.pack]||{}).mode){S.pack='default';dropPackAccent()}if(k==='accent')S.accentAuto=false;if(k==='accentAuto')S.accentAuto=true;
   buzz(8);saveS();applyTheme();renderSettings();setTimeout(sync,0);render();
   if(k==='autoBackup'&&v!=='off')askFsPerm().then(()=>autoBackup(true)).then(()=>renderSettings());
 });
@@ -3901,7 +3867,6 @@ const CHANGES=[
  {v:'2026.11.29.07',t:'Ask TaskFlow',i:['Type a question in search: "how much did I spend on food this week", "money left", "what is due tomorrow", "biggest expense" and get an instant answer from your own data','Tap the search box with nothing typed to see example questions','A confetti moment when you finish every task for the day']},
  {v:'2026.11.29.06',t:'A calmer look (part 3)',i:['Notepad: clean soft cards, thin line icons, no decorations','Wallet: a cleaner card stack, an add button at the top, and a frosted card viewer','Matching icons and spacing across the app']},
  {v:'2026.11.29.05',t:'A calmer look (part 2)',i:['Tasks: white rows with a thin priority line and quiet due labels','Home: a clean flat greeting card and a slim backup banner','Money: folders are now a clean list with a thin progress line','Quieter colours across Money']},
- {v:'2026.11.29.04',t:'A calmer, more refined look (part 1)',i:['One simple card style across the app: flat white cards with a hairline edge','The Menu pop-up now looks like an iOS menu: frosted glass, thin line icons and a soft blur behind it','Profile is one clean grouped list like iOS Settings','Flatter buttons and quieter quick toggles']},
  {v:'2026.11.29.03',t:'Search everything, note reminders',i:['One search for tasks, notes, money and your wallet cards (wallet when it is unlocked)','Set a reminder on any note; it becomes a task that rings at that time','A Reminders tab in the Notepad']},
  {v:'2026.11.29.02',t:'A fresher Home and Money',i:['Customize Home: reorder or hide each section','Pinned notes on Home','Money: a donut of where your money went and a 14-day spending chart','Folders look like envelopes, with their own colours','Task ticks pop when you complete them']},
  {v:'2026.11.29.01',t:'Swipe control, backup reminder and delete checks',i:['Choose how page swiping works in Settings: On, Edges only or Off, with small page dots','A Home reminder when you have not backed up for a week','The app asks "are you sure?" before deleting an expense, task, note or any other item (can be switched off in Settings)','The update check can no longer miss a new version']},
@@ -3911,14 +3876,11 @@ const CHANGES=[
  {v:'2026.11.27.02',t:'Wallet: lock, expiry and backup',i:['Wallet photos are now encrypted on your phone, protected by your Wallet PIN','Auto-lock choices, a blurred app switcher and screenshot block in the Android app','Expiry date on each card, with a reminder added to your tasks','Card number kept masked with Show and Copy, plus notes','Share a card as a watermarked image with a reason and date','Encrypted wallet backup and restore with a password']},
  {v:'2026.11.27.01',t:'Wallet for your cards',i:["A Wallet in the Menu: keep photos of Aadhaar, PAN, voter ID, licence, college ID, ATM cards and more","Crop each card with auto-detect and four draggable corners, with Enhance and B&W looks","Front and back sides: tap a card to flip it","Stacked wallet view, search, favourites and type filters","Its own 4-digit Wallet PIN, separate from the app lock"]},
  {v:'2026.11.26.03',t:'Add anything, habits, focus timer and more',i:["One smart bar on Home: chai 20 becomes an expense, call Rahul tomorrow 5pm a task, anything else a note","Monthly recap picture you can share","Insight cards, a Pay EMI card and a month-end forecast","Habit tracker, focus timer and split bills","Planner week view on the Tasks tab","Notes can become tasks, link to tasks, take a colour or a PIN lock","Edit cash entries and loan expenses, repeat your last expense, and a Save button that stays on screen","One line-icon set, and confetti when a goal or loan is completed"]},
- {v:'2026.11.26.02',t:'A calmer, crisper look',i:["Money amounts use equal-width digits with a smaller rupee sign and decimals","The Home header changes colour through the day","New Glass theme, plus Sunset, Forest, Ocean and Mono packs","Calm mode: no gradients, one accent colour and more space","Line drawings replace emoji on empty screens","Scroll on Money to see how much is left in the top bar","Auto accent colour that follows your avatar colour"]},
  {v:'2026.11.26.01',t:'Smoother, snappier and easier to swipe',i:["Pages slide in the direction you tap, and you can swipe left or right to change tabs","A highlight glides between choices on switches and option buttons","Lists slide in one after another and deleted items collapse smoothly","Soft ticks for taps, a firmer buzz for success and a double buzz for warnings","Tabs open instantly: only the page you are on is drawn","Drag a sheet down from anywhere to close it; swipe a task left a little to snooze it to tomorrow, or all the way to delete"]},
  {v:'2026.11.16.16',t:'A Notepad, a new bottom bar and a status line',i:["A Notepad tab: write anything, pin, search, checklists and share","The bottom bar is now Tasks, Money, Home, Notepad and Menu, and Menu opens Progress and Profile","A status line tells you when you are offline or an update is ready"]},
  {v:'2026.11.16.15',t:'Your profile, a welcome setup, help and privacy tools',i:["A full Profile: photo or emoji, name, mobile, email, birthday, college, city and a short bio","A welcome setup for new installs","Help and About with FAQs, feedback and sharing","Privacy and data: auto-lock time, export expenses as CSV, delete all data"]},
  {v:'2026.11.16.14',t:'Even spacing, a Tasks tab and a flame streak',i:["Fixed the big gap in the Tasks page: a style clash stretched the week bar","Removed the duplicate greeting; every page now uses the same even spacing","Today is now called Tasks","The streak header on Progress is flame colored"]},
- {v:'2026.11.16.13',t:'Satisfying check-offs, shrinking titles and accent colors',i:["Completing a task pops the circle, sparkles and strikes the title","Page titles shrink into a slim bar as you scroll","Cards, headers and charts now follow the accent color you pick in Settings"]},
  {v:'2026.11.16.12',t:'Tidy Money buttons and a livelier Progress page',i:["Money actions are now grouped into three sections of clear colored buttons","Progress has a streak header, stat cards, a labeled weekly chart, goals and counters, and a framed heatmap"]},
- {v:'2026.11.16.11',t:'Overdue rescue, balance check, weekly summary and a cooler look',i:["Overdue rescue card on Home: move all overdue tasks to today in one tap","Reconcile balance: match an account with what your bank or UPI app shows","This week card on Home with spending trend and the folder that grew most","A refreshed look: glass tab bar, gradient cards, smoother sheets and buttons"]},
  {v:'2026.11.16.10',t:'A real Home dashboard and a new Settings look',i:["Home now has a header with today's progress ring, stat tiles, Focus, Coming up and shortcuts","Settings has a profile card, quick toggles, search and colored section icons"]},
  {v:'2026.11.16.09',t:'A Home page, counter tasks and days-left tags',i:["A new Home tab in the middle opens first and shows your most important tasks","Counter tasks, like 20 questions: log what you did and see how many are left and how many a day","Every task shows a colored days-left tag"]},
  {v:'2026.11.16.08',t:'Tasks that raise their own priority',i:["A task due tomorrow, today or overdue becomes High priority automatically","If you move its date far away, the old priority comes back","You can turn this off in Settings, under Tasks"]},
@@ -6478,7 +6440,7 @@ function h8frame(ts){
 }
 function h8kick(){clearTimeout(H8.tm);if(!H8.raf)H8.raf=requestAnimationFrame(h8frame)}
 h8col();
-new MutationObserver(()=>{h8col();Object.values(H8.set).length;H8.set.forEach(c=>delete c.dataset.drawn)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-pack']});
+new MutationObserver(()=>{h8col();Object.values(H8.set).length;H8.set.forEach(c=>delete c.dataset.drawn)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
 /* ---- 10. mesh background ---- */
 function mesh8(){
@@ -8295,8 +8257,6 @@ renderHome=function(){
 };
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hgd]');if(b){e.stopPropagation();buzz(6);openGarden()}},true);
 
-/* ===== v21: one-time accent migration to the brand violet ===== */
-if(!S.skin4){if(S.accent==='#007aff'&&!S.accentAuto)S.accent='#6f4cff';S.skin4=1;saveS();applyTheme()}
 /* ===== v22: Orbit Home ===== */
 (function(){
 const IC={note:'M6 3h9l4 4v13a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1zM9 12h6M9 16h6',wallet:'M3 7a2 2 0 012-2h13a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2zM16 13h2',mark:'M6 3h12v18l-6-4-6 4z',timer:'M12 6a8 8 0 100 16 8 8 0 000-16zM12 10v4l2 1M9 2h6',up:'M6 14l6-6 6 6',search:'M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4'};
@@ -8324,7 +8284,7 @@ ${nx}
 }
 function orbitHome(){const el=$('#home');if(!el)return;try{setVars8()}catch(e){}el.className='or-home';el.innerHTML='<div class="or">'+orbitHTML()+'</div>'}
 {const _o=renderHome;renderHome=function(){const r=_o.apply(this,arguments);try{if((S.design||'orbit')==='orbit')orbitHome()}catch(e){console.error(e)}return r}}
-if(!S.orb1){S.orb1=1;if(FRESH){S.pack='default';S.theme='dark';S.accent='#C8FF4D';S.accentAuto=false;applyTheme()}saveS()}
+if(!S.orb1){S.orb1=1;if(FRESH){S.pack='premium';S.theme='dark';S.accent='#0a84ff';S.accentAuto=false;applyTheme()}saveS()}
 /* every Home layer is installed by now: draw the final design once, before the first paint */
 if(tab==='home'){dver++;renderHome()}
 else if(tab==='money')renderMoney();
@@ -8434,12 +8394,6 @@ async function ucShare(){
 .tfd .tfb{display:flex;gap:8px;margin-top:12px}
 .tfd button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--sep);background:transparent;color:var(--txt);font:inherit;font-weight:600}
 .tfd button.pri{background:var(--blue);border-color:transparent;color:#fff}
-:root[data-pack=glass]{--card:#fff;--bar:rgba(244,247,255,.97)}
-:root[data-pack=glass][data-theme=dark]{--card:#1c2038;--bar:rgba(16,18,36,.97)}
-:root[data-pack=glass] body,:root[data-pack=glass][data-theme=dark] body{background:var(--bg)!important}
-:root[data-pack=glass] *,:root[data-pack=glass] .sheet{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-:root[data-pack=glass] .sheet,:root[data-pack=glass][data-theme=dark] .sheet{background:var(--bg)}
-:root[data-pack=glass] .ht,:root[data-pack=glass][data-theme=dark] .ht{background:var(--card)}
 `;document.head.appendChild(st)}
 function tfCard(title,msg,btns){
   document.querySelectorAll('.tfd').forEach(x=>x.remove());
@@ -8454,9 +8408,8 @@ function flash(m,label,fn){
   toastShow(m,label,fn);
 }
 window.alert=m=>toastShow(String(m));
-/* themes change colours only: no theme sets its own accent, and there is one Home design */
-Object.values(PACKS).forEach(p=>{delete p.acc});
-function dropPackAccent(){}
+/* Premium design: Dark and Light change mode only; one fixed accent is used everywhere. */
+function dropPackAccent(){S.accent='#0a84ff';S.accentAuto=false}
 if(S.design!=='orbit'){S.design='orbit';saveS()}
 applyTheme();
 /* small in-app cards instead of the phone's own confirm / prompt popups */
@@ -8493,47 +8446,39 @@ body[data-tab=home]{overflow-x:hidden;overflow-y:auto}
 .or{display:flex;flex-direction:column;gap:12px;height:auto;min-height:0}
 body[data-tab=home] #app{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 .or-hero{height:auto;padding:14px}.or-hero svg{height:116px;max-height:none}
-.hm-al{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:20px;border:1px solid var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--card));color:var(--txt)}
-.hm-al b{display:block;font-size:calc(14px*var(--fs))}.hm-al span{font-size:calc(12px*var(--fs));color:var(--sub)}.hm-al em{font-style:normal;font-size:20px}
-.hm-qa{display:flex;gap:8px}.hm-qa button{flex:1;padding:11px 6px;border-radius:16px;border:1px solid var(--sep);background:var(--card);color:var(--txt);font-weight:600;font-size:calc(13px*var(--fs))}
-.hm-r{display:flex;gap:12px}.hm-r>*{flex:1;min-width:0}
-.hm-h{margin:6px 4px -4px;font-size:calc(12px*var(--fs));letter-spacing:.06em;text-transform:uppercase;color:var(--sub);font-weight:600}
-.hm-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.hm-g button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 2px;border-radius:16px;border:1px solid var(--sep);background:var(--card);color:var(--txt);font-size:calc(11px*var(--fs));font-weight:600}
-.hm-g button span{font-size:22px;line-height:1}
-.hm-r .or-bars{height:34px}
 `;document.head.appendChild(st)}
 const ring=(r,col,p)=>{const C=Math.round(6.2832*r);return `<circle cx="80" cy="80" r="${r}" class="or-t"/><circle cx="80" cy="80" r="${r}" class="or-f" stroke="${col}" stroke-dasharray="${C}" stroke-dashoffset="${Math.round(C*(1-Math.max(0,Math.min(1,p))))}"/>`};
 function orbitHome(){const el=$('#home');if(!el)return;try{setVars8()}catch(e){}el.className='or-home';el.innerHTML='<div class="or">'+orbitHTML()+'</div>'}
 function orbitHTML(){
   const td=ymd(new Date()),done=loadLog().filter(x=>x.d===td).length,left=tasks.filter(t=>!t.done&&['Overdue','Today'].includes(group(t))).length,tot=done+left,pr=tot?done/tot:0;
-  let rem=0,inc=0,sp=0;
-  try{const c=mCalc(mkey());inc=c.income;rem=Math.max(0,c.remaining);sp=M.tx.filter(t=>t.kind!=='inc'&&t.date===td).reduce((a,t)=>a+(+t.amt||0),0)}catch(e){}
+  let rem=0,inc=0,sp=0,pts='0,34 100,34';
+  try{const c=mCalc(mkey());inc=c.income;rem=Math.max(0,c.remaining);sp=M.tx.filter(t=>t.kind!=='inc'&&t.date===td).reduce((a,t)=>a+(+t.amt||0),0);
+    const v=[...Array(7)].map((_,i)=>{const k=ymd(addDays(new Date(),i-6));return M.tx.filter(t=>t.kind!=='inc'&&t.date===k).reduce((a,t)=>a+(+t.amt||0),0)}),mx=Math.max(...v);
+    pts=v.map((x,i)=>(i*100/6).toFixed(1)+','+(mx?34-x/mx*28:34).toFixed(1)).join(' ')
+  }catch(e){}
   const bp=inc>0?rem/inc:0;
   let fm=0;try{fm=jget('tf_focuslog',[]).filter(x=>x.d===td).reduce((a,x)=>a+(+x.min||0),0)}catch(e){}
   const goal=+S.focusGoal||60,k=gdLoad?(()=>{try{return gdLoad()}catch(e){return {lv:1}}})():{lv:1};
   const st=stats(),mxw=Math.max(1,...st.w.map(x=>x.c)),bars=st.w.map((x,i)=>`<i class="${i===6?'td':''}" style="height:${Math.max(12,Math.round(x.c/mxw*100))}%"></i>`).join('');
   const h=new Date().getHours(),nm=(S.name||'').trim().split(' ')[0],hello=(h<12?'Morning':h<17?'Afternoon':'Evening')+(nm?', '+esc(nm):''),dt=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
   const od=tasks.filter(t=>!t.done&&!t.repeat&&t.date&&!t.any&&t.date<td).length;
-  let al='';try{const a=smart8([],[]);if(a)al=`<button class="hm-al" ${a.a}><em>${a.i==='bell'?'🔔':a.i==='recap'?'✨':a.i==='repeat'?'🔁':a.i==='save'?'💾':a.i==='spend'?'💸':'⏱️'}</em><span><b>${esc(a.t)}</b>${esc(a.s||'')}</span></button>`}catch(e){}
   const n=nextInfo8(),nx=n?`<button class="or-nx" data-nx8="${n.t.id}"><b><i></i>${esc(n.t.title)}</b><span>${esc(n.txt)}</span></button>`:`<div class="or-nx"><b><i></i>You’re all caught up</b><span>Clear</span></div>`;
   const lg=(c,t,v)=>`<div><i style="background:${c}"></i><span><span class="or-s">${t}</span><b>${v}</b></span></div>`;
-  const T=(a,ic,l)=>`<button ${a}><span>${ic}</span>${l}</button>`;
+  const qi=paths=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+  let gk=.7,gl='Garden',gs='Tap to open';try{const g=gdLoad(),P=g.plant;if(P&&GSP[P.sp]&&!P.done){const f=Math.min(1,P.gp/GSP[P.sp].need);gk=.6+.4*f;gl='Level '+g.lv;gs=GSP[P.sp].n+' · '+Math.round(f*100)+'%'}else{gl='Level '+g.lv;gs=P&&P.done?'Fully grown':'Plant a seed'}}catch(e){}
   return `<div class="or-hd"><div><h2>${hello}</h2><p>${dt}${od?` · <a data-hgo="today" style="color:#FF9F6B">${od} overdue</a>`:''}</p></div><div><button class="or-av" data-hgo="settings" aria-label="Profile">${esc((nm||'U')[0].toUpperCase())}</button></div></div>
-${al}
 <button class="or-c or-hero" data-hgo="today" style="width:100%"><svg viewBox="0 0 160 160" role="img" aria-label="Today rings">${ring(70,'var(--blue)',pr)}${ring(50,'var(--txt)',bp)}${ring(30,'#7C86A0',Math.min(1,fm/goal))}<text x="80" y="87" text-anchor="middle" fill="var(--txt)" font-size="22" font-weight="700">${done}/${tot}</text></svg><div class="or-lg">${lg('var(--blue)','Tasks done',done+' of '+tot)}${lg('var(--txt)','Money left',inc>0?inr(rem):'Set a budget')}${lg('#7C86A0','Focus',fm+' / '+goal+' min')}</div></button>
 ${nx}
-<div class="hm-qa">${T('data-hq="task"','＋','Task')}${T('data-hq="exp"','＋','Expense')}${T('data-hq="notes"','＋','Note')}</div>
-<div class="hm-r"><button class="or-c" data-hgo="money"><div class="or-k">Spent today</div><div class="or-v">${inr(sp)}</div><div class="or-s">${inc>0?inr(rem)+' left this month':'Tap to set a budget'}</div></button><button class="or-c" data-hgo="progress"><div class="or-k">This week</div><div class="or-bars">${bars}</div><div class="or-s">${st.week} done</div></button></div>
-<div class="hm-h">Everything</div>
-<div class="hm-g">${T('data-hgo="today"','✅','Tasks')}${T('data-hgo="upcoming"','📅','Upcoming')}${T('data-hq="cal"','🗓️','Calendar')}${T('data-hgo="money"','💰','Money')}${T('data-hq="goals"','🎯','Goals')}${T('data-hq="subs"','🔁','Bills')}${T('data-hsh="ml"','🏦','Loans')}${T('data-hq="cash"','💵','Cash')}${T('data-hgo="notes"','📝','Notes')}${T('data-hgo="wallet"','👛','Wallet')}${T('data-hgo="remember"','🔖','Remember')}${T('data-hx="hb"','🔥','Habits')}${T('data-hx="ft"','⏱️','Focus')}${T('data-hgd="1"',hxIc(),'Garden L'+k.lv)}${T('data-hgo="progress"','📈','Progress')}${T('data-hq="profile"','👤','Profile')}</div>`;
+<div class="or-r"><button class="or-c or-g" data-hgd="1"><div class="or-k">Garden</div><svg viewBox="0 0 70 86" aria-hidden="true"><g transform="translate(35 66) scale(${gk.toFixed(2)}) translate(-35 -66)"><g class="or-sw"><path d="M35 66V32" stroke="var(--blue)" stroke-width="4" stroke-linecap="round"/><path d="M35 44c0-12 10-18 24-18 0 12-10 18-24 18zM35 54c0-9-8-14-20-14 0 9 8 14 20 14z" fill="var(--blue)"/></g></g><path d="M20 66h30l-4 16H24z" fill="#7C86A0"/></svg><div class="or-v" style="font-size:calc(18px*var(--fs))">${esc(gl)}</div><div class="or-s">${esc(gs)}</div></button>
+<div class="or-col"><button class="or-c" data-hgo="money"><div class="or-k">Spend today</div><div class="or-v">${inr(sp)}</div><svg class="or-sp" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}"/></svg></button><button class="or-c" data-hgo="progress"><div class="or-k">This week</div><div class="or-bars">${bars}</div></button></div></div>
+<div class="or-q"><button data-hq="notes">${qi('<path d="M6 3h9l4 4v14H6zM15 3v5h5M9 12h6M9 16h6"/>')}Note</button><button data-hgo="wallet">${qi('<path d="M3 7h17v12H3zM16 12h4"/>')}Wallet</button><button data-hgo="remember">${qi('<path d="M6 3h12v18l-6-4-6 4z"/>')}Remember</button><button data-hx="ft">${qi('<circle cx="12" cy="13" r="7"/><path d="M12 10v4l3 2M9 3h6"/>')}Focus</button></div>`;
 }
 renderHome=function(){const el=$('#home');if(!el)return;try{ensureMonth();syncCarry(mkey())}catch(e){}try{orbitHome()}catch(e){console.error(e)}};
 if(tab==='home'){dver++;renderHome()}
 </script>
 <script>
 (function(){
-  var BV='2026.12.16.46';window.__BV=BV;
+  var BV='2026.12.16.50';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
