@@ -11,7 +11,7 @@ function drawRc(){
   $('#rn-bk').innerHTML=M.buckets.filter(b=>b.acc===RCS.acc).map(b=>`<button data-rb="${b.id}" class="${RCS.b===b.id?'on':''}">${esc(b.name)}</button>`).join('')||'<span class="sm">Choose an account to see its folders.</span>';
   updRc();
 }
-$('#rn').addEventListener('click',e=>{
+$('#rn').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.ra){RCS.acc=b.dataset.ra;RCS.b='';drawRc()}
   else if(b.dataset.rb){RCS.b=b.dataset.rb;drawRc()}
@@ -20,7 +20,7 @@ $('#rn').addEventListener('click',e=>{
     if(d===0){flash('It already matches');return}
     if(!RCS.b){flash('Choose a folder for the difference');return}
     const td=ymd(new Date());
-    if(!lkOk(mkey(td)))return;
+    if(!await lkOk(mkey(td)))return;
     if(d>0){allocAdj(RCS.b,mkey(),d);M.tx.push({id:uid(),amt:d,desc:'Balance adjustment',b:'',acc:'',ib:RCS.b,ia:RCS.acc,date:td,kind:'inc',adj:1})}
     else M.tx.push({id:uid(),amt:-d,desc:'Balance adjustment',b:RCS.b,acc:RCS.acc,date:td,kind:'exp',adj:1});
     saveM();renderMoney();closeTop();flash('Balance updated');
@@ -147,7 +147,7 @@ function drawHp(){
 $('#hp').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||!b.dataset.hp)return;const k=b.dataset.hp;
   if(k==='fb'){location.href='mailto:'+encodeURIComponent(S.supportEmail||'').replace('%40','@')+'?subject='+encodeURIComponent('TaskFlow feedback')+'&body='+encodeURIComponent('\n\n---\nTaskFlow '+window.__BV+'\n'+navigator.userAgent)}
-  else if(k==='sh'){const url=S.otaUrl||APP_URL,txt='I use TaskFlow to manage tasks and money. Try it: '+url;if(navigator.share)navigator.share({title:'TaskFlow',text:txt}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>flash('Link copied')).catch(()=>prompt('Copy this:',txt));else prompt('Copy this:',txt)}
+  else if(k==='sh'){const url=S.otaUrl||APP_URL,txt='I use TaskFlow to manage tasks and money. Try it: '+url;if(navigator.share)navigator.share({title:'TaskFlow',text:txt}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>flash('Link copied')).catch(()=>tfPrompt('Copy this:',txt));else tfPrompt('Copy this:',txt)}
   else if(k==='wn'){WN=CHANGES.slice(0,3);openSheet('wn')}
   else if(k==='pv')openSheet('pv');
 });
@@ -225,13 +225,13 @@ $('#nt-t').addEventListener('keydown',e=>{
   if(e.key!=='Enter'||e.shiftKey)return;const t=e.target,v=t.value,p=t.selectionStart,a=v.lastIndexOf('\n',p-1)+1,ln=v.slice(a,p);
   if(/^[☐☑] /.test(ln)){e.preventDefault();if(ln.length<=2){t.value=v.slice(0,a)+v.slice(p);t.setSelectionRange(a,a)}else{t.value=v.slice(0,p)+'\n☐ '+v.slice(p);t.setSelectionRange(p+3,p+3)}ntSave()}
 });
-$('#npad').addEventListener('click',e=>{
+$('#npad').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.id==='nt-cl')ntLine(l=>/^[☐☑] /.test(l)?l.slice(2):'☐ '+l);
   else if(b.id==='nt-ck')ntLine(l=>l.startsWith('☐ ')?'☑ '+l.slice(2):l.startsWith('☑ ')?'☐ '+l.slice(2):'☑ '+l);
   else if(b.id==='nt-pin'){const n=ntSave();if(!n){flash('Write something first');return}n.pin=!n.pin;saveM();b.classList.toggle('on',n.pin);flash(n.pin?'Pinned to the top':'Unpinned')}
-  else if(b.id==='nt-sh'){const v=$('#nt-t').value.trim();if(!v)return;if(navigator.share)navigator.share({text:v}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(v).then(()=>flash('Note copied')).catch(()=>prompt('Copy this note:',v));else prompt('Copy this note:',v)}
-  else if(b.id==='nt-del'){const n=NT&&M.notes.find(x=>x.id===NT);if(!n){closeTop();return}if(sure('Delete this note?')){M.notes=M.notes.filter(x=>x.id!==NT);NT=null;saveM();closeTop();flash('Note deleted')}}
+  else if(b.id==='nt-sh'){const v=$('#nt-t').value.trim();if(!v)return;if(navigator.share)navigator.share({text:v}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(v).then(()=>flash('Note copied')).catch(()=>tfPrompt('Copy this note:',v));else tfPrompt('Copy this note:',v)}
+  else if(b.id==='nt-del'){const n=NT&&M.notes.find(x=>x.id===NT);if(!n){closeTop();return}if(await sure('Delete this note?')){M.notes=M.notes.filter(x=>x.id!==NT);NT=null;saveM();closeTop();flash('Note deleted')}}
 });
 /* ===== planned purchases ===== */
 function drawWish(){
@@ -243,14 +243,14 @@ function drawWish(){
   $('#mw-ac').innerHTML=[['','None']].concat(M.accounts.map(a=>[a.id,a.name])).map(x=>`<button data-a="${x[0]}" class="${W.acc===x[0]?'on':''}">${esc(x[1])}</button>`).join('');
   $('#mw-b').innerHTML=[['','None']].concat(bks.map(b=>[b.id,b.name])).map(x=>`<button data-b="${x[0]}" class="${W.b===x[0]?'on':''}">${esc(x[1])}</button>`).join('');
 }
-$('#mw').addEventListener('click',e=>{
+$('#mw').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.id==='mw-first'){$('#mw-n').focus()}
   else if(b.dataset.a!==undefined){W.acc=b.dataset.a;const k=bkOf(W.b);if(k&&k.acc&&k.acc!==W.acc)W.b='';drawWish()}
   else if(b.dataset.b!==undefined){W.b=b.dataset.b;const k=bkOf(W.b);if(k&&k.acc)W.acc=k.acc;drawWish()}
   else if(b.id==='mw-add'){const n=$('#mw-n').value.trim(),p=+$('#mw-p').value;if(!n){$('#mw-n').focus();return}if(!(p>0)){$('#mw-p').focus();return}
     M.wish.push({id:uid(),name:n,amt:p,acc:W.acc,b:W.b});$('#mw-n').value='';$('#mw-p').value='';saveM();drawWish();renderMoney()}
-  else if(b.dataset.wd&&sure('Remove this wish?')){M.wish=M.wish.filter(w=>w.id!==b.dataset.wd);saveM();drawWish();renderMoney()}
+  else if(b.dataset.wd&&await sure('Remove this wish?')){M.wish=M.wish.filter(w=>w.id!==b.dataset.wd);saveM();drawWish();renderMoney()}
   else if(b.dataset.wb){const w=M.wish.find(x=>x.id===b.dataset.wb);if(!w)return;openExp('');X.amt=w.amt;X.desc=w.name;X.b=w.b;X.acc=w.acc;X.wid=w.id;$('#mx-amt').value=w.amt;$('#mx-desc').value=w.name;drawExp()}
 });
 
@@ -298,7 +298,7 @@ function drawUdhar(){
       const r=uRem(u),od=!u.done&&u.due&&u.due<ymd(new Date());
       return `<div class="srow col" style="gap:6px"><div style="display:flex;justify-content:space-between;gap:8px"><span style="${u.done?'text-decoration:line-through;color:var(--sub)':''}">${u.dir==='owed'?'They owe':'You owe'} ${inr(u.done?u.amt:r)}${!u.done&&r<u.amt?' <small style="color:var(--sub)">of '+inr(u.amt)+'</small>':''}</span><span style="display:flex;gap:12px">${u.done?'':`<button data-up="${u.id}" style="color:var(--blue);font-weight:600">Pay</button><button data-us="${u.id}" style="color:var(--green);font-weight:600">Settle</button>`}<button data-ux="${u.id}" style="color:var(--red)" aria-label="Delete">✕</button></span></div><small style="color:${od?'var(--red)':'var(--sub)'}">${fmd(u.date)}${u.due?' · due '+fmd(u.due)+(od?' (overdue)':''):''}${u.note?' · '+esc(u.note):''}${(u.pays||[]).length?'<br>'+u.pays.map(x=>inr(x.amt)+' on '+fmd(x.date)).join(', '):''}</small></div>`}).join('')}).join('');
 }
-$('#mu').addEventListener('click',e=>{
+$('#mu').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.d){uDir=b.dataset.d;drawUdhar()}
   else if(b.id==='u-due')openPick('date',uDue||ymd(addDays(new Date(),7)),v=>{uDue=v||'';drawUdhar()},true);
@@ -306,9 +306,9 @@ $('#mu').addEventListener('click',e=>{
     const u={id:uid(),who:w,amt:a,dir:uDir,date:ymd(new Date()),due:uDue,note:$('#u-note').value.trim(),pays:[],done:false,cnt:$('#u-cnt').checked};M.udhar.push(u);
     if(u.cnt)M.tx.push({id:uid(),date:u.date,amt:a,desc:(uDir==='owed'?'Udhar given: ':'Udhar taken: ')+w,b:'',acc:'',kind:uDir==='owed'?'exp':'inc',ref:u.id});
     $('#u-who').value=$('#u-amt').value=$('#u-note').value='';uDue='';saveM();setTimeout(sync,0);drawUdhar();renderMoney()}
-  else if(b.dataset.up){const u=M.udhar.find(x=>x.id===b.dataset.up),a=parseFloat(prompt('Amount '+(u.dir==='owed'?'received':'paid back')+' (₹)',uRem(u)));if(a>0)payUdhar(u,Math.min(a,uRem(u)))}
+  else if(b.dataset.up){const u=M.udhar.find(x=>x.id===b.dataset.up),a=parseFloat(await tfPrompt('Amount '+(u.dir==='owed'?'received':'paid back')+' (₹)',uRem(u)));if(a>0)payUdhar(u,Math.min(a,uRem(u)))}
   else if(b.dataset.us){const u=M.udhar.find(x=>x.id===b.dataset.us);payUdhar(u,uRem(u))}
-  else if(b.dataset.ux&&sure('Delete this entry and the money records linked to it?')){M.tx=M.tx.filter(t=>t.ref!==b.dataset.ux);M.udhar=M.udhar.filter(x=>x.id!==b.dataset.ux);saveM();setTimeout(sync,0);drawUdhar();renderMoney()}
+  else if(b.dataset.ux&&await sure('Delete this entry and the money records linked to it?')){M.tx=M.tx.filter(t=>t.ref!==b.dataset.ux);M.udhar=M.udhar.filter(x=>x.id!==b.dataset.ux);saveM();setTimeout(sync,0);drawUdhar();renderMoney()}
 });
 
 /* recurring bills and income */
@@ -324,10 +324,10 @@ function drawRecur(){
   $('#rc-b').innerHTML=[['','No bucket']].concat(M.buckets.map(b=>[b.id,b.name])).map(x=>`<button data-b="${x[0]}" class="${RC.b===x[0]?'on':''}">${esc(x[1])}</button>`).join('');
   $('#rc-list').innerHTML=M.recur.map(r=>`<div class="srow"><span style="flex:1;min-width:0">${esc(r.desc)}<br><small style="color:var(--sub)">${r.kind==='inc'?'Income':'Expense'} · day ${r.day} of each month</small></span><b>${inr(r.amt)}</b><button data-rd="${r.id}" style="color:var(--red);padding:0 4px" aria-label="Delete">✕</button></div>`).join('');
 }
-$('#mc').addEventListener('click',e=>{
+$('#mc').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.k){RC.k=b.dataset.k;drawRecur()}else if(b.dataset.b!==undefined){RC.b=b.dataset.b;drawRecur()}
-  else if(b.dataset.rd&&sure('Delete this recurring entry?')){M.recur=M.recur.filter(r=>r.id!==b.dataset.rd);saveM();drawRecur()}
+  else if(b.dataset.rd&&await sure('Delete this recurring entry?')){M.recur=M.recur.filter(r=>r.id!==b.dataset.rd);saveM();drawRecur()}
   else if(b.id==='rc-add'){const d=$('#rc-d').value.trim(),a=+$('#rc-a').value,day=Math.max(1,Math.min(28,+$('#rc-day').value||1));if(!d||!(a>0)){$('#rc-d').focus();return}
     M.recur.push({id:uid(),desc:d,amt:a,day,b:RC.k==='inc'?'':RC.b,kind:RC.k});$('#rc-d').value=$('#rc-a').value=$('#rc-day').value='';saveM();applyRecur();drawRecur();renderMoney()}
 });
@@ -336,12 +336,12 @@ $('#mc').addEventListener('click',e=>{
 function drawMove(){const c=mCalc(mSel);
   $('#mt-f').innerHTML=c.bs.map(x=>`<button data-f="${x.bk.id}" class="${T.f===x.bk.id?'on':''}">${esc(x.bk.name)} · ${inr(x.rem)}</button>`).join('');
   $('#mt-t').innerHTML=c.bs.map(x=>`<button data-t="${x.bk.id}" class="${T.t===x.bk.id?'on':''}">${esc(x.bk.name)}</button>`).join('');}
-$('#mt').addEventListener('click',e=>{
+$('#mt').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.f){T.f=b.dataset.f;drawMove()}else if(b.dataset.t){T.t=b.dataset.t;drawMove()}
-  else if(b.id==='mt-go'){if(!lkOk(mrange(mSel)[0]))return;const a=+$('#mt-a').value,mo=M.months[mSel];
+  else if(b.id==='mt-go'){if(!await lkOk(mrange(mSel)[0]))return;const a=+$('#mt-a').value,mo=M.months[mSel];
     if(!T.f||!T.t||T.f===T.t||!(a>0)||!mo){alert('Choose two different buckets and an amount.');return}
-    const x=mCalc(mSel).bs.find(y=>y.bk.id===T.f);if(a>x.rem&&!confirm('That is more than what is left in '+x.bk.name+'. Move it anyway?'))return;
+    const x=mCalc(mSel).bs.find(y=>y.bk.id===T.f);if(a>x.rem&&!await tfConfirm('That is more than what is left in '+x.bk.name+'. Move it anyway?'))return;
     mo.alloc[T.f]=(mo.alloc[T.f]||0)-a;mo.alloc[T.t]=(mo.alloc[T.t]||0)+a;M.moves.push({id:uid(),date:ymd(new Date()),amt:a,from:T.f,to:T.t});
     saveM();buzz(10);renderMoney();closeTop();flash('Moved '+inr(a)+' from '+x.bk.name+' to '+bkOf(T.t).name)}
 });
@@ -396,7 +396,7 @@ function drawLock(msg){
   const t={unlock:'Enter your PIN',set:'Choose a 4-digit PIN',confirm:'Enter it again',check:'Enter your current PIN'}[lockMode];
   $('#lock').innerHTML=`<h2 class="it" style="margin-top:0">${t}</h2><p class="is" style="min-height:24px">${msg||''}</p><div class="idots">${[0,1,2,3].map(i=>`<i class="${i<lockBuf.length?'on':''}"></i>`).join('')}</div><div class="kpad">${[1,2,3,4,5,6,7,8,9,'x',0,'<'].map(k=>k==='x'?(lockMode==='unlock'?'<span></span>':'<button data-k="c" style="font-size:calc(15px*var(--fs))">Cancel</button>'):`<button data-k="${k}">${k==='<'?'⌫':k}</button>`).join('')}</div>`;
 }
-$('#lock').addEventListener('click',e=>{
+$('#lock').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
   if(k==='c'){$('#lock').hidden=true;return}
   if(k==='<'){lockBuf=lockBuf.slice(0,-1);drawLock();return}
@@ -404,7 +404,7 @@ $('#lock').addEventListener('click',e=>{
   const v=lockBuf;
   if((lockMode==='unlock'||lockMode==='check')&&pinWait()>0){buzz('err');showLock(lockMode,pinMsg());return}
   if(lockMode==='unlock'){if(pinOk(v))$('#lock').hidden=true;else{buzz('err');showLock('unlock',pinMsg())}}
-  else if(lockMode==='check'){if(pinOk(v)){$('#lock').hidden=true;if(confirm('Remove the PIN lock? Press Cancel to choose a new PIN instead.')){S.pin='';saveS();renderSettings();stRefresh();flash('PIN removed')}else showLock('set')}else showLock('check',pinMsg())}
+  else if(lockMode==='check'){if(pinOk(v)){$('#lock').hidden=true;if(await tfConfirm('Remove the PIN lock, or choose a new PIN instead?',{ok:'Remove lock',cancel:'New PIN'})){S.pin='';saveS();renderSettings();stRefresh();flash('PIN removed')}else showLock('set')}else showLock('check',pinMsg())}
   else if(lockMode==='set'){lockTmp=v;showLock('confirm')}
   else if(lockMode==='confirm'){if(v===lockTmp){S.pin=pinMake(v);jset(PF_K,{n:0,u:0});saveS();$('#lock').hidden=true;renderSettings();stRefresh();flash('PIN lock is on')}else showLock('set','The PINs did not match')}
 });

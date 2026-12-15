@@ -61,7 +61,7 @@ async function checkEmptyRestore(){
     const r=await fs.readdir({path:'TaskFlow',directory:'DOCUMENTS'}),names=r.files.map(f=>f.name||f).filter(n=>/^taskflow-backup-.*\.json$/.test(n)).sort();if(!names.length)return;
     const n=names[names.length-1],d=await fs.readFile({path:'TaskFlow/'+n,directory:'DOCUMENTS',encoding:'utf8'}),j=JSON.parse(typeof d.data==='string'?d.data:await d.data.text());
     if(!validBackup(j))return;S.rsDay=td;saveS();
-    if(confirm('Your data looks empty, but a backup from '+n.replace(/^taskflow-backup-|\.json$/g,'')+' was found on this phone ('+j.tasks.length+' tasks). Restore it now?'))applyBackup(j);
+    if(await tfConfirm('Your data looks empty, but a backup from '+n.replace(/^taskflow-backup-|\.json$/g,'')+' was found on this phone ('+j.tasks.length+' tasks). Restore it now?'))applyBackup(j);
   }catch(e){}
 }
 /* ===== self update (from your GitHub Pages link) ===== */
@@ -358,7 +358,7 @@ async function sync(){ /* real Android notifications (Capacitor) */
 async function askPerm(){
   try{const ln=LN();if(ln)await ln.requestPermissions();else if(window.Notification&&Notification.permission==='default')await Notification.requestPermission()}catch(e){}
 }
-const sure=m=>S.confirmDel===false||confirm(m);
+const sure=async m=>S.confirmDel===false||await tfConfirm(m);
 const agoTxt=d=>{const n=Math.round((new Date(ymd(new Date()))-new Date(d))/864e5);return n<=0?'today':n===1?'yesterday':n+' days ago'};
 async function askFsPerm(){try{const f=FS();if(f&&f.requestPermissions)await f.requestPermissions()}catch(e){}}
 

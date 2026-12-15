@@ -57,20 +57,20 @@ function renderSettings(){
     '<div id="ucard-slot"></div>'+
     `<p class="sm" style="margin:14px 6px 0">TaskFlow · version ${window.__BV}</p>`;
 }
-function act(a,b){
+async function act(a,b){
   if(a==='notif')askPerm();
-  else if(a==='ota-url'){const v=prompt('Your GitHub Pages link, for example https://username.github.io/repo/',S.otaUrl||'');if(v!==null){S.otaUrl=v.trim();if(S.otaUrl&&!otaBase()){S.otaUrl='';flash('Only the official TaskFlow link is allowed')}S.otaT=0;saveS();renderSettings();if(S.otaUrl)checkUpdate(true)}}
+  else if(a==='ota-url'){const v=await tfPrompt('Your GitHub Pages link, for example https://username.github.io/repo/',S.otaUrl||'');if(v!==null){S.otaUrl=v.trim();if(S.otaUrl&&!otaBase()){S.otaUrl='';flash('Only the official TaskFlow link is allowed')}S.otaT=0;saveS();renderSettings();if(S.otaUrl)checkUpdate(true)}}
   else if(a==='ota-check')checkUpdate(true);
   else if(a==='whatsnew'){WN=CHANGES.slice(0,3);openSheet('wn')}
   else if(a==='bk-now'){if(!FS()){act('dl',b);return}askFsPerm().then(()=>autoBackup(true)).then(async ok=>{let how='';if(!ok){ok=await shareBackupFile();how=ok?'Shared ✓':''}b.firstElementChild.textContent=ok?(how||'Saved ✓'):'Could not save: '+(S.lastBackupErr||'unknown error').slice(0,60);setTimeout(renderSettings,ok?1500:6000)})}
   else if(a==='intro'){introI=0;openSheet('intro')}
   else if(a==='privacy')openSheet('pv');else if(a==='help')openSheet('hp');
-  else if(a==='semail'){const v=prompt('Email address that should receive feedback from this app',S.supportEmail||'');if(v!==null){S.supportEmail=v.trim();saveS();renderSettings()}}
+  else if(a==='semail'){const v=await tfPrompt('Email address that should receive feedback from this app',S.supportEmail||'');if(v!==null){S.supportEmail=v.trim();saveS();renderSettings()}}
   else if(a==='trust')openSheet('st');
   else if(a==='pin')pinFlow();
   else if(a==='dl'){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([backup()],{type:'application/json'}));l.download='taskflow-backup-'+ymd(new Date())+'.json';l.click()}
-  else if(a==='cp'){const sp=b.firstElementChild;navigator.clipboard.writeText(backup()).then(()=>{sp.textContent='Copied ✓';setTimeout(()=>sp.textContent='Copy backup to clipboard',1500)}).catch(()=>prompt('Copy this backup:',backup()))}
-  else if(a==='clear'&&confirm('Delete ALL tasks and history? This cannot be undone.')){tasks=[];Store.save(tasks);saveLog([]);render()}
+  else if(a==='cp'){const sp=b.firstElementChild;navigator.clipboard.writeText(backup()).then(()=>{sp.textContent='Copied ✓';setTimeout(()=>sp.textContent='Copy backup to clipboard',1500)}).catch(()=>tfPrompt('Copy this backup:',backup()))}
+  else if(a==='clear'&&await tfConfirm('Delete ALL tasks and history? This cannot be undone.')){tasks=[];Store.save(tasks);saveLog([]);render()}
 }
 $('#settings').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -118,7 +118,7 @@ $('#rev').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.id==='rv-prev'){revOff--;drawRev()}else if(b.id==='rv-next'){if(revOff<0)revOff++;drawRev()}
   else if(b.id==='rv-share'){const mon=addDays(mondayOf(new Date()),revOff*7),txt=revText(weekStats(mon),mon);
-    if(navigator.share)navigator.share({text:txt}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>{b.textContent='Copied ✓';setTimeout(()=>b.textContent='Share',1500)}).catch(()=>prompt('Copy your review:',txt))}
+    if(navigator.share)navigator.share({text:txt}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>{b.textContent='Copied ✓';setTimeout(()=>b.textContent='Share',1500)}).catch(()=>tfPrompt('Copy your review:',txt))}
 });
 
 /* ===== focus mode (Phase 9) ===== */

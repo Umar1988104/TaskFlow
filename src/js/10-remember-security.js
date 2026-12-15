@@ -63,7 +63,7 @@ async function drawSto8(){
 $('#sto8').addEventListener('click',async e=>{
   const x=e.target.closest('[data-sto]');if(!x)return;const k=x.dataset.sto;buzz(8);
   if(k==='ota'){Object.keys(localStorage).filter(q=>/^taskflow\.ota/.test(q)&&q!=='taskflow.ota.ok').forEach(q=>localStorage.removeItem(q));flash('Update copy cleared');drawSto8();renderSettings()}
-  else if(k==='done'){const od=oldDone8();if(!od.length)return;if(!sure(`Remove ${od.length} finished task${od.length===1?'':'s'} older than 30 days? Your stats are kept.`))return;
+  else if(k==='done'){const od=oldDone8();if(!od.length)return;if(!await sure(`Remove ${od.length} finished task${od.length===1?'':'s'} older than 30 days? Your stats are kept.`))return;
     pushUndo('Old tasks removed');const ids=new Set(od.map(t=>t.id));tasks=tasks.filter(t=>!ids.has(t.id));Store.save(tasks);dver++;render();flash('Old tasks removed');drawSto8()}
   else if(k==='trash'){closeAll();setTimeout(()=>{drawTrash();openSheet('tr')},340)}
 });
@@ -198,7 +198,7 @@ function ev8Open(id,date){
 }
 function ev8Cols(){$('#ev8-c').innerHTML=EVC.map(c=>`<button type="button" style="--c:${c}" data-evc="${c}" class="${EVE.col===c?'on':''}" aria-label="Colour"></button>`).join('')}
 $('#ev8-a').addEventListener('change',()=>{$('#ev8-tr').hidden=$('#ev8-a').checked});
-$('#ev8').addEventListener('click',e=>{
+$('#ev8').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.evc){EVE.col=b.dataset.evc;ev8Cols();buzz(6)}
   else if(b.id==='ev8-save'){
@@ -206,7 +206,7 @@ $('#ev8').addEventListener('click',e=>{
     const all=$('#ev8-a').checked,list=EV8(),rec={id:EVE.id||uid(),title:t,date:d,col:EVE.col,s:all?'':$('#ev8-s').value,e:all?'':$('#ev8-e').value,rep:$('#ev8-r').value||''};
     const i=list.findIndex(x=>x.id===rec.id);if(i>=0)list[i]=rec;else list.push(rec);jset('tf_events',list);
     selDay=d;const dd=new Date(d+'T00:00:00');CL8.y=dd.getFullYear();CL8.m=dd.getMonth();buzz('ok');closeTop();dver++;render();flash(i>=0?'Event updated':'Event added')}
-  else if(b.id==='ev8-del'){if(!sure('Delete this event?'))return;jset('tf_events',EV8().filter(x=>x.id!==EVE.id));buzz(8);closeTop();dver++;render();flash('Event deleted')}
+  else if(b.id==='ev8-del'){if(!await sure('Delete this event?'))return;jset('tf_events',EV8().filter(x=>x.id!==EVE.id));buzz(8);closeTop();dver++;render();flash('Event deleted')}
 });
 SHEETS.ev8='#ev8';
 
@@ -415,7 +415,7 @@ async function rmFile(){
   buzz('ok');hap8('task');closeTop();dver++;render();renderRemember();if(tab==='money')renderMoney();if(tab==='notes')renderNotes();flash(msg);
 }
 async function rmDelete(){
-  const r=RM8().find(x=>x.id===RMS.id);if(!r)return;if(!sure('Delete this from Remember?'))return;
+  const r=RM8().find(x=>x.id===RMS.id);if(!r)return;if(!await sure('Delete this from Remember?'))return;
   rmSet(RM8().filter(x=>x.id!==r.id));if(r.img)RIDB.del(r.id).catch(()=>{});
   buzz(8);hap8('del');closeTop();renderRemember();flash('Deleted');
 }
@@ -438,7 +438,7 @@ async function rmPaste(){
 function rmQuickDo(k){
   const list=RM8(),r=list.find(x=>x.id===RMS.id);if(!r)return;
   if(k==='copy'){const t=(($('#rm8-t')||{}).value)||rmFull(r);
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>flash('Copied')).catch(()=>prompt('Copy this:',t));else prompt('Copy this:',t)}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>flash('Copied')).catch(()=>tfPrompt('Copy this:',t));else tfPrompt('Copy this:',t)}
   else if(k==='pin'){r.pin=!r.pin;rmSet(list);const b=document.querySelector('#rm8 [data-rmq=pin]');if(b)b.textContent=r.pin?'Unpin':'Pin';renderRemember();flash(r.pin?'Pinned':'Unpinned')}
   else if(k==='open'){const u=rmUrl(rmFull(r));if(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();a.remove()}}
 }
@@ -624,9 +624,9 @@ $('#eb-go').addEventListener('click',async()=>{
     go.disabled=false;go.textContent='Unlock and restore';
   }
 });
-function restoreObj(j){
+async function restoreObj(j){
   try{if(!validBackup(j))throw new Error('bad');
-    if(confirm('Replace your current tasks, money and settings with this backup ('+j.tasks.length+' tasks)?'))applyBackup(j)}
+    if(await tfConfirm('Replace your current tasks, money and settings with this backup ('+j.tasks.length+' tasks)?'))applyBackup(j)}
   catch(_){alert('That file is not a TaskFlow backup.')}
 }
 async function restore(f){
@@ -653,9 +653,9 @@ async function wipeAll(reload,keepBackup){
   if(reload!==false)location.reload();
 }
 async function wipeAsk(){
-  if(!confirm('Delete ALL your tasks, money, notes, Wallet cards, Remember messages, profile and settings from this phone? This cannot be undone.'))return;
-  const v=prompt('Type DELETE to confirm');if(!v||v.trim().toUpperCase()!=='DELETE'){flash('Nothing was deleted');return}
-  let keep=true;if(FS())keep=confirm('Keep one last backup file in Documents/TaskFlow?\n\nOK = keep a backup so you can restore later.\nCancel = also delete every backup file on this phone.');
+  if(!await tfConfirm('Delete ALL your tasks, money, notes, Wallet cards, Remember messages, profile and settings from this phone? This cannot be undone.'))return;
+  const v=await tfPrompt('Type DELETE to confirm');if(!v||v.trim().toUpperCase()!=='DELETE'){flash('Nothing was deleted');return}
+  let keep=true;if(FS())keep=await tfConfirm('Keep one last backup file in Documents/TaskFlow so you can restore later?',{ok:'Keep backup',cancel:'Delete all backups'});
   flash('Deleting…');await wipeAll(true,keep);
 }
 

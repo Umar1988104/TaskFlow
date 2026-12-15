@@ -50,22 +50,22 @@ function nDraw(){
 }
 renderNotes=function(){const old=snap('notes');nDraw();flipRun('notes',old)};
 $('#notes').addEventListener('input',e=>{if(e.target.id==='nk-q'){NQ=e.target.value;$('#nk-grid').innerHTML=nGrid()}});
-$('#notes').addEventListener('click',e=>{
+$('#notes').addEventListener('click',async e=>{
   const t=e.target.closest('[data-nk],[data-nv],[data-nlb],[data-ni],[data-nid],[data-nr],[data-nx]');if(!t)return;const d=t.dataset;
   if(d.nr){const n=M.notes.find(x=>x.id===d.nr);if(n){delete n.dl;saveM();nDraw();flash('Note restored')}}
-  else if(d.nx){if(sure('Delete this note forever?')){M.notes=M.notes.filter(x=>x.id!==d.nx);saveM();nDraw()}}
+  else if(d.nx){if(await sure('Delete this note forever?')){M.notes=M.notes.filter(x=>x.id!==d.nx);saveM();nDraw()}}
   else if(d.ni){const c=t.closest('[data-nid]'),n=c&&M.notes.find(x=>x.id===c.dataset.nid),i=n&&n.ck.find(x=>x.id===d.ni);if(i){i.d=true;nSync(n);saveM();buzz(6);t.classList.add('gone');setTimeout(()=>{$('#nk-grid').innerHTML=nGrid()},260)}}
   else if(d.nid){if(Date.now()<(window.__lpt||0))return;nOpen(d.nid)}
   else if(d.nk==='new')nOpen(null,'t');else if(d.nk==='newl')nOpen(null,'l');
   else if(d.nk==='view'){NS.list=!NS.list;try{localStorage.setItem('tf_nview',NS.list?'1':'0')}catch(_){}nDraw()}
-  else if(d.nk==='empty'){if(confirm('Delete everything in Trash forever?')){M.notes=M.notes.filter(n=>!n.dl);saveM();nDraw()}}
+  else if(d.nk==='empty'){if(await tfConfirm('Delete everything in Trash forever?')){M.notes=M.notes.filter(n=>!n.dl);saveM();nDraw()}}
   else if(d.nv){NS.v=d.nv;NS.lb='';nDraw()}
   else if(d.nlb!==undefined){NS.lb=NS.lb===d.nlb?'':d.nlb;nDraw()}
 });
 /* editor */
-function nOpen(id,ty){
+async function nOpen(id,ty){
   let n=id&&M.notes.find(x=>x.id===id);
-  if(n){nNorm(n);if(n.lock){if(!S.pin){flash('Set a PIN lock in Settings, Security to open locked notes');return}const v=prompt('Enter your PIN to open this note');if(v===null)return;if(!pinOk(v)){buzz('err');flash(pinMsg());return}}}
+  if(n){nNorm(n);if(n.lock){if(!S.pin){flash('Set a PIN lock in Settings, Security to open locked notes');return}const v=await tfPrompt('Enter your PIN to open this note');if(v===null)return;if(!pinOk(v)){buzz('err');flash(pinMsg());return}}}
   else n={id:uid(),t:'',ti:'',tx:'',ck:ty==='l'?[{id:uid(),x:'',d:false}]:[],ty:ty||'t',col:0,pin:false,ar:false,lb:[],tl:[],c:Date.now(),u:Date.now()};
   NK.n=n;NK.isNew=!id;NK.doneOpen=false;window.__nkOpen=true;NT=n.id;nFill();openSheet('nk');
   setTimeout(()=>{const f=n.ty==='l'?document.querySelector('#nk-open .nk-ri'):(n.ti||n.tx?null:$('#nk-ti'));if(f&&!id)f.focus()},380);
@@ -132,9 +132,9 @@ function nTask(){
 }
 function nShare(){
   const n=NK.n;nSave(true);const v=((n.ti?n.ti+'\n\n':'')+(n.ty==='l'?n.ck.map(i=>(i.d?'☑ ':'☐ ')+i.x).join('\n'):n.tx)).trim();if(!v)return;
-  if(navigator.share)navigator.share({text:v}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(v).then(()=>flash('Note copied')).catch(()=>prompt('Copy this note:',v));else prompt('Copy this note:',v);
+  if(navigator.share)navigator.share({text:v}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(v).then(()=>flash('Note copied')).catch(()=>tfPrompt('Copy this note:',v));else tfPrompt('Copy this note:',v);
 }
-$('#nk').addEventListener('click',e=>{
+$('#nk').addEventListener('click',async e=>{
   const t=e.target.closest('[data-nke],[data-nkb],[data-nkp],[data-nkc],[data-nrc],[data-nrd],[data-nadd],[data-ndt],[data-nlt],[data-nlx],[data-ntg],[data-ntu]');if(!t||!NK.n)return;const n=NK.n,d=t.dataset;
   const it=()=>{const r=t.closest('.nk-r');return r&&n.ck.find(x=>x.id===r.dataset.i)};
   if(d.nke==='back')closeTop();
@@ -151,7 +151,7 @@ $('#nk').addEventListener('click',e=>{
   else if(d.nkb==='task')nTask();
   else if(d.nkb==='share')nShare();
   else if(d.nkb==='lock'){nSave(true);if(nEmpty(n)){flash('Write something first');return}if(!S.pin){flash('Set a PIN lock in Settings, Security first');return}n.lock=!n.lock;nSave(true);flash(n.lock?'Locked. The PIN is needed to open it':'Unlocked')}
-  else if(d.nkb==='del'){nSave(true);if(M.notes.includes(n)&&!sure('Move this note to Trash?'))return;if(M.notes.includes(n)){n.dl=Date.now();n.pin=false;saveM();flash('Moved to Trash')}closeTop()}
+  else if(d.nkb==='del'){nSave(true);if(M.notes.includes(n)&&!await sure('Move this note to Trash?'))return;if(M.notes.includes(n)){n.dl=Date.now();n.pin=false;saveM();flash('Moved to Trash')}closeTop()}
   else if(d.nkc!==undefined){n.col=+d.nkc;nFill();nSave(true);$('#nk-cols').hidden=false}
   else if(d.nrc!==undefined){const i=it();if(i){i.d=!i.d;nRows();nSave(true);buzz(6)}}
   else if(d.nrd!==undefined){const i=it();if(i){n.ck=n.ck.filter(x=>x!==i);if(!n.ck.length)n.ck=[{id:uid(),x:'',d:false}];nRows();nSave(true)}}
@@ -346,10 +346,10 @@ const carryCard=k=>{const c=carryOf(k);if(!c)return '';
   return `<div class="empty" style="margin-top:20px"><div class="eart">${ART.wallet}</div><b>Set up ${mname(k)}</b>${mname(c.from)} ended with ${inr(c.carry)}. Continue from there or start new, in a few quick steps.</div><button class="pbtn" data-ma="nw">Set up ${mname(k)}</button>`};
 
 
-$('#money').addEventListener('click',e=>{
+$('#money').addEventListener('click',async e=>{
   const b=e.target.closest&&e.target.closest('[data-co]');if(!b)return;e.stopPropagation();const mo=M.months[mSel];if(!mo)return;
   if(b.dataset.co==='ok'){mo.bn=0;saveM();renderMoney()}
-  else if(b.dataset.co==='fresh'&&confirm('Start this month with nothing carried over? Your expenses stay as they are.')){M.months[mSel]={income:0,alloc:{}};saveM();renderMoney()}
+  else if(b.dataset.co==='fresh'&&await tfConfirm('Start this month with nothing carried over? Your expenses stay as they are.')){M.months[mSel]={income:0,alloc:{}};saveM();renderMoney()}
 },true);
 try{ensureMonth()}catch(e){}
 if(tab==='money')renderMoney();
@@ -373,8 +373,8 @@ function eraseAccount(id){
   (M.subs||[]).forEach(s=>{if(s&&s.acc===id)s.acc=''});(M.loans||[]).forEach(l=>{if(l&&l.dest&&l.dest.acc===id)l.dest.acc=''});
   M.tx.concat((M.trash||[]).map(z=>z&&z.tx).filter(Boolean)).forEach(t=>{if(t.acc===id)t.acc='';if(t.ia===id)t.ia=''})
 }
-function restoreTx(zid){
-  const z=(M.trash||[]).find(x=>x.id===zid);if(!z)return false;const g=z.tx;if(!lkOk(g.date))return false;M.trash=M.trash.filter(x=>x.id!==zid);M.tx.push(g);
+async function restoreTx(zid){
+  const z=(M.trash||[]).find(x=>x.id===zid);if(!z)return false;const g=z.tx;if(!await lkOk(g.date))return false;M.trash=M.trash.filter(x=>x.id!==zid);M.tx.push(g);
   if(g.ib)allocAdj(g.ib,mkey(g.date),g.amt);if(g.lid)loanPaid(g);
   return true;
 }
@@ -411,12 +411,12 @@ function drawTrash(){
   if(tr.length)h+=`<h4>Deleted entries</h4><div class="opts">${tr.map(z=>row(z.tx.desc||(z.tx.kind==='inc'?'Income':'Expense'),inr(z.tx.amt)+' · '+fmd(z.tx.date)+' · '+Math.max(0,30-Math.floor((Date.now()-z.at)/864e5))+' days left','t',z.id)).join('')}</div><button class="tbtn" data-tra="emptyt" style="color:var(--red)">Erase all deleted entries</button>`;
   $('#tr-b').innerHTML=h||'<div class="empty" style="margin-top:10px;padding:26px 16px"><b>Trash is empty</b>Ended folders and accounts, and deleted entries, show up here.</div>';
 }
-$('#tr').addEventListener('click',e=>{
+$('#tr').addEventListener('click',async e=>{
   const b=e.target.closest('[data-tra]');if(!b)return;const a=b.dataset.tra,tk=b.dataset.tk,id=b.dataset.id;
-  if(a==='restore'){if(tk==='b')restoreBucket(id);else if(tk==='a')restoreAccount(id);else if(!restoreTx(id))return;saveM();drawTrash();renderMoney();flash('Restored')}
+  if(a==='restore'){if(tk==='b')restoreBucket(id);else if(tk==='a')restoreAccount(id);else if(!await restoreTx(id))return;saveM();drawTrash();renderMoney();flash('Restored')}
   else if(a==='erase'){flash('Press and hold the button to erase for good');return;
   }
-  else if(a==='emptyt'&&confirm('Erase all deleted entries forever?')){M.trash=[];saveM();drawTrash()}
+  else if(a==='emptyt'&&await tfConfirm('Erase all deleted entries forever?')){M.trash=[];saveM();drawTrash()}
 });
 $('#money').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-trash]');if(!b)return;e.stopPropagation();drawTrash();openSheet('tr')},true);
 /* folder history: every entry, grouped by month */
@@ -449,7 +449,7 @@ function obBal(ac,k){
   return Math.round(s*100)/100;
 }
 function syncOpen(k){const mo=M.months[k]=M.months[k]||{income:0,alloc:{}};if(mo.cf)return;mo.carry=Math.round(M.accounts.filter(a=>a.ob&&a.sm===k).reduce((s,a)=>s+(+a.open||0),0)*100)/100}
-function lkOk(date){const k=mkey(date),m=M.months[k];if(!m||!m.locked)return true;return confirm(mname(k)+' is closed. Change it anyway? The numbers for '+mname(k)+' will change.')}
+async function lkOk(date){const k=mkey(date),m=M.months[k];if(!m||!m.locked)return true;return await tfConfirm(mname(k)+' is closed. Change it anyway? The numbers for '+mname(k)+' will change.')}
 function ensureMonth(){}
 let NW=null,NWN=0;
 function openWizard(k){
@@ -545,7 +545,7 @@ $('#nw').addEventListener('change',e=>{
 function maybeWizard(){try{if(S.autoCarry===false)return;const k=mkey(),td=ymd(new Date());if(M.months[k]||S.nwSkip===td||stack.length||!carryOf(k))return;openWizard(k)}catch(e){}}
 setTimeout(maybeWizard,1700);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(maybeWizard,900)});
-$('#money').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lk]');if(!b)return;e.stopPropagation();const mo=M.months[mSel];if(mo&&confirm('Unlock '+mname(mSel)+'? You can then add and change things in it. It stays unlocked until the next month setup.')){mo.locked=false;saveM();renderMoney()}},true);
+$('#money').addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-lk]');if(!b)return;e.stopPropagation();const mo=M.months[mSel];if(mo&&await tfConfirm('Unlock '+mname(mSel)+'? You can then add and change things in it. It stays unlocked until the next month setup.')){mo.locked=false;saveM();renderMoney()}},true);
 function lowAccounts(){
   if(mSel!==mkey())return [];const c=mCalc(mSel),t0=ymd(addDays(new Date(),-30)),out=[];
   c.accs.forEach(x=>{const sp=sum(M.tx.filter(t=>t.kind!=='inc'&&!t.mv&&t.date>=t0&&eacc(t)===x.ac.id),t=>t.amt),dly=sp/30,lim=Math.max(500,dly*5);

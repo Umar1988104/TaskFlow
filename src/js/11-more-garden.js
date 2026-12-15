@@ -158,7 +158,7 @@ $('#rsm').addEventListener('click',e=>{
   const b=e.target.closest('[data-rs]');if(!b)return;buzz(6);
   if(b.dataset.rs==='edit')openProfile();
   else if(b.dataset.rs==='import'){openProfile();$('#rsi-file').click()}
-  else if(b.dataset.rs==='share'){const t=rsText();if(navigator.share)navigator.share({text:t}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>flash('Resume copied')).catch(()=>prompt('Copy your resume:',t));else prompt('Copy your resume:',t)}
+  else if(b.dataset.rs==='share'){const t=rsText();if(navigator.share)navigator.share({text:t}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>flash('Resume copied')).catch(()=>tfPrompt('Copy your resume:',t));else tfPrompt('Copy your resume:',t)}
 });
 
 /* ===== v18: Bloom garden (plant growing game) ===== */
@@ -683,9 +683,9 @@ async function rsReadFile(f){
   return f.text();
 }
 /* apply to the editor */
-function rsApply(d){
+async function rsApply(d){
   const has=Object.keys(RS_SEC).some(k=>k!=='links'&&RSD[k]&&RSD[k].length)||RSD.sum||RSD.ach||RSD.goal;
-  if(has&&!confirm('Replace the sections in your resume with the details found in this file? Your photo stays.'))return;
+  if(has&&!await tfConfirm('Replace the sections in your resume with the details found in this file? Your photo stays.'))return;
   const set=(id,v)=>{const el=$(id);if(el&&v&&!el.value.trim())el.value=v};
   set('#pf-n',d.name);set('#pf-e',d.email);set('#pf-p',d.phone);set('#pf-y',d.city);
   d.links.forEach(x=>{const i=RSD.links.findIndex(q=>(q.l||'').toLowerCase()===x.l.toLowerCase());if(i>=0)RSD.links[i]=x;else if(RSD.links.length<RS_SEC.links.max)RSD.links.push(x)});

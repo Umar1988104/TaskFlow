@@ -493,9 +493,9 @@ function ntBars(){
 function ntPick(){const ns=tasks.filter(t=>!t.done).sort((a,b)=>(a.date||'9')<(b.date||'9')?-1:1).slice(0,8),n=ntSave();if(!n){flash('Write something first');return}
   $('#nt-lp').innerHTML=ns.length?ns.map(t=>`<button data-ntp="${t.id}" class="${(n.tl||[]).includes(t.id)?'on':''}">${esc(t.title.slice(0,26))}</button>`).join(''):'<span class="sm">No open tasks to link.</span>';$('#nt-lp').hidden=!$('#nt-lp').hidden}
 const _openNote=openNote;
-openNote=function(id){
+openNote=async function(id){
   const n=id&&(M.notes||[]).find(x=>x.id===id);
-  if(n&&n.lock){if(!S.pin){flash('Set a PIN lock in Settings → Security to open locked notes');return}const v=prompt('Enter your PIN to open this note');if(v===null)return;if(!pinOk(v)){buzz('err');flash(pinMsg());return}}
+  if(n&&n.lock){if(!S.pin){flash('Set a PIN lock in Settings → Security to open locked notes');return}const v=await tfPrompt('Enter your PIN to open this note');if(v===null)return;if(!pinOk(v)){buzz('err');flash(pinMsg());return}}
   _openNote.apply(this,arguments);$('#nt-lp').hidden=true;ntBars();
 };
 function ntToTask(){
@@ -568,7 +568,7 @@ render=function(){const r=_render3.apply(this,arguments),w=$('#wstrip');if(w)w.c
 ['hb','ft','sp','rc'].forEach(k=>{SHEETS[k]='#'+k});
 document.addEventListener('input',e=>{if(e.target.id==='aa-in'){AA.ov='';aaPreview()}else if(e.target.id==='sp-a'||e.target.id==='sp-w')spDraw()});
 document.addEventListener('keydown',e=>{if(e.target.id==='aa-in'&&e.key==='Enter'){e.preventDefault();aaCommit()}});
-document.addEventListener('click',e=>{
+document.addEventListener('click',async e=>{
   const b=e.target.closest&&e.target.closest('[data-hx],#aa-go,#aa-pv,#hb-add,#ft-go,#ft-rs,#ft-pill,#sp-m,#sp-p,#sp-ex,#sp-ud,#rc-sh,#rc-sv,#mx-rep,#ft-p button,#sp-who button');if(!b)return;
   const id=b.id,[k,x,y]=(b.dataset.hx||'').split('|');
   if(id==='aa-go'){aaCommit();return}
@@ -594,7 +594,7 @@ document.addEventListener('click',e=>{
   else if(k==='rep'){openExp('');repeatLast()}
   else if(k==='emi'){const l=(M.loans||[]).find(z=>z.id===x),u=l&&loanDue(l);if(!u)return;openExp('');X.amt=+l.emi||'';X.desc='EMI · '+l.name;X.lid=l.id;X.lm=u.k;$('#mx-amt').value=X.amt;$('#mx-desc').value=X.desc;drawExp()}
   else if(k==='hbt'){hbToggle(x,y||TODAY())}
-  else if(k==='hbx'){if(sure('Delete this habit and its history?')){HBS(HB().filter(h=>h.id!==x));drawHabits();render()}}
+  else if(k==='hbx'){if(await sure('Delete this habit and its history?')){HBS(HB().filter(h=>h.id!==x));drawHabits();render()}}
   else if(k==='ftk'){FT.task=x;ftSave();ftDraw()}
 },true);
 $('#list').addEventListener('click',e=>{

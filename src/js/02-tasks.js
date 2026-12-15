@@ -213,12 +213,12 @@ function snoozeTask(t,row){
   requestAnimationFrame(()=>{row.classList.add('leave');row.style.maxHeight='0'});
   setTimeout(()=>{pushUndo('Snoozed to '+dateTxt(to));shiftTo(t,to);Store.save(tasks);render()},300);
 }
-function endSwipe(){
+async function endSwipe(){
   clearTimeout(lp);if(!sw)return;const{row,dx,on}=sw;sw=null;if(!on)return;
   justSwiped=Date.now()+400;row.classList.remove('drag');row.style.setProperty('--dx','0px');
   const t=tasks.find(x=>x.id===row.dataset.id);
   const z=swZone(t,dx),ok=t&&!row.classList.contains('virt');
-  if(ok&&z==='r')toggleDone(t,row);else if(ok&&z==='x'){if(sure('Delete “'+t.title+'”?'))removeTask(t,row);else setTimeout(()=>{delete row.dataset.sw},300)}else if(ok&&z==='s')snoozeTask(t,row);else setTimeout(()=>{delete row.dataset.sw},300);
+  if(ok&&z==='r')toggleDone(t,row);else if(ok&&z==='x'){if(await sure('Delete “'+t.title+'”?'))removeTask(t,row);else setTimeout(()=>{delete row.dataset.sw},300)}else if(ok&&z==='s')snoozeTask(t,row);else setTimeout(()=>{delete row.dataset.sw},300);
 }
 list.addEventListener('pointerup',endSwipe);list.addEventListener('pointercancel',endSwipe);
 list.addEventListener('contextmenu',e=>e.preventDefault());
@@ -233,14 +233,14 @@ function showLPM(row){
 }
 function closeLPM(){$('#lpo').hidden=true;$('#lpm').hidden=true}
 $('#lpo').addEventListener('click',closeLPM);
-$('#lpm').addEventListener('click',e=>{
+$('#lpm').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;const t=tasks.find(x=>x.id===$('#lpm').dataset.id);if(!t)return;const a=b.dataset.a;closeLPM();
   if(a==='done'){const row=list.querySelector('[data-id="'+t.id+'"]');if(row)toggleDone(t,row)}
   else if(a==='resc')openResc([t.id]);
   else if(a==='plan'){t.plan=t.plan===ymd(new Date())?'':ymd(new Date());Store.save(tasks);render()}
   else if(a==='pri'){pushUndo('Priority changed');t.pri=b.dataset.v||null;Store.save(tasks);render()}
   else if(a==='edit'){curId=t.id;openEdit()}
-  else if(a==='del'&&sure('Delete this task?')){pushUndo('Task deleted');tasks=tasks.filter(x=>x.id!==t.id);Store.save(tasks);render()}
+  else if(a==='del'&&await sure('Delete this task?')){pushUndo('Task deleted');tasks=tasks.filter(x=>x.id!==t.id);Store.save(tasks);render()}
 });
 
 /* ===== reschedule ===== */
@@ -355,7 +355,7 @@ function drawDetails(){
 }
 $('#d-edit').addEventListener('click',()=>openEdit());
 $('#d-done').addEventListener('click',()=>{const t=tasks.find(x=>x.id===curId);if(!t)return;buzz(t.done?'tap':'ok');pushUndo(t.done?'Marked not done':'Task completed');if(!t.done)logDone(t);t.done=!t.done;Store.save(tasks);closeAll();render()});
-$('#d-del').addEventListener('click',()=>{const t=tasks.find(x=>x.id===curId);if(!t||!sure('Delete this task?'))return;closeAll();pushUndo('Task deleted');tasks=tasks.filter(x=>x.id!==t.id);Store.save(tasks);render();buzz('warn')});
+$('#d-del').addEventListener('click',async ()=>{const t=tasks.find(x=>x.id===curId);if(!t||!await sure('Delete this task?'))return;closeAll();pushUndo('Task deleted');tasks=tasks.filter(x=>x.id!==t.id);Store.save(tasks);render();buzz('warn')});
 $('#d-sn').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const t=tasks.find(x=>x.id===curId);if(!t)return;const m=b.dataset.m;
   t.snooze=m==='tm'?new Date(ymd(addDays(new Date(),1))+'T09:00:00').getTime():Date.now()+ +m*60000;Store.save(tasks);closeAll();render();

@@ -282,7 +282,7 @@ async function wlClick(e){
   else if(a==='lock'){wlLock();renderWallet()}
   else if(a==='chpin'){WL.menu=false;WL.mode='old';wlPad()}
   else if(a==='pcancel'){WL.mode='';renderWallet()}
-  else if(a==='reset'&&confirm('Reset the wallet? This deletes every card and removes the Wallet PIN. It cannot be undone.')){
+  else if(a==='reset'&&await tfConfirm('Reset the wallet? This deletes every card and removes the Wallet PIN. It cannot be undone.')){
     try{await WDB.clear()}catch(e){wlLock();flash('Could not reset the wallet. Please try again.');renderWallet();return}
     let pinRemoved=true;try{localStorage.removeItem('tf_wpin')}catch(e){pinRemoved=false}try{localStorage.removeItem('tf_wkey')}catch(e){pinRemoved=false}
     wlLock();flash(pinRemoved?'Wallet reset':'Cards deleted, but the Wallet PIN could not be removed');renderWallet()
@@ -291,7 +291,7 @@ async function wlClick(e){
   else if(a==='flip'){const f=$('#wlf');if(f)f.classList.toggle('flip')}
   else if(a==='fav'){const c=WL.cards.find(x=>x.id===WD.id);if(c){const oldFav=c.fav,oldU=c.u;c.fav=!c.fav;c.u=Date.now();try{await wlPut(c)}catch(e){c.fav=oldFav;c.u=oldU;flash(e&&e.name==='QuotaExceededError'?'Not enough phone storage to update the card':'Could not update favourites');return}wlView(c.id);flash(c.fav?'Added to favourites':'Removed from favourites')}}
   else if(a==='edit'){const id=WD.id;wlEdit(id)}
-  else if(a==='del'){const c=WL.cards.find(x=>x.id===WD.id);if(c&&sure('Delete "'+c.name+'" from the wallet?')){
+  else if(a==='del'){const c=WL.cards.find(x=>x.id===WD.id);if(c&&await sure('Delete "'+c.name+'" from the wallet?')){
     try{await WDB.del(c.id)}catch(e){flash(e&&e.name==='QuotaExceededError'?'Not enough phone storage to delete the card':'Could not delete the card');return}
     const i=tasks.findIndex(t=>t.id===c.tid);if(i>-1){tasks.splice(i,1);Store.save(tasks);render()}
     flash('Card deleted');wlClose();renderWallet()

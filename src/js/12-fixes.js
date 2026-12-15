@@ -35,3 +35,33 @@ Object.values(PACKS).forEach(p=>{delete p.acc});
 function dropPackAccent(){}
 if(S.design!=='orbit'){S.design='orbit';saveS()}
 applyTheme();
+/* small in-app cards instead of the phone's own confirm / prompt popups */
+function tfConfirm(msg,o){
+  o=o||{};
+  return new Promise(res=>{
+    const bad=/delete|erase|cannot be undone|replace/i.test(msg);
+    tfCard(String(msg),'',[[o.cancel||'Cancel',()=>res(false)],[o.ok||(bad?'Yes, continue':'OK'),()=>res(true)]]);
+    const d=document.querySelector('.tfd');if(d){d.children[0].style.fontWeight='600';d.children[0].style.fontSize='calc(15px*var(--fs))';d.children[0].style.whiteSpace='pre-line';if(bad)d.querySelector('button.pri').style.background='#ff3b30'}
+  });
+}
+function tfPrompt(msg,def){
+  return new Promise(res=>{
+    document.querySelectorAll('.tfd').forEach(x=>x.remove());
+    const d=document.createElement('div');d.className='tfd';
+    const pin=/PIN/i.test(msg),cp=/^Copy/.test(msg);
+    d.innerHTML='<b></b><input class="tfi"><div class="tfb"><button>'+(cp?'Close':'Cancel')+'</button>'+(cp?'':'<button class="pri">OK</button>')+'</div>';
+    d.children[0].textContent=msg;const i=d.children[1];i.value=def==null?'':def;
+    if(pin){i.type='password';i.inputMode='numeric'}
+    const done=v=>{d.remove();res(v)};
+    d.querySelector('button').onclick=()=>done(null);
+    const ok=d.querySelector('button.pri');if(ok)ok.onclick=()=>done(i.value);
+    i.onkeydown=e=>{if(e.key==='Enter'&&ok)done(i.value)};
+    document.body.appendChild(d);setTimeout(()=>{i.focus();i.select()},50);
+  });
+}
+{const st=document.createElement('style');st.textContent=`
+.tfi{width:100%;box-sizing:border-box;margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--sep);background:var(--bg);color:var(--txt);font:inherit}
+.or{height:auto;min-height:var(--bhh8,640px)}
+.or-r{min-height:120px}
+body[data-tab=home]{overflow-x:hidden;overflow-y:auto}
+`;document.head.appendChild(st)}
