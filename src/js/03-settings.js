@@ -25,9 +25,9 @@ function renderProgress(){
 $('#progress').addEventListener('click',e=>{if(e.target.closest('#rv-open')){revOff=0;openSheet('rev')}});
 const BUILD='__BUILD__';
 function settingsTop(){
-  const nm=S.name||'You',th=S.theme==='light'?'light':'dark',tile=(a,ic,l,on)=>`<button class="qt${on?' on':''}" data-qt="${a}"><span>${ic}</span><b>${l}</b></button>`;
+  const nm=S.name||'You',th=S.theme||'auto',tile=(a,ic,l,on)=>`<button class="qt${on?' on':''}" data-qt="${a}"><span>${ic}</span><b>${l}</b></button>`;
   return `<button class="prof" data-pf="1">${avHTML('pav')}<div class="pin"><b>${esc(nm)}</b><span>${esc(pfLine())}</span><div class="pcb"><i style="width:${pfPct()}%"></i></div><span>${pfPct()}% complete</span></div><em class="chev">›</em></button>
-  <div class="qts">${tile('theme','🌓',th==='dark'?'Dark':'Light',true)}${tile('anim','✨','Motion',S.anim!==false)}${tile('haptics','📳','Haptics',S.haptics!==false)}${tile('backup','💾','Back up',false)}</div>
+  <div class="qts">${tile('theme','🌓',th==='auto'?'Auto':th==='dark'?'Dark':'Light',th!=='auto')}${tile('anim','✨','Motion',S.anim!==false)}${tile('haptics','📳','Haptics',S.haptics!==false)}${tile('backup','💾','Back up',false)}</div>
   <input class="tin sq" id="s-q" placeholder="Search settings" autocomplete="off">`;
 }
 document.addEventListener('input',e=>{
@@ -42,9 +42,8 @@ function renderSettings(){
   const grp=(h,x)=>`<div class="sgrp${S.sgo&&S.sgo[h]?' open':''}"><button class="sgh" data-sgt="${h}"><span class="sgic" style="background:${(SGI[h]||['⚙️','#8e8e93'])[1]}">${(SGI[h]||['⚙️'])[0]}</span><span class="sgt">${h}</span><i>›</i></button><div class="sgb"><div class="sgi"><div class="group">${x}</div></div></div></div>`;
   const k=(n,l)=>sw(`data-k="${n}"`,l,S[n]);
   $('#settings').innerHTML=settingsTop()+
-    grp('Appearance',k('calm','Calm mode')+seg('theme','Theme',[['dark','Dark'],['light','Light']])+
-      `<div class="srow col"><span>Smooth mode</span><div class="seg">${[['auto','Auto'],['on','On'],['off','Off']].map(o=>`<button data-k="perf" data-v="${o[0]}" class="${(S.perf||'auto')===o[0]?'on':''}">${o[1]}</button>`).join('')}</div><small class="sm" style="display:block;margin-top:6px">Turns off blur effects so scrolling stays smooth on slower phones. Auto switches it on for them.</small></div>`+
-      k('todHdr','Time-of-day Home header')+seg('boxStyle','Task box style',[['compact','Compact'],['comfy','Comfortable'],['detail','Detailed']])+seg('addStyle','Add tasks with',[['button','Big + button'],['bar','Input bar']])+k('anim','Animations')+k('haptics','Haptic feedback')+seg('textSize','Text size',[['normal','Normal'],['large','Large'],['xl','Extra large']])+k('leftHand','Left-handed mode')+seg('swipe','Swipe between pages',[['on','On'],['edge','Edges only'],['off','Off']])+k('confirmDel','Ask before deleting'))+
+    grp('Appearance',seg('theme','Theme',[['auto','Auto'],['dark','Dark'],['light','Light']])+
+      `<div class="srow col"><span>Smooth mode</span><div class="seg">${[['auto','Auto'],['on','On'],['off','Off']].map(o=>`<button data-k="perf" data-v="${o[0]}" class="${(S.perf||'auto')===o[0]?'on':''}">${o[1]}</button>`).join('')}</div><small class="sm" style="display:block;margin-top:6px">Turns off blur effects so scrolling stays smooth on slower phones. Auto switches it on for them.</small></div>`+seg('boxStyle','Task box style',[['compact','Compact'],['comfy','Comfortable'],['detail','Detailed']])+seg('addStyle','Add tasks with',[['button','Big + button'],['bar','Input bar']])+k('anim','Animations')+k('haptics','Haptic feedback')+seg('textSize','Text size',[['normal','Normal'],['large','Large'],['xl','Extra large']])+k('leftHand','Left-handed mode')+seg('swipe','Swipe between pages',[['on','On'],['edge','Edges only'],['off','Off']])+k('confirmDel','Ask before deleting'))+
     grp('Reminders',seg('rem','Default reminders for new tasks',OPTS.map(o=>[o[0],SH[o[0]]]),true)+seg('snooze','Snooze length',[[10,'10 min'],[30,'30 min'],[60,'1 hour']])+k('morning','Morning summary')+(S.morning?`<div class="srow"><span>Summary time</span><input class="tin" type="time" data-k="morningTime" value="${S.morningTime}"></div>`:'')+k('weeklyReview','Weekly review (Sunday)')+(S.weeklyReview?`<div class="srow"><span>Review time</span><input class="tin" type="time" data-k="reviewTime" value="${S.reviewTime}"></div>`:'')+btn('notif','Enable notifications'))+
     grp('Tasks',`<div class="srow"><span>Your name</span><input class="tin" id="s-name" placeholder="Optional" value="${esc(S.name)}"></div>`+k('h24','24-hour time')+k('autoPri','Auto high priority when 1 day is left')+seg('ampm','Times like 7:30 with no am/pm',[['contest','PM for contests'],['pm','Always PM'],['am','Always AM']])+k('showDone','Show completed tasks')+seg('noDate','Tasks with no date go to',[['today','Today'],['anytime','Anytime']])+k('tags','Priority, tags and filters'))+
     grp('Money',seg('keepMonths','Keep money data for',[[3,'3 months'],[6,'6 months'],[12,'12 months'],[0,'Forever']])+`<div class="srow"><span>Money data size</span><span class="v">${storageKB()} KB</span></div>`+k('autoCarry','Start each month from what is left')+k('moneyRemind','Daily reminder to log expenses')+(S.moneyRemind?`<div class="srow"><span>Reminder time</span><input class="tin" type="time" data-k="moneyTime" value="${S.moneyTime}"></div>`:'')+seg('monthStart','Budget month starts on day',[[1,'1'],[5,'5'],[10,'10'],[15,'15'],[20,'20'],[25,'25']])+k('hideAmt','Hide amounts')+seg('dailyLimit','Daily spending limit',[[0,'Off'],[100,'₹100'],[200,'₹200'],[300,'₹300'],[500,'₹500']])+k('udharBal','Count udhar in my budget by default'))+
@@ -72,13 +71,14 @@ async function act(a,b){
 }
 $('#settings').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.qt){const a=b.dataset.qt;if(a==='theme'){S.theme=S.theme==='dark'?'light':'dark'}else if(a==='anim'){S.anim=S.anim===false}else if(a==='haptics'){S.haptics=S.haptics===false}else if(a==='backup'){act('bk-now',b);return}saveS();applyTheme();renderSettings();return}
+  if(b.dataset.qt){const a=b.dataset.qt;if(a==='theme'){const m=(PACKS[S.pack]||{}).mode;if(m){S.theme=m==='dark'?'light':'dark';S.pack='default';dropPackAccent()}else S.theme=S.theme==='auto'?'dark':S.theme==='dark'?'light':'auto'}else if(a==='anim'){S.anim=S.anim===false}else if(a==='haptics'){S.haptics=S.haptics===false}else if(a==='backup'){act('bk-now',b);return}saveS();applyTheme();renderSettings();return}
   if(b.dataset.pf){openResume();return}
   if(b.dataset.sgt){S.sgo=S.sgo||{};S.sgo[b.dataset.sgt]=!S.sgo[b.dataset.sgt];saveS();b.parentElement.classList.toggle('open');return}
   if(b.dataset.act){act(b.dataset.act,b);return}
   const k=b.dataset.k;if(!k)return;let v=b.dataset.v;
   if(k==='rem'){v=+v;S.rem=S.rem.includes(v)?S.rem.filter(x=>x!==v):S.rem.concat(v).sort((x,y)=>y-x)}
   else S[k]=(k==='snooze'||k==='monthStart'||k==='dailyLimit'||k==='keepMonths')?+v:v;if(k==='monthStart')mSel=mkey();
+  if(k==='pack'&&PACKS[v]&&PACKS[v].acc){S.accent=PACKS[v].acc;S.accentAuto=false}else if(k==='pack')dropPackAccent();if(k==='theme'&&(PACKS[S.pack]||{}).mode){S.pack='default';dropPackAccent()}if(k==='accent')S.accentAuto=false;if(k==='accentAuto')S.accentAuto=true;
   buzz(8);saveS();applyTheme();renderSettings();setTimeout(sync,0);render();
   if(k==='autoBackup'&&v!=='off')askFsPerm().then(()=>autoBackup(true)).then(()=>renderSettings());
 });
