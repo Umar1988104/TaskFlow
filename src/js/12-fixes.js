@@ -60,17 +60,19 @@ body[data-tab=home]{overflow-x:hidden;overflow-y:auto}
 /* ===== Home v24: the one design. Rings, live cards, shortcuts ===== */
 S.pack='default';S.calm=false;S.accentAuto=false;
 {const st=document.createElement('style');st.textContent=`
-.or{display:flex;flex-direction:column;gap:12px;height:auto;min-height:0;position:relative;font-size:calc(13px*var(--fs))}
+.or{display:flex;flex-direction:column;gap:12px;height:auto;min-height:calc(100vh - 92px - env(safe-area-inset-bottom) - env(safe-area-inset-top));min-height:calc(100dvh - 92px - env(safe-area-inset-bottom) - env(safe-area-inset-top));position:relative;font-size:calc(13px*var(--fs))}
 .or>*{position:relative;z-index:1}
 body[data-tab=home]{overflow-x:hidden;overflow-y:auto}
 body[data-tab=home] #app{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
-.nh-bl{position:absolute!important;z-index:0!important;border-radius:50%;background:var(--blue);opacity:.12;pointer-events:none}
 .nh-c{background:var(--card);border-radius:24px;padding:12px;text-align:left;color:var(--txt);width:100%;animation:nhup .6s ease-out both}
 .nh-t{font-size:calc(11px*var(--fs));color:var(--sub);margin:0}
 .nh-b{font-size:calc(19px*var(--fs));font-weight:600;margin:0;letter-spacing:-.01em}
-.nh-r{display:flex;gap:10px}.nh-r>*{flex:1;min-width:0}
+.nh-hero{flex:1.5 1 auto;display:flex;flex-direction:column;justify-content:center}
+.nh-r{display:flex;gap:10px;flex:1 1 auto}.nh-r .nh-c{display:flex;flex-direction:column;justify-content:space-between}
+.nh-fc{flex:none}.nh-q{margin-top:auto;padding-top:4px}
+.undo,#toast{color:var(--txt);background:var(--card2);border:1px solid var(--sep)}.nh-r>*{flex:1;min-width:0}
 .nh-hd{display:flex;justify-content:space-between;align-items:flex-start;padding-top:4px}
-.nh-hd h2{font-size:calc(27px*var(--fs));font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:2px 0 8px}
+#home .nh-hd h2{font-size:calc(28px*var(--fs));font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:2px 0 8px!important}
 .nh-chip{display:inline-flex;align-items:center;gap:4px;background:var(--card);padding:4px 10px;border-radius:999px;font-size:calc(11px*var(--fs))}
 .nh-chip .ico{width:14px;height:14px;stroke:var(--blue);fill:none;stroke-width:2}
 .nh-av{width:40px;height:40px;border-radius:50%;background:var(--blue);color:var(--onb);font-weight:600;font-size:calc(16px*var(--fs))}
@@ -96,7 +98,6 @@ body[data-tab=home] #app{padding-bottom:calc(84px + env(safe-area-inset-bottom))
 @keyframes nhsway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 @keyframes nhlive{50%{opacity:.25}}
 @keyframes nhup{from{opacity:0;transform:translateY(12px)}}
-@keyframes nhdrift{from{transform:translate(0,0)}to{transform:translate(30px,40px)}}
 @keyframes nhbar{from{width:0}}
 @media (prefers-reduced-motion:reduce){.or *{animation:none!important}}
 `;document.head.appendChild(st)}
@@ -117,8 +118,7 @@ function orbitHTML(){
   const n=nextInfo8(),nxt=n?`<p class="nh-t"><span class="nh-dot"></span>Next up · ${esc(n.txt)}</p><p class="nh-b" data-nx8="${n.t.id}" style="margin:3px 0 8px;line-height:1.2">${esc(n.t.title)}</p><button class="nh-pl" data-nhdone="${n.t.id}">${ic('check')}Done</button>`:`<p class="nh-t"><span class="nh-dot"></span>Next up</p><p class="nh-b" style="margin:3px 0 4px;line-height:1.2">You’re all caught up</p><p class="nh-t">Nothing left for today</p>`;
   const k=.55+.45*gp;
   const Q=(a,i,l)=>`<button ${a}><i>${ic(i)}</i>${l}</button>`;
-  return `<div class="nh-bl" style="width:170px;height:170px;left:-60px;top:170px;animation:nhdrift 9s ease-in-out infinite alternate"></div><div class="nh-bl" style="width:120px;height:120px;right:-50px;top:420px;animation:nhdrift 12s ease-in-out infinite alternate-reverse"></div>
-<div class="nh-hd"><div><p class="nh-t">${dt}${od?` · <a data-hgo="today" style="color:var(--orange)">${od} overdue</a>`:''}</p><h2>${greet}</h2><span class="nh-chip">${ic('flame')}${sk>0?sk+'-day streak':'Start your streak today'}</span></div><button class="nh-av" data-hgo="settings" aria-label="Profile">${esc((nm||'U')[0].toUpperCase())}</button></div>
+  return `<div class="nh-hd"><div><p class="nh-t">${dt}${od?` · <a data-hgo="today" style="color:var(--orange)">${od} overdue</a>`:''}</p><h2>${greet}</h2><span class="nh-chip">${ic('flame')}${sk>0?sk+'-day streak':'Start your streak today'}</span></div><button class="nh-av" data-hgo="settings" aria-label="Profile">${esc((nm||'U')[0].toUpperCase())}</button></div>
 ${al}
 <div class="nh-c nh-hero" style="padding:14px"><div style="display:flex;align-items:center;gap:12px"><button data-hgo="today" aria-label="Open tasks" style="position:relative;width:96px;height:96px;flex:none"><svg viewBox="0 0 110 110" width="96" height="96"><g fill="none" stroke-width="9" stroke-linecap="round" transform="rotate(-90 55 55)">${ring(46,'var(--blue)',pr)}${ring(34,'var(--txt)',bp)}</g></svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(17px*var(--fs));font-weight:600">${Math.round(pr*100)}%</span></button><div style="flex:1;min-width:0">${nxt}</div></div><div class="nh-wk">${wk}</div></div>
 <div class="nh-r"><button class="nh-c" data-hgo="money" style="animation-delay:.2s"><p class="nh-t">Safe to spend today</p><p class="nh-b">${inc>0?inr(pd):'–'}</p><div class="nh-bar"><i style="width:${Math.round(bp*100)}%"></i></div><p class="nh-t">${inc>0?Math.round(bp*100)+'% of budget left':'Set a budget'}</p></button>
