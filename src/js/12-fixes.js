@@ -107,11 +107,12 @@ body[data-tab=home] #app{padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 
 @keyframes nhup{from{opacity:0;transform:translateY(10px)}}
 @keyframes nhgrow{from{transform:scaleY(.1)}}
 @media (prefers-reduced-motion:reduce){.or *{animation:none!important}}
+.or.still .nh-c,.or.still .f,.or.still polyline,.or.still .nh-bars i.t{animation:none!important}
 `;document.head.appendChild(st)}
 const NI={flame:'<path d="M12 12c2-2.96 0-7-1-8 0 3.04-1.77 4.74-3 6-1.23 1.26-2 3.24-2 5a6 6 0 1 0 12 0c0-1.53-1.06-3.94-2-5-1.79 3-2.79 3-4 2z"/>',leaf:'<path d="M5 21c0-9 5-16 16-16 0 9-5 16-16 16zM5 21l8-8"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/>',check:'<path d="M5 12l5 5L20 7"/>',snooze:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',notes:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',wallet:'<path d="M17 8V6a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V7"/><path d="M20 12v4h-4a2 2 0 0 1 0-4h4"/>',mark:'<path d="M9 4h6a2 2 0 0 1 2 2v14l-5-3-5 3V6a2 2 0 0 1 2-2z"/>',cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/>',chart:'<path d="M5 20V10M12 20V4M19 20v-7"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>',play:'<path d="M8 5l11 7-11 7z"/>'};
 const ni=n=>`<svg class="nh-i" viewBox="0 0 24 24" aria-hidden="true">${NI[n]||''}</svg>`;
 const ring=(r,col,p)=>{const C=Math.round(6.2832*r);return `<circle cx="55" cy="55" r="${r}" stroke="var(--sep)"/><circle cx="55" cy="55" r="${r}" class="f" stroke="${col}" stroke-dasharray="${C}" stroke-dashoffset="${Math.round(C*(1-Math.max(0,Math.min(1,p))))}"/>`};
-function orbitHome(){const el=$('#home');if(!el)return;try{setVars8()}catch(e){}el.className='or-home';el.innerHTML='<div class="or">'+orbitHTML()+'</div>'}
+function orbitHome(){const el=$('#home');if(!el)return;try{setVars8()}catch(e){}el.className='or-home';const still=el.dataset.nht&&Date.now()-(+el.dataset.nht)<120000;if(!still)el.dataset.nht=Date.now();el.innerHTML='<div class="or'+(still?' still':'')+'">'+orbitHTML()+'</div>'}
 function orbitHTML(){
   const now=new Date(),td=ymd(now),L=loadLog(),ds=new Set(L.map(x=>x.d));
   const done=L.filter(x=>x.d===td).length,pend=tasks.filter(t=>!t.done&&['Overdue','Today'].includes(group(t))),left=pend.length,tot=done+left,pr=tot?done/tot:0;
@@ -130,7 +131,9 @@ function orbitHTML(){
   const greet=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(nm?', '+esc(nm):''),dt=now.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'long'});
   const wd=(now.getDay()+6)%7,wk='MTWTFSS'.split('').map((c,i)=>{const k=ymd(addDays(now,i-wd));return `<div>${c}<i class="${k===td?'n':''}${ds.has(k)&&k!==td?'d':''}"></i></div>`}).join('');
   let al='';try{const a=smart8([],[]);if(a)al=`<button class="nh-al" ${a.a}><span><b>${esc(a.t)}</b>${esc(a.s||'')}</span></button>`}catch(e){}
-  const n=nextInfo8();
+  let n=null;try{const c=nextInfo8();if(c&&pend.some(t=>t.id===c.t.id))n=c}catch(e){}
+  if(!n&&pend.length){const nw=Date.now(),key=t=>t.start?(baseAt(t)>=nw?baseAt(t):2e15+baseAt(t)):(group(t)==='Overdue'?2e15:1e15),t=[...pend].sort((x,y)=>key(x)-key(y))[0];
+    n={t,txt:t.start&&baseAt(t)>=nw?'in '+fmtIn(baseAt(t)-nw):(group(t)==='Overdue'?'overdue':'anytime today')}}
   const nxt=n?`<p class="nh-t"><span class="nh-dot"></span>Next up · ${esc(n.txt)}</p><p class="nh-b" data-nx8="${n.t.id}" style="margin:4px 0 12px;font-size:calc(21px*var(--fs))">${esc(n.t.title)}</p><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="nh-pl p" data-nhdone="${n.t.id}">${ni('check')}Done</button><button class="nh-pl" data-nhsnooze="${n.t.id}">${ni('snooze')}Snooze</button></div>`:`<p class="nh-t"><span class="nh-dot"></span>Next up</p><p class="nh-b" style="margin:3px 0 4px">You’re all caught up</p><p class="nh-t">Nothing left for today</p>`;
   const rest=pend.filter(t=>!n||t.id!==n.t.id).sort((a,b)=>(a.start||'99').localeCompare(b.start||'99')).slice(0,3),tom=tasks.filter(t=>!t.done&&group(t)==='Tomorrow').sort((a,b)=>(a.start||'99').localeCompare(b.start||'99')).slice(0,Math.max(0,3-rest.length)),tomRows=tom.map(t=>`<div class="nh-row"><span class="nh-ck dim"></span><span class="nh-tt" data-nx8="${t.id}">${esc(t.title)}</span><span class="nh-tm">Tomorrow${t.start?' · '+t12(t.start):''}</span></div>`).join('');
   const rows0=rest.map(t=>`<div class="nh-row"><button class="nh-ck" data-nhdone="${t.id}" aria-label="Complete"></button><span class="nh-tt" data-nx8="${t.id}">${esc(t.title)}</span><span class="nh-tm">${t.start?t12(t.start):'Anytime'}</span></div>`).join('');const rows=(rows0+tomRows)||`<div class="nh-row"><span class="nh-tt nh-t">Nothing else planned. Enjoy your day.</span></div>`;
