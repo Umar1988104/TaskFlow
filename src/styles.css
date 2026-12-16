@@ -1,6 +1,6 @@
 
 :root{--fs:1;--bg:#fff;--card:#f3f3f5;--txt:#1a1a1c;--sub:#6e6e73;--sep:rgba(0,0,0,.1);--blue:#2f73e8;--onb:#fff;--card2:#e9e9ec;--red:#ff3b30;--orange:#ff9500;--green:#34c759;--bar:rgba(255,255,255,.96);--tabh:56px;--shadow:none}
-:root[data-theme=dark]{--bg:#000;--card:#0e0e10;--card2:#18181b;--txt:#f5f5f7;--sub:#8e8e93;--sep:#1f1f23;--blue:#c8ff4d;--onb:#0b0b0d;--bar:rgba(0,0,0,.97);--shadow:none}
+:root[data-theme=dark]{--bg:#000;--card:#0a0a0c;--card2:#141417;--txt:#f5f5f7;--sub:#8e8e93;--sep:#1d1d21;--blue:#c8ff4d;--onb:#0b0b0d;--bar:rgba(0,0,0,.97);--shadow:none}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
 body{font-family:-apple-system,"SF Pro Text","Inter",Roboto,system-ui,sans-serif;background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased}
