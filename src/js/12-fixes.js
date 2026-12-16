@@ -167,8 +167,24 @@ function toggleDone(t,row){
   setTimeout(()=>{
     pushUndo(was?'Marked not done':'Task completed');
     if(!was)logDone(t);
-    else{const L=loadLog(),td=ymd(new Date());for(let j=L.length-1;j>=0;j--)if(L[j].id===t.id&&L[j].d===td){L.splice(j,1);saveLog(L);break}}
+    else unlogDone(t);
     t.done=!was;Store.save(tasks);render();if(t.done)try{dayDone()}catch(e){}
   },300);
   if(!was)burst(ck);
 }
+
+/* ===== Add / details v23: smarter quick-add, and "Mark as not done" updates stats ===== */
+function unlogDone(t){const L=loadLog(),td=ymd(new Date());for(let j=L.length-1;j>=0;j--)if(L[j].id===t.id&&L[j].d===td){L.splice(j,1);saveLog(L);break}}
+{const MN=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'],EXP=new RegExp('\\b(today|aaj|tonight|tod)\\b|\\d{1,2}\\s*('+MN.join('|')+')|\\b('+MN.join('|')+')[a-z]*\\s*\\d|\\d{4}-\\d\\d|\\d{1,2}[\\/.-]\\d{1,2}|\\b(mon|tue|wed|thu|fri|sat|sun)[a-z]*\\b','i');
+  const _p=parse;
+  parse=function(text){
+    let x=String(text||''),hi=false;const now=new Date();
+    if(/!{2,}/.test(x)){hi=true;x=x.replace(/!{2,}/g,' ').replace(/\s+/g,' ').trim()}
+    x=x.replace(/\bin\s+(\d{1,3})\s*(min(?:ute)?s?|h(?:ou)?rs?)\b/i,(m,n,u)=>{const d=new Date(now.getTime()+ +n*(/^h/i.test(u)?60:1)*60000);return 'at '+pad(d.getHours())+':'+pad(d.getMinutes())+(ymd(d)!==ymd(now)?' tomorrow':'')});
+    x=x.replace(/\bnext week\b/i,()=>{const d=addDays(now,7);return d.getDate()+' '+MN[d.getMonth()]+(d.getFullYear()!==now.getFullYear()?' '+d.getFullYear():'')});
+    const r=_p(x);
+    if(r&&!r.error){if(hi&&!r.pri)r.pri='high';
+      if(r.start&&!r.any&&r.date===ymd(now)&&!EXP.test(String(text))&&baseAt(r)<Date.now())r.date=ymd(addDays(now,1))}
+    return r}}
+{const b=$('#d-done'),nb=b.cloneNode(true);b.replaceWith(nb);
+  nb.addEventListener('click',()=>{const t=tasks.find(x=>x.id===curId);if(!t)return;buzz(t.done?'tap':'ok');pushUndo(t.done?'Marked not done':'Task completed');if(!t.done)logDone(t);else unlogDone(t);t.done=!t.done;Store.save(tasks);closeAll();render()})}
