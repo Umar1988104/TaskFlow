@@ -17,8 +17,8 @@ html[data-nat] #splash{display:none!important}
 </style>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
-<!--var BV='2026.12.16.55'-->
-<meta name="app-version" content="2026.12.16.55">
+<!--var BV='2026.12.16.57'-->
+<meta name="app-version" content="2026.12.16.57">
 <script>try{var __o=JSON.parse(localStorage.getItem('taskflow.ota')||'null'),__m=document.querySelector('meta[name=app-version]');if(__o&&__m&&__o.v>__m.content){document.documentElement.classList.add('otaw');setTimeout(function(){document.documentElement.classList.remove('otaw')},3500)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
@@ -8573,10 +8573,39 @@ function unlogDone(t){const L=loadLog(),td=ymd(new Date());for(let j=L.length-1;
     return r}}
 {const b=$('#d-done'),nb=b.cloneNode(true);b.replaceWith(nb);
   nb.addEventListener('click',()=>{const t=tasks.find(x=>x.id===curId);if(!t)return;buzz(t.done?'tap':'ok');pushUndo(t.done?'Marked not done':'Task completed');if(!t.done)logDone(t);else unlogDone(t);t.done=!t.done;Store.save(tasks);closeAll();render()})}
+
+/* ===== Add (+) v23: understands "spent 50 on tea", "paid 200 for lunch", "recharge 299 jio" and income ===== */
+{const _c=aaClassify,NUM='(?:₹|rs\\.?\\s?)?(\\d+(?:\\.\\d{1,2})?)\\s*(?:rs|rupees|₹)?',
+  DT2=/\b(today|tonight|tomorrow|tmrw|tmr|monday|tuesday|wednesday|thursday|friday|saturday|sunday|next|week|weekend|morning|evening|noon|midnight|am|pm|at\s+\d|\d{1,2}:\d{2}|\d{1,2}(st|nd|rd|th))\b|\d\s?(am|pm)\b/i,
+  INC=/\b(received|credited|salary|stipend|bonus|income|earned|refund|cashback|pocket money)\b/i,
+  TASKV=/^(buy|call|pay|send|submit|finish|complete|read|study|revise|email|book|attend|clean|renew|solve|write|practice|learn|do|make|prepare|meet|watch|go|visit)\b/i,
+  UNIT='(?!(?:min|mins|minutes|hours?|hrs?|days?|am|pm|km|kg|times|people|pages?|problems?|questions?|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|mon|tue|wed|thu|fri|sat|sun)\\b)';
+  aaClassify=function(t){
+    let x=String(t||'').trim();if(!x)return null;
+    if(INC.test(x)&&!DT2.test(x)){const m=x.match(/(?:₹|rs\.?\s?)?(\d+(?:\.\d{1,2})?)/i);
+      if(m){let d=x.replace(m[0],' ').replace(/(?:₹|\brs\.?|\brupees)/ig,' ').replace(/\b(received|credited|got|earned|from|for|as|of|my)\b/ig,' ').replace(/\s+/g,' ').trim();d=d?d[0].toUpperCase()+d.slice(1):'Income';
+        const exp={a:+m[1],d},ov=AA.ov;return{type:ov&&ov!=='income'?(ov==='expense'?'expense':ov):'income',exp,auto:'income',inc:true}}}
+    x=x.replace(new RegExp('^(?:spent|spend|paid|gave|expense)\\s+'+NUM+'\\s*(?:on|for|to|at|in)?\\s*(.+)$','i'),'$2 $1')
+       .replace(new RegExp('^(?:spent|paid)\\s+(.+?)\\s+'+NUM+'$','i'),'$1 $2');
+    if(!TASKV.test(x))x=x.replace(new RegExp('^([a-z][a-z ]*?)\\s+(?:₹|rs\\.?\\s?)?(\\d{2,}(?:\\.\\d{1,2})?)\\s+'+UNIT+'([a-z][a-z ]*)$','i'),'$1 $3 $2');
+    return _c(x)}}
+function a8Pv(){const i=$('#a8-in'),pv=$('#a8-pv'),c=aaClassify(i.value);if(!c){pv.hidden=true;return}pv.hidden=false;
+  pv.innerHTML=(c.type==='income'?`${ic('save')}<span>Income · ${inr(c.exp.a)} · ${esc(c.exp.d)}</span>`:c.type==='expense'?`${ic('spend')}<span>Expense · ${inr(c.exp.a)} · ${esc(c.exp.d)}</span>`:c.type==='task'?`${ic('check')}<span>Task · ${esc(i.value.trim())}</span>`:`${ic('note')}<span>Note</span>`)+'<em>change</em>'}
+function a8Cycle(){const i=$('#a8-in'),c=aaClassify(i.value);if(!c)return;const order=(c.exp?(c.inc?['income','expense']:['expense']):[]).concat(['task','note']),k=order.indexOf(c.type);AA.ov=order[(k+1)%order.length];a8Pv();buzz('tap')}
+function a8Commit(){
+  const i=$('#a8-in'),txt=i.value.trim(),c=aaClassify(txt);if(!c){i.focus();return}
+  if(c.type==='task'){$('#in').value=txt;const tk=addTask(null,null,true);flash(tk?'Task added':'Could not add the task')}
+  else if(c.type==='income'){M.tx.push({id:uid(),amt:c.exp.a,desc:c.exp.d,b:'',acc:'',ib:'',ia:'',date:TODAY(),kind:'inc'});saveM();renderMoney();flash('Income added · '+inr(c.exp.a)+' · '+c.exp.d)}
+  else if(c.type==='expense'){
+    const key=c.exp.d.toLowerCase(),prev=M.tx.slice().reverse().find(t=>t.kind==='exp'&&(t.desc||'').toLowerCase()===key&&!t.lid&&!t.ref);
+    M.tx.push({id:uid(),amt:c.exp.a,desc:c.exp.d,b:prev?prev.b||'':'',acc:prev?prev.acc||'':'',date:TODAY(),kind:'exp'});saveM();renderMoney();flash('Expense added · '+inr(c.exp.a)+' · '+c.exp.d)}
+  else{mkNote8('',txt);flash('Saved as a note')}
+  buzz('ok');i.value='';AA.ov='';closeAll();render();if(tab==='home')renderHome();if(tab==='notes')renderNotes();
+}
 </script>
 <script>
 (function(){
-  var BV='2026.12.16.55';window.__BV=BV;
+  var BV='2026.12.16.57';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
