@@ -344,7 +344,7 @@ function ftSave(){try{localStorage.setItem('tf_ft',JSON.stringify(FT.run?{min:FT
 const ftRemain=()=>FT.run?Math.max(0,Math.round((FT.end-Date.now())/1000)):(FT.left||FT.min*60);
 const ftFmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 function ftDone(silent){
-  const log=jget('tf_focuslog',[]);log.push({d:TODAY(),min:FT.min,task:FT.task});jset('tf_focuslog',log);
+  const log=jget('tf_focuslog',[]);log.push({d:FT.end?ymd(new Date(FT.end)):TODAY(),min:FT.min,task:FT.task});jset('tf_focuslog',log);
   FT.run=false;FT.end=0;FT.left=0;ftSave();buzz('ok');if(!silent)confetti();flash('Focus session done · '+FT.min+' min');ftDraw();try{render()}catch(e){}
 }
 function ftDraw(){
@@ -358,7 +358,11 @@ function ftDraw(){
 }
 setInterval(()=>{if(FT.run){if(Date.now()>=FT.end)ftDone();else ftDraw()}},500);
 function ftToggle(){if(FT.run){FT.left=ftRemain();FT.run=false;FT.end=0}else{const s=FT.left||FT.min*60;FT.end=Date.now()+s*1000;FT.run=true;FT.left=0;buzz('tap')}ftSave();ftDraw()}
-function ftReset(){FT.run=false;FT.end=0;FT.left=0;ftSave();ftDraw()}
+function ftReset(){
+  const el=Math.floor((FT.tot-ftRemain())/60);
+  if(el>=1&&(FT.run||FT.left)){const log=jget('tf_focuslog',[]);log.push({d:TODAY(),min:el,task:FT.task});jset('tf_focuslog',log);flash('Logged '+el+' min of focus')}
+  FT.run=false;FT.end=0;FT.left=0;ftSave();ftDraw();try{render()}catch(e){}
+}
 function openTimer(){ftDraw();openSheet('ft')}
 
 /* ---------- split bills ---------- */
