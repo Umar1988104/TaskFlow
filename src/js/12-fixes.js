@@ -218,3 +218,14 @@ function a8Commit(){
   else{mkNote8('',txt);flash('Saved as a note')}
   buzz('ok');i.value='';AA.ov='';closeAll();render();if(tab==='home')renderHome();if(tab==='notes')renderNotes();
 }
+
+/* ===== More hub v23: same palette as the rest of the app, no purple gradients ===== */
+{const st=document.createElement('style');st.textContent=`
+#hub,body.lite #hub{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+#hub .hbw,#hub .hbw.gdn{background:var(--card)!important;color:var(--txt)!important;box-shadow:none!important;border:1px solid var(--sep)}
+#hub .hbw::after{background:var(--blue)}
+#hub .hbw i{background:var(--bg);box-shadow:none;border:1px solid var(--sep);color:var(--blue)}
+#hub .hbw small{color:var(--sub)}
+#hub .hbt{background:var(--card);border:1px solid var(--sep);box-shadow:none}
+#hub .hbt i{background:var(--bg)!important;color:var(--blue)!important;box-shadow:none!important;border:1px solid var(--sep)}
+`;document.head.appendChild(st)}

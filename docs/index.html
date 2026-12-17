@@ -17,8 +17,8 @@ html[data-nat] #splash{display:none!important}
 </style>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
-<!--var BV='2026.12.16.58'-->
-<meta name="app-version" content="2026.12.16.58">
+<!--var BV='2026.12.16.59'-->
+<meta name="app-version" content="2026.12.16.59">
 <script>try{var __o=JSON.parse(localStorage.getItem('taskflow.ota')||'null'),__m=document.querySelector('meta[name=app-version]');if(__o&&__m&&__o.v>__m.content){document.documentElement.classList.add('otaw');setTimeout(function(){document.documentElement.classList.remove('otaw')},3500)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
@@ -8603,10 +8603,21 @@ function a8Commit(){
   else{mkNote8('',txt);flash('Saved as a note')}
   buzz('ok');i.value='';AA.ov='';closeAll();render();if(tab==='home')renderHome();if(tab==='notes')renderNotes();
 }
+
+/* ===== More hub v23: same palette as the rest of the app, no purple gradients ===== */
+{const st=document.createElement('style');st.textContent=`
+#hub,body.lite #hub{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+#hub .hbw,#hub .hbw.gdn{background:var(--card)!important;color:var(--txt)!important;box-shadow:none!important;border:1px solid var(--sep)}
+#hub .hbw::after{background:var(--blue)}
+#hub .hbw i{background:var(--bg);box-shadow:none;border:1px solid var(--sep);color:var(--blue)}
+#hub .hbw small{color:var(--sub)}
+#hub .hbt{background:var(--card);border:1px solid var(--sep);box-shadow:none}
+#hub .hbt i{background:var(--bg)!important;color:var(--blue)!important;box-shadow:none!important;border:1px solid var(--sep)}
+`;document.head.appendChild(st)}
 </script>
 <script>
 (function(){
-  var BV='2026.12.16.58';window.__BV=BV;
+  var BV='2026.12.16.59';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
