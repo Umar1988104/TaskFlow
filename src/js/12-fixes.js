@@ -251,3 +251,16 @@ S.focusGoal=+S.focusGoal||60;
 .sgic{background:var(--bg)!important;color:var(--blue);border:1px solid var(--sep);display:inline-flex;align-items:center;justify-content:center}
 .sgic svg{width:20px;height:20px}.sgic .ico{stroke:currentColor;fill:none;stroke-width:2}
 `;document.head.appendChild(st)}
+
+/* ===== Profile, resume, habits, garden v23: no purple, one palette ===== */
+{const st=document.createElement('style');st.textContent=`
+:root{--brand:var(--blue);--brand2:var(--blue);--kglow:none}
+.rs-ed,.rsi-b button:first-child,.rs-imp,#rsp button,.gd-ok,.kit-btn,.nx8.pill,.ucz-bar button[data-uz=share],.hx-add b{background:var(--blue)!important;color:var(--onb)!important;box-shadow:none!important}
+.rs-hero,.hx-hero,.safe{background:var(--card)!important;color:var(--txt)!important;border:1px solid var(--sep);box-shadow:none!important}
+.rs-hero h2{color:var(--txt)!important}
+.rs-hero::before{background:var(--blue)}
+.rs-p{background:var(--bg);color:var(--txt);border:1px solid var(--sep);box-shadow:none}
+.rs-lk .rs-p{background:var(--blue);color:var(--onb);box-shadow:none}
+.rs-goal,.rsi{background:var(--card)!important;border:1px solid var(--sep);box-shadow:none}
+.hx-h em{color:var(--txt);background:var(--sep)}
+`;document.head.appendChild(st)}
