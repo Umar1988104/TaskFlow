@@ -8,15 +8,15 @@ function heatHTML(){
 }
 function renderProgress(){
   const t=stats(),mx=Math.max(1,...t.w.map(x=>x.c)),ws=weekStats(mondayOf(new Date())),td=ymd(new Date());
-  const open=tasks.filter(x=>!x.done).length,over=tasks.filter(x=>!x.done&&!x.repeat&&x.date&&!x.any&&x.date<td).length;
+  const open=tasks.filter(x=>!x.done).length,over=tasks.filter(x=>group(x)==='Overdue').length;
   const cnts=tasks.filter(x=>x.cnt&&!x.done),goals=M.goals||[];
   const tile=(ic,v,l,c)=>`<div class="pst"><span>${ic}</span><b${c?` style="color:${c}"`:''}>${v}</b><small>${l}</small></div>`;
   const gc=cnts.map(x=>{const i=cntInfo(x);return `<div class="pgl"><div class="pgt"><b>${esc(x.title)}</b><span>${x.cnt.done}/${x.cnt.target}</span></div><div class="pgb"><i style="width:${i.pct}%"></i></div><small>${i.left} left${i.pace?' · '+i.pace:''}</small></div>`}).join('')
-    +goals.map(g=>`<div class="pgl"><div class="pgt"><b>🎯 ${esc(g.name)}</b><span>${goalPct(g)}%</span></div><div class="pgb g"><i style="width:${goalPct(g)}%"></i></div><small>${inr(g.saved||0)} of ${inr(g.target)}</small></div>`).join('');
-  $('#progress').innerHTML=`<div class="hh ph"><div class="hht"><div style="min-width:0"><small>Keep it going</small><h2>🔥 ${t.streak} day streak</h2><p>${ws.done} done this week · ${ws.ok==null?'no on-time data yet':ws.ok+'% on time'}</p></div><div class="hring" style="--p:${ws.ok||0}"><b>${ws.ok==null?'–':ws.ok+'%'}</b><small>on time</small></div></div></div>
+    +goals.map(g=>`<div class="pgl"><div class="pgt"><b>${ni('target')} ${esc(g.name)}</b><span>${goalPct(g)}%</span></div><div class="pgb g"><i style="width:${goalPct(g)}%"></i></div><small>${inr(g.saved||0)} of ${inr(g.target)}</small></div>`).join('');
+  $('#progress').innerHTML=`<div class="hh ph"><div class="hht"><div style="min-width:0"><small>Keep it going</small><h2>${ni('flame')} ${t.streak} day streak</h2><p>${ws.done} done this week · ${ws.ok==null?'no on-time data yet':ws.ok+'% on time'}</p></div><div class="hring" style="--p:${ws.ok||0}"><b>${ws.ok==null?'–':ws.ok+'%'}</b><small>on time</small></div></div></div>
   <button class="revc" id="rv-open"><div><small>Weekly review</small><b>${ws.done} done this week</b><span>${ws.ok==null?'Complete tasks to see your stats':ws.ok+'% on time'}</span></div><em>›</em></button>
   <button class="revc wrc" id="wr-open"><div><small>Wrapped</small><b>${wrKeys().length?wrKeys().length+(wrKeys().length===1?' month':' months')+' to relive':'Your first Wrapped is coming'}</b><span>${wrKeys().length?'Latest: '+wrName(wrKeys()[0]):'Ready after your first full month'}</span></div><em>›</em></button>
-  <div class="pgrid">${tile('✅',t.week,'Done, 7 days')}${tile('⏱',t.ok,'On time')}${tile('📌',open,'Open tasks')}${tile('⚠️',over,'Overdue',over?'var(--red)':'')}</div>
+  <div class="pgrid">${tile(ni('check'),t.week,'Done, 7 days')}${tile(ni('timer'),t.ok,'On time')}${tile(ni('mark'),open,'Open tasks')}${tile(ni('alert'),over,'Overdue',over?'var(--red)':'')}</div>
   <div class="pc"><div class="pch"><b>Last 7 days</b><span>${t.week} done</span></div><div class="pbars">${t.w.map(x=>`<div class="${x.k===td?'td':''}"><b>${x.c||''}</b><i style="height:0" data-h="${Math.round(x.c/mx*100)}"></i><em>${new Date(x.k+'T00:00:00').toLocaleDateString('en-IN',{weekday:'narrow'})}</em></div>`).join('')}</div></div>
   <div class="pc"><div class="pch"><b>Goals and counters</b><span>${cnts.length+goals.length||''}</span></div>${gc||'<div class="sm" style="padding:6px 2px">Add a counter to a task or create a savings goal and its progress shows here.</div>'}</div>
   <div class="pc"><div class="pch"><b>Last 17 weeks</b><span>consistency</span></div>${heatHTML()}</div>`;
