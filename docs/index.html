@@ -17,8 +17,8 @@ html[data-nat] #splash{display:none!important}
 </style>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
-<!--var BV='2026.12.16.57'-->
-<meta name="app-version" content="2026.12.16.57">
+<!--var BV='2026.12.16.58'-->
+<meta name="app-version" content="2026.12.16.58">
 <script>try{var __o=JSON.parse(localStorage.getItem('taskflow.ota')||'null'),__m=document.querySelector('meta[name=app-version]');if(__o&&__m&&__o.v>__m.content){document.documentElement.classList.add('otaw');setTimeout(function(){document.documentElement.classList.remove('otaw')},3500)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
@@ -8405,7 +8405,8 @@ function tfCard(title,msg,btns){
   document.body.appendChild(d);
 }
 function flash(m,label,fn){
-  if(label&&fn){const mm=/^Update (.+) is ready$/.exec(m);tfCard(mm?'Update available':m,mm?'Version '+mm[1]+' is ready to install.':'',[['Later'],[label,fn]]);return}
+  const mm=label&&fn&&/^Update (.+) is ready$/.exec(String(m));
+  if(mm){tfCard('Update available','Version '+mm[1]+' is ready to install.',[['Later'],[label,fn]]);return}
   toastShow(m,label,fn);
 }
 window.alert=m=>toastShow(String(m));
@@ -8605,7 +8606,7 @@ function a8Commit(){
 </script>
 <script>
 (function(){
-  var BV='2026.12.16.57';window.__BV=BV;
+  var BV='2026.12.16.58';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);

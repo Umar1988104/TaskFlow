@@ -20,7 +20,8 @@ function tfCard(title,msg,btns){
   document.body.appendChild(d);
 }
 function flash(m,label,fn){
-  if(label&&fn){const mm=/^Update (.+) is ready$/.exec(m);tfCard(mm?'Update available':m,mm?'Version '+mm[1]+' is ready to install.':'',[['Later'],[label,fn]]);return}
+  const mm=label&&fn&&/^Update (.+) is ready$/.exec(String(m));
+  if(mm){tfCard('Update available','Version '+mm[1]+' is ready to install.',[['Later'],[label,fn]]);return}
   toastShow(m,label,fn);
 }
 window.alert=m=>toastShow(String(m));
