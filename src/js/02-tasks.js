@@ -375,14 +375,14 @@ let E=null;
 const CATS=['Task','Contest','Homework','Assignment','Exam'];
 function openEdit(){
   const t=tasks.find(x=>x.id===curId);if(!t)return;
-  E={any:!!t.any,sid:t.sid||'',date:t.date||ymd(new Date()),start:t.start||null,end:t.end||null,cat:t.category,pri:t.pri||'',days:effDays(t).slice(),rem:(t.rem||[]).slice()};
+  E={mon:t.repeat==='monthly',any:!!t.any,sid:t.sid||'',date:t.date||ymd(new Date()),start:t.start||null,end:t.end||null,cat:t.category,pri:t.pri||'',days:effDays(t).slice(),rem:(t.rem||[]).slice()};
   $('#e-title').value=t.title;$('#e-desc').value=t.desc||'';$('#e-tags').value=(t.tags||[]).join(', ');$('#e-ct').value=t.cnt?t.cnt.target:'';$('#e-cd').value=t.cnt?t.cnt.done:'';drawEdit();openSheet('edit');
 }
 function drawEdit(){
   $('#e-any').checked=!!E.any;['#e-date','#e-st','#e-en'].forEach(i=>$(i).style.display=E.any?'none':'');$('#e-date-v').textContent=fullDate(E.date);$('#e-st-v').textContent=E.start?t12(E.start):'None';$('#e-en-v').textContent=E.start&&E.end?t12(E.end):'None';
   $('#e-en').style.opacity=E.start?1:.4;
   $('#e-days').innerHTML=['S','M','T','W','T','F','S'].map((l,i)=>`<button data-d="${i}" class="${E.days.includes(i)?'on':''}">${l}</button>`).join('');
-  $('#e-rt').textContent=E.days.length?'Repeats: '+repTxt({repeat:'days',days:E.days.slice().sort()}):'Does not repeat';
+  $('#e-rt').textContent=E.days.length?'Repeats: '+repTxt({repeat:'days',days:E.days.slice().sort()}):(E.mon?'Repeats monthly':'Does not repeat');
   $('#e-rem').innerHTML=OPTS.map(o=>`<button data-r="${o[0]}" class="${E.rem.includes(o[0])?'on':''}">${SH[o[0]]}</button>`).join('');
   $('#e-cat').innerHTML=CATS.map(c=>`<button data-c="${c}" class="${c===E.cat?'on':''}">${c}</button>`).join('');
   $('#e-pri').innerHTML=[['','None'],['low','Low'],['med','Medium'],['high','High']].map(x=>`<button data-pr="${x[0]}" class="${x[0]===E.pri?'on':''}">${x[1]}</button>`).join('');
@@ -408,7 +408,7 @@ $('#e-save').addEventListener('click',()=>{
   {const tg=Math.round(+$('#e-ct').value||0);if(tg>0){t.cnt={target:tg,done:Math.max(0,Math.min(tg,Math.round(+$('#e-cd').value||0)))};if(t.cnt.done>=tg&&!t.done){logDone(t);t.done=true}}else delete t.cnt}
   const d=E.days.slice().sort();
   if(!E.any&&d.length){t.repeat=d.length===7?'daily':'days';t.days=d.length===7?null:d;let x=new Date(t.date+'T00:00:00');for(let g=0;g<8&&!d.includes(x.getDay());g++)x=addDays(x,1);t.date=ymd(x)}
-  else{t.repeat=null;t.days=null}
+  else if(!(E.mon&&!E.any)){t.repeat=null;t.days=null}
   delete t.snooze;t.fired=fireTimes(t).filter(f=>f<=Date.now());
   Store.save(tasks);buzz(10);render();closeTop();
 });

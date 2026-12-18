@@ -183,7 +183,16 @@ function unlogDone(t){const L=loadLog(),td=ymd(new Date());for(let j=L.length-1;
     if(/!{2,}/.test(x)){hi=true;x=x.replace(/!{2,}/g,' ').replace(/\s+/g,' ').trim()}
     x=x.replace(/\bin\s+(\d{1,3})\s*(min(?:ute)?s?|h(?:ou)?rs?)\b/i,(m,n,u)=>{const d=new Date(now.getTime()+ +n*(/^h/i.test(u)?60:1)*60000);return 'at '+pad(d.getHours())+':'+pad(d.getMinutes())+(ymd(d)!==ymd(now)?' tomorrow':'')});
     x=x.replace(/\bnext week\b/i,()=>{const d=addDays(now,7);return d.getDate()+' '+MN[d.getMonth()]+(d.getFullYear()!==now.getFullYear()?' '+d.getFullYear():'')});
+    let mon=false,dom=0,est=0;
+    x=x.replace(/\b(?:every\s+month|monthly|each\s+month)\b/i,()=>{mon=true;return ' '});
+    {const m=x.match(/\bevery\s+(\d{1,2})(?:st|nd|rd|th)\b/i)||(mon&&x.match(/\b(?:on\s+(?:the\s+)?)?(\d{1,2})(?:st|nd|rd|th)\b/i));if(m){dom=Math.min(31,Math.max(1,+m[1]));mon=true;x=x.replace(m[0],' ')}}
+    x=x.replace(/\b(?:for\s+)?(\d+(?:\.\d+)?)\s*(min(?:ute)?s?|h(?:ou)?rs?)\b/i,(m0,n,u)=>{const v=Math.round(+n*(/^h/i.test(u)?60:1));if(v>=5&&v<=720){est=v;return ' '}return m0});
+    x=x.replace(/\s+/g,' ').trim();
     const r=_p(x);
+    if(r&&!r.error&&est){r.est=est;if(r.start&&!r.end){const[h,mi]=r.start.split(':').map(Number),e=h*60+mi+est;if(e<1440)r.end=pad(Math.floor(e/60))+':'+pad(e%60)}}
+    if(r&&!r.error&&mon){const td0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),base=r.date&&!r.any?new Date(r.date+'T00:00:00'):td0;dom=dom||base.getDate();
+      let d=null;for(let k=0;k<3&&!d;k++){const y=td0.getFullYear(),mo=td0.getMonth()+k,dim=new Date(y,mo+1,0).getDate(),c=new Date(y,mo,Math.min(dom,dim));if(c>=td0&&!(ymd(c)===ymd(now)&&r.start&&baseAt({date:ymd(c),start:r.start})<Date.now()))d=c}
+      r.repeat='monthly';r.days=[dom];r.any=false;r.date=ymd(d)}
     if(r&&!r.error){if(hi&&!r.pri)r.pri='high';
       if(r.start&&!r.any&&r.date===ymd(now)&&!EXP.test(String(text))&&baseAt(r)<Date.now())r.date=ymd(addDays(now,1))}
     return r}}
@@ -264,3 +273,30 @@ S.focusGoal=+S.focusGoal||60;
 .rs-goal,.rsi{background:var(--card)!important;border:1px solid var(--sep);box-shadow:none}
 .hx-h em{color:var(--txt);background:var(--sep)}
 `;document.head.appendChild(st)}
+
+/* ===== Focus screen, Next-up pill, wallet screens v23: follow the theme (no fixed dark navy / black) ===== */
+{const st=document.createElement('style');st.textContent=`
+#ft{background:var(--bg)!important;color:var(--txt)}
+#ft .grab{background:var(--sep)}
+#ft h3,#ft h4,#ft #ft-log{color:var(--sub)!important}
+#ft-x{background:var(--card);color:var(--txt);border:1px solid var(--sep)}
+#ft #ft-p{background:var(--card)!important;border:1px solid var(--sep)}
+#ft #ft-p button{color:var(--sub)!important}
+#ft #ft-p button.on,#ft #ft-k button.on{background:var(--blue)!important;color:var(--onb)!important}
+#ft #ft-k button{background:var(--card)!important;color:var(--txt)!important;border:1px solid var(--sep)}
+#ft .ftr .bg{stroke:var(--sep)}#ft .ftr .fg{stroke:var(--blue)}
+#ft .ftr b{color:var(--txt);text-shadow:none}
+#ft .pbtn{background:var(--blue)!important;color:var(--onb)!important}
+#ft .tbtn{color:var(--sub)!important}
+.nx8{background:var(--card);color:var(--txt);border:1px solid var(--sep)}
+.nx8.open,.nx8.pill{background:var(--blue)!important;color:var(--onb);box-shadow:none!important}
+#wlo:not(.vw){background:var(--bg);color:var(--txt)}
+#wlo:not(.vw) button{color:var(--txt)}
+`;document.head.appendChild(st)}
+
+function nextOcc(t){
+  if(t.repeat==='monthly'){const dom=(t.days&&t.days[0])||new Date(t.date+'T00:00:00').getDate(),td=ymd(new Date());let y=+t.date.slice(0,4),m=+t.date.slice(5,7)-1;
+    for(let g=0;g<36;g++){m++;if(m>11){m=0;y++}const s=ymd(new Date(y,m,Math.min(dom,new Date(y,m+1,0).getDate())));if(s>=td&&s>t.date)return s}return null}
+  const ed=effDays(t);if(!ed.length)return null;const td=ymd(new Date());let d=new Date(t.date+'T00:00:00');
+  for(let g=0;g<800;g++){d=addDays(d,1);if(ed.includes(d.getDay())&&ymd(d)>=td)return ymd(d)}return null}
+{const _rt=repTxt;repTxt=function(t){return t.repeat==='monthly'?'Monthly · day '+((t.days&&t.days[0])||new Date(t.date+'T00:00:00').getDate()):_rt(t)}}
