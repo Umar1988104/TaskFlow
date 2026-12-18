@@ -243,7 +243,7 @@ function h8frame(ts){
 }
 function h8kick(){clearTimeout(H8.tm);if(!H8.raf)H8.raf=requestAnimationFrame(h8frame)}
 h8col();
-new MutationObserver(()=>{h8col();Object.values(H8.set).length;H8.set.forEach(c=>delete c.dataset.drawn)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+new MutationObserver(()=>{h8col();Object.values(H8.set).length;H8.set.forEach(c=>delete c.dataset.drawn)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-pack']});
 
 /* ---- 10. mesh background ---- */
 function mesh8(){
@@ -320,51 +320,7 @@ function smart8(alerts,notes){
   if(pn)return{i:'note',k:'Pinned note',t:(pn.innerText||'').trim().split('\n')[0].slice(0,60)||'Pinned note',s:'Tap to open',a:`data-hnote="${pn.dataset.hnote}"`};
   return{i:'timer',k:'All clear',t:'Start a focus session',s:'Make the next hour count',a:'data-hx="ft"'};
 }
-function home8(){
-  const el=$('#home');if(!el)return;const hh=el.querySelector('.hh');if(!hh||el.querySelector('.bh'))return;
-  const H=setVars8(),adv=!isSimple();
-  const wrap=el.querySelector('.hwrap'),cz=el.querySelector('.hcz-b');
-  const alerts=[...el.children].filter(c=>c.classList.contains('odc'));
-  const notes=wrap&&wrap.querySelector(':scope>.hw[data-w="notes"]');
-  const rest=wrap?[...wrap.querySelectorAll(':scope>.hw')].filter(w=>w!==notes&&!w.hidden):[];
-  rest.forEach(w=>{const k=w.dataset.w;if(k!=='focus'&&k!=='soon')w.dataset.adv='1';w.querySelectorAll('[data-hq="task"],[data-hq="exp"]').forEach(b=>b.remove())});
-  const keep=rest.filter(w=>adv||!w.dataset.adv);
-  const td=ymd(new Date()),st=stats(),done=loadLog().filter(x=>x.d===td).length,left=tasks.filter(t=>!t.done&&['Overdue','Today'].includes(group(t))).length,tot=done+left,pr=tot?done/tot:0;
-  /* money tile */
-  let tm=`<button class="t8 tm" data-hgo="money"><small>${ic('wallet')}Money</small><b>–</b><span>Set a budget</span></button>`;
-  try{const c=mCalc(mkey());if(c.income>0){
-    const d0=new Date();d0.setHours(0,0,0,0);const ms=S.monthStart||1,end=new Date(d0.getFullYear(),d0.getMonth()+(d0.getDate()>=ms?1:0),ms),dl=Math.max(1,Math.round((end-d0)/864e5)),pd=c.remaining>0?Math.floor(c.remaining/dl):0;
-    const v=[...Array(7)].map((_,i)=>{const k=ymd(addDays(new Date(),i-6));return M.tx.filter(t=>t.kind!=='inc'&&t.date===k).reduce((s,t)=>s+(+t.amt||0),0)}),mx=Math.max(...v);
-    const pts=v.map((x,i)=>`${(i*100/6).toFixed(1)},${(mx?25-x/mx*22:25).toFixed(1)}`).join(' ');
-    tm=`<button class="t8 tm" data-hgo="money"><small>${ic('wallet')}Spend today</small><b>${inr(pd)}</b><span>${inr(Math.max(0,c.remaining))} left this month</span><svg class="spk" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><polyline pathLength="1" points="${pts}"/></svg></button>`}}catch(e){}
-  /* streak tile */
-  const ts=`<button class="t8 ts" data-hgo="progress"><div class="rg"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" class="rb"/><circle cx="24" cy="24" r="20" class="rf" style="stroke-dasharray:${(pr*125.66).toFixed(1)} 125.66"/></svg>${ic('flame')}</div><div><b>${st.streak}</b><span>day streak</span><span>${tot?done+' of '+tot+' today':'No tasks today'}</span></div></button>`;
-  /* week pulse tile */
-  const mxw=Math.max(1,...st.w.map(x=>x.c));
-  const wp=st.w.map((x,i)=>{const f=x.c/mxw,dd=Math.round(6+f*14),L='SMTWTFS'[new Date(x.k+'T00:00:00').getDay()];return `<i class="${i===6?'td':''}" title="${x.c} done"><u style="--d:${dd}px;--a:${x.c?Math.round(35+f*65):0}%"></u><em>${L}</em></i>`}).join('');
-  const tw=`<button class="t8 tw" data-hgo="progress"><small>${ic('chart')}This week</small><div class="wp">${wp}</div><span>${st.week} done</span></button>`;
-  const sm=smart8(alerts,notes),tsm=`<button class="t8 tsm" ${sm.a}><small>${ic(sm.i)}${esc(sm.k)}</small><b>${esc(sm.t)}</b><span>${esc(sm.s)}</span></button>`;
-  const cap=`<button class="c8" data-c8="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Type anything, like “chai 20”</span></button>`;
-  const qa=[['data-hq="task"','check','Task'],['data-hq="exp"','spend','Expense'],['data-qa8="note"','note','Note'],['data-hx="ft"','timer','Focus']];
-  const qah=`<div class="qa8">${qa.map(x=>`<button ${x[0]}><i>${ic(x[1])}</i>${x[2]}</button>`).join('')}</div>`;
-  /* does it all fit? if not, the least important rows move into More */
-  const R={g:104,n:118,t1:112,t2:96,c:52,q:80,m:48},G=16;
-  let rows=['g','n','t1','t2','c','q','m'],need=rows.reduce((s,k)=>s+R[k],0)+G*(rows.length-1);const dropped=[];
-  for(const k of['q','c','t2']){if(need<=H)break;need-=R[k]+G;dropped.push(k);rows=rows.filter(x=>x!==k)}
-  const html={t2:`<div class="r2">${tw}${tsm}</div>`,c:cap,q:qah};
-  const g=hh.querySelector('p');if(g){const t=(g.textContent||'').split(' · ')[0];g.textContent=t}
-  const g2=hh.querySelector('h2');if(g2)g2.textContent=g2.textContent.replace(/\s*👋/,'');
-  el.innerHTML='';
-  const bh=document.createElement('div');bh.className='bh';bh.appendChild(hh);
-  bh.insertAdjacentHTML('beforeend',`<div class="nxh">${nxHTML(nextInfo8())}</div><div class="r2">${tm}${ts}</div>`+rows.filter(k=>html[k]).map(k=>html[k]).join('')+`<button class="mb8" data-m8open="1"><span>More</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>`);
-  el.appendChild(bh);nxCanvas(el);
-  const tmp=document.createElement('div');
-  dropped.slice().reverse().forEach(k=>tmp.insertAdjacentHTML('beforeend',html[k]));
-  window.__m8items=[...tmp.children];
-  if(notes)window.__m8items.push(notes);
-  keep.forEach(w=>window.__m8items.push(w));
-  if(adv&&cz)window.__m8items.push(cz);
-}
+
 
 /* the More sheet lives inside Home so every Home button keeps working */
 

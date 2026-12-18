@@ -759,84 +759,13 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)try{gdLedg
 delete SHEETS.more8;
 const hxIc=()=>{const P=G.plant;if(!P)return '🪴';const p=Math.min(1,P.gp/GSP[P.sp].need);return P.done?GSP[P.sp].e:p<.2?'🌱':p<.5?'🌿':p<.75?'🪴':GSP[P.sp].e};
 var hxLast=0;
-renderHome=function(){
-  const el=$('#home');if(!el)return;
-  try{ensureMonth();syncCarry(mkey())}catch(e){}
-  gdLoad();try{gdLedgerTick()}catch(e){}
-  const td=ymd(new Date()),due=gdDue(),n=due.length,dn=due.filter(x=>x.done).length,left=n-dn,pct=n?Math.round(dn/n*100):0;
-  const P=G.plant,sp=P&&GSP[P.sp],gp=P?Math.min(1,P.gp/sp.need):0,stk=G.pd+(G.led.got?1:0);
-  const play=Date.now()-hxLast>8000;hxLast=Date.now();el.className='hx'+(play?' hx-play':'');
-  let tiles='';const tile=(a,ic,l,v,sub)=>`<button class="ht" data-hsh="${a}"><span>${ic}</span><small>${l}</small><b>${v}</b><em>${sub||''}</em></button>`;
-  try{const c=mCalc(mkey()),ms=S.monthStart||1,d0=new Date();d0.setHours(0,0,0,0);
-    const end=new Date(d0.getFullYear(),d0.getMonth()+(d0.getDate()>=ms?1:0),ms),dl=Math.max(1,Math.round((end-d0)/864e5));
-    if(c.income>0){const pd=c.remaining>0?Math.floor(c.remaining/dl):0;tiles+=tile('money','💰','Money left',inr(c.remaining),c.remaining>0?inr(pd)+' a day':'')}}catch(e){}
-  if(cashLog().length)tiles+=tile('cs','💵','Cash',inr(cashBal()),'in hand');
-  {const cand=[];(M.loans||[]).forEach(l=>{const u=loanDue(l);if(u)cand.push({d:loanDays(u.date),a:l.emi,n:'EMI',k:'ml'})});(M.subs||[]).forEach(x=>cand.push({d:subDays(x),a:x.amt,n:x.name,k:'sb'}));
-    cand.sort((a,b)=>a.d-b.d);const c0=cand[0];if(c0)tiles+=tile(c0.k,c0.k==='ml'?'🏦':'🔁','Next payment',inr(c0.a),c0.n+' · '+(c0.d<0?'overdue':c0.d===0?'today':c0.d===1?'tomorrow':'in '+c0.d+' days'))}
-  {const g=(M.goals||[]).slice().sort((a,b)=>goalPct(b)-goalPct(a)).find(x=>goalPct(x)<100);if(g)tiles+=tile('sg','🎯',g.name,goalPct(g)+'%',inr(Math.max(0,g.target-(g.saved||0)))+' to go')}
-  const ids=new Set(due.map(x=>x.t.id));
-  const soon=tasks.filter(t=>!t.done&&t.date&&!t.any&&!t.repeat&&!ids.has(t.id)&&tDays(t.date)>=1&&tDays(t.date)<=7).sort((a,b)=>a.date<b.date?-1:1).slice(0,4);
-  const od=tasks.filter(t=>!t.done&&!t.repeat&&t.date&&!t.any&&t.date<td);
-  const ws=weekCard(),nm=(S.name||'').trim();
-  const ds=new Date().toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
-  const pn=sp?sp.n.toLowerCase():'';
-  const msg=!n?'No tasks due today. Add one, and your plant will have something to grow for.'
-    :left===0?(P&&!P.done?'Perfect day! Your '+pn+' grew today 🌱':'Perfect day! Everything is done 🎉')
-    :(left===1?'One more task':left+' more tasks')+(P&&!P.done?' and your '+pn+' grows today ☀️':' to finish today.');
-  const suns=n?'<span class="hx-suns">'+due.slice(0,6).map((x,i)=>`<s class="${i<dn?'on':''}"></s>`).join('')+(n>6?'<em>+'+(n-6)+'</em>':'')+'</span>':'';
-  const gstat=!P?'Tap to choose a seed':P.done?'In full bloom · tap to collect':gdStage(gp)+' · '+Math.round(gp*100)+'%';
-  const rows=due.slice().sort((a,b)=>(a.done-b.done)||((a.t.start||'99:99')<(b.t.start||'99:99')?-1:1));
-  const gi=(k,ic,l)=>`<button data-hq="${k}"><span>${ic}</span>${l}</button>`;
-  let i=0;const A=()=>' hx-in" style="--i:'+(i++);
-  el.innerHTML=`<section class="hx-hero${G.led.got?' win':''}${A()}">
-    <div class="hx-top"><button class="hav" data-pf="1" aria-label="Profile">${avHTML('avt')}</button><div class="hx-date">${ds}</div><div class="hx-chip">🔥 ${stk} ${stk===1?'day':'days'}${G.rain?' · 🌧️'+G.rain:''}</div></div>
-    <div class="hx-mid"><div class="hx-ring"><svg viewBox="0 0 92 92"><circle class="tr" cx="46" cy="46" r="38"/><circle class="pg" cx="46" cy="46" r="38" style="stroke-dashoffset:${(239*(1-pct/100)).toFixed(1)}"/></svg><b>${n?dn+'/'+n:'–'}<small>today</small></b></div>
-    <div class="hx-msg"><h2>${greet()}${nm?', '+esc(nm):''}</h2><p>${msg}</p></div></div>
-    <button class="hx-gd" data-hgd="1"><i>${hxIc()}</i><span><b>${P?esc(sp.n):'Plant a seed'}</b><small>${gstat}</small>${P&&!P.done?`<u class="hx-pb"><u style="width:${gp*100}%"></u></u>`:''}</span>${suns}</button>
-  </section>
-  <div class="hx-qa${A()}"><button class="hx-add" data-hq="task"><b>＋</b>Add a task</button><button class="hx-sq" data-hq="exp" aria-label="Add expense">💸</button><button class="hx-sq" data-hq="notes" aria-label="Notepad">📝</button></div>
-  ${wrCard()}${bkCard()}${od.length?`<div class="odc"><div><b>${od.length} overdue ${od.length===1?'task':'tasks'}</b><span>They do not count for your plant, but do not let them pile up</span></div><button data-od="today">Move to today</button><button data-od="review">Review</button></div>`:''}
-  <div class="hx-h${A()}">Today${n?' <em>'+dn+'/'+n+'</em>':''}<small>${n?(left?left+' to go':'All done'):''}</small></div>
-  <div class="hx-l">${rows.length?rows.map(x=>{const t=x.t;return x.done?`<div class="hc hx-r done" data-hid="${t.id}"><span class="chk on"></span><div class="hcm"><b>${esc(t.title)}</b></div></div>`:`<div class="hc hx-r" data-hid="${t.id}"><button class="chk" data-hdone="${t.id}" aria-label="Done"></button><div class="hcm"><b>${esc(t.title)}</b>${dlTag(t)}${cntRow(t)}</div></div>`}).join('')+(n&&!left?'<div class="hx-ok"><b>Perfect day 🎉</b><span>Every task is done. See you tomorrow.</span></div>':''):emptyBox('🎯','No tasks today','Add a task for today. Finish them all to grow your plant.','<button class="chipbtn" data-hq="task">Add a task</button>')}</div>
-  ${tiles?`<div class="hx-h">At a glance</div><div class="htiles">${tiles}</div>`:''}
-  ${ws.html?ws.html:''}
-  ${soon.length?'<div class="hx-h">Coming up</div><div class="group">'+soon.map(t=>{const d=tDays(t.date);return `<button class="cu" data-hid="${t.id}"><span class="cud"><b>${new Date(t.date+'T00:00:00').getDate()}</b>${new Date(t.date+'T00:00:00').toLocaleDateString('en-IN',{month:'short'})}</span><span class="cut">${esc(t.title)}</span><em>${d===0?'today':d===1?'tomorrow':'in '+d+' days'}</em></button>`}).join('')+'</div>':''}
-  <div class="hx-h">Quick links</div><div class="hgrid">${gi('cal','📅','Calendar')}${gi('goals','🎯','Goals')}${gi('subs','🔁','Subscriptions')}${gi('cash','💵','Cash')}${gi('progress','📊','Progress')}${gi('profile','👤','Profile')}</div>`;
-};
+
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hgd]');if(b){e.stopPropagation();buzz(6);openGarden()}},true);
 
+/* ===== v21: one-time accent migration to the brand violet ===== */
+
 /* ===== v22: Orbit Home ===== */
-(function(){
-const IC={note:'M6 3h9l4 4v13a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1zM9 12h6M9 16h6',wallet:'M3 7a2 2 0 012-2h13a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2zM16 13h2',mark:'M6 3h12v18l-6-4-6 4z',timer:'M12 6a8 8 0 100 16 8 8 0 000-16zM12 10v4l2 1M9 2h6',up:'M6 14l6-6 6 6',search:'M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4'};
-const I=(n,z)=>`<svg width="${z||22}" height="${z||22}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
-const ring=(r,col,p)=>{const C=Math.round(6.2832*r);return `<circle cx="80" cy="80" r="${r}" class="or-t"/><circle cx="80" cy="80" r="${r}" class="or-f" stroke="${col}" stroke-dasharray="${C}" stroke-dashoffset="${Math.round(C*(1-Math.max(0,Math.min(1,p))))}"/>`};
-const odTxt=()=>{const k=tasks.filter(t=>!t.done&&!t.repeat&&t.date&&!t.any&&t.date<ymd(new Date())).length;return k?` · <span style="color:#FF9F6B">${k} overdue</span>`:''};
-function orbitHTML(){
-  const td=ymd(new Date()),done=loadLog().filter(x=>x.d===td).length,left=tasks.filter(t=>!t.done&&['Overdue','Today'].includes(group(t))).length,tot=done+left,pr=tot?done/tot:0;
-  let rem=0,bp=0,sp=0,pts='0,30 100,30';
-  try{const c=mCalc(mkey());rem=Math.max(0,c.remaining);bp=c.income>0?rem/c.income:0;
-    const v=[...Array(7)].map((_,i)=>{const k=ymd(addDays(new Date(),i-6));return M.tx.filter(t=>t.kind!=='inc'&&t.date===k).reduce((a,t)=>a+(+t.amt||0),0)}),mx=Math.max(...v);sp=v[6];
-    pts=v.map((x,i)=>(i*100/6).toFixed(1)+','+(mx?34-x/mx*28:34).toFixed(1)).join(' ')}catch(e){}
-  let fm=0;try{fm=jget('tf_focuslog',[]).filter(x=>x.d===td).reduce((a,x)=>a+(+x.min||0),0)}catch(e){}
-  const st=stats(),mxw=Math.max(1,...st.w.map(x=>x.c)),bars=st.w.map((x,i)=>`<i class="${i===6?'td':''}" style="height:${Math.max(12,Math.round(x.c/mxw*100))}%;animation-delay:${i*.08}s"></i>`).join('');
-  let gl='Garden',gs='Tap to open',gk=.7;try{const g=gdLoad(),P=g.plant;gl='Level '+g.lv;if(P&&GSP[P.sp]&&!P.done){const f=Math.min(1,P.gp/GSP[P.sp].need);gk=.6+.4*f;gs=GSP[P.sp].n+' · '+Math.round(f*100)+'%'}else{gk=1;gs=P&&P.done?'Fully grown':'Plant a seed'}}catch(e){}
-  const h=new Date().getHours(),nm=(S.name||'').trim().split(' ')[0],hello=(h<12?'Morning':h<17?'Afternoon':'Evening')+(nm?', '+esc(nm):''),dt=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
-  const n=nextInfo8(),nx=n?`<button class="or-nx" data-nx8="${n.t.id}"><b><i></i>${esc(n.t.title)}</b><span>${esc(n.txt)}</span></button>`:`<div class="or-nx"><b><i></i>You’re all caught up</b><span>Clear</span></div>`;
-  const lg=(c,k,v)=>`<div><i style="background:${c}"></i><span><span class="or-s">${k}</span><b>${v}</b></span></div>`;
-  return `<div class="or-hd"><div><h2>${hello}</h2><p>${dt}${odTxt()}</p></div><div><button class="or-av" data-hgo="settings" aria-label="Profile">${esc((nm||'U')[0].toUpperCase())}</button></div></div>
-<button class="or-c or-hero" data-hgo="today" style="width:100%"><svg viewBox="0 0 160 160" role="img" aria-label="Today rings">${ring(70,'var(--blue)',pr)}${ring(50,'var(--txt)',bp)}${ring(30,'#7C86A0',Math.min(1,fm/60))}<text x="80" y="87" text-anchor="middle" fill="var(--txt)" font-size="22" font-weight="700">${done}/${tot}</text></svg><div class="or-lg">${lg('var(--blue)','Tasks done',done+' of '+tot)}${lg('var(--txt)','Budget left',inr(rem))}${lg('#7C86A0','Focus today',fm+' min')}</div></button>
-${nx}
-<div class="or-r"><button class="or-c or-g" data-hgd="1"><div class="or-k">Garden</div><svg viewBox="0 0 70 86" aria-hidden="true"><g transform="translate(35 66) scale(${gk.toFixed(2)}) translate(-35 -66)"><g class="or-sw"><path d="M35 66V32" stroke="var(--blue)" stroke-width="4" stroke-linecap="round"/><path d="M35 44c0-12 10-18 24-18 0 12-10 18-24 18zM35 54c0-9-8-14-20-14 0 9 8 14 20 14z" fill="var(--blue)"/></g></g><path d="M20 66h30l-4 16H24z" fill="#7C86A0"/></svg><div class="or-v" style="font-size:calc(18px*var(--fs))">${gl}</div><div class="or-s">${esc(gs)}</div></button>
-<div class="or-col"><button class="or-c" data-hgo="money"><div class="or-k">Spend today</div><div class="or-v">${inr(sp)}</div><svg class="or-sp" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}"/></svg></button><button class="or-c" data-hgo="progress"><div class="or-k">This week</div><div class="or-bars">${bars}</div></button></div></div>
-<div class="or-q"><button data-hq="notes">${I('note')}Note</button><button data-hgo="wallet">${I('wallet')}Wallet</button><button data-hgo="remember">${I('mark')}Remember</button><button data-hx="ft">${I('timer')}Focus</button></div>`;
-}
-function orbitHome(){const el=$('#home');if(!el)return;try{setVars8()}catch(e){}el.className='or-home';el.innerHTML='<div class="or">'+orbitHTML()+'</div>'}
-{const _o=renderHome;renderHome=function(){const r=_o.apply(this,arguments);try{if((S.design||'orbit')==='orbit')orbitHome()}catch(e){console.error(e)}return r}}
-if(!S.orb1){S.orb1=1;if(FRESH){S.pack='premium';S.theme='dark';S.accent='#0a84ff';S.accentAuto=false;applyTheme()}saveS()}
-/* every Home layer is installed by now: draw the final design once, before the first paint */
-if(tab==='home'){dver++;renderHome()}
-else if(tab==='money')renderMoney();
-})();
+
 
 
 /* ===== v22: your smart card ===== */

@@ -158,7 +158,7 @@ document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest
   Store.save(tasks);dver++;render();if(x.dataset.nhdone)try{dayDone()}catch(_){}
 },true);
 saveS();applyTheme();
-if(tab==='home'){dver++;renderHome()}
+if(tab==='home'){dver++;renderHome()}else if(tab==='money')renderMoney();
 
 /* ===== Tasks v23: double-tap safe, and un-ticking a task removes today's "done" record ===== */
 function toggleDone(t,row){
