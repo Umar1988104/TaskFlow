@@ -110,7 +110,7 @@ body[data-tab=home] #app{padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 
 @media (prefers-reduced-motion:reduce){.or *{animation:none!important}}
 .or.still .nh-c,.or.still .f,.or.still polyline,.or.still .nh-bars i.t{animation:none!important}
 `;document.head.appendChild(st)}
-const NI={flame:'<path d="M12 12c2-2.96 0-7-1-8 0 3.04-1.77 4.74-3 6-1.23 1.26-2 3.24-2 5a6 6 0 1 0 12 0c0-1.53-1.06-3.94-2-5-1.79 3-2.79 3-4 2z"/>',leaf:'<path d="M5 21c0-9 5-16 16-16 0 9-5 16-16 16zM5 21l8-8"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/>',check:'<path d="M5 12l5 5L20 7"/>',snooze:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',notes:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',wallet:'<path d="M17 8V6a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V7"/><path d="M20 12v4h-4a2 2 0 0 1 0-4h4"/>',mark:'<path d="M9 4h6a2 2 0 0 1 2 2v14l-5-3-5 3V6a2 2 0 0 1 2-2z"/>',cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/>',chart:'<path d="M5 20V10M12 20V4M19 20v-7"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>',play:'<path d="M8 5l11 7-11 7z"/>',bell:'<path d="M6 9a6 6 0 0112 0c0 6 2 8 2 8H4s2-2 2-8M10 21h4"/>',trophy:'<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4v1a3 3 0 003 3M16 6h4v1a3 3 0 01-3 3M12 13v4M8 20h8"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 00-4-10z"/>',alert:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.01"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>'};
+const NI={flame:'<path d="M12 12c2-2.96 0-7-1-8 0 3.04-1.77 4.74-3 6-1.23 1.26-2 3.24-2 5a6 6 0 1 0 12 0c0-1.53-1.06-3.94-2-5-1.79 3-2.79 3-4 2z"/>',leaf:'<path d="M5 21c0-9 5-16 16-16 0 9-5 16-16 16zM5 21l8-8"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/>',check:'<path d="M5 12l5 5L20 7"/>',snooze:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',notes:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',wallet:'<path d="M17 8V6a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V7"/><path d="M20 12v4h-4a2 2 0 0 1 0-4h4"/>',mark:'<path d="M9 4h6a2 2 0 0 1 2 2v14l-5-3-5 3V6a2 2 0 0 1 2-2z"/>',cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/>',chart:'<path d="M5 20V10M12 20V4M19 20v-7"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>',play:'<path d="M8 5l11 7-11 7z"/>',bell:'<path d="M6 9a6 6 0 0112 0c0 6 2 8 2 8H4s2-2 2-8M10 21h4"/>',trophy:'<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4v1a3 3 0 003 3M16 6h4v1a3 3 0 01-3 3M12 13v4M8 20h8"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 00-4-10z"/>',moon:'<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/>',vibe:'<rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 8v8M20 8v8"/>',palette:'<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10.5" r="1"/>',taskok:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',floppy:'<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>',alert:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.01"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>'};
 const ni=n=>`<svg class="nh-i" viewBox="0 0 24 24" aria-hidden="true">${NI[n]||''}</svg>`;
 const ring=(r,col,p)=>{const C=Math.round(6.2832*r);return `<circle cx="55" cy="55" r="${r}" stroke="var(--sep)"/><circle cx="55" cy="55" r="${r}" class="f" stroke="${col}" stroke-dasharray="${C}" stroke-dashoffset="${Math.round(C*(1-Math.max(0,Math.min(1,p))))}"/>`};
 function orbitHome(){const el=$('#home');if(!el)return;try{setVars8()}catch(e){}el.className='or-home';const still=el.dataset.nht&&Date.now()-(+el.dataset.nht)<120000;if(!still)el.dataset.nht=Date.now();el.innerHTML='<div class="or'+(still?' still':'')+'">'+orbitHTML()+'</div>'}
@@ -312,3 +312,32 @@ function nextOcc(t){
 .ftc div.on{color:var(--txt);font-weight:600}
 .ftl{position:relative;z-index:1;font-size:calc(15px*var(--fs));font-weight:600;color:var(--txt);margin-right:10px}
 `;document.head.appendChild(st)}
+
+/* ===== Motion v23: iOS-style transitions (transform + opacity only, so it stays smooth) ===== */
+{const st=document.createElement('style');st.textContent=`
+:root{--ios:cubic-bezier(.32,.72,0,1)}
+.ov{transition:opacity .32s var(--ios)}
+.sheet{transition:transform .34s var(--ios),visibility 0s .34s}
+.sheet.show{transition:transform .46s var(--ios),visibility 0s}
+#toast{transition:transform .45s var(--ios),opacity .28s ease}
+.pgin{animation:pgIn .4s var(--ios) backwards}
+.pgfade{animation:pgFade .3s ease-out backwards}
+.pgin .trow,.pgin .ncard,.pgin .group,.pgin .pst{animation:rowIn .45s var(--ios) backwards;animation-delay:calc(var(--i,0)*28ms)}
+@keyframes pgIn{from{opacity:0;transform:translate3d(0,14px,0)}}
+@keyframes pgFade{from{opacity:0}}
+@keyframes rowIn{from{opacity:0;transform:translate3d(0,10px,0)}}
+.nh-c{animation-fill-mode:backwards;animation-timing-function:var(--ios)}
+.nh-c,.nh-ib,.nh-q button,.nh-pl,.qt,.hbt,.ncard,.tabs button,.pbtn{transition:transform .32s var(--ios),background-color .2s ease}
+.nh-c:active,.nh-ib:active,.nh-q button:active,.nh-pl:active,.qt:active,.hbt:active,.ncard:active,.tabs button:active,.pbtn:active{transform:scale(.965);transition:transform .12s var(--ios)}
+.nh-c{contain:layout style}
+body.lite .pgin,body.lite .pgin *,body.lite .pgfade{animation:none!important}
+@media (prefers-reduced-motion:reduce){.pgin,.pgin *,.pgfade{animation:none!important}.sheet,.ov{transition-duration:.01ms!important}}
+`;document.head.appendChild(st)}
+{const _s=setTab,IDS=['list','progress','money','home','notes','settings','remember','wallet'];
+  setTab=function(t,np){const prev=tab,r=_s.apply(this,arguments);
+    if(t!==prev&&!document.body.classList.contains('noanim')&&!document.body.classList.contains('lite')){
+      const el=IDS.map(i=>document.getElementById(i)).find(e=>e&&!e.hidden);
+      if(el){const cls=el.id==='home'?'pgfade':'pgin';el.classList.remove('pgin','pgfade');
+        [...el.children].slice(0,10).forEach((c,i)=>c.style.setProperty('--i',i));void el.offsetWidth;el.classList.add(cls);
+        clearTimeout(el._pg);el._pg=setTimeout(()=>el.classList.remove('pgin','pgfade'),800)}}
+    return r}}

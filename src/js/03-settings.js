@@ -27,7 +27,7 @@ const BUILD='__BUILD__';
 function settingsTop(){
   const nm=S.name||'You',th=S.theme||'auto',tile=(a,ic,l,on)=>`<button class="qt${on?' on':''}" data-qt="${a}"><span>${ic}</span><b>${l}</b></button>`;
   return `<button class="prof" data-pf="1">${avHTML('pav')}<div class="pin"><b>${esc(nm)}</b><span>${esc(pfLine())}</span><div class="pcb"><i style="width:${pfPct()}%"></i></div><span>${pfPct()}% complete</span></div><em class="chev">›</em></button>
-  <div class="qts">${tile('theme','🌓',th==='auto'?'Auto':th==='dark'?'Dark':'Light',th!=='auto')}${tile('anim','✨','Motion',S.anim!==false)}${tile('haptics','📳','Haptics',S.haptics!==false)}${tile('backup','💾','Back up',false)}</div>
+  <div class="qts">${tile('theme',ni('moon'),th==='auto'?'Auto':th==='dark'?'Dark':'Light',th!=='auto')}${tile('anim',ni('spark'),'Motion',S.anim!==false)}${tile('haptics',ni('vibe'),'Haptics',S.haptics!==false)}${tile('backup',ni('floppy'),'Back up',false)}</div>
   <input class="tin sq" id="s-q" placeholder="Search settings" autocomplete="off">`;
 }
 document.addEventListener('input',e=>{
@@ -38,7 +38,7 @@ function renderSettings(){
   const sw=(a,l,on)=>`<div class="srow"><span>${l}</span><label class="sw"><input type="checkbox" ${a} ${on?'checked':''}><i></i></label></div>`;
   const seg=(k,l,o,multi)=>`<div class="srow col"><span>${l}</span><div class="seg${multi?' multi':''}">${o.map(x=>`<button data-k="${k}" data-v="${x[0]}" class="${(multi?S[k].includes(x[0]):S[k]==x[0])?'on':''}">${x[1]}</button>`).join('')}</div></div>`;
   const btn=(a,l,c)=>`<button class="srow btn${c?' '+c:''}" data-act="${a}"><span>${l}</span></button>`;
-  const SGI={Appearance:[ic('palette'),''],Reminders:[ni('bell'),''],Tasks:[ic('check'),''],Money:[ic('wallet'),''],Security:[ic('lock'),''],'Contest platforms':[ni('trophy'),''],Data:[ic('save'),''],Help:[ni('bulb'),'']};
+  const SGI={Appearance:[ni('palette'),''],Reminders:[ni('bell'),''],Tasks:[ni('taskok'),''],Money:[ni('wallet'),''],Security:[ni('lock'),''],'Contest platforms':[ni('trophy'),''],Data:[ni('floppy'),''],Help:[ni('bulb'),'']};
   const grp=(h,x)=>`<div class="sgrp${S.sgo&&S.sgo[h]?' open':''}"><button class="sgh" data-sgt="${h}"><span class="sgic" style="background:${(SGI[h]||['⚙️','#8e8e93'])[1]}">${(SGI[h]||['⚙️'])[0]}</span><span class="sgt">${h}</span><i>›</i></button><div class="sgb"><div class="sgi"><div class="group">${x}</div></div></div></div>`;
   const k=(n,l)=>sw(`data-k="${n}"`,l,S[n]);
   $('#settings').innerHTML=settingsTop()+
