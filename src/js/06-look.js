@@ -339,16 +339,35 @@ function openHabits(){drawHabits();openSheet('hb')}
 
 /* ---------- focus timer ---------- */
 const FT={min:25,end:0,left:0,run:false,task:'',tot:25*60};
-function ftLoad(){try{const s=JSON.parse(localStorage.getItem('tf_ft')||'null');if(!s)return;FT.min=s.min;FT.tot=s.min*60;FT.task=s.task||'';if(s.end){FT.end=s.end;FT.run=true;if(Date.now()>=s.end)ftDone(true)}else if(s.left){FT.left=s.left}}catch(e){}}
+function ftLoad(){try{const lm=+localStorage.getItem('tf_ftmin');if(lm>=1&&lm<=359){FT.min=lm;FT.tot=lm*60}}catch(e){}try{const s=JSON.parse(localStorage.getItem('tf_ft')||'null');if(!s)return;FT.min=s.min;FT.tot=s.min*60;FT.task=s.task||'';if(s.end){FT.end=s.end;FT.run=true;if(Date.now()>=s.end)ftDone(true)}else if(s.left){FT.left=s.left}}catch(e){}}
 function ftSave(){try{localStorage.setItem('tf_ft',JSON.stringify(FT.run?{min:FT.min,end:FT.end,task:FT.task}:FT.left?{min:FT.min,left:FT.left,task:FT.task}:null))}catch(e){}}
 const ftRemain=()=>FT.run?Math.max(0,Math.round((FT.end-Date.now())/1000)):(FT.left||FT.min*60);
-const ftFmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const ftFmt=s=>s>=3600?Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'):String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 function ftDone(silent){
   const log=jget('tf_focuslog',[]);log.push({d:FT.end?ymd(new Date(FT.end)):TODAY(),min:FT.min,task:FT.task});jset('tf_focuslog',log);
   FT.run=false;FT.end=0;FT.left=0;ftSave();buzz('ok');if(!silent)confetti();flash('Focus session done · '+FT.min+' min');ftDraw();try{render()}catch(e){}
 }
+const FTW={IH:38,init:false};
+function ftWheelSet(){
+  const h=Math.floor(FT.min/60),m=FT.min%60;
+  [['ft-h',h],['ft-m',m]].forEach(([id,v])=>{const c=$('#'+id);if(!c||c.dataset.drag)return;if(Math.abs(c.scrollTop-v*FTW.IH)>2)c.scrollTop=v*FTW.IH;c.querySelectorAll('div').forEach((d,i)=>d.classList.toggle('on',i===v))});
+}
+function ftWheel(){
+  const w=$('#ft-w');if(!w)return;
+  if(!FTW.init){FTW.init=true;
+    const fill=(id,n)=>{$('#'+id).innerHTML=Array.from({length:n},(_,i)=>'<div>'+(id==='ft-m'?String(i).padStart(2,'0'):i)+'</div>').join('')};fill('ft-h',6);fill('ft-m',60);
+    ['ft-h','ft-m'].forEach(id=>{const c=$('#'+id);let t=0,last=-1;
+      c.addEventListener('scroll',()=>{c.dataset.drag='1';const i=Math.round(c.scrollTop/FTW.IH);
+        if(i!==last){last=i;buzz(4);c.querySelectorAll('div').forEach((d,k)=>d.classList.toggle('on',k===i))}
+        clearTimeout(t);t=setTimeout(()=>{delete c.dataset.drag;
+          if(FT.run||FT.left)return;
+          let h=Math.round($('#ft-h').scrollTop/FTW.IH),m=Math.round($('#ft-m').scrollTop/FTW.IH);
+          if(h===0&&m===0){m=1}
+          FT.min=h*60+m;FT.tot=FT.min*60;try{localStorage.setItem('tf_ftmin',FT.min)}catch(e){}ftSave();ftDraw()},110)},{passive:true})})}
+  const idle=!FT.run&&!FT.left;w.hidden=!idle;$('#ft-p').hidden=!idle;if(idle)ftWheelSet();
+}
 function ftDraw(){
-  const r=ftRemain(),pill=$('#ft-pill');
+  const r=ftRemain(),pill=$('#ft-pill');try{ftWheel()}catch(e){}
   if($('#ft-t')){$('#ft-t').textContent=ftFmt(r);$('#ft-c').style.strokeDashoffset=String(327*(1-r/FT.tot));
     $('#ft-go').textContent=FT.run?'Pause':(FT.left?'Resume':'Start');
     $('#ft-p').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.m===FT.min));
@@ -360,7 +379,7 @@ setInterval(()=>{if(FT.run){if(Date.now()>=FT.end)ftDone();else ftDraw()}},500);
 function ftToggle(){if(FT.run){FT.left=ftRemain();FT.run=false;FT.end=0}else{const s=FT.left||FT.min*60;FT.end=Date.now()+s*1000;FT.run=true;FT.left=0;buzz('tap')}ftSave();ftDraw()}
 function ftReset(){
   const el=Math.floor((FT.tot-ftRemain())/60);
-  if(el>=1&&(FT.run||FT.left)){const log=jget('tf_focuslog',[]);log.push({d:TODAY(),min:el,task:FT.task});jset('tf_focuslog',log);flash('Logged '+el+' min of focus')}
+  if(el>=1&&(FT.run||FT.left)){const log=jget('tf_focuslog',[]);log.push({d:TODAY(),min:el,task:FT.task,p:1});jset('tf_focuslog',log);flash('Logged '+el+' min of focus')}
   FT.run=false;FT.end=0;FT.left=0;ftSave();ftDraw();try{render()}catch(e){}
 }
 function openTimer(){ftDraw();openSheet('ft')}
@@ -577,11 +596,11 @@ document.addEventListener('click',async e=>{
   const id=b.id,[k,x,y]=(b.dataset.hx||'').split('|');
   if(id==='aa-go'){aaCommit();return}
   if(id==='aa-pv'){aaCycle();return}
-  if(id==='hb-add'){const v=$('#hb-n').value.trim();if(!v){$('#hb-n').focus();return}const a=HB();a.push({id:uid(),name:v,d:[],c:Date.now()});HBS(a);$('#hb-n').value='';drawHabits();render();buzz('ok');return}
+  if(id==='hb-add'){const v=$('#hb-n').value.trim();if(!v){$('#hb-n').focus();return}const a=HB();if(a.some(h=>h.name.trim().toLowerCase()===v.toLowerCase())){flash('You already have that habit');return}a.push({id:uid(),name:v,d:[],c:Date.now()});HBS(a);$('#hb-n').value='';drawHabits();render();buzz('ok');return}
   if(id==='ft-go'){ftToggle();return}
   if(id==='ft-rs'){ftReset();return}
   if(id==='ft-pill'){openTimer();return}
-  if(b.closest('#ft-p')){if(!FT.run&&!FT.left){FT.min=+b.dataset.m;FT.tot=FT.min*60;ftSave();ftDraw()}else flash('Reset the timer to change the length');return}
+  if(b.closest('#ft-p')){if(!FT.run&&!FT.left){FT.min=+b.dataset.m;FT.tot=FT.min*60;try{localStorage.setItem('tf_ftmin',FT.min)}catch(e){}ftSave();ftDraw()}else flash('Reset the timer to change the length');return}
   if(id==='sp-m'){SPL.n=Math.max(2,SPL.n-1);spDraw();return}
   if(id==='sp-p'){SPL.n=Math.min(20,SPL.n+1);spDraw();return}
   if(b.closest('#sp-who')){SPL.who=b.dataset.w;spDraw();return}
@@ -613,6 +632,7 @@ document.body.insertAdjacentHTML('beforeend',`
   <div class="opts" style="margin-top:12px"><div class="srow"><span>New habit</span><input class="tin" id="hb-n" maxlength="40" placeholder="Read 10 pages" autocomplete="off"></div></div><button class="pbtn" id="hb-add">Add habit</button></div>
 <div class="sheet" id="ft"><div class="grab"></div><h3>Focus timer</h3><div class="sm" id="ft-log"></div>
   <div class="seg" id="ft-p" style="margin-top:12px"><button data-m="15">15 min</button><button data-m="25" class="on">25 min</button><button data-m="50">50 min</button></div>
+  <div class="ftw" id="ft-w"><div class="ftc" id="ft-h"></div><span class="ftl">hr</span><div class="ftc" id="ft-m"></div><span class="ftl">min</span></div>
   <div class="ftr"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="ft-c" cx="60" cy="60" r="52"/></svg><b id="ft-t">25:00</b></div>
   <h4>Focusing on (optional)</h4><div class="seg wrap" id="ft-k"></div>
   <button class="pbtn" id="ft-go">Start</button><button class="tbtn" id="ft-rs">Reset</button></div>

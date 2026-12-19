@@ -196,7 +196,7 @@ function gdBloom(){
 }
 function gdXp(n){G.xp+=n;let up=0;while(G.xp>=gdNeed(G.lv)){G.xp-=gdNeed(G.lv);G.lv++;G.coins+=25;up=1}if(up){gdToast('⭐ Level '+G.lv+'!  +25 🪙');gdConfetti(40);buzz(14)}}
 function gdSync(){
-  const L=loadLog().length,F=jget('tf_focuslog',[]).length;
+  const L=loadLog().length,F=jget('tf_focuslog',[]).filter(x=>!x.p).length;
   if(G.sync==null){G.sync={l:L,f:F};return 0}
   const t=Math.max(0,L-G.sync.l),f=Math.max(0,F-G.sync.f);G.sync.l=L;G.sync.f=F;
   if(!t&&!f)return 0;gdRoll();const add=t*3+f*4;G.drops+=add;G.day.t+=t;gdXp(t*5+f*6);gdToast('💧 +'+add+' drops for your real tasks and focus');gdSave();return add;

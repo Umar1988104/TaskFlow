@@ -125,7 +125,7 @@ function orbitHTML(){
   const mxs=Math.max(1,...sp7),pts=sp7.map((v,i)=>`${Math.round(i*100/6)},${(22-v/mxs*19).toFixed(1)}`).join(' ');
   const goal=+S.focusGoal||60;let fl=[];try{fl=jget('tf_focuslog',[])}catch(e){}
   const f7=d7.map(k=>fl.filter(x=>x.d===k).reduce((a,x)=>a+(+x.min||0),0)),fm=f7[6],mxf=Math.max(goal,...f7),fb=f7.map((v,i)=>`<i class="${i===6?'t':''}" style="height:${Math.max(8,Math.round(v/mxf*100))}%"></i>`).join('');
-  let hn=0,hd=0,hdots='';try{const a=HB();hn=a.length;hd=a.filter(h=>hbDone(h,td)).length;hdots=a.slice(0,6).map(h=>`<i style="width:18px;height:18px;border-radius:50%;${hbDone(h,td)?'background:var(--blue)':'border:1.5px solid var(--sep)'}"></i>`).join('')}catch(e){}
+  let hn=0,hd=0,hdots='';try{const a=jget('tf_habits',[]),dn=h=>(h.d||[]).includes(td);hn=a.length;hd=a.filter(dn).length;hdots=a.slice(0,6).map(h=>`<i style="width:18px;height:18px;border-radius:50%;${dn(h)?'background:var(--blue)':'border:1.5px solid var(--sep)'}"></i>`).join('')}catch(e){}
   let gl=1,gp=0,gh=false;try{const g=gdLoad();gl=g.lv||1;const P=g.plant,sp=P&&GSP[P.sp];gh=!!P;gp=P&&sp?Math.min(1,P.gp/sp.need):0}catch(e){}
   let sk=0;try{sk=stats().streak}catch(e){}
   const raw=(S.name||'').trim().split(' ')[0],nm=raw?raw[0].toUpperCase()+raw.slice(1).toLowerCase():'',h=now.getHours();
@@ -300,3 +300,15 @@ function nextOcc(t){
   const ed=effDays(t);if(!ed.length)return null;const td=ymd(new Date());let d=new Date(t.date+'T00:00:00');
   for(let g=0;g<800;g++){d=addDays(d,1);if(ed.includes(d.getDay())&&ymd(d)>=td)return ymd(d)}return null}
 {const _rt=repTxt;repTxt=function(t){return t.repeat==='monthly'?'Monthly · day '+((t.days&&t.days[0])||new Date(t.date+'T00:00:00').getDate()):_rt(t)}}
+
+/* ===== Focus: iOS-style time wheels ===== */
+{const st=document.createElement('style');st.textContent=`
+.ftw{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;height:150px;margin:12px 0 4px}
+.ftw[hidden]{display:none}
+.ftw::before{content:"";position:absolute;left:12%;right:12%;top:50%;height:38px;margin-top:-19px;background:var(--card2);border-radius:12px;z-index:0}
+.ftc{position:relative;z-index:1;width:84px;height:150px;overflow-y:scroll;scroll-snap-type:y mandatory;padding:56px 0;box-sizing:border-box;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent)}
+.ftc::-webkit-scrollbar{display:none}
+.ftc div{height:38px;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;font-size:calc(23px*var(--fs));color:var(--sub);font-variant-numeric:tabular-nums}
+.ftc div.on{color:var(--txt);font-weight:600}
+.ftl{position:relative;z-index:1;font-size:calc(15px*var(--fs));font-weight:600;color:var(--txt);margin-right:10px}
+`;document.head.appendChild(st)}
