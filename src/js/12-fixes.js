@@ -320,24 +320,9 @@ function nextOcc(t){
 .sheet{transition:transform .34s var(--ios),visibility 0s .34s}
 .sheet.show{transition:transform .46s var(--ios),visibility 0s}
 #toast{transition:transform .45s var(--ios),opacity .28s ease}
-.pgin{animation:pgIn .4s var(--ios) backwards}
-.pgfade{animation:pgFade .3s ease-out backwards}
-.pgin .trow,.pgin .ncard,.pgin .group,.pgin .pst{animation:rowIn .45s var(--ios) backwards;animation-delay:calc(var(--i,0)*28ms)}
-@keyframes pgIn{from{opacity:0;transform:translate3d(0,14px,0)}}
-@keyframes pgFade{from{opacity:0}}
-@keyframes rowIn{from{opacity:0;transform:translate3d(0,10px,0)}}
 .nh-c{animation-fill-mode:backwards;animation-timing-function:var(--ios)}
 .nh-c,.nh-ib,.nh-q button,.nh-pl,.qt,.hbt,.ncard,.tabs button,.pbtn{transition:transform .32s var(--ios),background-color .2s ease}
 .nh-c:active,.nh-ib:active,.nh-q button:active,.nh-pl:active,.qt:active,.hbt:active,.ncard:active,.tabs button:active,.pbtn:active{transform:scale(.965);transition:transform .12s var(--ios)}
 .nh-c{contain:layout style}
-body.lite .pgin,body.lite .pgin *,body.lite .pgfade{animation:none!important}
-@media (prefers-reduced-motion:reduce){.pgin,.pgin *,.pgfade{animation:none!important}.sheet,.ov{transition-duration:.01ms!important}}
+@media (prefers-reduced-motion:reduce){.sheet,.ov{transition-duration:.01ms!important}}
 `;document.head.appendChild(st)}
-{const _s=setTab,IDS=['list','progress','money','home','notes','settings','remember','wallet'];
-  setTab=function(t,np){const prev=tab,r=_s.apply(this,arguments);
-    if(t!==prev&&!document.body.classList.contains('noanim')&&!document.body.classList.contains('lite')){
-      const el=IDS.map(i=>document.getElementById(i)).find(e=>e&&!e.hidden);
-      if(el){const cls=el.id==='home'?'pgfade':'pgin';el.classList.remove('pgin','pgfade');
-        [...el.children].slice(0,10).forEach((c,i)=>c.style.setProperty('--i',i));void el.offsetWidth;el.classList.add(cls);
-        clearTimeout(el._pg);el._pg=setTimeout(()=>el.classList.remove('pgin','pgfade'),800)}}
-    return r}}
