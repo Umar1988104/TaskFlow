@@ -45,9 +45,9 @@ function renderMoneyBody(){
    ${loanBanner()}${subBanner()}${c.accs.length?`<div class="maccs">${c.accs.map(x=>`<div class="macc" style="--c:${x.ac.color}"><small>${esc(x.ac.name)}</small><b>${inr(x.bal)}</b></div>`).join('')}</div>`:''}
    ${tdc}<h2>Folders</h2>${folderList(c)}${goalsSection()}
    <h2>Recent expenses</h2>${recent.length?`<div class="group">${recent.map(txRow).join('')}</div>`:emptyBox('🧾','No expenses yet','Tap + to add your first one.')}
-   <h2>Add and move</h2><div class="mgrid"><button data-ma="income"><span class="mi" style="background:#34c759">＋</span>Add income</button><button data-ma="move"><span class="mi" style="background:#0a84ff">⇄</span>Move between folders</button><button data-ma="xf"><span class="mi" style="background:#30b0c7">💵</span>Cash and account</button><button data-ma="rn"><span class="mi" style="background:#8e8e93">⚖</span>Reconcile balance</button></div>
-   <h2>Plan ahead</h2><div class="mgrid"><button data-ma="budget"><span class="mi" style="background:#5856d6">🧮</span>Budget and accounts</button><button data-ma="recur"><span class="mi" style="background:#ff9500">♻</span>Recurring</button><button data-ma="subs"><span class="mi" style="background:#af52de">🔁</span>Subscriptions</button><button data-ma="wish"><span class="mi" style="background:#ff2d55">🛍</span>Planned${(M.wish||[]).length?' ('+M.wish.length+')':''}</button><button data-ma="goals"><span class="mi" style="background:#34c759">🎯</span>Savings goals</button><button data-ma="loan"><span class="mi" style="background:#6e5ce6">🏦</span>Loans</button></div>
-   <h2>People and review</h2><div class="mgrid"><button data-ma="udhar"><span class="mi" style="background:#ff9500">🤝</span>Udhar</button><button data-ma="all"><span class="mi" style="background:#0a84ff">📋</span>All expenses</button><button data-ma="cal"><span class="mi" style="background:#ff3b30">📅</span>Calendar</button><button data-ma="report"><span class="mi" style="background:#5e5ce6">📊</span>Reports</button></div>`;
+   <h2>Add and move</h2><div class="mgrid"><button data-ma="income"><span class="mi">${ni('plus')}</span>Add income</button><button data-ma="move"><span class="mi">${ni('swap')}</span>Move between folders</button><button data-ma="xf"><span class="mi">${ni('coin')}</span>Cash and account</button><button data-ma="rn"><span class="mi">${ni('scale')}</span>Reconcile balance</button></div>
+   <h2>Plan ahead</h2><div class="mgrid"><button data-ma="budget"><span class="mi">${ni('calc')}</span>Budget and accounts</button><button data-ma="recur"><span class="mi">${ni('repeat')}</span>Recurring</button><button data-ma="subs"><span class="mi">${ni('refresh')}</span>Subscriptions</button><button data-ma="wish"><span class="mi">${ni('bag')}</span>Planned${(M.wish||[]).length?' ('+M.wish.length+')':''}</button><button data-ma="goals"><span class="mi">${ni('target')}</span>Savings goals</button><button data-ma="loan"><span class="mi">${ni('bank')}</span>Loans</button></div>
+   <h2>People and review</h2><div class="mgrid"><button data-ma="udhar"><span class="mi">${ni('swap')}</span>Udhar</button><button data-ma="all"><span class="mi">${ni('list')}</span>All expenses</button><button data-ma="cal"><span class="mi">${ni('cal')}</span>Calendar</button><button data-ma="report"><span class="mi">${ni('chart')}</span>Reports</button></div>`;
   {const mt=el.querySelector('.mtop');if(mt&&__sl){mt.scrollLeft=__sl;updDots(mt)}}
   if(el.dataset.fresh==='1'){RING={};for(const k in NP)delete NP[k]}
   el.dataset.fresh='0';window.__flip=false;
@@ -260,7 +260,7 @@ function updCalc(){
 $('#ml').addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('ml-'))updCalc()});
 function loanCards(){
   return (M.loans||[]).map(l=>{const rec=+l.received||+l.principal||0,sp=sum(l.exp||[],e=>+e.amt||0),tot=loanTotal(l),np=(l.paid||[]).length,u=loanDue(l);
-    return `<button class="mhero lhero" data-ma="lf" data-lid="${l.id}"><small>🏦 ${esc(l.name)}${l.rate?' · '+l.rate+'% interest':''}</small><div class="mtot">${inr(loanLeft(l))}<span>left to repay</span></div><div class="mrow"><div><span>Received</span><b>${inr(rec)}</b></div>${l.dest?`<div><span>Added to</span><b style="font-size:calc(14px*var(--fs))">${esc((accOf(l.dest.acc)||{}).name||'No account')} · ${esc((bkOf(l.dest.b)||{}).name||'No folder')}</b></div>`:`<div><span>Left to spend</span><b>${inr(rec-sp)}</b></div>`}<div><span>Monthly</span><b>${inr(l.emi)}</b></div><div><span>Total to repay</span><b>${inr(tot)}</b></div></div><div class="mbar"><i style="width:${pct(loanPaidAmt(l),tot)}%"></i></div><div class="mpct"><span>${np}/${+l.months||0} paid</span><span>${u?'Next: '+fmd(ymd(u.date)):'All paid 🎉'}</span></div></button>`}).join('');
+    return `<button class="mhero lhero" data-ma="lf" data-lid="${l.id}"><small>${ni('bank')} ${esc(l.name)}${l.rate?' · '+l.rate+'% interest':''}</small><div class="mtot">${inr(loanLeft(l))}<span>left to repay</span></div><div class="mrow"><div><span>Received</span><b>${inr(rec)}</b></div>${l.dest?`<div><span>Added to</span><b style="font-size:calc(14px*var(--fs))">${esc((accOf(l.dest.acc)||{}).name||'No account')} · ${esc((bkOf(l.dest.b)||{}).name||'No folder')}</b></div>`:`<div><span>Left to spend</span><b>${inr(rec-sp)}</b></div>`}<div><span>Monthly</span><b>${inr(l.emi)}</b></div><div><span>Total to repay</span><b>${inr(tot)}</b></div></div><div class="mbar"><i style="width:${pct(loanPaidAmt(l),tot)}%"></i></div><div class="mpct"><span>${np}/${+l.months||0} paid</span><span>${u?'Next: '+fmd(ymd(u.date)):'All paid 🎉'}</span></div></button>`}).join('');
 }
 function saveLoanExp(){
   const l=loanOf(X.ls);if(!l){flash('Choose a loan');return}l.exp=l.exp||[];
@@ -367,7 +367,7 @@ const cashLog=()=>{M.cash=M.cash||{log:[]};M.cash.log=M.cash.log||[];return M.ca
 const cashBal=()=>sum(cashLog(),e=>+e.amt||0);
 function cashCard(){
   const lg=cashLog(),inn=sum(lg.filter(e=>e.amt>0),e=>e.amt),out=sum(lg.filter(e=>e.amt<0),e=>-e.amt);
-  return `<button class="mhero lhero chero" data-ma="ck"><small>💵 Cash</small><div class="mtot">${inr(inn-out)}<span>in hand</span></div><div class="mrow"><div><span>Cash added</span><b>${inr(inn)}</b></div><div><span>Cash spent</span><b>${inr(out)}</b></div></div></button>`;
+  return `<button class="mhero lhero chero" data-ma="ck"><small>${ni('coin')} Cash</small><div class="mtot">${inr(inn-out)}<span>in hand</span></div><div class="mrow"><div><span>Cash added</span><b>${inr(inn)}</b></div><div><span>Cash spent</span><b>${inr(out)}</b></div></div></button>`;
 }
 function saveCashExp(){
   cashLog().push({id:uid(),amt:-X.amt,desc:X.desc||'Cash expense',date:X.date});saveM();buzz(10);renderMoney();closeTop();
@@ -441,12 +441,20 @@ function drawCal(){
   $('#cal-t').textContent=first.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
   const busy=Object.entries(tot).sort((a,b)=>b[1]-a[1])[0];
   $('#cal-s').textContent=mt>0?'Spent '+inr(mt)+' this month'+(busy&&busy[1]>0?' · biggest day '+fmd(busy[0])+' ('+inr(busy[1])+')':''):'Nothing spent this month';
+  const evOn=(x,ds)=>x.date===ds||(ds>x.date&&((x.rep==='weekly'&&new Date(ds+'T00:00:00').getDay()===new Date(x.date+'T00:00:00').getDay())||(x.rep==='monthly'&&ds.slice(8)===x.date.slice(8)))),
+    tkOn=(t,ds)=>t.date===ds||(!!t.repeat&&t.date<ds&&(t.repeat==='monthly'?((t.days&&t.days[0])||+t.date.slice(8))===+ds.slice(8):effDays(t).includes(new Date(ds+'T00:00:00').getDay()))),
+    EVS=jget('tf_events',[]),dd=ds=>(tasks.some(t=>tkOn(t,ds))?'<i></i>':'')+(EVS.some(x=>evOn(x,ds))?'<i class="e"></i>':'');
+  CAL.tk=tkOn;CAL.ev=evOn;
   let g='<i></i>'.repeat(lead);
-  for(let d=1;d<=days;d++){const ds=y+'-'+pad(m+1)+'-'+pad(d),a=tot[ds];g+=`<button class="cald${ds===CAL.sel?' on':''}${ds===td?' td':''}" data-cd="${ds}" style="--h:${mx>0?(a/mx).toFixed(2):0}"><span>${d}</span><small>${a>0?kfmt(a):''}</small></button>`}
+  for(let d=1;d<=days;d++){const ds=y+'-'+pad(m+1)+'-'+pad(d),a=tot[ds];g+=`<button class="cald${ds===CAL.sel?' on':''}${ds===td?' td':''}" data-cd="${ds}" style="--h:${mx>0?(a/mx).toFixed(2):0}"><span>${d}</span><small>${a>0?kfmt(a):''}</small><em>${dd(ds)}</em></button>`}
   $('#cal-g').innerHTML=g;
-  const L=spendOnDay(CAL.sel);
+  const L=spendOnDay(CAL.sel),TK=tasks.filter(t=>tkOn(t,CAL.sel)).sort((x,y)=>(x.start||'99').localeCompare(y.start||'99')),EV=EVS.filter(x=>evOn(x,CAL.sel));
   $('#cal-dt').textContent=fmd(CAL.sel)+(L.length?' · '+inr(sum(L,e=>e.a)):'');
-  $('#cal-l').innerHTML=L.length?`<div class="group">${L.map(e=>`<div class="srow" style="gap:10px"><span style="min-width:0"><b>${esc(e.d)}</b><br><small style="color:var(--sub)">${e.s}${e.f?' · '+esc(e.f):''}</small></span><b>${inr(e.a)}</b></div>`).join('')}</div>`:emptyBox('📅','Nothing spent','This day has no entries.');
+  const sec=(h,r)=>r?`<h2 style="margin:12px 4px 6px;font-size:calc(13px*var(--fs));color:var(--sub);font-weight:600">${h}</h2><div class="group">${r}</div>`:'';
+  const tr=TK.map(t=>`<div class="srow" style="gap:10px"><span style="min-width:0"><b style="${t.done&&t.date===CAL.sel?'opacity:.5;text-decoration:line-through':''}">${esc(t.title)}</b><br><small style="color:var(--sub)">${t.start?t12(t.start):'Anytime'}${t.repeat?' · repeats':''}</small></span><b style="color:var(--blue)">${t.done&&t.date===CAL.sel?'Done':''}</b></div>`).join('');
+  const er=EV.map(x=>`<div class="srow" style="gap:10px"><span style="min-width:0"><b>${esc(x.title)}</b><br><small style="color:var(--sub)">${x.s?t12(x.s):'All day'}</small></span></div>`).join('');
+  const sr=L.map(e=>`<div class="srow" style="gap:10px"><span style="min-width:0"><b>${esc(e.d)}</b><br><small style="color:var(--sub)">${e.s}${e.f?' · '+esc(e.f):''}</small></span><b>${inr(e.a)}</b></div>`).join('');
+  $('#cal-l').innerHTML=(tr||er||sr)?sec('Tasks',tr)+sec('Events',er)+sec('Spending',sr):emptyBox('📅','Nothing planned','No tasks, events or spending on this day.');
 }
 $('#cal').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -457,14 +465,14 @@ let GE='';
 const goalPct=g=>g.target>0?Math.min(100,Math.round((+g.saved||0)/g.target*100)):0;
 function goalsSection(){
   const L=M.goals||[];if(!L.length)return '';
-  return `<h2>Savings goals</h2><div class="group">${L.slice(0,3).map(g=>`<button class="mb" data-ma="goals"><div class="mbt"><span>🎯 ${esc(g.name)}</span><em>${inr(g.saved||0)} / ${inr(g.target)}</em></div><div class="pbar"><i style="width:${goalPct(g)}%;background:var(--green)"></i></div></button>`).join('')}</div>`;
+  return `<h2>Savings goals</h2><div class="group">${L.slice(0,3).map(g=>`<button class="mb" data-ma="goals"><div class="mbt"><span>${ni('target')} ${esc(g.name)}</span><em>${inr(g.saved||0)} / ${inr(g.target)}</em></div><div class="pbar"><i style="width:${goalPct(g)}%;background:var(--green)"></i></div></button>`).join('')}</div>`;
 }
 function drawGoals(){
   const L=M.goals||[],td=new Date();td.setHours(0,0,0,0);
   $('#sg-s').textContent=L.length?'Goal money is tracked here, separate from your budget.':'';
   $('#sg-list').innerHTML=L.length?L.map(g=>{const sv=+g.saved||0,left=Math.max(0,g.target-sv),done=sv>=g.target;let dl='';
     if(g.date&&!done){const days=Math.ceil((new Date(g.date+'T00:00:00')-td)/864e5);dl=days<0?' · date passed':' · '+days+(days===1?' day':' days')+' left'+(days>0?' · save '+inr(Math.ceil(left/Math.max(1,days/30.4)))+'/month':'')}
-    return `<div class="group" style="padding:14px;margin-bottom:10px"><div class="mbt"><span><b>🎯 ${esc(g.name)}</b></span><em>${goalPct(g)}%</em></div><div class="pbar" style="margin:8px 0"><i style="width:${goalPct(g)}%;background:var(--green)"></i></div><div class="sm">${inr(sv)} of ${inr(g.target)}${done?' · 🎉 Goal reached':' · '+inr(left)+' to go'}${dl}</div><div class="mini" style="gap:14px;margin-top:8px"><button data-ga="${g.id}">Add money</button><button data-gt="${g.id}">Take out</button><button data-ge="${g.id}">Edit</button></div></div>`}).join(''):emptyBox('🎯','No goals yet','Save for something specific, like a trip or a new phone.','<button class="chipbtn" id="sg-first">Create a goal</button>');
+    return `<div class="group" style="padding:14px;margin-bottom:10px"><div class="mbt"><span><b>${ni('target')} ${esc(g.name)}</b></span><em>${goalPct(g)}%</em></div><div class="pbar" style="margin:8px 0"><i style="width:${goalPct(g)}%;background:var(--green)"></i></div><div class="sm">${inr(sv)} of ${inr(g.target)}${done?' · 🎉 Goal reached':' · '+inr(left)+' to go'}${dl}</div><div class="mini" style="gap:14px;margin-top:8px"><button data-ga="${g.id}">Add money</button><button data-gt="${g.id}">Take out</button><button data-ge="${g.id}">Edit</button></div></div>`}).join(''):emptyBox('🎯','No goals yet','Save for something specific, like a trip or a new phone.','<button class="chipbtn" id="sg-first">Create a goal</button>');
   $('#sg-fh').textContent=GE?'Edit goal':'New goal';
 }
 function fillGoal(g){$('#sg-n').value=g?g.name:'';$('#sg-t').value=g?g.target:'';$('#sg-a').value=g?(g.saved||''):'';$('#sg-d').value=g?(g.date||''):'';$('#sg-del').hidden=!g}

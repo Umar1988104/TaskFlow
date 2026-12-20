@@ -279,6 +279,7 @@ function doSearch(){
   if(want('money')){try{const bn=id=>(bkOf(id)||{}).name||'',an=id=>(accOf(id)||{}).name||'';
     sec('Money',M.tx.filter(t=>!t.mv&&((t.desc||'')+' '+bn(t.b||t.ib)+' '+an(t.acc||t.ia)+' '+t.amt+' '+fmd(t.date)).toLowerCase().includes(q)).sort((a,b)=>a.date<b.date?1:-1).slice(0,20)
       .map(t=>row('data-sm="'+t.id+'"',t.desc||(t.kind==='inc'?'Income':'Expense'),esc(bn(t.b||t.ib)||'No folder')+' · '+fmd(t.date),(t.kind==='inc'?'+':'')+inr(t.amt))))}catch(e){}}
+  if(want('rem')){try{sec('Remember',jget('tf_rem',[]).filter(r=>((r.sub||'')+' '+(r.text||'')).toLowerCase().includes(q)).sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,15).map(r=>row('data-srm="'+r.id+'"',((r.sub||(r.text||'').split('\n')[0])||'Saved item').slice(0,70),'Saved · '+(r.kept?'Kept':'To sort'),'🔖')))}catch(e){}}
   if(want('wallet')){if(WL.unlocked){sec('Wallet',WL.cards.filter(c=>((c.name||'')+' '+wtOf(c.type)[1]+' '+(c.who||'')+' '+(c.note||'')).toLowerCase().includes(q)).slice(0,20).map(c=>row('data-sw="'+c.id+'"',c.name,wtOf(c.type)[1]+(c.who?' · '+esc(c.who):''),wtOf(c.type)[2])))}
     else if(wPin()&&CR()&&!WL.mode)h+='<div class="sq-h">Wallet</div><div class="sq-pin"><span>🔒 The Wallet is locked. Enter its PIN to include your cards.</span><input id="sq-pin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN" autocomplete="off"></div>'}
   let A=null;try{A=askAnswer(q)}catch(e){}
@@ -295,6 +296,7 @@ $('#sq-r').addEventListener('click',e=>{const sg=e.target.closest('[data-ask]');
   if(b.dataset.id){curId=b.dataset.id;openSheet('details');return}
   const go=f=>{closeAll();setTimeout(f,380)};
   if(b.dataset.sn)go(()=>{setTab('notes');setTimeout(()=>nOpen(b.dataset.sn),120)});
+  else if(b.dataset.srm)go(()=>setTab('remember'));
   else if(b.dataset.sm)go(()=>{setTab('money');setTimeout(()=>openExp(b.dataset.sm),120)});
   else if(b.dataset.sw){window.__wlSU=false;go(()=>{setTab('wallet');setTimeout(()=>{if(WL.unlocked)wlView(b.dataset.sw)},350)})}
 });
