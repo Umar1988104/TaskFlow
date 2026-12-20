@@ -17,8 +17,8 @@ html[data-nat] #splash{display:none!important}
 </style>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
-<!--var BV='2026.12.16.83'-->
-<meta name="app-version" content="2026.12.16.83">
+<!--var BV='2026.12.16.85'-->
+<meta name="app-version" content="2026.12.16.85">
 <script>try{var __o=JSON.parse(localStorage.getItem('taskflow.ota')||'null'),__m=document.querySelector('meta[name=app-version]');if(__o&&__m&&__o.v>__m.content){document.documentElement.classList.add('otaw');setTimeout(function(){document.documentElement.classList.remove('otaw')},3500)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
@@ -1766,6 +1766,12 @@ html body .macc::after{color:var(--blue)!important;opacity:.5}
 :root[data-theme=dark] body .macc{background:#000!important;border-color:var(--blue)!important;box-shadow:0 0 14px color-mix(in srgb,var(--blue) 35%,transparent),inset 0 0 12px color-mix(in srgb,var(--blue) 10%,transparent)!important}
 :root:not([data-theme=dark]) body .macc{background:#fff!important;border-color:var(--blue)!important;box-shadow:0 4px 14px color-mix(in srgb,var(--blue) 14%,transparent)!important}
 html body .maccs{padding:6px 4px 14px;margin-left:-4px;margin-right:-4px}
+
+/* ===== Light theme: hero cards (Money "Safe to spend", Progress streak) had white text on a light card ===== */
+:root[data-design=orbit]:not([data-theme=dark]) .safe,:root[data-design=orbit]:not([data-theme=dark]) .hh.ph{color:var(--txt)!important}
+:root[data-design=orbit]:not([data-theme=dark]) .safe b,:root[data-design=orbit]:not([data-theme=dark]) .hh.ph *{color:var(--txt)!important}
+:root[data-design=orbit]:not([data-theme=dark]) .safe small,:root[data-design=orbit]:not([data-theme=dark]) .safe span,:root[data-design=orbit]:not([data-theme=dark]) .hh.ph small,:root[data-design=orbit]:not([data-theme=dark]) .hh.ph p{color:var(--sub)!important;opacity:1}
+:root[data-design=orbit]:not([data-theme=dark]) .safe canvas.h8c,:root[data-design=orbit]:not([data-theme=dark]) .hh.ph canvas.h8c{filter:brightness(0);opacity:.5}
 </style>
 </head>
 <body class="v8">
@@ -8737,11 +8743,12 @@ function tabPlace(){const tabs=document.querySelector('.tabs');if(!tabs)return;l
   tabs.addEventListener('pointerup',e=>{if(!dn)return;dn=false;const ind=tabs.querySelector('.tab-ind');if(ind)ind.classList.remove('drag');if(!mv)return;const r=tabs.getBoundingClientRect();let best=null,bd=1e9;btns().forEach(b=>{const d=Math.abs(e.clientX-r.left-(b.offsetLeft+b.offsetWidth/2));if(d<bd){bd=d;best=b}});if(best&&best!==pr)best.click();tabPlace()});
   tabs.addEventListener('pointercancel',()=>{dn=false;tabPlace()});
   const chk=()=>document.body.classList.toggle('has-sheet',!!document.querySelector('.sheet.show:not(#hub)')),fix=()=>{setTimeout(chk,40);setTimeout(chk,480)};
-  ['openSheet','closeTop','closeAll'].forEach(n=>{const f=window[n];if(typeof f==='function')window[n]=function(){const r=f.apply(this,arguments);fix();return r}})}
+  ['openSheet','showSheets'].forEach(n=>{const f=window[n];if(typeof f==='function')window[n]=function(){const r=f.apply(this,arguments);chk();fix();return r}});
+  addEventListener('popstate',fix);setInterval(chk,700);chk()}
 </script>
 <script>
 (function(){
-  var BV='2026.12.16.83';window.__BV=BV;
+  var BV='2026.12.16.85';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);

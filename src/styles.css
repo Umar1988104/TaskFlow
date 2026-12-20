@@ -1739,3 +1739,9 @@ html body .macc::after{color:var(--blue)!important;opacity:.5}
 :root[data-theme=dark] body .macc{background:#000!important;border-color:var(--blue)!important;box-shadow:0 0 14px color-mix(in srgb,var(--blue) 35%,transparent),inset 0 0 12px color-mix(in srgb,var(--blue) 10%,transparent)!important}
 :root:not([data-theme=dark]) body .macc{background:#fff!important;border-color:var(--blue)!important;box-shadow:0 4px 14px color-mix(in srgb,var(--blue) 14%,transparent)!important}
 html body .maccs{padding:6px 4px 14px;margin-left:-4px;margin-right:-4px}
+
+/* ===== Light theme: hero cards (Money "Safe to spend", Progress streak) had white text on a light card ===== */
+:root[data-design=orbit]:not([data-theme=dark]) .safe,:root[data-design=orbit]:not([data-theme=dark]) .hh.ph{color:var(--txt)!important}
+:root[data-design=orbit]:not([data-theme=dark]) .safe b,:root[data-design=orbit]:not([data-theme=dark]) .hh.ph *{color:var(--txt)!important}
+:root[data-design=orbit]:not([data-theme=dark]) .safe small,:root[data-design=orbit]:not([data-theme=dark]) .safe span,:root[data-design=orbit]:not([data-theme=dark]) .hh.ph small,:root[data-design=orbit]:not([data-theme=dark]) .hh.ph p{color:var(--sub)!important;opacity:1}
+:root[data-design=orbit]:not([data-theme=dark]) .safe canvas.h8c,:root[data-design=orbit]:not([data-theme=dark]) .hh.ph canvas.h8c{filter:brightness(0);opacity:.5}

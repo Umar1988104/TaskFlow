@@ -412,4 +412,5 @@ function tabPlace(){const tabs=document.querySelector('.tabs');if(!tabs)return;l
   tabs.addEventListener('pointerup',e=>{if(!dn)return;dn=false;const ind=tabs.querySelector('.tab-ind');if(ind)ind.classList.remove('drag');if(!mv)return;const r=tabs.getBoundingClientRect();let best=null,bd=1e9;btns().forEach(b=>{const d=Math.abs(e.clientX-r.left-(b.offsetLeft+b.offsetWidth/2));if(d<bd){bd=d;best=b}});if(best&&best!==pr)best.click();tabPlace()});
   tabs.addEventListener('pointercancel',()=>{dn=false;tabPlace()});
   const chk=()=>document.body.classList.toggle('has-sheet',!!document.querySelector('.sheet.show:not(#hub)')),fix=()=>{setTimeout(chk,40);setTimeout(chk,480)};
-  ['openSheet','closeTop','closeAll'].forEach(n=>{const f=window[n];if(typeof f==='function')window[n]=function(){const r=f.apply(this,arguments);fix();return r}})}
+  ['openSheet','showSheets'].forEach(n=>{const f=window[n];if(typeof f==='function')window[n]=function(){const r=f.apply(this,arguments);chk();fix();return r}});
+  addEventListener('popstate',fix);setInterval(chk,700);chk()}
