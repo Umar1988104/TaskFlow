@@ -33,7 +33,7 @@ document.addEventListener('pointerup',endDrag);document.addEventListener('pointe
 const TABX={home:0,today:1,upcoming:1,money:2,notes:3,progress:4,settings:4,wallet:4,remember:4};
 const EASE='cubic-bezier(.2,.9,.3,1)';
 const NOANIM=()=>S.anim===false||!Element.prototype.animate||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
-setTab.tok=0;
+window.__tfTok=0;window.__tfRan=0;
 let lastKey='',switchUntil=0;
 const pageV={};
 /* a page is stale when data was saved (or the minute changed) since it was last drawn */

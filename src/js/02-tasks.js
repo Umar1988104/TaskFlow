@@ -327,9 +327,9 @@ function setTab(t,np){
   $('#ttl').textContent={home:'Home',today:'Tasks',upcoming:'Upcoming',money:'Money',progress:'Progress',settings:'Profile',notes:'Notepad',wallet:'Wallet',remember:'Remember'}[t];
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.menu!==undefined?(t==='progress'||t==='settings'||t==='wallet'||t==='notes'||t==='remember'):b.dataset.tab===t));
   $('#dash').hidden=t!=='today';$('#wstrip').hidden=t!=='today';$('#list').hidden=!(t==='today'||t==='upcoming');$('#money').hidden=t!=='money';$('#tseg').hidden=!(t==='today'||t==='upcoming');document.querySelectorAll('#tseg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#progress').hidden=t!=='progress';$('#settings').hidden=t!=='settings';$('#wallet').hidden=t!=='wallet';$('#home').hidden=t!=='home';$('#notes').hidden=t!=='notes';$('#remember').hidden=t!=='remember';
-  const dir=setTab.ran?tabDir(prev,t):0;window.scrollTo(0,0);slideIn(dir);if(t!==prev&&setTab.ran)try{pgDots()}catch(e){}lastKey='';switchUntil=performance.now()+520;
-  const tok=++setTab.tok;
-  const go=()=>{if(tok!==setTab.tok)return;
+  const dir=window.__tfRan?tabDir(prev,t):0;window.scrollTo(0,0);slideIn(dir);if(t!==prev&&window.__tfRan)try{pgDots()}catch(e){}lastKey='';switchUntil=performance.now()+520;
+  const tok=++window.__tfTok;
+  const go=()=>{if(tok!==window.__tfTok)return;
     if(tab==='notes'&&stale('notes'))renderNotes();
     if(tab==='progress'&&stale('progress'))renderProgress();
     if(tab==='settings'&&stale('settings'))renderSettings();
@@ -339,7 +339,7 @@ function setTab(t,np){
     render();window.scrollTo(0,0);staggerPage();
   };
   /* first draw is immediate; later switches paint the tab + slide first, then draw the page */
-  if(!setTab.ran){setTab.ran=1;go()}else requestAnimationFrame(()=>setTimeout(go,0));
+  if(!window.__tfRan){window.__tfRan=1;go()}else requestAnimationFrame(()=>setTimeout(go,0));
 }
 $('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){buzz(8);if(b.dataset.menu!==undefined)toggleMenu();else{closeMenu();setTab(b.dataset.tab)}}});
 

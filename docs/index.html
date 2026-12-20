@@ -17,8 +17,8 @@ html[data-nat] #splash{display:none!important}
 </style>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
-<!--var BV='2026.12.16.80'-->
-<meta name="app-version" content="2026.12.16.80">
+<!--var BV='2026.12.16.83'-->
+<meta name="app-version" content="2026.12.16.83">
 <script>try{var __o=JSON.parse(localStorage.getItem('taskflow.ota')||'null'),__m=document.querySelector('meta[name=app-version]');if(__o&&__m&&__o.v>__m.content){document.documentElement.classList.add('otaw');setTimeout(function(){document.documentElement.classList.remove('otaw')},3500)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
@@ -1756,6 +1756,16 @@ body{min-height:100vh;min-height:100dvh}
 @media (prefers-reduced-motion:reduce){#launch{display:none}}
 body.noanim #launch,body.lite #launch{display:none}
 .launching .nh-c,.launching .nh-hero svg .f{animation-play-state:paused}
+
+/* ===== Money account boxes follow the theme (no per-account fill) ===== */
+html body .macc{background:var(--card)!important;color:var(--txt)!important;border:1.5px solid color-mix(in srgb,var(--blue) 55%,transparent)!important;box-shadow:none!important}
+html body .macc *{color:var(--txt)!important}
+html body .macc small{color:var(--sub)!important;opacity:1}
+html body .macc b{color:var(--blue)!important}
+html body .macc::after{color:var(--blue)!important;opacity:.5}
+:root[data-theme=dark] body .macc{background:#000!important;border-color:var(--blue)!important;box-shadow:0 0 14px color-mix(in srgb,var(--blue) 35%,transparent),inset 0 0 12px color-mix(in srgb,var(--blue) 10%,transparent)!important}
+:root:not([data-theme=dark]) body .macc{background:#fff!important;border-color:var(--blue)!important;box-shadow:0 4px 14px color-mix(in srgb,var(--blue) 14%,transparent)!important}
+html body .maccs{padding:6px 4px 14px;margin-left:-4px;margin-right:-4px}
 </style>
 </head>
 <body class="v8">
@@ -2956,9 +2966,9 @@ function setTab(t,np){
   $('#ttl').textContent={home:'Home',today:'Tasks',upcoming:'Upcoming',money:'Money',progress:'Progress',settings:'Profile',notes:'Notepad',wallet:'Wallet',remember:'Remember'}[t];
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.menu!==undefined?(t==='progress'||t==='settings'||t==='wallet'||t==='notes'||t==='remember'):b.dataset.tab===t));
   $('#dash').hidden=t!=='today';$('#wstrip').hidden=t!=='today';$('#list').hidden=!(t==='today'||t==='upcoming');$('#money').hidden=t!=='money';$('#tseg').hidden=!(t==='today'||t==='upcoming');document.querySelectorAll('#tseg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#progress').hidden=t!=='progress';$('#settings').hidden=t!=='settings';$('#wallet').hidden=t!=='wallet';$('#home').hidden=t!=='home';$('#notes').hidden=t!=='notes';$('#remember').hidden=t!=='remember';
-  const dir=setTab.ran?tabDir(prev,t):0;window.scrollTo(0,0);slideIn(dir);if(t!==prev&&setTab.ran)try{pgDots()}catch(e){}lastKey='';switchUntil=performance.now()+520;
-  const tok=++setTab.tok;
-  const go=()=>{if(tok!==setTab.tok)return;
+  const dir=window.__tfRan?tabDir(prev,t):0;window.scrollTo(0,0);slideIn(dir);if(t!==prev&&window.__tfRan)try{pgDots()}catch(e){}lastKey='';switchUntil=performance.now()+520;
+  const tok=++window.__tfTok;
+  const go=()=>{if(tok!==window.__tfTok)return;
     if(tab==='notes'&&stale('notes'))renderNotes();
     if(tab==='progress'&&stale('progress'))renderProgress();
     if(tab==='settings'&&stale('settings'))renderSettings();
@@ -2968,7 +2978,7 @@ function setTab(t,np){
     render();window.scrollTo(0,0);staggerPage();
   };
   /* first draw is immediate; later switches paint the tab + slide first, then draw the page */
-  if(!setTab.ran){setTab.ran=1;go()}else requestAnimationFrame(()=>setTimeout(go,0));
+  if(!window.__tfRan){window.__tfRan=1;go()}else requestAnimationFrame(()=>setTimeout(go,0));
 }
 $('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){buzz(8);if(b.dataset.menu!==undefined)toggleMenu();else{closeMenu();setTab(b.dataset.tab)}}});
 
@@ -4491,7 +4501,7 @@ document.addEventListener('pointerup',endDrag);document.addEventListener('pointe
 const TABX={home:0,today:1,upcoming:1,money:2,notes:3,progress:4,settings:4,wallet:4,remember:4};
 const EASE='cubic-bezier(.2,.9,.3,1)';
 const NOANIM=()=>S.anim===false||!Element.prototype.animate||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
-setTab.tok=0;
+window.__tfTok=0;window.__tfRan=0;
 let lastKey='',switchUntil=0;
 const pageV={};
 /* a page is stale when data was saved (or the minute changed) since it was last drawn */
@@ -8731,7 +8741,7 @@ function tabPlace(){const tabs=document.querySelector('.tabs');if(!tabs)return;l
 </script>
 <script>
 (function(){
-  var BV='2026.12.16.80';window.__BV=BV;
+  var BV='2026.12.16.83';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
