@@ -28,6 +28,8 @@ html[data-nat] #splash{display:none!important}
 <style>/*@include-css*/</style>
 </head>
 <body class="v8">
+<script>try{var _s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}');document.documentElement.dataset.theme=(_s.theme==='dark'||(_s.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light';document.body.classList.add('launching');setTimeout(function(){document.body.classList.remove('launching')},950)}catch(e){}</script>
+<div id="launch" aria-hidden="true"><svg viewBox="0 0 120 120" width="120" height="120"><circle class="lr" cx="60" cy="60" r="44" fill="none" stroke="var(--blue)" stroke-width="6" stroke-linecap="round" stroke-dasharray="277" stroke-dashoffset="277" transform="rotate(-90 60 60)"/><path class="lc" d="M40 62l14 14 28-30" fill="none" stroke="var(--txt)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="80" stroke-dashoffset="80"/></svg><b>TaskFlow</b></div>
 <div id="splash" aria-hidden="true"><svg viewBox="0 0 96 96"><rect width="96" height="96" rx="22" fill="var(--spa,#007aff)"/><path class="spck" pathLength="1" d="M27 50l15 15 28-33" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><b>TaskFlow</b></div>
 <div id="app">
   <header><div><div class="ttlrow"><h1 id="ttl">Today</h1><span class="tring" id="tring" hidden></span></div><div class="count" id="count"></div></div>
