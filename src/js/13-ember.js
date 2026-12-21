@@ -42,3 +42,38 @@ window.EM=EM;
     if(window.MutationObserver)new MutationObserver(sync).observe(tabs,{subtree:true,attributes:true,attributeFilter:['class']});
   }
 }
+
+/* Cards: cursor spotlight + border glow. Mouse follows the pointer; on touch it blooms where you press. */
+{
+  const CARD='.eh-c';
+  const set=(el,e)=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')};
+  const fine=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
+  let tilt=null;
+  document.addEventListener('pointermove',e=>{
+    if(EM.reduce()||!e.target.closest)return;
+    const el=e.target.closest(CARD);
+    if(tilt&&tilt!==el){tilt.classList.remove('lit');tilt.style.transform='';tilt=null}
+    if(!el||!fine)return;
+    tilt=el;el.classList.add('lit');set(el,e);
+    /* subtle tilt for the larger cards only */
+    const r=el.getBoundingClientRect();
+    if(r.height>110){const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform=`perspective(900px) rotateX(${(-y*2.2).toFixed(2)}deg) rotateY(${(x*2.6).toFixed(2)}deg)`}
+  },{passive:true});
+  document.addEventListener('pointerleave',()=>{if(tilt){tilt.classList.remove('lit');tilt.style.transform='';tilt=null}},true);
+  let pressed=null;
+  document.addEventListener('pointerdown',e=>{
+    if(EM.reduce()||!e.target.closest)return;
+    const el=e.target.closest(CARD);if(!el)return;
+    pressed=el;el.classList.add('lit');set(el,e);
+  },{passive:true});
+  const off=()=>{if(pressed){const el=pressed;pressed=null;setTimeout(()=>{if(el!==tilt)el.classList.remove('lit')},260)}};
+  ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,off,{passive:true}));
+}
+
+/* First launch: Home's entrance waits for the launch splash to fade, then everything plays at normal speed. */
+{
+  const root=document.documentElement,L=document.getElementById('launch');
+  const off=()=>root.style.setProperty('--boot','0s');
+  if(!L||getComputedStyle(L).display==='none'||EM.reduce())off();else setTimeout(off,2400);
+}
