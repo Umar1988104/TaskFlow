@@ -61,13 +61,8 @@ body[data-tab=home]{overflow-x:hidden;overflow-y:auto}
 /* ===== Home v25: final design. Fits 20:9 screens, bottom bar is part of the layout ===== */
 S.pack='default';S.calm=false;S.accentAuto=false;
 {const st=document.createElement('style');st.textContent=`
-:root{--tabh:62px}
 #mesh8{display:none!important}
 body[data-tab=home] header{display:none!important}
-.tabs{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-top:1px solid var(--sep)!important;box-shadow:none!important;overflow:visible}
-body.v8 .tab-add{display:flex;align-items:center;justify-content:center}
-body.v8 .tab-add i{position:static!important;transform:none!important;width:48px;height:48px;margin:0;box-shadow:none!important;background:var(--blue);color:var(--onb)}
-body.v8 .tab-add:active i{transform:scale(.94)!important}
 body[data-tab=home]{overflow-x:hidden}
 body[data-tab=home] #app{padding:calc(env(safe-area-inset-top,0px) + 10px) 14px calc(var(--navh,72px) + 10px)!important;min-height:0!important}
 .or{display:flex;flex-direction:column;justify-content:space-between;gap:10px;height:auto;min-height:calc(100vh - var(--navh,72px) - 20px - env(safe-area-inset-top,0px));min-height:calc(100dvh - var(--navh,72px) - 20px - env(safe-area-inset-top,0px))}
@@ -322,8 +317,8 @@ function nextOcc(t){
 .sheet.show{transition:transform .46s var(--ios),visibility 0s}
 #toast{transition:transform .45s var(--ios),opacity .28s ease}
 .nh-c{animation-fill-mode:backwards;animation-timing-function:var(--ios)}
-.nh-c,.nh-ib,.nh-q button,.nh-pl,.qt,.hbt,.ncard,.tabs button,.pbtn{transition:transform .32s var(--ios),background-color .2s ease}
-.nh-c:active,.nh-ib:active,.nh-q button:active,.nh-pl:active,.qt:active,.hbt:active,.ncard:active,.tabs button:active,.pbtn:active{transform:scale(.965);transition:transform .12s var(--ios)}
+.nh-c,.nh-ib,.nh-q button,.nh-pl,.qt,.hbt,.ncard,.pbtn{transition:transform .32s var(--ios),background-color .2s ease}
+.nh-c:active,.nh-ib:active,.nh-q button:active,.nh-pl:active,.qt:active,.hbt:active,.ncard:active,.pbtn:active{transform:scale(.965);transition:transform .12s var(--ios)}
 .nh-c{contain:layout style}
 @media (prefers-reduced-motion:reduce){.sheet,.ov{transition-duration:.01ms!important}}
 `;document.head.appendChild(st)}
@@ -369,17 +364,7 @@ body.noanim .rip,body.lite .rip{display:none}
 .undo,#ft-pill{bottom:calc(var(--navh,72px) + 12px)}
 #pgdots{bottom:calc(var(--navh,72px) + 6px)}
 #rmbar{bottom:var(--navh,72px)}
-.tabs{padding:0 6px env(safe-area-inset-bottom,0px)!important;transition:transform .45s var(--ios)}
-body.has-sheet .tabs{transform:translateY(110%)}
 .tabs button{position:relative;z-index:1;min-width:0}
-.tabs button span{max-height:0;opacity:0;transform:translateY(5px);overflow:hidden;font-weight:600;transition:max-height .35s var(--ios),opacity .3s ease,transform .4s var(--ios)}
-.tabs button.on span{max-height:16px;opacity:1;transform:none;text-shadow:0 0 12px color-mix(in srgb,var(--blue) 65%,transparent)}
-.tabs button.on::after{display:none}
-.tabs button.on svg{transform:none!important;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--blue) 70%,transparent));animation:tabpop .55s cubic-bezier(.34,1.56,.64,1)}
-@keyframes tabpop{from{transform:scale(.7)}60%{transform:scale(1.18)}to{transform:scale(1)}}
-.tab-ind{position:absolute;top:8px;left:0;height:calc(var(--tabh) - 16px);border-radius:18px;background:color-mix(in srgb,var(--blue) 13%,transparent);z-index:0;pointer-events:none;transition:transform .55s cubic-bezier(.34,1.35,.64,1),width .4s var(--ios),opacity .2s}
-.tab-ind.drag{transition:none}
-body.lite .tab-ind{transition:none}body.lite .tabs button.on svg{filter:none;animation:none}
 .nh-rf .nh-i{width:1.1em;height:1.1em}
 .nh-rf.spin .nh-i{animation:nhspin .9s cubic-bezier(.4,0,.2,1) infinite}
 @keyframes nhspin{to{transform:rotate(360deg)}}
@@ -402,7 +387,7 @@ function tabPlace(){const tabs=document.querySelector('.tabs');if(!tabs)return;l
   const on=tabs.querySelector('button.on:not(.tab-add)');if(!on||!on.offsetWidth){ind.style.opacity='0';return}
   ind.style.opacity='1';ind.style.width=(on.offsetWidth-8)+'px';ind.style.transform='translateX('+(on.offsetLeft+4)+'px)'}
 {const tabs=document.querySelector('.tabs');
-  if(tabs&&window.ResizeObserver)new ResizeObserver(()=>{document.documentElement.style.setProperty('--navh',tabs.offsetHeight+'px');tabPlace()}).observe(tabs);
+  if(tabs&&window.ResizeObserver)new ResizeObserver(()=>{document.documentElement.style.setProperty('--navh',Math.round(tabs.offsetHeight+(parseFloat(getComputedStyle(tabs).bottom)||0))+'px');tabPlace()}).observe(tabs);
   const _s2=setTab;setTab=function(){const r=_s2.apply(this,arguments);tabPlace();return r};
   addEventListener('resize',tabPlace);setTimeout(tabPlace,80);setTimeout(tabPlace,600);
   let dn=false,mv=false,x0=0,pr=null;

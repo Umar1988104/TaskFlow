@@ -1,0 +1,118 @@
+
+/* =====================================================================
+   EMBER · design system (Part 1)
+   One set of tokens for colour, space, radius, type, shadow and motion.
+   Pages are restyled against these in the following parts.
+   ===================================================================== */
+:root{
+  /* spacing scale (px) */
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;
+  /* radii */
+  --rad-s:12px;--rad-m:20px;--rad-l:28px;--rad-xl:36px;--rad-pill:999px;
+  /* type scale */
+  --ty-display:56px;--ty-title:29px;--ty-head:17px;--ty-body:14px;--ty-cap:11px;--ty-over:10px;
+  /* motion: shared curves, spring and a fixed set of durations */
+  --ease-sheet:cubic-bezier(.32,.72,0,1);
+  --ease-expo:cubic-bezier(.16,1,.3,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --d-tap:120ms;--d-hover:200ms;--d-sheet:320ms;--d-page:520ms;--d-hero:800ms;
+  --stagger:40ms;
+  /* brand: the Ember gradient */
+  --em-e1:#FF7A45;--em-e2:#F2336F;
+  --em-grad:linear-gradient(135deg,var(--em-e1),var(--em-e2));
+  --mint:#13C095;--gold:#FFC043;
+  /* legacy variables now map onto Ember */
+  --r:22px;--spring:var(--ease-expo);--ios:var(--ease-sheet);
+  --tabh:76px;--red:#FF3B30;--green:var(--mint);
+}
+@supports (transition-timing-function:linear(0,1)){
+  :root{--ease-spring:linear(0,.2 5%,.64 12%,.95 20%,1.07 28%,1.08 34%,1.03 44%,.99 56%,1 70%,1)}
+}
+/* light */
+:root{
+  --bg:#EEF0F4;--card:#FFFFFF;--card2:#F4F5F8;--txt:#0E0F14;--sub:#666A77;
+  --sep:rgba(14,15,20,.08);--blue:#CC2552;--onb:#FFFFFF;--bar:rgba(255,255,255,.80);
+  --em-glow:rgba(255,110,90,.22);
+  --sh-1:0 1px 1px rgba(14,15,20,.04),0 3px 8px -2px rgba(14,15,20,.08);
+  --sh-2:0 1px 1px rgba(14,15,20,.03),0 5px 12px -3px rgba(14,15,20,.07),0 26px 40px -22px rgba(14,15,20,.20);
+  --sh-3:0 2px 4px rgba(14,15,20,.04),0 14px 28px -8px rgba(14,15,20,.14),0 44px 70px -28px rgba(14,15,20,.30);
+  --shadow:var(--sh-1);
+}
+/* dark */
+:root[data-theme=dark]{
+  --bg:#09090C;--card:#141418;--card2:#1D1D23;--txt:#F4F4F7;--sub:#8C8F9C;
+  --sep:rgba(255,255,255,.08);--blue:#FF6B93;--onb:#0E0F14;--bar:rgba(32,32,38,.78);
+  --em-glow:rgba(255,90,110,.26);
+  --sh-1:0 1px 0 rgba(255,255,255,.05) inset,0 4px 10px -4px rgba(0,0,0,.6);
+  --sh-2:0 1px 0 rgba(255,255,255,.05) inset,0 12px 26px -10px rgba(0,0,0,.75);
+  --sh-3:0 1px 0 rgba(255,255,255,.06) inset,0 22px 44px -14px rgba(0,0,0,.8),0 50px 80px -30px rgba(0,0,0,.7);
+}
+html body.v8{--sub:#666A77}
+html[data-theme=dark] body.v8{--sub:#8C8F9C}
+html body{background:var(--bg)}
+
+/* ---------- Floating tab bar ---------- */
+html body .tabs{
+  left:50%;right:auto;width:min(calc(100% - 28px),492px);translate:-50% 0;
+  bottom:calc(12px + env(safe-area-inset-bottom,0px));height:60px;padding:0 8px;
+  border:0;border-radius:32px;overflow:visible;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;
+  background:var(--bar);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);
+  box-shadow:var(--sh-2),0 0 0 .5px var(--sep);
+  transition:transform var(--d-page) var(--ease-sheet);
+}
+html body.has-sheet .tabs{transform:translateY(calc(100% + 44px))}
+html body .tabs button{
+  position:relative;z-index:1;min-width:44px;height:44px;border-radius:22px;
+  display:flex;flex-direction:row;align-items:center;justify-content:center;gap:5px;
+  color:var(--sub);font-size:11px;font-weight:650;letter-spacing:-.01em;
+}
+html body .tabs button svg{width:22px;height:22px;stroke-width:1.7;flex:none}
+/* labels stay readable to screen readers, shown visually only on the active tab */
+html body .tabs button span{
+  position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+  max-height:none;opacity:1;transform:none;
+}
+html body .tabs button.on{color:var(--blue)}
+html body .tabs button.on span{
+  position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;text-shadow:none;
+  animation:emLabel var(--d-sheet) var(--ease-expo) both;
+}
+html body .tabs button.on svg{animation:emIcon var(--d-page) var(--ease-spring) both;filter:none}
+html body .tabs button.on::after{display:none}
+@keyframes emLabel{from{opacity:0;transform:translateX(-5px)}to{opacity:1;transform:none}}
+@keyframes emIcon{0%{transform:scale(.7) rotate(-10deg)}55%{transform:scale(1.14) rotate(2deg)}100%{transform:none}}
+/* sliding active capsule (only transform and opacity animate) */
+html body .tabs .tab-ind{
+  position:absolute;left:0;top:8px;height:44px;border-radius:22px;z-index:0;pointer-events:none;
+  background:color-mix(in srgb,var(--em-e2) 13%,transparent);
+  transition:transform var(--d-page) var(--ease-spring),opacity var(--d-hover) linear;
+}
+html body .tabs .tab-ind.drag{transition:none}
+html body .tabs [data-menu].has-rm::before{top:6px;left:calc(50% + 6px)}
+/* the raised add button */
+html body .tab-add{display:grid;place-items:center;min-width:0}
+html body.v8 .tab-add i,html body .tab-add i{
+  position:relative;left:auto;top:-17px;transform:none;width:46px;height:46px;margin:0;border-radius:50%;
+  display:grid;place-items:center;color:#fff;background:var(--em-grad);
+  box-shadow:0 12px 22px -6px var(--em-e2),0 0 0 5px var(--bg);
+}
+html body.v8 .tab-add:active i,html body .tab-add:active i{transform:none}
+html body .tab-add svg{width:22px;height:22px;stroke-width:2.3}
+html body.lite .tabs{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}
+html body.lite .tabs .tab-ind{transition:none}
+
+/* narrow phones: icon above label so the active name always fits its capsule */
+@media (max-width:379px){
+  html body .tabs button{flex-direction:column;gap:1px;font-size:9.5px}
+  html body .tabs button svg{width:20px;height:20px}
+  html body .tabs button.on span{animation-name:emLabelUp}
+}
+@keyframes emLabelUp{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ---------- Reduced motion: moves become short fades ---------- */
+@media (prefers-reduced-motion:reduce){
+  :root{--d-tap:1ms;--d-hover:1ms;--d-sheet:1ms;--d-page:1ms;--d-hero:1ms}
+  html body .tabs,html body .tabs .tab-ind{transition:none}
+  html body .tabs button.on span,html body .tabs button.on svg{animation:none}
+}

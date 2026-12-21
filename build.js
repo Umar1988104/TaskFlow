@@ -15,7 +15,7 @@ const js = parts.map(p => p.code).join('');
 try { new vm.Script(js); }
 catch (e) { stop('The files are fine alone but not together: ' + e.message); }
 
-const css = read('src/styles.css');
+const css = read('src/styles.css') + '\n' + read('src/ember.css');
 const template = read('src/index.template.html');
 const html = template
   .replace('/*@include-css*/', () => css)
