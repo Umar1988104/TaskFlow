@@ -20,6 +20,7 @@
   /* brand: the Ember gradient */
   --em-e1:#FF7A45;--em-e2:#F2336F;
   --em-grad:linear-gradient(135deg,var(--em-e1),var(--em-e2));
+  --em-grad-on:linear-gradient(135deg,#D2400C,#D81F5A); /* deeper stops: white text on it stays above 4.5:1 */
   --mint:#13C095;--gold:#FFC043;
   /* legacy variables now map onto Ember */
   --r:22px;--spring:var(--ease-expo);--ios:var(--ease-sheet);
@@ -224,3 +225,103 @@ button.eh-ck:active{scale:.85;background:var(--em-soft)}
 @media (prefers-reduced-motion:reduce){.eh *,.eh::before{animation:none!important;transition:none!important}}
 body.noanim .eh *,body.lite .eh *{animation:none!important}
 body.lite .eh-c{box-shadow:var(--sh-1)}
+
+/* =====================================================================
+   EMBER · Part 3 · Tasks
+   ===================================================================== */
+:root{--em-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+
+/* segmented control: sliding thumb (the app already positions .seg.pl::before) */
+html body .seg{background:color-mix(in srgb,var(--txt) 6%,transparent);border-radius:var(--rad-m);padding:3px}
+html body .seg button{border-radius:calc(var(--rad-m) - 3px);font-weight:600;color:var(--sub)}
+html body .seg button.on{color:var(--txt)}
+html body .seg.pl::before{border-radius:calc(var(--rad-m) - 3px);background:var(--card);box-shadow:var(--sh-1)}
+html body .seg.pl.go::before{transition:transform var(--d-page) var(--ease-spring),width var(--d-page) var(--ease-spring),height var(--d-page) var(--ease-spring)}
+
+/* week strip */
+html body .wdays{gap:var(--sp-1)}
+html body .wd{position:relative;height:58px;padding:0;border-radius:var(--rad-m);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:transparent;color:var(--sub);box-shadow:none}
+html body .wd small{font-size:10px;font-weight:650;letter-spacing:.06em;color:var(--sub)}
+html body .wd b{font-size:17px;font-weight:700;letter-spacing:-.03em;color:var(--txt)}
+html body .wd i{position:absolute;left:50%;bottom:6px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:transparent}
+html body .wd i.n{background:var(--sub);opacity:.55}
+html body .wd i.h{background:var(--em-e2)}
+html body .wd.td:not(.on) b{color:var(--blue)}
+html body .wd.on{background:var(--em-grad);box-shadow:0 10px 18px -8px var(--em-e2)}
+html body .wd.on small{color:rgba(255,255,255,.82)}
+html body .wd.on b{color:#fff}
+html body .wd.on i{background:#fff;opacity:1}
+
+/* progress line under the week strip */
+.em-prog{display:flex;align-items:center;gap:var(--sp-3);margin:var(--sp-2) 2px var(--sp-1);font-size:var(--ty-cap);font-weight:650;color:var(--sub)}
+.em-prog[hidden]{display:none}
+.em-prog .tr{flex:1;height:4px;border-radius:2px;background:var(--sep);overflow:hidden}
+.em-prog .tr i{display:block;height:100%;border-radius:2px;background:var(--em-grad);transform-origin:left;transform:scaleX(var(--p,0));transition:transform var(--d-page) var(--ease-expo)}
+
+/* section headings */
+html body.v8 #list h2,html body #list h2{font-size:var(--ty-over);font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);margin:var(--sp-5) 2px var(--sp-2)}
+html body.v8 #list h2.od,html body #list h2.od{color:var(--red)}
+
+/* rows: time rail + soft card */
+.tmr{display:none}
+html body #list .trow{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:var(--sp-2);border-radius:var(--rad-m);margin-bottom:var(--sp-2)}
+html body #list .trow .task{grid-column:2;border-radius:var(--rad-m);background:var(--card);box-shadow:0 0 0 .5px var(--sep);padding-top:12px;padding-bottom:12px;min-height:56px}
+html body #list .tmr{display:flex;grid-column:1;grid-row:1;flex-direction:column;align-items:flex-end;padding-top:15px;font-size:11px;font-weight:650;line-height:1.15;letter-spacing:-.01em;color:var(--sub);font-variant-numeric:tabular-nums}
+html body #list .tmr small{font-size:8.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+html body #list .trow[data-sw] .tmr{opacity:0}
+html body #list .trow.done .tmr{opacity:.5}
+html body #list .trow.leave{opacity:0}
+html body .trow .tt b{font-weight:650;letter-spacing:-.025em}
+html body .trow[data-sw]::after{font-weight:650}
+
+/* check: ring, spring-filled disc, wiping check mark (bloom + confetti come from burst()) */
+html body .chk{box-sizing:content-box;width:24px;height:24px;padding:10px;margin:-10px;border:0;background:none;border-radius:50%;position:relative;flex:none;animation:none;transition:none}
+html body .chk::before{content:"";position:absolute;inset:10px;border-radius:50%;border:1.8px solid color-mix(in srgb,var(--sub) 78%,transparent)}
+html body .chk::after{content:"";position:absolute;inset:10px;left:10px;top:10px;width:auto;height:auto;border:0;transform:none;background:#fff;
+  -webkit-mask:var(--em-check) center/64% no-repeat;mask:var(--em-check) center/64% no-repeat;clip-path:inset(0 100% 0 0);transition:clip-path var(--d-sheet) var(--ease-expo) .05s}
+html body .chk.on{background:none;border-color:transparent;animation:none}
+html body .chk.on::before{background:var(--mint);border-color:var(--mint)}
+html body .chk.on::after{clip-path:inset(0 0 0 0);transform:none}
+html body .chk.pop::before{animation:emChk var(--d-page) var(--ease-spring)}
+html body .chk.off{opacity:.5}
+html body .chk.off::before{border-style:dashed}
+@keyframes emChk{0%{transform:scale(.72)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+.em-bl{position:fixed;width:24px;height:24px;border-radius:50%;border:2px solid var(--mint);z-index:100000;pointer-events:none}
+.em-cf{position:fixed;z-index:100000;pointer-events:none}
+
+/* entrance when the view changes */
+@keyframes emRowIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#list.em-stag>h2,#list.em-stag>.trow,#list.em-stag>.empty{animation:emRowIn var(--d-page) var(--ease-expo) backwards;animation-delay:calc(var(--i,0)*var(--stagger))}
+
+/* empty state */
+html body .empty{margin-top:64px}
+html body .empty .eart{width:104px;height:104px;margin:0 auto 16px;border-radius:34px;display:grid;place-items:center;background:color-mix(in srgb,var(--em-e2) 9%,var(--card));box-shadow:0 0 0 .5px var(--sep)}
+html body .empty .eart svg{width:60px;height:60px}
+html body .empty b{font-size:var(--ty-head);font-weight:700;letter-spacing:-.03em}
+
+/* the Undo toast */
+html body .undo{background:var(--txt);color:var(--bg);border-radius:var(--rad-pill);padding:7px 7px 7px 20px;box-shadow:var(--sh-3);font-weight:600;
+  opacity:0;transform:translateY(26px) scale(.96);transition:transform var(--d-page) var(--ease-spring),opacity var(--d-hover) linear}
+html body .undo.show{opacity:1;transform:none}
+html body .undo button{background:var(--em-grad-on);color:#fff;border-radius:var(--rad-pill);padding:9px 16px;font-size:13px;font-weight:700;min-height:36px}
+
+/* delete moment */
+.em-dfx{position:fixed;inset:0;z-index:100002;pointer-events:none}
+.em-dfx i{position:fixed;font-style:normal;font-weight:800;font-size:19px;line-height:1;color:var(--blue);will-change:transform,filter,opacity;text-shadow:0 0 10px rgba(255,255,255,.95),0 0 3px rgba(255,255,255,.8)}
+:root[data-theme=dark] .em-dfx i{text-shadow:0 0 12px rgba(255,107,147,.55)}
+.em-dfx i.em-dfx-halo{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(242,51,111,.55),rgba(255,122,69,.18) 55%,transparent 72%);text-shadow:none}
+.em-dfx-m{position:fixed;left:-9999px;top:0;visibility:hidden;white-space:pre}
+.em-dfx-m i{font-style:normal}
+
+@media (prefers-reduced-motion:reduce){
+  #list.em-stag>*{animation:none!important}
+  html body .chk::after{transition:none}
+  html body .chk.pop::before{animation:none}
+  html body .undo{transition:opacity var(--d-hover) linear;transform:none}
+}
+html body.lite #list.em-stag>*{animation:none!important}
+
+/* next-task pill */
+html body #next{background:var(--em-grad-on)!important;box-shadow:0 14px 24px -12px var(--em-e2)!important;border-radius:var(--rad-l)!important}
+
+.rp8d{background:var(--em-grad)!important;box-shadow:0 0 14px var(--em-e2)!important}

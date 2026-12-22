@@ -34,8 +34,8 @@ function tfConfirm(msg,o){
   o=o||{};
   return new Promise(res=>{
     const bad=/delete|erase|cannot be undone|replace/i.test(msg);
-    tfCard(String(msg),'',[[o.cancel||'Cancel',()=>res(false)],[o.ok||(bad?'Yes, continue':'OK'),()=>res(true)]]);
-    const d=document.querySelector('.tfd');if(d){d.children[0].style.fontWeight='600';d.children[0].style.fontSize='calc(15px*var(--fs))';d.children[0].style.whiteSpace='pre-line';if(bad)d.querySelector('button.pri').style.background='#ff3b30'}
+    tfCard(String(msg),'',[[o.cancel||'Cancel',()=>res(false)],[o.ok||(bad?(/^delete/i.test(msg)?'Delete':'Yes, continue'):'OK'),()=>res(true)]]);
+    const d=document.querySelector('.tfd');if(d){d.children[0].style.fontWeight='600';d.children[0].style.fontSize='calc(15px*var(--fs))';d.children[0].style.whiteSpace='pre-line';if(bad){const pb=d.querySelector('button.pri');pb.style.background='#ff3b30';if(/^delete/i.test(msg))pb.dataset.fx='delete'}}
   });
 }
 function tfPrompt(msg,def){

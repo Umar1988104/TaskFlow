@@ -17,8 +17,8 @@ html[data-nat] #splash{display:none!important}
 </style>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
-<!--var BV='2026.12.16.93'-->
-<meta name="app-version" content="2026.12.16.93">
+<!--var BV='2026.12.16.98'-->
+<meta name="app-version" content="2026.12.16.98">
 <script>try{var __o=JSON.parse(localStorage.getItem('taskflow.ota')||'null'),__m=document.querySelector('meta[name=app-version]');if(__o&&__m&&__o.v>__m.content){document.documentElement.classList.add('otaw');setTimeout(function(){document.documentElement.classList.remove('otaw')},3500)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
@@ -1795,6 +1795,7 @@ html body .maccs{padding:6px 4px 14px;margin-left:-4px;margin-right:-4px}
   /* brand: the Ember gradient */
   --em-e1:#FF7A45;--em-e2:#F2336F;
   --em-grad:linear-gradient(135deg,var(--em-e1),var(--em-e2));
+  --em-grad-on:linear-gradient(135deg,#D2400C,#D81F5A); /* deeper stops: white text on it stays above 4.5:1 */
   --mint:#13C095;--gold:#FFC043;
   /* legacy variables now map onto Ember */
   --r:22px;--spring:var(--ease-expo);--ios:var(--ease-sheet);
@@ -1999,6 +2000,106 @@ button.eh-ck:active{scale:.85;background:var(--em-soft)}
 @media (prefers-reduced-motion:reduce){.eh *,.eh::before{animation:none!important;transition:none!important}}
 body.noanim .eh *,body.lite .eh *{animation:none!important}
 body.lite .eh-c{box-shadow:var(--sh-1)}
+
+/* =====================================================================
+   EMBER · Part 3 · Tasks
+   ===================================================================== */
+:root{--em-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+
+/* segmented control: sliding thumb (the app already positions .seg.pl::before) */
+html body .seg{background:color-mix(in srgb,var(--txt) 6%,transparent);border-radius:var(--rad-m);padding:3px}
+html body .seg button{border-radius:calc(var(--rad-m) - 3px);font-weight:600;color:var(--sub)}
+html body .seg button.on{color:var(--txt)}
+html body .seg.pl::before{border-radius:calc(var(--rad-m) - 3px);background:var(--card);box-shadow:var(--sh-1)}
+html body .seg.pl.go::before{transition:transform var(--d-page) var(--ease-spring),width var(--d-page) var(--ease-spring),height var(--d-page) var(--ease-spring)}
+
+/* week strip */
+html body .wdays{gap:var(--sp-1)}
+html body .wd{position:relative;height:58px;padding:0;border-radius:var(--rad-m);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:transparent;color:var(--sub);box-shadow:none}
+html body .wd small{font-size:10px;font-weight:650;letter-spacing:.06em;color:var(--sub)}
+html body .wd b{font-size:17px;font-weight:700;letter-spacing:-.03em;color:var(--txt)}
+html body .wd i{position:absolute;left:50%;bottom:6px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:transparent}
+html body .wd i.n{background:var(--sub);opacity:.55}
+html body .wd i.h{background:var(--em-e2)}
+html body .wd.td:not(.on) b{color:var(--blue)}
+html body .wd.on{background:var(--em-grad);box-shadow:0 10px 18px -8px var(--em-e2)}
+html body .wd.on small{color:rgba(255,255,255,.82)}
+html body .wd.on b{color:#fff}
+html body .wd.on i{background:#fff;opacity:1}
+
+/* progress line under the week strip */
+.em-prog{display:flex;align-items:center;gap:var(--sp-3);margin:var(--sp-2) 2px var(--sp-1);font-size:var(--ty-cap);font-weight:650;color:var(--sub)}
+.em-prog[hidden]{display:none}
+.em-prog .tr{flex:1;height:4px;border-radius:2px;background:var(--sep);overflow:hidden}
+.em-prog .tr i{display:block;height:100%;border-radius:2px;background:var(--em-grad);transform-origin:left;transform:scaleX(var(--p,0));transition:transform var(--d-page) var(--ease-expo)}
+
+/* section headings */
+html body.v8 #list h2,html body #list h2{font-size:var(--ty-over);font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);margin:var(--sp-5) 2px var(--sp-2)}
+html body.v8 #list h2.od,html body #list h2.od{color:var(--red)}
+
+/* rows: time rail + soft card */
+.tmr{display:none}
+html body #list .trow{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:var(--sp-2);border-radius:var(--rad-m);margin-bottom:var(--sp-2)}
+html body #list .trow .task{grid-column:2;border-radius:var(--rad-m);background:var(--card);box-shadow:0 0 0 .5px var(--sep);padding-top:12px;padding-bottom:12px;min-height:56px}
+html body #list .tmr{display:flex;grid-column:1;grid-row:1;flex-direction:column;align-items:flex-end;padding-top:15px;font-size:11px;font-weight:650;line-height:1.15;letter-spacing:-.01em;color:var(--sub);font-variant-numeric:tabular-nums}
+html body #list .tmr small{font-size:8.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+html body #list .trow[data-sw] .tmr{opacity:0}
+html body #list .trow.done .tmr{opacity:.5}
+html body #list .trow.leave{opacity:0}
+html body .trow .tt b{font-weight:650;letter-spacing:-.025em}
+html body .trow[data-sw]::after{font-weight:650}
+
+/* check: ring, spring-filled disc, wiping check mark (bloom + confetti come from burst()) */
+html body .chk{box-sizing:content-box;width:24px;height:24px;padding:10px;margin:-10px;border:0;background:none;border-radius:50%;position:relative;flex:none;animation:none;transition:none}
+html body .chk::before{content:"";position:absolute;inset:10px;border-radius:50%;border:1.8px solid color-mix(in srgb,var(--sub) 78%,transparent)}
+html body .chk::after{content:"";position:absolute;inset:10px;left:10px;top:10px;width:auto;height:auto;border:0;transform:none;background:#fff;
+  -webkit-mask:var(--em-check) center/64% no-repeat;mask:var(--em-check) center/64% no-repeat;clip-path:inset(0 100% 0 0);transition:clip-path var(--d-sheet) var(--ease-expo) .05s}
+html body .chk.on{background:none;border-color:transparent;animation:none}
+html body .chk.on::before{background:var(--mint);border-color:var(--mint)}
+html body .chk.on::after{clip-path:inset(0 0 0 0);transform:none}
+html body .chk.pop::before{animation:emChk var(--d-page) var(--ease-spring)}
+html body .chk.off{opacity:.5}
+html body .chk.off::before{border-style:dashed}
+@keyframes emChk{0%{transform:scale(.72)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+.em-bl{position:fixed;width:24px;height:24px;border-radius:50%;border:2px solid var(--mint);z-index:100000;pointer-events:none}
+.em-cf{position:fixed;z-index:100000;pointer-events:none}
+
+/* entrance when the view changes */
+@keyframes emRowIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#list.em-stag>h2,#list.em-stag>.trow,#list.em-stag>.empty{animation:emRowIn var(--d-page) var(--ease-expo) backwards;animation-delay:calc(var(--i,0)*var(--stagger))}
+
+/* empty state */
+html body .empty{margin-top:64px}
+html body .empty .eart{width:104px;height:104px;margin:0 auto 16px;border-radius:34px;display:grid;place-items:center;background:color-mix(in srgb,var(--em-e2) 9%,var(--card));box-shadow:0 0 0 .5px var(--sep)}
+html body .empty .eart svg{width:60px;height:60px}
+html body .empty b{font-size:var(--ty-head);font-weight:700;letter-spacing:-.03em}
+
+/* the Undo toast */
+html body .undo{background:var(--txt);color:var(--bg);border-radius:var(--rad-pill);padding:7px 7px 7px 20px;box-shadow:var(--sh-3);font-weight:600;
+  opacity:0;transform:translateY(26px) scale(.96);transition:transform var(--d-page) var(--ease-spring),opacity var(--d-hover) linear}
+html body .undo.show{opacity:1;transform:none}
+html body .undo button{background:var(--em-grad-on);color:#fff;border-radius:var(--rad-pill);padding:9px 16px;font-size:13px;font-weight:700;min-height:36px}
+
+/* delete moment */
+.em-dfx{position:fixed;inset:0;z-index:100002;pointer-events:none}
+.em-dfx i{position:fixed;font-style:normal;font-weight:800;font-size:19px;line-height:1;color:var(--blue);will-change:transform,filter,opacity;text-shadow:0 0 10px rgba(255,255,255,.95),0 0 3px rgba(255,255,255,.8)}
+:root[data-theme=dark] .em-dfx i{text-shadow:0 0 12px rgba(255,107,147,.55)}
+.em-dfx i.em-dfx-halo{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(242,51,111,.55),rgba(255,122,69,.18) 55%,transparent 72%);text-shadow:none}
+.em-dfx-m{position:fixed;left:-9999px;top:0;visibility:hidden;white-space:pre}
+.em-dfx-m i{font-style:normal}
+
+@media (prefers-reduced-motion:reduce){
+  #list.em-stag>*{animation:none!important}
+  html body .chk::after{transition:none}
+  html body .chk.pop::before{animation:none}
+  html body .undo{transition:opacity var(--d-hover) linear;transform:none}
+}
+html body.lite #list.em-stag>*{animation:none!important}
+
+/* next-task pill */
+html body #next{background:var(--em-grad-on)!important;box-shadow:0 14px 24px -12px var(--em-e2)!important;border-radius:var(--rad-l)!important}
+
+.rp8d{background:var(--em-grad)!important;box-shadow:0 0 14px var(--em-e2)!important}
 </style>
 </head>
 <body class="v8">
@@ -3197,7 +3298,7 @@ function setTab(t,np){
   if(!np&&t!==tab)history.pushState({tab:t,stack:[]},'');
   tab=t;document.body.dataset.tab=t;
   $('#ttl').textContent={home:'Home',today:'Tasks',upcoming:'Upcoming',money:'Money',progress:'Progress',settings:'Profile',notes:'Notepad',wallet:'Wallet',remember:'Remember'}[t];
-  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.menu!==undefined?(t==='progress'||t==='settings'||t==='wallet'||t==='notes'||t==='remember'):b.dataset.tab===t));
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.menu!==undefined?(t==='progress'||t==='settings'||t==='wallet'||t==='notes'||t==='remember'):(b.dataset.tab===t||(t==='upcoming'&&b.dataset.tab==='today'))));
   $('#dash').hidden=t!=='today';$('#wstrip').hidden=t!=='today';$('#list').hidden=!(t==='today'||t==='upcoming');$('#money').hidden=t!=='money';$('#tseg').hidden=!(t==='today'||t==='upcoming');document.querySelectorAll('#tseg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#progress').hidden=t!=='progress';$('#settings').hidden=t!=='settings';$('#wallet').hidden=t!=='wallet';$('#home').hidden=t!=='home';$('#notes').hidden=t!=='notes';$('#remember').hidden=t!=='remember';
   const dir=window.__tfRan?tabDir(prev,t):0;window.scrollTo(0,0);slideIn(dir);if(t!==prev&&window.__tfRan)try{pgDots()}catch(e){}lastKey='';switchUntil=performance.now()+520;
   const tok=++window.__tfTok;
@@ -8592,8 +8693,8 @@ function tfConfirm(msg,o){
   o=o||{};
   return new Promise(res=>{
     const bad=/delete|erase|cannot be undone|replace/i.test(msg);
-    tfCard(String(msg),'',[[o.cancel||'Cancel',()=>res(false)],[o.ok||(bad?'Yes, continue':'OK'),()=>res(true)]]);
-    const d=document.querySelector('.tfd');if(d){d.children[0].style.fontWeight='600';d.children[0].style.fontSize='calc(15px*var(--fs))';d.children[0].style.whiteSpace='pre-line';if(bad)d.querySelector('button.pri').style.background='#ff3b30'}
+    tfCard(String(msg),'',[[o.cancel||'Cancel',()=>res(false)],[o.ok||(bad?(/^delete/i.test(msg)?'Delete':'Yes, continue'):'OK'),()=>res(true)]]);
+    const d=document.querySelector('.tfd');if(d){d.children[0].style.fontWeight='600';d.children[0].style.fontSize='calc(15px*var(--fs))';d.children[0].style.whiteSpace='pre-line';if(bad){const pb=d.querySelector('button.pri');pb.style.background='#ff3b30';if(/^delete/i.test(msg))pb.dataset.fx='delete'}}
   });
 }
 function tfPrompt(msg,def){
@@ -9077,10 +9178,142 @@ ${next}
 </div>
 <div class="eh-q" ${st()}>${Q('data-hgo="notes"','notes','Notes')}${Q('data-hgo="wallet"','wallet','Wallet')}${Q('data-hgo="remember"','mark','Saved')}${Q('data-hq="cal"','cal','Calendar')}${Q('data-hgo="progress"','chart','Stats')}</div>`;
 }
+
+/* =====================================================================
+   EMBER · Part 3 · Tasks
+   check bloom + confetti, the letters-orbit delete, time rail,
+   staggered rows, progress line. Only transform / opacity / blur / clip-path move.
+   ===================================================================== */
+
+/* ---------- completion: bloom ring + tiny confetti ---------- */
+EM._burstAt=0;
+burst=function(chk){
+  if(!chk||!chk.getBoundingClientRect||EM.reduce())return;
+  EM._burstAt=Date.now();
+  const r=chk.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const ring=document.createElement('i');ring.className='em-bl';ring.style.left=cx+'px';ring.style.top=cy+'px';document.body.appendChild(ring);
+  const ra=ring.animate([{transform:'translate(-50%,-50%) scale(.8)',opacity:.8},{transform:'translate(-50%,-50%) scale(2.7)',opacity:0}],{duration:680,easing:EM.ease.expo});
+  ra.onfinish=()=>ring.remove();
+  const cols=['#FF7A45','#F2336F','#13C095','#FFC043','#FF6B93'],n=14;
+  for(let i=0;i<n;i++){
+    const d=document.createElement('i'),w=3+Math.random()*2.6,dot=i%3===0;
+    d.className='em-cf';d.style.cssText=`left:${cx}px;top:${cy}px;width:${w}px;height:${dot?w:w*1.9}px;background:${cols[i%cols.length]};border-radius:${dot?'50%':'1.5px'}`;
+    document.body.appendChild(d);
+    const a=i/n*Math.PI*2+Math.random()*.5,dist=24+Math.random()*26,dx=Math.cos(a)*dist,dy=Math.sin(a)*dist,rot=Math.random()*540-270;
+    const an=d.animate([
+      {transform:'translate(-50%,-50%) scale(.3) rotate(0deg)',opacity:1},
+      {transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(1) rotate(${rot*.5}deg)`,opacity:1,offset:.42},
+      {transform:`translate(calc(-50% + ${dx*1.12}px),calc(-50% + ${dy*1.12+24}px)) scale(.6) rotate(${rot}deg)`,opacity:0}
+    ],{duration:760+Math.random()*200,easing:EM.ease.expo});
+    an.onfinish=()=>d.remove();
+  }
+};
+
+/* the older ripple adds its own ring; the bloom above replaces it, the dot that flies to the progress ring stays */
+{
+  const _r=ripple8;
+  ripple8=function(){const x=_r.apply(this,arguments);if(Date.now()-EM._burstAt<120)document.querySelectorAll('.rp8').forEach(e=>e.remove());return x};
+}
+
+/* ---------- time rail: a small time label to the left of every task card ---------- */
+{
+  const _box=box;
+  const rail=t=>{
+    if(t.start){const [h,m]=String(t.start).split(':').map(Number),p=h>=12?'PM':'AM',h12=((h+11)%12)+1;return `${h12}${m?':'+String(m).padStart(2,'0'):''}<small>${p}</small>`}
+    return t.any?'Any<small>time</small>':'All<small>day</small>';
+  };
+  box=function(t,k,virt){
+    const h=_box.apply(this,arguments);
+    if(typeof h!=='string'||h.indexOf('class="trow')<0)return h;
+    return h.replace(/^(<div class="trow[^>]*>)/,'$1<span class="tmr" aria-hidden="true">'+rail(t)+'</span>');
+  };
+}
+
+/* ---------- the signature delete: letters spring into a ring, orbit and shrink, blur away one by one ---------- */
+EM._fxAt=0;
+EM.deleteFx=function(o){
+  o=o||{};
+  const done=()=>{try{o.onCommit&&o.onCommit()}catch(e){console.error(e)}};
+  if(EM.reduce()||!document.body.animate){done();return}
+  EM._fxAt=Date.now();
+  const label=String(o.label||'Delete'),chars=[...label],n=chars.length;
+  let cx=o.x,cy=o.y,font='700 16px system-ui',ls='0px';
+  if(o.btn){const r=o.btn.getBoundingClientRect(),cs=getComputedStyle(o.btn);cx=r.left+r.width/2;cy=r.top+r.height/2;font=cs.font;ls=cs.letterSpacing}
+  /* where each letter sits in the button, so the split starts from the real label */
+  const m=document.createElement('span');m.className='em-dfx-m';m.style.font=font;m.style.letterSpacing=ls;
+  m.innerHTML=chars.map(c=>'<i>'+(c===' '?'&nbsp;':c)+'</i>').join('');document.body.appendChild(m);
+  const pos=[...m.children].map(i=>i.offsetLeft+i.offsetWidth/2),total=m.offsetWidth;m.remove();
+  const stage=document.createElement('div');stage.className='em-dfx';stage.setAttribute('aria-hidden','true');document.body.appendChild(stage);
+  const halo=document.createElement('i');halo.className='em-dfx-halo';halo.style.left=cx+'px';halo.style.top=cy+'px';stage.appendChild(halo);
+  const T=1500,R=36,turns=1.5,N=16;
+  halo.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:0},{transform:'translate(-50%,-50%) scale(1)',opacity:.55,offset:.3},{transform:'translate(-50%,-50%) scale(.5)',opacity:0}],{duration:T*.8,easing:EM.ease.expo,fill:'forwards'});
+  if(o.btn){o.btn.style.color='transparent';o.btn.style.pointerEvents='none'}
+  const dlg=o.btn&&o.btn.closest('.tfd');
+  if(dlg)dlg.animate([{opacity:1},{opacity:0}],{duration:260,delay:90,easing:'ease-out',fill:'forwards'});
+  const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+  chars.forEach((c,i)=>{
+    const el=document.createElement('i');el.textContent=c===' '?'\u00A0':c;el.style.left=cx+'px';el.style.top=cy+'px';stage.appendChild(el);
+    const th0=-Math.PI/2+i/n*Math.PI*2,x0=pos[i]-total/2;
+    const P=(th,rad,sc,rot)=>`translate(-50%,-50%) translate(${(Math.cos(th)*rad).toFixed(1)}px,${(Math.sin(th)*rad).toFixed(1)}px) scale(${sc}) rotate(${rot}deg)`;
+    const frames=[{transform:`translate(-50%,-50%) translate(${x0.toFixed(1)}px,0) scale(1) rotate(0deg)`,offset:0,easing:EM.ease.spring},
+                  {transform:P(th0,R*1.12,1.08,0),offset:.26,easing:'linear'}];
+    for(let k=1;k<=N;k++){const f=k/N,e=ease(f);frames.push({transform:P(th0+e*turns*Math.PI*2,R*(1.12-.82*Math.pow(f,1.4)),(1.08-.62*f).toFixed(3),e*turns*360*.6),offset:.26+f*.46,easing:'linear'})}
+    el.animate(frames,{duration:T,fill:'forwards'});
+    el.animate([{filter:'blur(0px)',opacity:1},{filter:'blur(9px)',opacity:0}],{duration:420,delay:T*.64+i*70,easing:'ease-in',fill:'forwards'});
+  });
+  setTimeout(done,Math.round(T*.38));
+  setTimeout(()=>stage.remove(),T+n*70+500);
+};
+
+/* the delete confirmation: its "Delete" button plays the signature moment before the delete is committed */
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('.tfd button.pri[data-fx="delete"]');
+  if(!b||b.dataset.go||EM.reduce())return;
+  e.stopImmediatePropagation();e.preventDefault();
+  b.dataset.go='1';
+  EM.deleteFx({btn:b,label:b.textContent.trim(),onCommit:()=>b.click()});
+},true);
+
+/* deletes that have no confirmation (confirmation turned off) still get the moment, centred on the row */
+{
+  const _rm=removeTask;
+  removeTask=function(t,row){
+    if(row&&row.getBoundingClientRect&&Date.now()-EM._fxAt>2800&&!EM.reduce()){
+      const r=row.getBoundingClientRect();EM.deleteFx({x:r.left+r.width/2,y:r.top+r.height/2,label:'Delete'});
+    }
+    return _rm.apply(this,arguments);
+  };
+}
+
+/* ---------- Tasks screen: staggered rows when the view changes, progress line ---------- */
+{
+  const list=document.getElementById('list');
+  if(list){
+    const prog=document.createElement('div');prog.id='em-prog';prog.className='em-prog';prog.hidden=true;
+    prog.innerHTML='<span></span><div class="tr"><i></i></div>';
+    list.parentNode.insertBefore(prog,list);
+    let last='',timer=0,raf=0;
+    const run=()=>{
+      raf=0;
+      const rows=[...list.querySelectorAll('.trow:not(.virt)')],done=rows.filter(r=>r.classList.contains('done')).length;
+      const show=rows.length>0&&typeof tab!=='undefined'&&tab==='today';
+      prog.hidden=!show;
+      if(show){prog.firstChild.textContent=done+' of '+rows.length+' done';prog.querySelector('i').style.setProperty('--p',(done/rows.length).toFixed(3))}
+      const key=(typeof tab!=='undefined'?tab:'')+'|'+(typeof selDay!=='undefined'?selDay:'')+'|'+list.querySelectorAll('h2').length;
+      if(key!==last){
+        last=key;
+        let i=0;list.querySelectorAll('h2,.trow,.empty').forEach(el=>el.style.setProperty('--i',Math.min(i++,10)));
+        if(!EM.reduce()){list.classList.remove('em-stag');void list.offsetWidth;list.classList.add('em-stag');clearTimeout(timer);timer=setTimeout(()=>list.classList.remove('em-stag'),1200)}
+      }
+    };
+    new MutationObserver(()=>{if(!raf)raf=requestAnimationFrame(run)}).observe(list,{childList:true});
+    run();
+  }
+}
 </script>
 <script>
 (function(){
-  var BV='2026.12.16.93';window.__BV=BV;
+  var BV='2026.12.16.98';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);

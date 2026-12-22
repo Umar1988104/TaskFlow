@@ -325,7 +325,7 @@ function setTab(t,np){
   if(!np&&t!==tab)history.pushState({tab:t,stack:[]},'');
   tab=t;document.body.dataset.tab=t;
   $('#ttl').textContent={home:'Home',today:'Tasks',upcoming:'Upcoming',money:'Money',progress:'Progress',settings:'Profile',notes:'Notepad',wallet:'Wallet',remember:'Remember'}[t];
-  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.menu!==undefined?(t==='progress'||t==='settings'||t==='wallet'||t==='notes'||t==='remember'):b.dataset.tab===t));
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.menu!==undefined?(t==='progress'||t==='settings'||t==='wallet'||t==='notes'||t==='remember'):(b.dataset.tab===t||(t==='upcoming'&&b.dataset.tab==='today'))));
   $('#dash').hidden=t!=='today';$('#wstrip').hidden=t!=='today';$('#list').hidden=!(t==='today'||t==='upcoming');$('#money').hidden=t!=='money';$('#tseg').hidden=!(t==='today'||t==='upcoming');document.querySelectorAll('#tseg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#progress').hidden=t!=='progress';$('#settings').hidden=t!=='settings';$('#wallet').hidden=t!=='wallet';$('#home').hidden=t!=='home';$('#notes').hidden=t!=='notes';$('#remember').hidden=t!=='remember';
   const dir=window.__tfRan?tabDir(prev,t):0;window.scrollTo(0,0);slideIn(dir);if(t!==prev&&window.__tfRan)try{pgDots()}catch(e){}lastKey='';switchUntil=performance.now()+520;
   const tok=++window.__tfTok;
