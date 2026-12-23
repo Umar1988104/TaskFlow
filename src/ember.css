@@ -325,3 +325,103 @@ html body.lite #list.em-stag>*{animation:none!important}
 html body #next{background:var(--em-grad-on)!important;box-shadow:0 14px 24px -12px var(--em-e2)!important;border-radius:var(--rad-l)!important}
 
 .rp8d{background:var(--em-grad)!important;box-shadow:0 0 14px var(--em-e2)!important}
+
+/* =====================================================================
+   EMBER · Part 4 · Money
+   ===================================================================== */
+
+/* month navigation */
+html body #money .wk{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3)}
+html body #money .wk button{width:36px;height:36px;border-radius:50%;background:var(--card);box-shadow:var(--sh-1);color:var(--txt);font-size:18px;display:grid;place-items:center;padding:0}
+html body #money .wk b{font-size:15px;font-weight:700;letter-spacing:-.025em}
+
+/* hero: the figure sits on the page, with a soft ember glow behind it */
+html body #money .safe{position:relative;display:block!important;isolation:isolate;background:none!important;box-shadow:none!important;border-radius:0!important;padding:var(--sp-3) 2px 0!important;margin-top:var(--sp-2);overflow:visible;min-height:0}
+html body #money .safe::before{content:"";position:absolute;z-index:-1;right:-90px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,var(--em-glow),transparent 66%);pointer-events:none}
+html body #money .safe small{display:block;color:var(--sub)!important;font-size:var(--ty-over);font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
+html body.v8 #money .safe b,html body #money .safe b{display:flex;align-items:baseline;font-size:60px!important;font-weight:200!important;letter-spacing:-.075em;line-height:1.04;margin:var(--sp-2) 0 var(--sp-1);color:var(--txt)!important;font-variant-numeric:tabular-nums}
+html body #money .safe > span{display:block;font-size:12.5px;line-height:1.4;color:var(--sub)!important;max-width:none}
+
+/* odometer digits */
+.od-c{display:inline-block;position:relative;width:1ch;height:1.04em;overflow:hidden;text-decoration:none;vertical-align:top;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent)}
+.od-r{display:block;font-style:normal;will-change:transform}
+.od-r i{display:block;height:1.04em;line-height:1.04em;font-style:normal}
+.od-p,.od-s{font-style:normal}
+.od-p{margin-right:.04em;font-weight:300}
+html body #money .safe b .od-p{background:var(--em-grad);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+
+/* the chart */
+.em-chart{position:relative;width:100%;margin:36px 0 0;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:crosshair}
+.em-plot{position:relative}
+.em-plot svg{display:block;width:100%;height:96px;overflow:visible}
+.em-plot .ln{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.em-plot .bs{stroke:var(--sep);stroke-width:1}
+.em-dot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--card);border:2.5px solid var(--em-e2);box-shadow:0 0 0 6px color-mix(in srgb,var(--em-e2) 20%,transparent);pointer-events:none}
+.em-vl{position:absolute;bottom:0;width:0;border-left:1px dashed color-mix(in srgb,var(--em-e2) 45%,transparent);transform:translateX(-.5px);height:calc(100% - 20px);pointer-events:none;opacity:0;transition:opacity var(--d-hover) linear}
+.em-vl{top:0;height:96px}
+.em-chart.scrub .em-vl{opacity:1}
+.em-tip{position:absolute;top:-6px;translate:-50% -100%;background:var(--txt);color:var(--bg);font-size:10.5px;font-weight:650;padding:4px 10px;border-radius:var(--rad-pill);white-space:nowrap;pointer-events:none;box-shadow:var(--sh-2)}
+.em-chart.hid{filter:blur(7px);opacity:.55;pointer-events:none}
+.em-ax{display:flex;justify-content:space-between;margin-top:6px;font-size:10px;font-weight:600;color:var(--sub)}
+/* draws itself when you arrive on Money */
+@keyframes emWipe{from{clip-path:inset(-14px 100% -14px 0)}to{clip-path:inset(-14px -14px -14px 0)}}
+@keyframes emPopIn{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes emFade{from{opacity:0}to{opacity:1}}
+.em-draw .em-plot{animation:emWipe var(--d-hero) var(--ease-expo) both;animation-delay:200ms}
+.em-draw .em-dot,.em-draw .em-tip{animation:emPopIn var(--d-sheet) var(--ease-spring) both;animation-delay:900ms}
+.em-draw .em-ax{animation:emFade var(--d-page) linear both;animation-delay:500ms}
+
+/* accounts: a tilted, overlapping stack of cards */
+html body #money .maccs{display:flex;gap:0;overflow-x:auto;overflow-y:visible;margin:var(--sp-2) calc(var(--sp-4)*-1) 0;padding:var(--sp-4) var(--sp-4) var(--sp-5);scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+html body #money .maccs::-webkit-scrollbar{display:none}
+html body #money .macc{flex:none;position:relative;overflow:hidden;width:150px;min-width:0;height:94px;margin-left:-14px;padding:12px 14px!important;border:0;border-radius:24px!important;color:#fff;scroll-snap-align:center;transform:rotate(-2.2deg);box-shadow:0 18px 28px -14px rgba(14,15,20,.55);transition:transform var(--d-sheet) var(--ease-spring)}
+html body #money .macc:first-child{margin-left:0}
+html body #money .macc:nth-child(even){transform:rotate(2deg) translateY(5px)}
+html body #money .macc:nth-child(3n+1){background:linear-gradient(135deg,#2C2E3B,#0E0F14)!important}
+html body #money .macc:nth-child(3n+2){background:var(--em-grad-on)!important;box-shadow:0 18px 28px -14px var(--em-e2)}
+html body #money .macc:nth-child(3n){background:var(--card)!important;color:var(--txt);box-shadow:0 0 0 .5px var(--sep),var(--sh-2)}
+html[data-theme=dark] body #money .macc:nth-child(3n+1){box-shadow:0 0 0 .5px rgba(255,255,255,.14) inset,0 18px 28px -14px rgba(0,0,0,.8)}
+html body #money .macc::before{content:none}
+html body #money .macc::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.26),transparent 42%);pointer-events:none;border-radius:inherit;-webkit-mask:none;mask:none;width:auto;height:auto;transform:none;opacity:1}
+html body #money .macc:nth-child(3n)::after{background:linear-gradient(115deg,color-mix(in srgb,var(--em-e2) 7%,transparent),transparent 45%)}
+html body #money .macc *{color:inherit!important}
+html body #money .macc small{display:block;font-size:10.5px;font-weight:650;letter-spacing:.02em;opacity:.8}
+html body #money .macc b{position:absolute;left:14px;bottom:11px;display:flex;font-size:21px;font-weight:700;letter-spacing:-.045em;line-height:1.04;font-variant-numeric:tabular-nums}
+html body #money .macc b::after{content:none}
+html body #money .macc:active{scale:.97}
+
+/* folders as soft cards */
+html body #money .group:has(>.mb.mbr){background:none;box-shadow:none;border-radius:0;display:grid;gap:var(--sp-2);overflow:visible}
+html body #money .mb.mbr{background:var(--card);border-radius:var(--rad-m);box-shadow:0 0 0 .5px var(--sep);padding:12px 14px;border:0}
+html body #money .mb.mbr + .mb.mbr{border-top:0}
+html body #money h4{font-size:var(--ty-over);font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);margin:var(--sp-5) 2px var(--sp-2)}
+html body #money .mbp{background:var(--sep);height:4px;border-radius:2px}
+html body #money .mbp u{background:var(--em-grad);border-radius:2px}
+
+/* search pill, forecast card, donut + bars */
+html body #money .v8s{background:var(--card);border-radius:var(--rad-pill);box-shadow:0 0 0 .5px var(--sep);color:var(--sub);min-height:46px}
+html body #money .fcast{background:var(--card);border-radius:var(--rad-m);box-shadow:0 0 0 .5px var(--sep)}
+html body #money .fcast .fci{background:color-mix(in srgb,var(--em-e2) 12%,transparent);color:var(--em-e2);border-radius:var(--rad-s)}
+html body #money .mdn{background:var(--card);border-radius:var(--rad-m);box-shadow:0 0 0 .5px var(--sep)}
+@keyframes emDonut{from{opacity:0;transform:rotate(-110deg) scale(.82)}to{opacity:1;transform:none}}
+@keyframes emBar{from{transform:scaleY(.04);opacity:.4}to{transform:none;opacity:1}}
+.mdn-d svg{transform-origin:center}
+.em-play .mdn-d svg{animation:emDonut var(--d-hero) var(--ease-expo) backwards;animation-delay:240ms}
+.mdn-b rect{transform-box:fill-box;transform-origin:center bottom}
+.em-play .mdn-b rect{animation:emBar var(--d-page) var(--ease-expo) backwards;animation-delay:calc(280ms + var(--k,0)*30ms)}
+
+/* Activity: day strip + headings */
+html body #money .dstrip button{border-radius:var(--rad-m);background:color-mix(in srgb,var(--txt) 5%,transparent)}
+html body #money .dstrip button.on{background:var(--em-grad-on)!important;box-shadow:0 10px 18px -8px var(--em-e2)}
+html body #money h2{font-size:17px;font-weight:700;letter-spacing:-.03em}
+
+/* plan rows */
+html body #money .v8pl{background:var(--card);border-radius:var(--rad-m);box-shadow:0 0 0 .5px var(--sep);overflow:hidden}
+html body #money .orb8{display:none}
+
+@media (prefers-reduced-motion:reduce){
+  .em-draw .em-plot,.em-draw .em-dot,.em-draw .em-tip,.em-draw .em-ax,.em-play .mdn-d svg,.em-play .mdn-b rect{animation:none}
+  html body #money .macc{transition:none}
+}
+html body.lite .em-draw .em-plot,html body.lite .em-draw .em-dot,html body.lite .em-draw .em-tip,html body.lite .em-play .mdn-d svg,html body.lite .em-play .mdn-b rect{animation:none}

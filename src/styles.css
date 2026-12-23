@@ -1730,15 +1730,6 @@ body{min-height:100vh;min-height:100dvh}
 body.noanim #launch,body.lite #launch{display:none}
 .launching .nh-c,.launching .nh-hero svg .f{animation-play-state:paused}
 
-/* ===== Money account boxes follow the theme (no per-account fill) ===== */
-html body .macc{background:var(--card)!important;color:var(--txt)!important;border:1.5px solid color-mix(in srgb,var(--blue) 55%,transparent)!important;box-shadow:none!important}
-html body .macc *{color:var(--txt)!important}
-html body .macc small{color:var(--sub)!important;opacity:1}
-html body .macc b{color:var(--blue)!important}
-html body .macc::after{color:var(--blue)!important;opacity:.5}
-:root[data-theme=dark] body .macc{background:#000!important;border-color:var(--blue)!important;box-shadow:0 0 14px color-mix(in srgb,var(--blue) 35%,transparent),inset 0 0 12px color-mix(in srgb,var(--blue) 10%,transparent)!important}
-:root:not([data-theme=dark]) body .macc{background:#fff!important;border-color:var(--blue)!important;box-shadow:0 4px 14px color-mix(in srgb,var(--blue) 14%,transparent)!important}
-html body .maccs{padding:6px 4px 14px;margin-left:-4px;margin-right:-4px}
 
 /* ===== Light theme: hero cards (Money "Safe to spend", Progress streak) had white text on a light card ===== */
 :root[data-design=orbit]:not([data-theme=dark]) .safe,:root[data-design=orbit]:not([data-theme=dark]) .hh.ph{color:var(--txt)!important}
