@@ -7,21 +7,22 @@ function hubDraw(){
   try{nn=(M.notes||[]).filter(x=>(x.t||'').trim()).length}catch(e){}
   try{st=stats().streak}catch(e){}
   let wd=0;try{const b=$('#more8 .m8b');wd=b?b.children.length:0}catch(e){}
-  const U='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg>';
   const GR='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>';
-  const tile=(i,k,c1,c2,icon,t,sub,badge)=>`<button class="hbt hbi" style="--i:${i};--c1:${c1};--c2:${c2}" data-hb="${k}"><i>${icon}</i><span><b>${t}</b><small>${sub}</small></span>${badge?`<em class="hbd">${badge}</em>`:''}</button>`;
-  const nm=(S.name||'').trim();
+  const tile=(i,k,icon,t,sub,badge,tone)=>`<button class="ehb hbi ${tone||''}" style="--i:${i}" data-hb="${k}"><i>${icon}</i><span><b>${t}</b><small>${sub}</small></span>${badge?`<em class="hbd">${badge}</em>`:''}</button>`;
+  const nm=(S.name||'').trim(),dark=document.documentElement.dataset.theme==='dark',g=gdHub();
   el.innerHTML=`<div class="grab"></div>
-  <div class="hbh hbi" style="--i:0">${avHTML()}<div><b>${nm?esc(nm):'More'}</b><span>${new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}</span></div></div>
-  <button class="hbw hbi" style="--i:1" data-hb="wallet"><i>${ic('lock')}</i><span><b>Wallet</b><small>Your documents, locked and private</small></span></button>
-  <div class="hbg">
-    ${tile(2,'remember','#ffb340','#ff7a00',ic('inbox'),'Remember',rm?rm+' to sort':'All sorted',rm>0?(rm>99?'99+':rm):0)}
-    ${tile(3,'notes','#ffe066','#f5a300',ic('note'),'Notepad',nn?nn+(nn===1?' note':' notes'):'Write something down')}
-    ${tile(4,'progress','#47d98a','#0a9d58',ic('chart'),'Progress',st?st+'-day streak':'Start your streak')}
-    ${tile(5,'settings','#7c7bff','#4e26f2',U,'Profile','Settings and backup')}
+  <div class="ehb-head hbi" style="--i:0"><small>Everything else</small><h3>More</h3></div>
+  <button class="ehb-prof hbi" style="--i:1" data-hb="settings">${avHTML()}<span><b>${nm?esc(nm):'You'}</b><small>${nm?'Settings and backup':'Add your details'}</small></span><svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  <div class="ehb-grid">
+    ${tile(2,'wallet',ic('lock'),'Wallet','Private')}
+    ${tile(3,'remember',ic('inbox'),'Remember',rm?rm+' to sort':'All sorted',rm>0?(rm>99?'99+':rm):0)}
+    ${tile(4,'notes',ic('note'),'Notepad',nn?nn+(nn===1?' note':' notes'):'Write down')}
+    ${tile(5,'progress',ic('chart'),'Progress',st?st+'-day streak':'Start a streak')}
+    ${tile(6,'garden',g.ic,'Garden',esc(g.t),g.dot?'•':0,'g')}
+    ${tile(7,'srch',ic('search'),'Search','Everything')}
   </div>
-  ${(()=>{const g=gdHub();return '<button class="hbw gdn hbi" style="--i:5" data-hb="garden"><i>'+g.ic+'</i><span><b>Bloom Garden</b><small>'+esc(g.t)+' · '+g.sub+'</small></span>'+(g.dot?'<em></em>':'')+'</button>'})()}
-  <div class="hbp hbi" style="--i:6"><button data-hb="srch">${ic('search')}Search</button>${wd?`<button data-hb="widgets">${GR}Home extras</button>`:''}</div>`;
+  ${wd?`<button class="ehb-x hbi" style="--i:8" data-hb="widgets">${GR}<b>Home extras</b></button>`:''}
+  <div class="ehb-ap hbi" style="--i:9"><i class="ehb-api">${ic(dark?'moon':'sun')}</i><b>Appearance</b><button class="ehb-sw" type="button" role="switch" aria-checked="${dark}" aria-label="Dark mode" data-em="theme"><u>${ic('sun')}${ic('moon')}</u></button></div>`;
 }
 function openHub(){hubDraw();openSheet('hub')}
 toggleMenu=function(){if(stack.includes('hub'))closeTop();else openHub()};

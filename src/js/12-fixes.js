@@ -203,10 +203,11 @@ function unlogDone(t){const L=loadLog(),td=ymd(new Date());for(let j=L.length-1;
        .replace(new RegExp('^(?:spent|paid)\\s+(.+?)\\s+'+NUM+'$','i'),'$1 $2');
     if(!TASKV.test(x))x=x.replace(new RegExp('^([a-z][a-z ]*?)\\s+(?:₹|rs\\.?\\s?)?(\\d{2,}(?:\\.\\d{1,2})?)\\s+'+UNIT+'([a-z][a-z ]*)$','i'),'$1 $3 $2');
     return _c(x)}}
-function a8Pv(){const i=$('#a8-in'),pv=$('#a8-pv'),c=aaClassify(i.value);if(!c){pv.hidden=true;return}pv.hidden=false;
+function a8Pv(){if(window.__a8Pv)return window.__a8Pv();const i=$('#a8-in'),pv=$('#a8-pv'),c=aaClassify(i.value);if(!c){pv.hidden=true;return}pv.hidden=false;
   pv.innerHTML=(c.type==='income'?`${ic('save')}<span>Income · ${inr(c.exp.a)} · ${esc(c.exp.d)}</span>`:c.type==='expense'?`${ic('spend')}<span>Expense · ${inr(c.exp.a)} · ${esc(c.exp.d)}</span>`:c.type==='task'?`${ic('check')}<span>Task · ${esc(i.value.trim())}</span>`:`${ic('note')}<span>Note</span>`)+'<em>change</em>'}
 function a8Cycle(){const i=$('#a8-in'),c=aaClassify(i.value);if(!c)return;const order=(c.exp?(c.inc?['income','expense']:['expense']):[]).concat(['task','note']),k=order.indexOf(c.type);AA.ov=order[(k+1)%order.length];a8Pv();buzz('tap')}
 function a8Commit(){
+  if(window.__a8Guard&&window.__a8Guard())return;
   const i=$('#a8-in'),txt=i.value.trim(),c=aaClassify(txt);if(!c){i.focus();return}
   if(c.type==='task'){$('#in').value=txt;const tk=addTask(null,null,true);flash(tk?'Task added':'Could not add the task')}
   else if(c.type==='income'){M.tx.push({id:uid(),amt:c.exp.a,desc:c.exp.d,b:'',acc:'',ib:'',ia:'',date:TODAY(),kind:'inc'});saveM();renderMoney();flash('Income added · '+inr(c.exp.a)+' · '+c.exp.d)}
@@ -339,7 +340,7 @@ body.noanim .rip,body.lite .rip{display:none}
 #money .mbp u,#money .mbp.w u{background:var(--blue)!important}#money .mbp.w u{opacity:.55}
 #money .mbl>span.neg{color:var(--txt)}
 `;document.head.appendChild(st)}
-{const RIP='.nh-c,.nh-pl,.nh-ib,.eh-c,.eh-ib,.nh-q button i,#settings .srow,#money .mb,.hbt',MAG='.nh-ib,.nh-pl,.nh-q button i,.tabs button,.pbtn,.eh-ib,.eh-sn,.eh-ckb,.eh-q button i';let cur=null,raf=0,px=0,py=0;
+{const RIP='.nh-c,.nh-pl,.nh-ib,.eh-c,.eh-ib,.nh-q button i,#settings .srow,#money .mb,.hbt,.a8r,.ehb',MAG='.nh-ib,.nh-pl,.nh-q button i,.tabs button,.pbtn,.eh-ib,.eh-sn,.eh-ckb,.eh-q button i,.a8r,.ehb,.ehb-prof,.ehb-x,#a8-go';let cur=null,raf=0,px=0,py=0;
   const ok=()=>!document.body.classList.contains('noanim')&&!document.body.classList.contains('lite')&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
   function mag(){if(!cur)return;const r=cur.getBoundingClientRect(),cl=v=>Math.max(-1,Math.min(1,v));cur.style.transition='transform .12s ease-out';cur.style.transform='translate3d('+cl((px-(r.left+r.width/2))/r.width)*5+'px,'+cl((py-(r.top+r.height/2))/r.height)*5+'px,0) scale(.95)'}
   function wave(e){const t=e.target.closest(RIP);if(!t)return;const r=t.getBoundingClientRect(),z=Math.max(r.width,r.height)*2.2,d=document.createElement('span');d.className='rip';d.style.cssText='left:'+(e.clientX-r.left-z/2)+'px;top:'+(e.clientY-r.top-z/2)+'px;width:'+z+'px;height:'+z+'px';if(getComputedStyle(t).position==='static')t.style.position='relative';t.querySelectorAll(':scope>.rip').forEach(x=>x.remove());t.appendChild(d);setTimeout(()=>d.remove(),720)}

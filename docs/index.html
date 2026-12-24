@@ -17,8 +17,8 @@ html[data-nat] #splash{display:none!important}
 </style>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
-<!--var BV='2026.12.17.06'-->
-<meta name="app-version" content="2026.12.17.06">
+<!--var BV='2026.12.17.11'-->
+<meta name="app-version" content="2026.12.17.11">
 <script>try{var __o=JSON.parse(localStorage.getItem('taskflow.ota')||'null'),__m=document.querySelector('meta[name=app-version]');if(__o&&__m&&__o.v>__m.content){document.documentElement.classList.add('otaw');setTimeout(function(){document.documentElement.classList.remove('otaw')},3500)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
@@ -2191,6 +2191,133 @@ html body #money .orb8{display:none}
   html body #money .macc{transition:none}
 }
 html body.lite .em-draw .em-plot,html body.lite .em-draw .em-dot,html body.lite .em-draw .em-tip,html body.lite .em-play .mdn-d svg,html body.lite .em-play .mdn-b rect{animation:none}
+
+/* =====================================================================
+   EMBER · Part 5 · the + sheet and More
+   ===================================================================== */
+
+/* ---------- + sheet ---------- */
+html body #add8{border-radius:var(--rad-xl) var(--rad-xl) 0 0;padding-bottom:calc(var(--sp-5) + env(safe-area-inset-bottom,0px))}
+#add8 .a8h{display:flex;align-items:baseline;justify-content:space-between;margin:2px 4px var(--sp-3)}
+html body #add8 .a8h h3{margin:0;padding:0;font-size:19px;font-weight:700;letter-spacing:-.04em}
+#add8 .a8h small{font-size:11px;font-weight:650;color:var(--sub)}
+
+/* the field: focus ring blooms in, send button fills with ember once there is text */
+html body #add8 .a8in{position:relative;display:flex;gap:var(--sp-2);margin-top:0}
+html body #add8 .a8in input{background:var(--card2);border-radius:var(--rad-m);padding:14px 16px;font-size:16px;font-weight:550;letter-spacing:-.02em;min-height:50px}
+#add8 .a8in::before{content:"";position:absolute;left:0;right:58px;top:0;bottom:0;border-radius:calc(var(--rad-m) + 2px);margin:-2px;border:2px solid var(--em-e2);
+  box-shadow:0 0 0 6px color-mix(in srgb,var(--em-e2) 14%,transparent);opacity:0;transform:scale(.97);pointer-events:none;transition:opacity var(--d-sheet) var(--ease-expo),transform var(--d-page) var(--ease-spring)}
+#add8 .a8in:focus-within::before{opacity:1;transform:none}
+html body #add8 .a8in button{position:relative;isolation:isolate;width:50px;height:50px;border-radius:50%;background:var(--card2);color:var(--sub)}
+#add8 .a8in button::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:var(--em-grad-on);box-shadow:0 10px 18px -8px var(--em-e2);opacity:0;transform:scale(.55);transition:opacity var(--d-sheet) var(--ease-expo),transform var(--d-page) var(--ease-spring)}
+#add8 .a8in.has button{color:#fff}
+#add8 .a8in.has button::before{opacity:1;transform:none}
+
+/* live parse chips */
+html body #add8 .a8pv{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:var(--sp-3) 2px var(--sp-3);min-height:26px;text-align:left}
+#add8 .a8c{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:var(--rad-pill);font-size:11px;font-weight:650;letter-spacing:-.005em;line-height:1.3;
+  background:color-mix(in srgb,var(--em-e2) 11%,transparent);color:var(--blue)}
+#add8 .a8c .ico{width:11px;height:11px;stroke-width:2.2}
+#add8 .a8c.n{background:var(--card2);color:var(--sub)}
+#add8 .a8c.g{background:color-mix(in srgb,var(--mint) 14%,transparent);color:#0B8A69}
+:root[data-theme=dark] #add8 .a8c.g{color:var(--mint)}
+#add8 .a8c.hi{background:color-mix(in srgb,var(--red) 13%,transparent);color:#D70015}
+:root[data-theme=dark] #add8 .a8c.hi{color:#FF6961}
+#add8 .a8c.err{background:color-mix(in srgb,var(--red) 13%,transparent);color:#D70015}
+:root[data-theme=dark] #add8 .a8c.err{color:#FF6961}
+#add8 .a8c.pop{animation:emChip var(--d-sheet) var(--ease-spring) backwards;animation-delay:calc(var(--k,0)*40ms)}
+@keyframes emChip{from{opacity:0;transform:scale(.6) translateY(4px)}to{opacity:1;transform:none}}
+html body #add8 .a8pv em{margin-left:auto;padding-left:var(--sp-2);font-style:normal;font-size:11px;font-weight:650;color:var(--sub)}
+
+/* quick-add tiles */
+html body #add8 .a8g{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-2);margin-top:var(--sp-1);background:none;border-radius:0;overflow:visible}
+html body #add8 .a8r{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:0;height:80px;padding:11px 12px;border-radius:var(--rad-m);background:var(--card2)!important;border:0}
+html body #add8 .a8r+.a8r{border-top:0}
+html body #add8 .a8r i{width:30px;height:30px;border-radius:11px;background:color-mix(in srgb,var(--em-e2) 11%,transparent);color:var(--blue)}
+html body #add8 .a8r i .ico{width:17px;height:17px}
+html body #add8 .a8r b{font-size:12.5px;font-weight:650;letter-spacing:-.015em}
+html body #add8 .a8r span{display:none}
+#add8.show .a8r{animation:emTile var(--d-page) var(--ease-expo) backwards;animation-delay:calc(var(--i,0)*40ms + 140ms)}
+@keyframes emTile{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
+
+/* ---------- More hub ---------- */
+#hub .ehb-head{margin:2px 4px var(--sp-3)}
+#hub .ehb-head small{display:block;font-size:var(--ty-over);font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
+#hub .ehb-head h3{margin:2px 0 0;font-size:var(--ty-title);font-weight:700;letter-spacing:-.045em;line-height:1.05}
+#hub .ehb-prof{display:flex;align-items:center;gap:var(--sp-3);width:100%;padding:12px 14px;border-radius:var(--rad-l);background:var(--card);box-shadow:var(--sh-1);color:var(--txt);text-align:left}
+#hub .ehb-prof .avt{width:44px;height:44px;font-size:18px;flex:none;box-shadow:0 0 0 2.5px var(--card),0 0 0 4.5px var(--em-e2)}
+#hub .ehb-prof span{flex:1;min-width:0}
+#hub .ehb-prof b{display:block;font-size:15px;font-weight:700;letter-spacing:-.03em}
+#hub .ehb-prof small{display:block;margin-top:1px;font-size:11.5px;color:var(--sub)}
+#hub .ehb-prof .chev{width:18px;height:18px;color:var(--sub);flex:none}
+#hub .ehb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-2);margin-top:var(--sp-2)}
+#hub .ehb{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;height:94px;padding:11px 12px;border-radius:var(--rad-l);background:var(--card);box-shadow:var(--sh-1);color:var(--txt);text-align:left;overflow:hidden}
+#hub .ehb i{width:30px;height:30px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-size:17px;line-height:1;background:color-mix(in srgb,var(--em-e2) 11%,transparent);color:var(--blue)}
+#hub .ehb.g i{background:color-mix(in srgb,var(--mint) 14%,transparent);color:var(--mint)}
+#hub .ehb .ico{width:17px;height:17px}
+#hub .ehb span{display:block;max-width:100%}
+#hub .ehb b{display:block;font-size:12.5px;font-weight:650;letter-spacing:-.015em}
+#hub .ehb small{display:block;margin-top:1px;font-size:10px;line-height:1.25;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hub .ehb .hbd{top:9px;right:9px;min-width:20px;height:20px;line-height:20px;padding:0 6px;font-size:11px;background:var(--em-grad-on)}
+#hub .ehb-x{display:flex;align-items:center;gap:var(--sp-2);width:100%;margin-top:var(--sp-2);padding:12px 14px;border-radius:var(--rad-m);background:var(--card);box-shadow:var(--sh-1);color:var(--txt);font-size:13px}
+#hub .ehb-x .ico{width:18px;height:18px;color:var(--sub)}
+#hub .ehb-ap{position:relative;display:flex;align-items:center;gap:var(--sp-3);margin-top:var(--sp-2);padding:10px 14px;border-radius:var(--rad-l);background:var(--card);box-shadow:var(--sh-1);overflow:hidden;font-size:14px}
+#hub .ehb-ap b{font-weight:650;letter-spacing:-.02em}
+#hub .ehb-api{width:30px;height:30px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--em-e2) 11%,transparent);color:var(--blue)}
+#hub .ehb-api .ico{width:17px;height:17px}
+/* spring knob */
+#hub .ehb-sw{position:relative;margin-left:auto;flex:none;width:54px;height:32px;border-radius:16px;background:var(--card2);box-shadow:0 0 0 1px var(--sep) inset}
+#hub .ehb-sw::before{content:"";position:absolute;left:5px;right:5px;top:50%;height:44px;margin-top:-22px;border-radius:50%}
+#hub .ehb-sw u{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--em-grad-on);color:#fff;display:grid;place-items:center;text-decoration:none;
+  box-shadow:0 6px 12px -4px var(--em-e2);transition:transform var(--d-page) var(--ease-spring)}
+#hub .ehb-sw[aria-checked=true] u{transform:translateX(22px)}
+#hub .ehb-sw u .ico{width:14px;height:14px;stroke-width:2.2}
+#hub .ehb-sw u .ico:last-child{display:none}
+#hub .ehb-sw[aria-checked=true] u .ico:first-child{display:none}
+#hub .ehb-sw[aria-checked=true] u .ico:last-child{display:block}
+#hub .ehb-sw:focus-visible{outline:2px solid var(--em-e2);outline-offset:3px}
+
+@media (prefers-reduced-motion:reduce){
+  #add8.show .a8r,#add8 .a8c.pop{animation:none}
+  #add8 .a8in::before,#add8 .a8in button::before,#hub .ehb-sw u{transition:none}
+}
+html body.lite #add8.show .a8r,html body.lite #add8 .a8c.pop{animation:none}
+
+/* =====================================================================
+   EMBER · Part 6 · signature moments
+   ===================================================================== */
+
+/* circular theme reveal: the browser snapshots old and new, we clip the new one open */
+html.em-vt::view-transition-old(root),html.em-vt::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.em-vt::view-transition-old(root){z-index:1}
+html.em-vt::view-transition-new(root){z-index:2}
+/* shared-element morph: the card travels and resizes, the rest of the page cross-fades */
+html.em-vt-card::view-transition-old(root),html.em-vt-card::view-transition-new(root){animation-duration:var(--d-sheet);animation-timing-function:var(--ease-sheet)}
+html.em-vt-card::view-transition-group(em-card){animation-duration:var(--d-page);animation-timing-function:cubic-bezier(.16,1,.3,1);z-index:5}
+html.em-vt-card::view-transition-old(em-card),html.em-vt-card::view-transition-new(em-card){height:100%;width:100%;object-fit:cover;object-position:left top;animation-duration:var(--d-page)}
+
+/* toasts: drop in from the top on a spring, leave quickly */
+html body #toast{background:var(--txt);color:var(--bg);border:0;border-radius:var(--rad-pill);padding:9px 9px 9px 18px;box-shadow:var(--sh-3);font-size:13px;font-weight:600;letter-spacing:-.01em;gap:var(--sp-3);
+  opacity:0;transform:translate(-50%,-26px) scale(.94);transition:transform var(--d-sheet) var(--ease-sheet),opacity var(--d-hover) linear}
+html body #toast.show{opacity:1;transform:translate(-50%,0);transition:transform var(--d-page) var(--ease-spring),opacity var(--d-hover) linear}
+html body #toast button{background:var(--em-grad-on);color:#fff;border-radius:var(--rad-pill);padding:7px 14px;font-size:12.5px;font-weight:700;min-height:34px}
+
+/* skeleton shimmer: a highlight sweeps across (transform only) */
+.em-sk{position:relative;display:block;overflow:hidden;background:color-mix(in srgb,var(--txt) 7%,transparent);border-radius:8px}
+.em-sk::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 15%,rgba(255,255,255,.55) 50%,transparent 85%);transform:translateX(-100%);animation:emShimmer 1.4s var(--ease-sheet) infinite}
+:root[data-theme=dark] .em-sk::after{background:linear-gradient(100deg,transparent 15%,rgba(255,255,255,.09) 50%,transparent 85%)}
+@keyframes emShimmer{to{transform:translateX(100%)}}
+.em-skr{pointer-events:none}
+.em-skr .cb{width:34px;height:34px;border-radius:12px;flex:none}
+.em-skr .cm{flex:1;display:grid;gap:8px}
+.em-skr .cm i{height:11px}
+.em-skr .w70{width:70%}.em-skr .w45{width:45%;height:9px}
+.em-skr .btn{width:52px;height:30px;border-radius:var(--rad-pill);flex:none}
+@media (prefers-reduced-motion:reduce){
+  .em-sk::after{animation:none;opacity:0}
+  html body #toast,html body #toast.show{transition:opacity var(--d-hover) linear}
+}
+html body.lite .em-sk::after{animation:none;opacity:0}
 </style>
 </head>
 <body class="v8">
@@ -2246,7 +2373,7 @@ html body.lite .em-draw .em-plot,html body.lite .em-draw .em-dot,html body.lite 
 <div id="lpo" hidden></div><div id="lpm" hidden></div>
 
 
-<div class="sheet" id="add8"><div class="grab"></div><h3>Add</h3>
+<div class="sheet" id="add8"><div class="grab"></div><div class="a8h"><h3>New</h3><small>Type naturally</small></div>
   <div class="a8in"><input id="a8-in" type="text" placeholder="Try “chai 20” or “call Rahul 5pm”" autocomplete="off" enterkeyhint="done"><button id="a8-go" aria-label="Add" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   <button class="a8pv" id="a8-pv" type="button" hidden></button>
   <div class="a8g" id="a8-g"></div>
@@ -7896,21 +8023,22 @@ function hubDraw(){
   try{nn=(M.notes||[]).filter(x=>(x.t||'').trim()).length}catch(e){}
   try{st=stats().streak}catch(e){}
   let wd=0;try{const b=$('#more8 .m8b');wd=b?b.children.length:0}catch(e){}
-  const U='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg>';
   const GR='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>';
-  const tile=(i,k,c1,c2,icon,t,sub,badge)=>`<button class="hbt hbi" style="--i:${i};--c1:${c1};--c2:${c2}" data-hb="${k}"><i>${icon}</i><span><b>${t}</b><small>${sub}</small></span>${badge?`<em class="hbd">${badge}</em>`:''}</button>`;
-  const nm=(S.name||'').trim();
+  const tile=(i,k,icon,t,sub,badge,tone)=>`<button class="ehb hbi ${tone||''}" style="--i:${i}" data-hb="${k}"><i>${icon}</i><span><b>${t}</b><small>${sub}</small></span>${badge?`<em class="hbd">${badge}</em>`:''}</button>`;
+  const nm=(S.name||'').trim(),dark=document.documentElement.dataset.theme==='dark',g=gdHub();
   el.innerHTML=`<div class="grab"></div>
-  <div class="hbh hbi" style="--i:0">${avHTML()}<div><b>${nm?esc(nm):'More'}</b><span>${new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}</span></div></div>
-  <button class="hbw hbi" style="--i:1" data-hb="wallet"><i>${ic('lock')}</i><span><b>Wallet</b><small>Your documents, locked and private</small></span></button>
-  <div class="hbg">
-    ${tile(2,'remember','#ffb340','#ff7a00',ic('inbox'),'Remember',rm?rm+' to sort':'All sorted',rm>0?(rm>99?'99+':rm):0)}
-    ${tile(3,'notes','#ffe066','#f5a300',ic('note'),'Notepad',nn?nn+(nn===1?' note':' notes'):'Write something down')}
-    ${tile(4,'progress','#47d98a','#0a9d58',ic('chart'),'Progress',st?st+'-day streak':'Start your streak')}
-    ${tile(5,'settings','#7c7bff','#4e26f2',U,'Profile','Settings and backup')}
+  <div class="ehb-head hbi" style="--i:0"><small>Everything else</small><h3>More</h3></div>
+  <button class="ehb-prof hbi" style="--i:1" data-hb="settings">${avHTML()}<span><b>${nm?esc(nm):'You'}</b><small>${nm?'Settings and backup':'Add your details'}</small></span><svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  <div class="ehb-grid">
+    ${tile(2,'wallet',ic('lock'),'Wallet','Private')}
+    ${tile(3,'remember',ic('inbox'),'Remember',rm?rm+' to sort':'All sorted',rm>0?(rm>99?'99+':rm):0)}
+    ${tile(4,'notes',ic('note'),'Notepad',nn?nn+(nn===1?' note':' notes'):'Write down')}
+    ${tile(5,'progress',ic('chart'),'Progress',st?st+'-day streak':'Start a streak')}
+    ${tile(6,'garden',g.ic,'Garden',esc(g.t),g.dot?'•':0,'g')}
+    ${tile(7,'srch',ic('search'),'Search','Everything')}
   </div>
-  ${(()=>{const g=gdHub();return '<button class="hbw gdn hbi" style="--i:5" data-hb="garden"><i>'+g.ic+'</i><span><b>Bloom Garden</b><small>'+esc(g.t)+' · '+g.sub+'</small></span>'+(g.dot?'<em></em>':'')+'</button>'})()}
-  <div class="hbp hbi" style="--i:6"><button data-hb="srch">${ic('search')}Search</button>${wd?`<button data-hb="widgets">${GR}Home extras</button>`:''}</div>`;
+  ${wd?`<button class="ehb-x hbi" style="--i:8" data-hb="widgets">${GR}<b>Home extras</b></button>`:''}
+  <div class="ehb-ap hbi" style="--i:9"><i class="ehb-api">${ic(dark?'moon':'sun')}</i><b>Appearance</b><button class="ehb-sw" type="button" role="switch" aria-checked="${dark}" aria-label="Dark mode" data-em="theme"><u>${ic('sun')}${ic('moon')}</u></button></div>`;
 }
 function openHub(){hubDraw();openSheet('hub')}
 toggleMenu=function(){if(stack.includes('hub'))closeTop();else openHub()};
@@ -8953,10 +9081,11 @@ function unlogDone(t){const L=loadLog(),td=ymd(new Date());for(let j=L.length-1;
        .replace(new RegExp('^(?:spent|paid)\\s+(.+?)\\s+'+NUM+'$','i'),'$1 $2');
     if(!TASKV.test(x))x=x.replace(new RegExp('^([a-z][a-z ]*?)\\s+(?:₹|rs\\.?\\s?)?(\\d{2,}(?:\\.\\d{1,2})?)\\s+'+UNIT+'([a-z][a-z ]*)$','i'),'$1 $3 $2');
     return _c(x)}}
-function a8Pv(){const i=$('#a8-in'),pv=$('#a8-pv'),c=aaClassify(i.value);if(!c){pv.hidden=true;return}pv.hidden=false;
+function a8Pv(){if(window.__a8Pv)return window.__a8Pv();const i=$('#a8-in'),pv=$('#a8-pv'),c=aaClassify(i.value);if(!c){pv.hidden=true;return}pv.hidden=false;
   pv.innerHTML=(c.type==='income'?`${ic('save')}<span>Income · ${inr(c.exp.a)} · ${esc(c.exp.d)}</span>`:c.type==='expense'?`${ic('spend')}<span>Expense · ${inr(c.exp.a)} · ${esc(c.exp.d)}</span>`:c.type==='task'?`${ic('check')}<span>Task · ${esc(i.value.trim())}</span>`:`${ic('note')}<span>Note</span>`)+'<em>change</em>'}
 function a8Cycle(){const i=$('#a8-in'),c=aaClassify(i.value);if(!c)return;const order=(c.exp?(c.inc?['income','expense']:['expense']):[]).concat(['task','note']),k=order.indexOf(c.type);AA.ov=order[(k+1)%order.length];a8Pv();buzz('tap')}
 function a8Commit(){
+  if(window.__a8Guard&&window.__a8Guard())return;
   const i=$('#a8-in'),txt=i.value.trim(),c=aaClassify(txt);if(!c){i.focus();return}
   if(c.type==='task'){$('#in').value=txt;const tk=addTask(null,null,true);flash(tk?'Task added':'Could not add the task')}
   else if(c.type==='income'){M.tx.push({id:uid(),amt:c.exp.a,desc:c.exp.d,b:'',acc:'',ib:'',ia:'',date:TODAY(),kind:'inc'});saveM();renderMoney();flash('Income added · '+inr(c.exp.a)+' · '+c.exp.d)}
@@ -9089,7 +9218,7 @@ body.noanim .rip,body.lite .rip{display:none}
 #money .mbp u,#money .mbp.w u{background:var(--blue)!important}#money .mbp.w u{opacity:.55}
 #money .mbl>span.neg{color:var(--txt)}
 `;document.head.appendChild(st)}
-{const RIP='.nh-c,.nh-pl,.nh-ib,.eh-c,.eh-ib,.nh-q button i,#settings .srow,#money .mb,.hbt',MAG='.nh-ib,.nh-pl,.nh-q button i,.tabs button,.pbtn,.eh-ib,.eh-sn,.eh-ckb,.eh-q button i';let cur=null,raf=0,px=0,py=0;
+{const RIP='.nh-c,.nh-pl,.nh-ib,.eh-c,.eh-ib,.nh-q button i,#settings .srow,#money .mb,.hbt,.a8r,.ehb',MAG='.nh-ib,.nh-pl,.nh-q button i,.tabs button,.pbtn,.eh-ib,.eh-sn,.eh-ckb,.eh-q button i,.a8r,.ehb,.ehb-prof,.ehb-x,#a8-go';let cur=null,raf=0,px=0,py=0;
   const ok=()=>!document.body.classList.contains('noanim')&&!document.body.classList.contains('lite')&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
   function mag(){if(!cur)return;const r=cur.getBoundingClientRect(),cl=v=>Math.max(-1,Math.min(1,v));cur.style.transition='transform .12s ease-out';cur.style.transform='translate3d('+cl((px-(r.left+r.width/2))/r.width)*5+'px,'+cl((py-(r.top+r.height/2))/r.height)*5+'px,0) scale(.95)'}
   function wave(e){const t=e.target.closest(RIP);if(!t)return;const r=t.getBoundingClientRect(),z=Math.max(r.width,r.height)*2.2,d=document.createElement('span');d.className='rip';d.style.cssText='left:'+(e.clientX-r.left-z/2)+'px;top:'+(e.clientY-r.top-z/2)+'px;width:'+z+'px;height:'+z+'px';if(getComputedStyle(t).position==='static')t.style.position='relative';t.querySelectorAll(':scope>.rip').forEach(x=>x.remove());t.appendChild(d);setTimeout(()=>d.remove(),720)}
@@ -9517,10 +9646,181 @@ function emMoney(){
     return _st.apply(this,arguments);
   };
 }
+
+/* =====================================================================
+   EMBER · Part 5 · the + sheet and More
+   live parse chips, error shake, spring tiles, the appearance switch.
+   Only transform / opacity / blur / clip-path move.
+   ===================================================================== */
+
+/* error shake: a short side-to-side, or a plain fade when motion is reduced */
+EM.shake=function(el){
+  if(!el)return;
+  EM.anim(el,[{transform:'translateX(0)'},{transform:'translateX(-9px)'},{transform:'translateX(8px)'},{transform:'translateX(-6px)'},{transform:'translateX(4px)'},{transform:'translateX(-2px)'},{transform:'translateX(0)'}],
+    {duration:440,easing:'cubic-bezier(.36,.07,.19,.97)',fill:'none'});
+};
+
+/* theme: one place that changes it (the circular reveal in Part 6 hooks in here) */
+EM.syncTheme=function(){
+  const dark=document.documentElement.dataset.theme==='dark';
+  document.querySelectorAll('#hub .ehb-sw').forEach(b=>b.setAttribute('aria-checked',dark));
+  document.querySelectorAll('#hub .ehb-api').forEach(i=>{i.innerHTML=ic(dark?'moon':'sun')});
+};
+EM.setTheme=function(next,origin){
+  if(typeof PACKS!=='undefined'&&PACKS[S.pack]&&PACKS[S.pack].mode)S.pack='default';
+  S.theme=next;saveS();
+  if(EM.themeOrigin)EM.themeOrigin(origin);
+  applyTheme();EM.syncTheme();buzz('tap');
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-em="theme"]');if(!b)return;
+  EM.setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',b);
+});
+
+/* ---------- the + sheet ---------- */
+{
+  const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+  const t12=s=>{const [h,m]=String(s).split(':').map(Number);return ((h+11)%12+1)+':'+String(m).padStart(2,'0')+' '+(h>=12?'PM':'AM')};
+  const dl=d=>{
+    if(d===TODAY())return'Today';
+    const t=new Date();t.setDate(t.getDate()+1);if(d===ymd(t))return'Tomorrow';
+    return new Date(d+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+  };
+  const PRI={high:'High',med:'Medium',low:'Low'};
+  function chipsFor(txt,c){
+    const out=[],add=(label,icon,cls)=>out.push({label,icon,cls:cls||''});
+    if(c.type==='income'){add('Income','income','g');add(inr(c.exp.a));add(c.exp.d,0,'n')}
+    else if(c.type==='expense'){add('Expense','spend');add(inr(c.exp.a));add(c.exp.d,0,'n')}
+    else if(c.type==='task'){
+      let p=null;try{p=parse(txt)}catch(e){}
+      if(p&&p.error){add(p.category||'Task','check');add(p.error,0,'err')}
+      else if(p){
+        add(p.category||'Task','check');
+        if(!p.any&&p.date)add(dl(p.date),'cal');
+        if(p.start)add(t12(p.start)+(p.end?' – '+t12(p.end):''),'clock');
+        else if(p.est)add(p.est+' min','timer');
+        if(p.repeat)add('Repeats '+(typeof p.repeat==='string'?p.repeat:''),'repeat');
+        if(p.pri)add(PRI[p.pri]||cap(p.pri),0,p.pri==='high'?'hi':'');
+        (p.tags||[]).forEach(t=>add('#'+t,0,'n'));
+      }else add('Task','check');
+    }else add('Note','note','n');
+    return out;
+  }
+  window.__a8Pv=function(){
+    const i=$('#a8-in'),pv=$('#a8-pv'),c=aaClassify(i.value),box=$('.a8in');
+    if(box)box.classList.toggle('has',!!i.value.trim());
+    if(!c){pv.hidden=true;pv.innerHTML='';pv._seen=[];return}
+    const chips=chipsFor(i.value.trim(),c),seen=new Set(pv._seen||[]);
+    pv.hidden=false;
+    pv.innerHTML=chips.map((x,k)=>`<span class="a8c ${x.cls}${seen.has(x.label)?'':' pop'}" style="--k:${k}">${x.icon?ic(x.icon):''}${esc(x.label)}</span>`).join('')+'<em>change</em>';
+    pv._seen=chips.map(x=>x.label);
+    pv.setAttribute('aria-label','Detected: '+chips.map(x=>x.label).join(', ')+'. Tap to change the type.');
+  };
+  {
+    const _draw=a8Draw;
+    a8Draw=function(){_draw.apply(this,arguments);document.querySelectorAll('#a8-g .a8r').forEach((b,k)=>b.style.setProperty('--i',k))};
+    /* an empty send shakes the field instead of doing nothing */
+    window.__a8Guard=function(){
+      const i=$('#a8-in');
+      if(i.value.trim())return false;
+      EM.shake($('.a8in'));buzz('warn');i.focus();return true;
+    };
+  }
+}
+
+/* =====================================================================
+   EMBER · Part 6 · signature moments
+   circular theme reveal, blur-fade page transitions, skeleton shimmer,
+   shared-element morph. Only transform / opacity / blur / clip-path move.
+   ===================================================================== */
+EM._bootAt=EM._bootAt||Date.now();EM._vtBusy=false;
+
+/* ---------- theme: the new theme grows out of the control you touched ---------- */
+{
+  const _at=applyTheme;
+  let last={x:innerWidth/2,y:innerHeight/2,t:0};
+  addEventListener('pointerdown',e=>{last={x:e.clientX,y:e.clientY,t:Date.now()}},true);
+  EM.themeOrigin=el=>{if(el&&el.getBoundingClientRect){const r=el.getBoundingClientRect();last={x:r.left+r.width/2,y:r.top+r.height/2,t:Date.now()}}};
+  const willBeDark=()=>{
+    const pk=(typeof PACKS!=='undefined'&&PACKS[S.pack])||{};
+    return pk.mode?pk.mode==='dark':(S.theme==='dark'||(S.theme==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches));
+  };
+  applyTheme=function(){
+    const args=arguments,self=this,root=document.documentElement,cur=root.dataset.theme;
+    const run=()=>{const r=_at.apply(self,args);if(EM.syncTheme)EM.syncTheme();return r};
+    if(!cur||EM._vtBusy||EM.reduce()||!document.startViewTransition||Date.now()-EM._bootAt<3500||(willBeDark()?'dark':'light')===cur)return run();
+    const o=Date.now()-last.t<1500?last:{x:innerWidth/2,y:innerHeight/2};
+    EM._vtBusy=true;root.classList.add('em-vt');
+    let vt;
+    try{vt=document.startViewTransition(()=>{run()})}catch(e){EM._vtBusy=false;root.classList.remove('em-vt');return run()}
+    const R=Math.hypot(Math.max(o.x,innerWidth-o.x),Math.max(o.y,innerHeight-o.y));
+    vt.ready.then(()=>{root.animate({clipPath:[`circle(0px at ${o.x}px ${o.y}px)`,`circle(${R}px at ${o.x}px ${o.y}px)`]},
+      {duration:900,easing:'cubic-bezier(.5,.05,.2,1)',pseudoElement:'::view-transition-new(root)'})}).catch(()=>{});
+    const end=()=>{EM._vtBusy=false;root.classList.remove('em-vt')};
+    vt.finished.then(end,end);
+  };
+}
+
+/* ---------- pages: blur-fade in, instead of a plain slide ---------- */
+slideIn=function(dir){
+  if(NOANIM()||EM.reduce())return;
+  const x=dir?(dir>0?18:-18):0,y=dir?0:8;
+  document.querySelectorAll('#app>*:not(header):not(#tseg):not([hidden])').forEach((el,i)=>
+    el.animate([{opacity:0,filter:'blur(8px)',transform:`translate(${x}px,${y}px)`},{opacity:1,filter:'blur(0px)',transform:'none'}],
+      {duration:EM.dur.page,delay:Math.min(i,5)*30,easing:EM.ease.expo,fill:'backwards'}));
+};
+
+/* ---------- skeleton shimmer while the contest list loads ---------- */
+{
+  const _dc=drawContests;
+  drawContests=function(){
+    const r=_dc.apply(this,arguments),l=$('#c-list');
+    if(l){
+      if(CT.loading&&l.hidden){
+        l.hidden=false;l.setAttribute('aria-busy','true');
+        l.innerHTML=Array(4).fill('<div class="crow em-skr" aria-hidden="true"><span class="cb em-sk"></span><div class="cm"><i class="em-sk w70"></i><i class="em-sk w45"></i></div><i class="em-sk btn"></i></div>').join('');
+      }else l.removeAttribute('aria-busy');
+    }
+    return r;
+  };
+}
+
+/* ---------- shared-element morph: the tapped card grows into the sheet's header ---------- */
+EM.morph=function(src,open,targetFn,sheetSel){
+  const root=document.documentElement;
+  if(!document.startViewTransition||EM.reduce()||EM._vtBusy||!src||!src.isConnected)return open();
+  EM._vtBusy=true;root.classList.add('em-vt','em-vt-card');src.style.viewTransitionName='em-card';
+  let sh=null;
+  const done=()=>{EM._vtBusy=false;root.classList.remove('em-vt','em-vt-card');src.style.viewTransitionName='';const t=targetFn();if(t)t.style.viewTransitionName='';if(sh)sh.style.transition=''};
+  try{
+    const vt=document.startViewTransition(()=>{
+      src.style.viewTransitionName='';
+      open();
+      sh=document.querySelector(sheetSel);if(sh)sh.style.transition='none';
+      const t=targetFn();if(t)t.style.viewTransitionName='em-card';
+    });
+    vt.finished.then(done,done);
+  }catch(e){done();open()}
+};
+{
+  const SRC='#list .trow .task,.eh-row,#next,.eh-next';
+  document.addEventListener('pointerdown',e=>{
+    const el=e.target.closest&&e.target.closest(SRC);
+    EM._ms=el&&!e.target.closest('.chk,.eh-ck,.eh-ckb,.eh-sn,button')?{el,t:Date.now()}:null;
+  },true);
+  const _os=openSheet;
+  openSheet=function(n){
+    if(n==='details'&&EM._ms&&Date.now()-EM._ms.t<700){
+      const src=EM._ms.el;EM._ms=null;const self=this,args=arguments;
+      return EM.morph(src,()=>_os.apply(self,args),()=>document.querySelector('#sheet .dhead'),'#sheet');
+    }
+    return _os.apply(this,arguments);
+  };
+}
 </script>
 <script>
 (function(){
-  var BV='2026.12.17.06';window.__BV=BV;
+  var BV='2026.12.17.11';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
