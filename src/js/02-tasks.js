@@ -281,16 +281,12 @@ function doSearch(){
       .map(t=>row('data-sm="'+t.id+'"',t.desc||(t.kind==='inc'?'Income':'Expense'),esc(bn(t.b||t.ib)||'No folder')+' · '+fmd(t.date),(t.kind==='inc'?'+':'')+inr(t.amt))))}catch(e){}}
   if(want('rem')){try{sec('Remember',jget('tf_rem',[]).filter(r=>((r.sub||'')+' '+(r.text||'')).toLowerCase().includes(q)).sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,15).map(r=>row('data-srm="'+r.id+'"',((r.sub||(r.text||'').split('\n')[0])||'Saved item').slice(0,70),'Saved · '+(r.kept?'Kept':'To sort'),'🔖')))}catch(e){}}
   if(want('wallet')){if(WL.unlocked){sec('Wallet',WL.cards.filter(c=>((c.name||'')+' '+wtOf(c.type)[1]+' '+(c.who||'')+' '+(c.note||'')).toLowerCase().includes(q)).slice(0,20).map(c=>row('data-sw="'+c.id+'"',c.name,wtOf(c.type)[1]+(c.who?' · '+esc(c.who):''),wtOf(c.type)[2])))}
-    else if(wPin()&&CR()&&!WL.mode)h+='<div class="sq-h">Wallet</div><div class="sq-pin"><span>🔒 The Wallet is locked. Enter its PIN to include your cards.</span><input id="sq-pin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN" autocomplete="off"></div>'}
+    else if(CR()&&!WL.mode&&!window.__wlBusy){window.__wlBusy=1;wlSearchOpen().then(ok=>{window.__wlBusy=0;if(ok)doSearch()}).catch(()=>{window.__wlBusy=0})}}
   let A=null;try{A=askAnswer(q)}catch(e){}
   $('#sq-n').textContent=A?(n?'Answer · '+n+(n===1?' result':' results'):'Answer'):n?n+(n===1?' result':' results'):'No results';R.innerHTML=(A?askHTML(A):'')+h;
 }
 $('#sbtn').addEventListener('click',()=>{$('#sq').value='';sqF='all';openSheet('srch');doSearch();setTimeout(()=>$('#sq').focus(),330)});
 $('#sq').addEventListener('input',doSearch);
-$('#sq-r').addEventListener('input',async e=>{
-  if(e.target.id!=='sq-pin'||e.target.value.length<4)return;const v=e.target.value;e.target.value='';
-  if(await wlCheck(v)){WL.unlocked=true;window.__wlSU=true;await wlLoad();doSearch()}else{buzz('err');flash('Wrong PIN')}
-});
 $('#sq-f').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sqF=b.dataset.f;$('#sq-f').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));doSearch()});
 $('#sq-r').addEventListener('click',e=>{const sg=e.target.closest('[data-ask]');if(sg){$('#sq').value=sg.dataset.ask;doSearch();return}const b=e.target.closest('[data-id],[data-sn],[data-sm],[data-sw]');if(!b)return;
   if(b.dataset.id){curId=b.dataset.id;openSheet('details');return}

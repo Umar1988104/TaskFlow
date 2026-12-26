@@ -8,7 +8,7 @@ const WL={cards:[],q:'',f:'all',unlocked:false,buf:'',mode:'',tmp:'',menu:false}
 const wPin=()=>{try{return localStorage.getItem('tf_wpin')||''}catch(e){return ''}};
 const wHash=p=>hashPin('w'+p);
 const wImg=s=>s?`<img src="${s}" alt="">`:'';
-/* v7.13 encryption: random data key, wrapped by a key derived from the Wallet PIN */
+/* encryption: a random data key seals every card. Since v2026.12 the key is kept on the phone (tf_wkp); older wallets are opened once with their old PIN and moved. */
 const CR=()=>window.crypto&&window.crypto.subtle;
 const B64=b=>{let s='';const u=new Uint8Array(b);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
 const UB=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -32,7 +32,22 @@ async function wlLoad(){
   try{const out=[];if(WL.key)for(const r of await WDB.all()){try{out.push(r.enc?{...JSON.parse(TD.decode(await wOpen(WL.key,r.enc))),id:r.id,u:r.u}:r)}catch(e){}}
     WL.cards=out.sort((a,b)=>(b.fav?1:0)-(a.fav?1:0)||b.u-a.u)}catch(e){WL.cards=[];flash('Wallet storage is not available')}
 }
-const wAL=()=>+(localStorage.getItem('tf_walock')||0),ALN={0:'Instant',1:'1 min',5:'5 min'};
+/* The Wallet has no PIN of its own any more. Its photo key lives on this phone (tf_wkp); the app lock is the only lock.
+   Wallets made before this change are opened once with their old PIN, then moved to the new key store. */
+async function wlAutoKey(){
+  let b=null;try{b=localStorage.getItem('tf_wkp')}catch(e){}
+  if(b){try{await wlUseRaw(UB(b));return 'ok'}catch(e){}}
+  let old=false;try{old=!!(localStorage.getItem('tf_wkey')||wPin())}catch(e){}
+  if(old){
+    let n=0;try{n=(await WDB.all()).length}catch(e){}
+    if(n>0)return 'migrate';
+    try{['tf_wkey','tf_wpin','tf_walock'].forEach(k=>localStorage.removeItem(k))}catch(e){}
+  }
+  const raw=crypto.getRandomValues(new Uint8Array(32));
+  try{localStorage.setItem('tf_wkp',B64(raw))}catch(e){return 'fail'}
+  await wlUseRaw(raw);return 'ok';
+}
+async function wlSearchOpen(){const r=await wlAutoKey();if(r!=='ok')return false;WL.unlocked=true;window.__wlSU=true;await wlLoad();return true}
 const wSec=on=>{try{const p=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.WalletSecure;p&&p.set({on})}catch(e){}};
 function wlLock(){WL.unlocked=false;WL.mode='';WL.buf='';WL.menu=false;WL.cards=[];WL.key=null;WL.raw=null;wlHide();wSec(false)}
 
@@ -40,22 +55,20 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 
 /* PIN pad */
 function wlPad(msg){
-  const t={set:'Choose a Wallet PIN',confirm:'Enter it again',unlock:'Enter your Wallet PIN',old:'Enter your current PIN'}[WL.mode];
-  const sub=msg||(WL.mode==='set'?'A separate 4-digit PIN that only protects your cards.':'');
-  $('#wallet').innerHTML=`<div class="wl-pad"><div class="wl-lk">🔒</div><h2 style="margin:6px 0 0;font-size:calc(22px*var(--fs));font-weight:700">${t}</h2><p style="min-height:22px;margin:6px 0 0;color:var(--sub);font-size:calc(14px*var(--fs))">${sub}</p><div class="idots">${[0,1,2,3].map(i=>`<i class="${i<WL.buf.length?'on':''}"></i>`).join('')}</div><div class="kpad">${[1,2,3,4,5,6,7,8,9,'x',0,'<'].map(k=>k==='x'?'<span></span>':`<button data-wk="${k}">${k==='<'?'⌫':k}</button>`).join('')}</div>${WL.unlocked?'<button class="tbtn" data-wl="pcancel" style="margin-top:18px">Cancel</button>':(wPin()?'<button class="tbtn" data-wl="reset" style="margin-top:18px;color:var(--red)">Forgot PIN? Reset wallet</button>':'')}</div>`;
+  const sub=msg||'The Wallet no longer has its own lock. Enter your old PIN once so your saved cards stay readable.';
+  $('#wallet').innerHTML=`<div class="wl-pad"><div class="wl-lk">🔑</div><h2 style="margin:6px 0 0;font-size:calc(22px*var(--fs));font-weight:700">Enter your old Wallet PIN</h2><p style="min-height:22px;margin:6px 0 0;color:var(--sub);font-size:calc(14px*var(--fs))">${sub}</p><div class="idots">${[0,1,2,3].map(i=>`<i class="${i<WL.buf.length?'on':''}"></i>`).join('')}</div><div class="kpad">${[1,2,3,4,5,6,7,8,9,'x',0,'<'].map(k=>k==='x'?'<span></span>':`<button data-wk="${k}">${k==='<'?'⌫':k}</button>`).join('')}</div><button class="tbtn" data-wl="reset" style="margin-top:18px;color:var(--red)">Forgot PIN? Reset wallet</button></div>`;
 }
 function wlKey(k){
   if(k==='<'){WL.buf=WL.buf.slice(0,-1);wlPad();return}
   if(WL.buf.length>=4)return;WL.buf+=k;buzz(6);wlPad();if(WL.buf.length<4)return;
   const v=WL.buf;WL.buf='';
   setTimeout(async()=>{
-    if(WL.mode==='unlock'){if(await wlCheck(v)){WL.unlocked=true;WL.mode='';renderWallet()}else{buzz('err');wlPad('Wrong PIN, try again')}}
-    else if(WL.mode==='old'){if(await wlCheck(v)){WL.mode='set';wlPad()}else{buzz('err');wlPad('Wrong PIN')}}
-    else if(WL.mode==='set'){WL.tmp=v;WL.mode='confirm';wlPad()}
-    else if(WL.mode==='confirm'){
-      if(v!==WL.tmp){WL.mode='set';wlPad('The PINs did not match, try again');return}
-      try{const raw=WL.raw||crypto.getRandomValues(new Uint8Array(32));await wlSetKey(v,raw);await wlUseRaw(raw);localStorage.setItem('tf_wpin','k')}catch(e){WL.mode='set';wlPad('Could not save the PIN');return}
-      WL.unlocked=true;WL.mode='';flash('Wallet PIN saved');renderWallet()}
+    if(WL.mode!=='migrate')return;
+    if(await wlCheck(v)){
+      try{localStorage.setItem('tf_wkp',B64(WL.raw));['tf_wkey','tf_wpin','tf_walock'].forEach(x=>localStorage.removeItem(x))}
+      catch(e){WL.key=null;WL.raw=null;wlPad('Could not save. Please try again');return}
+      WL.unlocked=true;WL.mode='';flash('Done. The Wallet no longer needs a PIN');renderWallet();
+    }else{buzz('err');wlPad('Wrong PIN, try again')}
   },120);
 }
 
@@ -72,14 +85,19 @@ async function renderWallet(){
   if(tab!=='wallet')return;
   if(!CR()){$('#wallet').innerHTML='<p style="padding:30px;text-align:center;color:var(--sub)">Encryption is not available in this browser, so the Wallet is turned off here. It works in the Android app and the installed web app.</p>';return}
   wSec(true);
-  if(!wPin()&&!WL.mode)WL.mode='set';
-  if(!WL.unlocked){if(!WL.mode)WL.mode='unlock';wlPad();return}
+  if(!WL.unlocked&&WL.mode!=='migrate'){
+    let r='fail';try{r=await wlAutoKey()}catch(e){}
+    if(tab!=='wallet')return;
+    if(r==='migrate')WL.mode='migrate';
+    else if(r==='ok'){WL.unlocked=true;WL.mode=''}
+    else{$('#wallet').innerHTML='<p style="padding:30px;text-align:center;color:var(--sub)">The Wallet could not open its storage on this device. Check that the phone has free space, then try again.</p>';return}
+  }
   if(WL.mode){wlPad();return}
   await wlLoad();if(tab!=='wallet'||!WL.unlocked)return;
   const owners=[...new Set(WL.cards.map(c=>c.who).filter(Boolean))],types=[...new Set(WL.cards.map(c=>c.type))],att=WL.cards.filter(wlExp).length;
   $('#wallet').innerHTML=`<div class="wl-top"><input id="wl-q" type="search" placeholder="Search cards" value="${esc(WL.q)}" autocomplete="off"><button class="wl-plus" data-wl="add" aria-label="Add card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="chipbtn" data-wl="menu" aria-label="Wallet options">⋯</button></div>`
    +(WL.addMenu?`<div class="wl-menu"><button class="chipbtn" data-wl="scan">Scan with camera</button><button class="chipbtn" data-wl="gallery">From gallery</button><button class="chipbtn" data-wl="manual">Add manually</button></div>`:'')
-   +(WL.menu?`<div class="wl-menu"><button class="chipbtn" data-wl="chpin">Change PIN</button><button class="chipbtn" data-wl="autolock">Auto-lock: ${ALN[wAL()]}</button><button class="chipbtn" data-wl="bk">Back up</button><button class="chipbtn" data-wl="rs">Restore</button><button class="chipbtn" data-wl="lock">Lock now</button><button class="chipbtn" data-wl="reset" style="color:var(--red)">Reset wallet</button></div>`:'')
+   +(WL.menu?`<div class="wl-menu"><button class="chipbtn" data-wl="bk">Back up</button><button class="chipbtn" data-wl="rs">Restore</button><button class="chipbtn" data-wl="reset" style="color:var(--red)">Reset wallet</button></div>`:'')
    +(att&&WL.f!=='soon'?`<button class="wl-warn" data-wf="soon">⚠ ${att} card${att>1?'s':''} expired or expiring soon</button>`:'')
    +(WL.cards.length>1?`<div class="wl-chips">${[['all','All'],['fav','★ Favourites'],...(att?[['soon','⏰ Expiring']]:[]),...owners.map(o=>['o:'+o,'👤 '+o]),...types.map(k=>[k,wtOf(k)[1]])].map(([k,n])=>`<button data-wf="${k}" class="${WL.f===k?'on':''}">${n}</button>`).join('')}</div>`:'')
    +`<div id="wl-list">${wlListHTML()}</div>`;
@@ -279,13 +297,10 @@ async function wlClick(e){
   else if(a==='adj'){const sl=WD.menu;if(WD.src&&WD.src[sl]){WD.slot=sl;WD.menu='';CS.cv=WD.src[sl];CS.q=autoQuad(CS.cv);CS.fx='enh';wlCropDraw()}}
   else if(a==='rmslot'){const sl=WD.menu;WD[sl]='';if(WD.src)delete WD.src[sl];WD.menu='';wlEditDraw()}
   else if(a==='menu'){WL.menu=!WL.menu;renderWallet()}
-  else if(a==='lock'){wlLock();renderWallet()}
-  else if(a==='chpin'){WL.menu=false;WL.mode='old';wlPad()}
-  else if(a==='pcancel'){WL.mode='';renderWallet()}
-  else if(a==='reset'&&await tfConfirm('Reset the wallet? This deletes every card and removes the Wallet PIN. It cannot be undone.')){
+  else if(a==='reset'&&await tfConfirm('Reset the wallet? This deletes every card. It cannot be undone.')){
     try{await WDB.clear()}catch(e){wlLock();flash('Could not reset the wallet. Please try again.');renderWallet();return}
-    let pinRemoved=true;try{localStorage.removeItem('tf_wpin')}catch(e){pinRemoved=false}try{localStorage.removeItem('tf_wkey')}catch(e){pinRemoved=false}
-    wlLock();flash(pinRemoved?'Wallet reset':'Cards deleted, but the Wallet PIN could not be removed');renderWallet()
+    let ok=true;for(const k of ['tf_wpin','tf_wkey','tf_walock','tf_wkp']){try{localStorage.removeItem(k)}catch(e){ok=false}}
+    wlLock();flash(ok?'Wallet reset':'Cards deleted, but the old key could not be removed');renderWallet()
   }
   else if(a==='close')wlClose();
   else if(a==='flip'){const f=$('#wlf');if(f)f.classList.toggle('flip')}
@@ -306,7 +321,6 @@ async function wlClick(e){
   else if(a==='ss-send')wlDeliver(WS.blob,WS.name,'image/jpeg',true);
   else if(a==='reveal'){const c=WL.cards.find(x=>x.id===WD.id),s=$('#wl-nv');if(!c||!s)return;const on=t.textContent==='Show';s.textContent=on?c.num:wMask(c.num);t.textContent=on?'Hide':'Show';clearTimeout(WL.rv);if(on)WL.rv=setTimeout(()=>{const s2=$('#wl-nv');if(s2){s2.textContent=wMask(c.num);t.textContent='Show'}},10000)}
   else if(a==='copy'){const c=WL.cards.find(x=>x.id===WD.id);if(!c)return;try{await navigator.clipboard.writeText(c.num);flash('Number copied')}catch(_){const x=document.createElement('textarea');x.value=c.num;document.body.appendChild(x);x.select();try{document.execCommand('copy');flash('Number copied')}catch(__){flash('Could not copy')}x.remove()}}
-  else if(a==='autolock'){const n={0:1,1:5,5:0}[wAL()];try{localStorage.setItem('tf_walock',n)}catch(_){}renderWallet()}
   else if(a==='bk'){WL.menu=false;if(!WL.cards.length){flash('Nothing to back up yet');renderWallet();return}wlAsk('Back up wallet','Choose a password. You will need it to restore. It is not your Wallet PIN and it cannot be recovered.',true,async pw=>{try{await wlBackup(pw);wlClose()}catch(_){$('#wl-pe').textContent='Could not create the backup'}})}
   else if(a==='rs'){WL.menu=false;const f=$('#wl-rf');f.value='';f.click()}
   else if(a==='ask-ok'){const p1=$('#wl-p1').value,p2=$('#wl-p2'),er=$('#wl-pe');if(WL.two){if(p1.length<6){er.textContent='Use at least 6 characters';return}if(!p2||p1!==p2.value){er.textContent='The passwords do not match';return}}else if(!p1){er.textContent='Enter the password';return}WL.ask(p1)}
@@ -325,8 +339,7 @@ $('#wl-rf').addEventListener('change',async e=>{const f=e.target.files&&e.target
   wlAsk('Restore wallet','Enter the password you chose when you made this backup.',false,async pw=>{try{const n=await wlRestore(pw,txt);flash('Restored '+n+' card'+(n===1?'':'s'));wlClose();renderWallet()}catch(e){$('#wl-pe').textContent=e&&e.name==='QuotaExceededError'?'Not enough phone storage to restore the wallet':e&&e.name==='WalletStorageError'?'Could not save restored cards. Please try again':'Wrong password, or not a wallet backup'}})});
 if(location.hash==='#wallet')setTimeout(()=>{try{setTab('wallet')}catch(e){}},600);
 document.addEventListener('visibilitychange',()=>{
-  const on=WL.unlocked||WO.open;
-  if(document.hidden){if(!on)return;if(wAL()===0){wlLock();if(tab==='wallet')renderWallet()}else{WL.hid=Date.now();document.body.classList.add('wl-priv')}}
-  else{document.body.classList.remove('wl-priv');if(WL.hid&&Date.now()-WL.hid>wAL()*6e4){wlLock();if(tab==='wallet')renderWallet()}WL.hid=0}
+  if(document.hidden){if(WL.unlocked||WO.open)document.body.classList.add('wl-priv')}
+  else document.body.classList.remove('wl-priv');
 });
 

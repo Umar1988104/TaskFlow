@@ -481,7 +481,7 @@ const LEGAL={
   ['What we collect',"Nothing. TaskFlow has no sign-in, no advertising, no analytics, no crash reporting and no advertising ID. The developer does not receive any of your data."],
   ['Internet use',"The app goes online for two things only. First, to check for a new version at the update link set in Settings (hosted on GitHub Pages), when you ask and about every 6 hours. Second, if you switch them on, to read public contest lists from Codeforces, LeetCode, CodeChef and AtCoder. Those sites, and GitHub, can see your IP address in the normal way when they answer, and they have their own privacy policies. The app sends them none of your tasks, money, notes or profile details. A link you tap opens in your browser. You can see every connection the app made on the Security and Trust screen."],
   ['Phone permissions',"Notifications and alarms: to ring your reminders. Files and Documents: to save backup and export files in Documents/TaskFlow. Photos and camera: only when you choose a picture for your profile, a Wallet card or Remember. Share: so other apps can send text, links and pictures to Remember. TaskFlow does not ask for your contacts, location, microphone or messages."],
-  ['PIN and Wallet',"The app PIN is stored only as a salted one-way hash, and the app pauses after repeated wrong tries. The Wallet PIN protects the key that encrypts your card photos. If you forget the Wallet PIN, those photos cannot be opened, even by the developer."],
+  ['PIN and Wallet',"The app PIN is stored only as a salted one-way hash, and the app pauses after repeated wrong tries. The Wallet has no PIN of its own. Its card photos are encrypted on this phone, and the app PIN (if you turn it on) is what keeps other people out of the app."],
   ['Sharing',"TaskFlow never shares your data on its own. When you use Share, Export or Backup, you choose where the file goes, and from then on that place's rules apply."],
   ['Backups',"Backups are files you control. A normal backup is a readable file and does not contain your PIN. An encrypted backup needs your passphrase, which cannot be recovered if you forget it. Your phone's own system backup (Google backup), if you have it switched on in phone settings, may also copy app data to your Google account. That is controlled by your phone, not by TaskFlow."],
   ['Your control',"You can export your expenses, make a backup, or delete everything from Settings, Security and Trust. Uninstalling the app removes the data stored inside it. Backup files you saved in Documents are not removed by uninstalling, so delete them yourself if you no longer want them."],
@@ -528,11 +528,10 @@ $('#lgok').addEventListener('click',e=>{
 function stRefresh(){if(stack[stack.length-1]==='st')drawSt()}
 function drawSt(){
   const el=$('#st-b');if(!el)return;
-  const on=[!!S.pin,!!wPin(),!!S.hideAmt,S.autoBackup!=='off'],n=on.filter(Boolean).length;
+  const on=[!!S.pin,!!S.hideAmt,S.autoBackup!=='off'],n=on.filter(Boolean).length;
   const upd=otaBase(),uh=upd?rmHost(upd):'',cs=Object.keys(SRC).filter(k=>S.src[k]).map(k=>SRC[k].n);
   const R=[
    ['pin','App lock (PIN)',S.pin?'On. The app asks for your PIN when you come back to it.':'Off. Anyone who opens the app can see everything.',S.pin?'Change':'Turn on'],
-   ['wal','Wallet encryption',wPin()?'On. Card photos are encrypted with your Wallet PIN.':'Off. Set a Wallet PIN to encrypt your card photos.',wPin()?'Open':'Set up'],
    ['hide','Hide amounts',S.hideAmt?'On. Money shows as dots until you tap the eye.':'Off. Amounts are visible on screen.',S.hideAmt?'Turn off':'Turn on'],
    ['bk','Automatic backup',S.autoBackup!=='off'?'On, '+S.autoBackup+'. Saved in Documents/TaskFlow on this phone.':'Off. A lost or reset phone cannot be recovered.',S.autoBackup!=='off'?'Turn off':'Turn on']];
   const nl=jget(NL_K,[]),when=t=>new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
@@ -541,7 +540,7 @@ function drawSt(){
   const det=(t,p)=>'<details class="pol"><summary>'+t+'</summary><p>'+p+'</p></details>';
   el.innerHTML='<div class="st-hero"><div class="st-sh">'+ST_SVG+'</div><h3>Security &amp; Trust</h3><p>TaskFlow has no account, no server and no tracking. What you enter stays on this phone.</p></div>'
    +'<div class="st-p"><div><b>On your phone</b>No cloud, no sync</div><div><b>No tracking</b>No ads or analytics</div><div><b>You decide</b>Back up or delete anytime</div></div>'
-   +'<h4>Your protection · '+n+' of 4 on</h4><div class="st-meter">'+on.map(x=>'<i class="'+(x?'on':'')+'"></i>').join('')+'</div>'
+   +'<h4>Your protection · '+n+' of 3 on</h4><div class="st-meter">'+on.map(x=>'<i class="'+(x?'on':'')+'"></i>').join('')+'</div>'
    +'<div class="group">'+R.map((r,i)=>'<button class="st-r" type="button" data-st="'+r[0]+'"><i class="st-d'+(on[i]?' on':'')+'"></i><div><b>'+r[1]+'</b><span>'+r[2]+'</span></div><em>'+r[3]+'</em></button>').join('')+'</div>'
    +'<h4>What goes online</h4><div class="group">'
    +'<div class="st-n"><b>Update check</b><span>'+(uh?'Asks '+esc(uh)+' for a newer version about every 6 hours. It is a normal web request and sends nothing from your app.':'Off. No update link is set.')+'</span></div>'
@@ -550,7 +549,7 @@ function drawSt(){
    +'<h4>Recent online activity</h4><div class="group">'+act+'</div>'
    +'<h4>How it is protected</h4>'
    +det('Where is my data stored?',"In this app's private storage on your phone, which Android keeps away from other apps. Photos for Wallet and Remember are kept in the app's private database. Your phone's own Google backup, if you have turned it on in phone settings, may also copy app data to your Google account. That setting belongs to your phone, not to TaskFlow.")
-   +det('What is encrypted, and what is not?','Wallet card photos use AES-256-GCM with a key protected by your Wallet PIN. Encrypted backups use AES-256-GCM with a key made from your passphrase. Your app PIN is never stored itself, only a salted hash, and the app pauses after 5 wrong tries. Tasks, notes, money and Remember are not encrypted on the phone. They rely on Android\'s app protection, your phone\'s screen lock and the app PIN. Normal backup files in Documents/TaskFlow can be read by anyone who can open that folder, so use an encrypted backup if you store or send it somewhere else. Backups never contain your PIN unless they are encrypted.')
+   +det('What is encrypted, and what is not?','Wallet card photos use AES-256-GCM. Their key is kept on this phone, so they rely on the app PIN and your phone\'s screen lock to keep other people out. Encrypted backups use AES-256-GCM with a key made from your passphrase. Your app PIN is never stored itself, only a salted hash, and the app pauses after 5 wrong tries. Tasks, notes, money and Remember are not encrypted on the phone. They rely on Android\'s app protection, your phone\'s screen lock and the app PIN. Normal backup files in Documents/TaskFlow can be read by anyone who can open that folder, so use an encrypted backup if you store or send it somewhere else. Backups never contain your PIN unless they are encrypted.')
    +det('Lost, reset or sold phone?','Nobody, including the developer, can recover your data for you. Keep a backup somewhere safe. Before you sell or give away a phone, use Delete all my data.')
    +det('How do updates work?','The app can update itself from the update link in Settings. Point it only at a repository you control. A backup is saved before an update is applied.')
    +'<h4>Backups and your data</h4><div class="group">'

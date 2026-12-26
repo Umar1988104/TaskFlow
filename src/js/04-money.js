@@ -528,6 +528,7 @@ function revealRings(root){
 }
 /* ===== what's new, flip card ===== */
 const CHANGES=[
+ {v:'2026.12.17.13',t:'A new look and a simpler Wallet',i:['A fresh Ember design across Home, Tasks, Money, the + sheet and More, in light and dark','The Wallet no longer has its own PIN. The app lock is the only lock, and adding cards works again','If your Wallet already has cards, enter your old Wallet PIN once and it will not ask again','Changing the theme now grows out of the switch you tap']},
  {v:'2026.12.16.04',t:'Orbit theme and Home',i:['New Orbit theme in Appearance: deep dark with one lime accent','New Orbit Home with live rings, Next up, Garden, spending and week graphs','Every page follows the Orbit colours']},
  {v:'2026.12.15.11',t:'Polish and small-phone fixes',i:['Home, More, Resume and Garden now fit small phones better','The Home card glows gold on a perfect day','The 3-tasks quest counts every task you finish today','Many small spacing and wording fixes']},
  {v:'2026.12.15.10',t:'Your smart card',i:['A new card in Settings, right below Help','Tap it to flip between Identity, Stats and Garden, or swipe to switch','Hold it to zoom, then tilt it with your finger or your phone','Share the card as an image, with your contact details hidden unless you choose to show them']},

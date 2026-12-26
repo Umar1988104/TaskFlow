@@ -247,8 +247,8 @@ html body .wd i{position:absolute;left:50%;bottom:6px;width:4px;height:4px;margi
 html body .wd i.n{background:var(--sub);opacity:.55}
 html body .wd i.h{background:var(--em-e2)}
 html body .wd.td:not(.on) b{color:var(--blue)}
-html body .wd.on{background:var(--em-grad);box-shadow:0 10px 18px -8px var(--em-e2)}
-html body .wd.on small{color:rgba(255,255,255,.82)}
+html body .wd.on{background:var(--em-grad-on);box-shadow:0 10px 18px -8px var(--em-e2)}
+html body .wd.on small{color:#fff}
 html body .wd.on b{color:#fff}
 html body .wd.on i{background:#fff;opacity:1}
 
@@ -552,3 +552,49 @@ html body #toast button{background:var(--em-grad-on);color:#fff;border-radius:va
   html body #toast,html body #toast.show{transition:opacity var(--d-hover) linear}
 }
 html body.lite .em-sk::after{animation:none;opacity:0}
+
+/* =====================================================================
+   EMBER · Part 7 · polish
+   ===================================================================== */
+html body #ttl{font-weight:700;letter-spacing:-.045em}
+
+/* Remember: quieter bubbles (a thin ember ring marks messages still to sort) */
+html body .rm-bb{background:var(--card);border:0;box-shadow:0 0 0 .5px var(--sep);border-radius:var(--rad-l) var(--rad-l) var(--rad-s) var(--rad-l)}
+html body .rm-bb.un{background:color-mix(in srgb,var(--em-e2) 7%,var(--card));box-shadow:0 0 0 1px color-mix(in srgb,var(--em-e2) 28%,transparent)}
+html body .rm-bb .rg{background:color-mix(in srgb,var(--em-e2) 13%,transparent);color:var(--blue);border-radius:var(--rad-pill)}
+
+/* keyboard focus: one visible, consistent ring */
+html body :is(button,[role=button],[role=switch],a,input,textarea,select,[tabindex]):focus-visible{outline:2px solid var(--em-e2)!important;outline-offset:2px}
+html body .tabs button:focus-visible{outline-offset:-2px}
+
+/* the one-time old-PIN step in the Wallet */
+html body .wl-pad .kpad button{border-radius:50%;background:var(--card);box-shadow:var(--sh-1)}
+html body .wl-pad .idots i.on{background:var(--em-grad)}
+
+/* contrast fixes found by the accessibility scan */
+html body .seg button{color:color-mix(in srgb,var(--txt) 70%,var(--bg))}
+html body .seg button.on{color:var(--txt)}
+html body #money .macc:nth-child(3n){color:var(--txt)!important}
+html body .rm-bb .rk{color:color-mix(in srgb,var(--txt) 72%,var(--bg))}
+html body .c8d.on,html body .c8d.on *{color:var(--onb)!important}
+html body .wd b,html body .wd.on b,html body .wd.td b{background:none!important;box-shadow:none!important;border-radius:0}
+
+/* touch targets: every control is at least 44px to tap; the look stays the same, the hit area grows */
+html body .hb .ibtn{width:44px;height:44px}
+html body .seg button,html body .wk button,html body .calb,html body .c8add,html body #dl8 .dlb,html body .rm-d button{position:relative}
+html body .seg button::after{content:"";position:absolute;inset:-6px 0}
+html body .wk button::after,html body .calb::after{content:"";position:absolute;inset:-4px}
+html body .c8add::after{content:"";position:absolute;inset:-7px -4px}
+html body #dl8 .dlb::after{content:"";position:absolute;inset:-16px -18px}
+html body .rm-d button::after{content:"";position:absolute;inset:-5px -2px}
+html body .nx8{min-height:44px}
+html body .nk-vw{min-width:44px;min-height:44px}
+html body .wl-top input{min-height:44px}
+html body .wl-plus{width:44px;height:44px}
+html body .wl-top .chipbtn{min-width:44px;min-height:44px}
+html body .rm-s input{padding-top:13px;padding-bottom:13px}
+html body .rmb-in button{width:44px;height:44px}
+html body .rmb-in textarea{min-height:44px}
+html body #add8 .a8pv{min-height:44px}
+html body .wl-top .wl-plus{width:44px!important;height:44px!important}
+html body .srow .tin{min-height:44px;padding-top:10px;padding-bottom:10px}
