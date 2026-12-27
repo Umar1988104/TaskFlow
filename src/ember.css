@@ -722,3 +722,7 @@ html body #money[data-mpg="o"]>[data-mp="o"]:not(.wv):not(.cob),html body #money
 .ms-merge select{display:block;width:100%;min-height:42px;margin-top:4px;border-radius:12px;background:var(--card2);color:var(--txt);border:0;padding:0 10px;font:inherit}
 .wv .ms-ask button,.wv .ms-merge button{min-height:40px;font-weight:700;border-radius:99px;padding:0 16px}
 .wv .wv-tools button{font-size:12px;line-height:1.25}
+.mq{display:flex;gap:8px;margin-bottom:8px}
+.mq input{flex:1;min-width:0;min-height:48px;border:0;border-radius:99px;padding:0 18px;background:var(--card);color:var(--txt);font:inherit;font-size:16px}
+.wv .mq button{width:48px;height:48px;border-radius:50%;background:var(--card);font-size:22px}
+.wv .mq-warn{display:block;width:100%;text-align:left;padding:11px 14px;margin-bottom:8px;border-radius:14px;background:var(--em-soft);font-size:13px;font-weight:600}
