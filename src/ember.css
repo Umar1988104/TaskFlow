@@ -696,3 +696,29 @@ html body #money[data-mpg="p"].wv-all>.v8pl{display:block!important}
 .wv .wv-more{display:block;width:100%;min-height:40px;color:var(--sub);font-size:12.5px;font-weight:700}
 .wv .wv-tipc{display:flex;gap:12px;align-items:center;width:100%}
 .wv-tipc .ico{flex:none;width:22px;height:22px;color:var(--mint)}
+
+/* ---------- Money: overview, groups, merge ---------- */
+html body #money[data-mpg="o"]>[data-mp="o"]:not(.wv):not(.cob),html body #money[data-mpg="o"]>h2,html body #money>.v8pl,html body #money[data-mpg="p"].wv-all>.v8pl,html body #money>.trl{display:none!important}
+.neg{color:var(--red)!important}
+.ms-hero{padding:8px 4px 14px}
+.ms-hero>b{display:block;font-size:52px;font-weight:300;letter-spacing:-.05em;line-height:1.15}
+.ms-hero p{margin:4px 0 0;font-size:13px;color:var(--sub)}
+.ms-hero p strong{color:var(--txt);font-size:15px}
+.ms-act{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wv .ms-act button{min-height:44px;padding:0 6px;border-radius:99px;background:var(--card);font-size:13px;font-weight:700}
+.wv .ms-act .wv-pri,.wv .ms-ask .wv-pri,.wv .ms-merge .wv-pri{background:var(--em-grad-on);color:#fff}
+.ms-list{display:flex;flex-direction:column;gap:8px}
+.wv .ms-row{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 14px;border-radius:18px;background:var(--card);text-align:left}
+.ms-row>span{flex:1;min-width:0}
+.ms-row b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ms-row strong{font-size:15px}
+.ms-g{display:flex;justify-content:space-between;margin:14px 4px 8px;font-size:13px;font-weight:700}
+.ms-g span+span{color:var(--sub)}
+.wv .wv-h button{margin-left:14px}
+.wv .wv-h h3{margin-right:auto}
+.ms-ask,.ms-merge{background:var(--card);border-radius:var(--rad-m);padding:14px;font-size:13px}
+.ms-ask div{display:flex;gap:14px;margin-top:10px}
+.ms-merge:not([hidden]){display:flex;flex-direction:column;gap:10px}
+.ms-merge select{display:block;width:100%;min-height:42px;margin-top:4px;border-radius:12px;background:var(--card2);color:var(--txt);border:0;padding:0 10px;font:inherit}
+.wv .ms-ask button,.wv .ms-merge button{min-height:40px;font-weight:700;border-radius:99px;padding:0 16px}
+.wv .wv-tools button{font-size:12px;line-height:1.25}
