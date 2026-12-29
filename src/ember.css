@@ -770,7 +770,7 @@ html body #money>.mvx{margin-left:-16px!important;margin-right:-16px!important;m
 .mv-orbs{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding:4px 0 12px}
 .mv-orbs>button{flex:none;text-align:center;padding:0}
 .mv-orb{position:relative;display:block;margin:0 auto;border-radius:50%;background:var(--card);box-shadow:0 10px 22px -10px rgba(242,51,111,.55)}
-.mv-orb svg{display:block;transform:rotate(-90deg);fill:none;stroke-width:9}
+.mv-orb>svg{display:block;transform:rotate(-90deg);fill:none;stroke-width:9}
 .mv-orb .t{stroke:var(--sep)}
 .mv-orb .v{stroke-linecap:round}
 .mv-orb>span{position:absolute;inset:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
@@ -819,3 +819,56 @@ html body #money>.mvx{margin-left:-16px!important;margin-right:-16px!important;m
 .mv-dlg select{display:block;width:100%;min-height:48px;margin-top:4px;border:0;border-radius:16px;padding:0 12px;background:var(--card);color:var(--txt);font:inherit}
 .mv-dlg button.go{justify-content:center;margin-top:16px;border-radius:99px;background:var(--em-grad-on);color:#fff}
 .mv-dlg button.no{justify-content:center}
+
+/* ---------- time machine, skyline, money dial ---------- */
+.mv-wave .p1{fill:none;stroke:#FFD0A0;stroke-opacity:.55;stroke-width:8}
+.mv-wave .p2{fill:none;stroke:#fff;stroke-opacity:.3;stroke-width:3}
+.mv-tm{margin:0 -24px;touch-action:pan-y}
+.mv-tm svg{display:block;width:100%;touch-action:none;overflow:visible;cursor:ew-resize}
+.mv-tm .fill{fill:#fff;opacity:.14}
+.mv-tm .past,.mv-tm .next{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.mv-tm .next{stroke-width:3;stroke-dasharray:6 6}
+.mv-tm>svg>circle{fill:#F2336F;stroke:#fff;stroke-width:3}
+.mv-tm .tick{stroke:#fff;stroke-width:1.5;opacity:.7}
+.mv-tm .mark path{stroke:#fff;stroke-width:2}
+.mv-tm .mark circle{fill:#fff}
+.mv-tm .mark text{fill:#B3184F;font-size:15px;font-weight:800;text-anchor:middle}
+.mv-tm p{margin:4px 0 0;text-align:center;font-size:12px;font-weight:700}
+.mv-orb i{color:var(--blue);line-height:1}
+.mv-orb i .ico{width:22px;height:22px}
+.mv-safe{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px;padding:8px 8px 8px 24px;border-radius:99px;background:var(--em-grad-on);color:#fff}
+.mv-safe small{color:#fff}
+.mv-safe b{font-size:22px}
+.mvx .mv-safe button{min-height:40px;padding:0 20px;border-radius:99px;background:#fff;color:#B3184F;font-weight:800;font-size:13px}
+.mv-sky{margin:-88px -24px 0;position:relative;z-index:1}
+.mv-sky svg{display:block;width:100%;overflow:visible}
+.mv-sky .tw{cursor:pointer;outline-offset:2px}
+.mv-sky .u{fill:#FFA56E;stroke:#fff;stroke-width:.8}
+.mv-sky .l{fill:#F2336F}
+.mv-sky .r{fill:#A8154F}
+.mv-sky .none .u{fill:var(--card)}
+.mv-sky .none .l,.mv-sky .none .r{fill:var(--card2)}
+.mv-sky .sel .u{fill:#fff;stroke:#F2336F;stroke-width:2}
+.mv-sky .sel .l{fill:#F2D8DF}
+.mv-sky .sel .r{fill:#D9B4BF}
+.mv-hint{margin:0;text-align:center;font-size:12px;font-weight:700;color:var(--sub)}
+.mv-dial{position:relative;width:min(320px,100%);margin:-72px auto 8px;z-index:1}
+.mv-dial svg{display:block;width:100%;fill:none;border-radius:50%}
+.mv-dial .track{fill:var(--bg);stroke:var(--sep);stroke-width:40}
+.mv-dial .arc{stroke-width:40}
+.mv-dial .hd{fill:#fff;stroke-width:5;touch-action:none;cursor:grab}
+.mv-dial>div{position:absolute;inset:27%;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center}
+.mv-dial>div b{font-size:clamp(24px,8vw,34px);font-weight:300;letter-spacing:-.03em;white-space:nowrap}
+.mvx .mv-pri{display:block;margin:0 auto;min-height:40px;padding:0 24px;border-radius:99px;background:var(--card);font-weight:700;font-size:13px}
+.mv-fr{display:flex;align-items:center;gap:8px;min-height:56px}
+.mv-fr>i{width:8px;height:36px;border-radius:8px;background:var(--c);flex:none}
+.mvx .mv-fr .nm{flex:1;min-width:0;text-align:left;padding:4px 4px}
+.mv-fr .nm b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv-fr small.warn{color:var(--blue);font-weight:800}
+.mvx .mv-fr .pm{width:36px;height:36px;flex:none;border-radius:50%;background:var(--card);font-size:20px}
+.mv-fr strong{min-width:68px;text-align:center;font-size:15px}
+.mvx .mv-orb i .ico,.mvx .mv-tx i .ico{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mvx .mv-tm svg:focus:not(:focus-visible),.mvx .mv-dial svg :focus:not(:focus-visible),.mvx .tw:focus:not(:focus-visible){outline:0}
+.mvx .mv-tm svg{-webkit-tap-highlight-color:transparent}
+.mv-dial .disc{fill:var(--bg)}
+.mvx .mv-dial{filter:drop-shadow(0 14px 22px rgba(90,0,35,.25))}
