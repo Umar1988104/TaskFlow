@@ -730,8 +730,10 @@ html body #money[data-mpg="o"]>[data-mp="o"]:not(.wv):not(.cob),html body #money
 /* =====================================================================
    Money: final Ember design
    ===================================================================== */
-#app:has(>#money:not([hidden]))>header{display:none}
-html body #money:has(>.mvx)>:not(.mvx):not(.cob){display:none!important}
+html body.mv-page #app>header{display:none!important}
+html body.mv-page #mbar{height:env(safe-area-inset-top,0px);padding:0;border:0;overflow:hidden}
+html body.mv-page #mbt{display:none}
+html body #money.mv-on>:not(.mvx):not(.cob){display:none!important}
 html body #money>.mvx{margin-left:-16px!important;margin-right:-16px!important;min-width:0}
 .mvx button{font:inherit;color:inherit;border:0;background:none}
 .mvx small{display:block;font-size:11.5px;color:var(--sub)}
@@ -872,3 +874,12 @@ html body #money>.mvx{margin-left:-16px!important;margin-right:-16px!important;m
 .mvx .mv-tm svg{-webkit-tap-highlight-color:transparent}
 .mv-dial .disc{fill:var(--bg)}
 .mvx .mv-dial{filter:drop-shadow(0 14px 22px rgba(90,0,35,.25))}
+.mv-orbs.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;overflow:visible}
+.mv-orbs.three>button{min-width:0}
+.mv-orbs.three .mv-orb{width:min(104px,100%)!important;height:auto!important;aspect-ratio:1}
+.mv-orbs.three .mv-orb>svg{width:100%;height:100%}
+.mvx .mv-orbs.three .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mvx .mv-tools i .ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mvx .mv-tx i{box-shadow:none}
+.mvx .mv-cats button{max-width:100%;overflow:hidden}
+.mvx .mv-cats small,.mvx .mv-cats b{max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

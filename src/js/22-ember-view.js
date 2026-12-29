@@ -2,6 +2,7 @@
 /* ===== Money in the final Ember design: wave hero, rings, three pages ===== */
 const ehSvg=(p,size,inner,col)=>{const r=size/2-7,C=2*Math.PI*r,v=Math.max(0,Math.min(100,p));
   return `<span class="mv-orb" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle class="t" cx="${size/2}" cy="${size/2}" r="${r}"/>${v?`<circle class="v" cx="${size/2}" cy="${size/2}" r="${r}" style="stroke:${col||'url(#mvg)'}" stroke-dasharray="${(C*v/100).toFixed(1)} ${C.toFixed(1)}"/>`:''}</svg><span>${inner}</span></span>`};
+const ehShort=n=>{const v=Math.abs(n),sg=n<0?'−':'';if(S.hideAmt||v<100000)return inr(n);return sg+'₹'+(v>=1e7?+(v/1e7).toFixed(2)+'Cr':+(v/1e5).toFixed(2)+'L')};
 const ehHead=(t,btn)=>`<div class="mv-h"><h3>${t}</h3><span>${btn||''}</span></div>`;
 const ehHero=(tab,inner)=>`<div class="mv-hero"><div class="mv-bar"><b>Money</b><button data-ehm="prev" aria-label="Previous month">‹</button><small>${mname(mSel)}</small><button data-ehm="next" aria-label="Next month">›</button><button data-eheye aria-label="Hide or show amounts">${$('#meye').innerHTML}</button><button data-ma="all" aria-label="Search">${ic('search')}</button></div>
 <div class="mv-tabs">${[['o','Overview'],['a','Activity'],['p','Plan']].map(t=>`<button data-mvt="${t[0]}" class="${t[0]===tab?'on':''}">${t[1]}</button>`).join('')}</div>${inner}
@@ -61,7 +62,7 @@ function ehOverview(c){
   ehTM=now&&!S.hideAmt?ehTime(c):null;
   const warn=mqForecast(c).map(w=>`<button class="mv-warn" data-eb="${w.x.bk.id}">${esc(w.text)}</button>`).join('');
   return ehHero('o',`<div class="mv-mid"><small>Money left · cash + online</small><b class="mv-num">${inr(total)}</b></div>${ehTM?ehTimeSvg(ehTM):''}`)+
-  `<div class="mv-body"><div class="mv-orbs" data-noswipe>${orbs.map(o=>`<button ${o[2]}>${ehSvg(o[1]*100/base,104,`<i>${ic(o[3])}</i><b class="${o[1]<0?'neg':''}">${inr(o[1])}</b>`)}<small class="n">${esc(o[0])}</small></button>`).join('')}</div>
+  `<div class="mv-body"><div class="mv-orbs three">${orbs.map(o=>`<button ${o[2]}>${ehSvg(o[1]*100/base,104,`<i>${ic(o[3])}</i><b class="${o[1]<0?'neg':''}">${ehShort(o[1])}</b>`)}<small class="n">${esc(o[0])}</small></button>`).join('')}</div>
 <div class="mv-safe">${now?`<span><small>Safe to spend today</small><b>${inr(Math.round(safe))}</b></span>`:'<span></span>'}<button data-msx>+ Add</button></div>
 <form class="mv-quick"><input enterkeyhint="done" autocomplete="off" placeholder="Type “chai 20 cash”" aria-label="Quick add expense"><button aria-label="Add">${ic('plus')}</button></form>
 <div class="mv-two"><button data-ma="income">+ Income</button><button data-ma="xf">Move money</button></div>${warn}
@@ -91,7 +92,7 @@ function ehActivity(c){
   list.forEach(t=>{
     if(t.date!==day){
       day=t.date;const spent=sum(list.filter(x=>x.date===day&&!x.mv&&x.kind!=='inc'),x=>Math.abs(x.amt));
-      h+=ehHead(day===today?'Today':day===yest?'Yesterday':fmd(day),`<em>${inr(spent)}</em>`);
+      h+=ehHead(day===today?'Today':day===yest?'Yesterday':fmd(day),spent?`<em>${inr(spent)}</em>`:'');
     }
     const bk=t.b&&bkOf(t.b),inc=t.kind==='inc',ac=accOf(t.acc||(bk&&bk.acc));
     const sub=t.cashRow?'Paid in cash':[inc?'Money received':bk?bk.name:t.mv?'Moved':'No folder',ac&&ac.name].filter(Boolean).join(', ');
@@ -112,7 +113,7 @@ function ehDialDraw(box){
   al.forEach((v,i)=>{
     const len=v*EH_C/base,arc=box.querySelector(`[data-arc="${i}"]`),hd=box.querySelector(`[data-hd="${i}"]`);
     arc.setAttribute('stroke-dasharray',`${Math.max(0,len-3).toFixed(1)} ${EH_C.toFixed(1)}`);arc.setAttribute('stroke-dashoffset',(-off).toFixed(1));off+=len;
-    const a=off/112-Math.PI/2;hd.setAttribute('cx',(160+112*Math.cos(a)).toFixed(1));hd.setAttribute('cy',(160+112*Math.sin(a)).toFixed(1));
+    hd.style.display=len<30&&ehDL.active!==i?'none':'';const a=off/112-Math.PI/2;hd.setAttribute('cx',(160+112*Math.cos(a)).toFixed(1));hd.setAttribute('cy',(160+112*Math.sin(a)).toFixed(1));
   });
 }
 function ehPlan(c){
@@ -148,7 +149,7 @@ function ehDialBind(box){
     box.querySelector('.mv-dial>div b').textContent=inr(v);box.querySelector('.mv-dial>div small').textContent=bkOf(D.ids[i]).name};
   const done=()=>{if(i<0)return;const k=i,d=D.al[k]-start[k];i=-1;if(!d){renderMoney();return}
     ehShift(k<start.length-1?[[D.ids[k],d],[D.ids[k+1],-d]]:[[D.ids[k],d]])};
-  svg.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-hd]');if(!h)return;e.preventDefault();i=+h.dataset.hd;try{svg.setPointerCapture(e.pointerId)}catch(x){}});
+  svg.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-hd]');if(!h)return;e.preventDefault();i=+h.dataset.hd;D.active=i;try{svg.setPointerCapture(e.pointerId)}catch(x){}});
   svg.addEventListener('pointermove',e=>{if(i<0)return;const r=svg.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
     let a=Math.atan2(x,-y);if(a<0)a+=2*Math.PI;const before=D.al.slice(0,i).reduce((p,v)=>p+v,0);let v=a*D.base/(2*Math.PI)-before;
     /* crossing 12 o'clock must not jump from full to empty */
@@ -220,3 +221,6 @@ $('#money').addEventListener('click',e=>{
   const t=e.target.closest&&e.target.closest('.tw');if(!t||(type==='keydown'&&e.key!=='Enter'&&e.key!==' '))return;
   e.preventDefault();WV.day=WV.day===t.dataset.day?'':t.dataset.day;const y=scrollY;renderMoney();window.scrollTo(0,y);
 }));
+/* the old header and the scrolled "₹ left" bar must not sit on top of this page */
+{const m=$('#money'),sync=()=>{document.body.classList.toggle('mv-page',!m.hidden);m.classList.toggle('mv-on',!!m.querySelector(':scope>.mvx'))};
+new MutationObserver(sync).observe(m,{attributes:true,attributeFilter:['hidden'],childList:true});sync();}
