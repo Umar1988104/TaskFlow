@@ -563,7 +563,7 @@ function oldData(){
   return{first,a,tx,months};
 }
 function monthSummary(k){
-  const c=mCalc(k),top=c.bs.slice().sort((x,y)=>y.sp-x.sp)[0];
+  const c=mFull(k),top=c.bs.slice().sort((x,y)=>y.sp-x.sp)[0];
   return{i:Math.round(c.income),s:Math.round(c.spent),n:c.tx.length,top:top&&top.sp>0?top.bk.name:''};
 }
 function cleanApply(d){
@@ -615,8 +615,13 @@ function freeGaps(items,h0,h1,ds,td,nm,y){
   return g.map(x=>`<div class="tlg" style="top:${y(x[0])}px;height:${y(x[1])-y(x[0])}px"><span>Free ${fmtEst(x[1]-x[0])}</span></div>`).join('');
 }
 /* money: month recap data */
+/* a month's figures with cash spending and cash in hand included */
+function mFull(k){
+  const c=mCalc(k),cx=cashIn(k).filter(e=>e.amt<0&&!e.mv).map(e=>({id:e.id,date:e.date,desc:e.desc,b:e.b||'',amt:-e.amt,kind:'exp'}));
+  return Object.assign({},c,{tx:c.tx.concat(cx),spent:c.spent+sum(cx,t=>t.amt),remaining:c.remaining+cashAt(k),bs:c.bs.map(x=>Object.assign({},x,{sp:x.sp+sum(cx.filter(t=>t.b===x.bk.id),t=>t.amt)}))});
+}
 function recapData(from){
-  const c=mCalc(from),pk=prevKey(from),pc=M.months[pk]?mCalc(pk):null,ex=c.tx.filter(t=>t.kind!=='inc'&&!t.mv);
+  const c=mFull(from),pk=prevKey(from),pc=M.months[pk]?mFull(pk):null,ex=c.tx.filter(t=>t.kind!=='inc'&&!t.mv);
   const top=c.bs.filter(x=>x.sp>0).sort((a,b)=>b.sp-a.sp).slice(0,4),big=ex.slice().sort((a,b)=>b.amt-a.amt)[0];
   const byDay={};ex.forEach(t=>{byDay[t.date]=(byDay[t.date]||0)+t.amt});const bd=Object.entries(byDay).sort((a,b)=>b[1]-a[1])[0];
   const cmp=pc?c.bs.map(x=>{const pb=pc.bs.find(y=>(y.bk.lin||y.bk.id)===(x.bk.lin||x.bk.id));return{n:x.bk.name,v:x.sp,p:pb?pb.sp:0}}).filter(x=>x.v>0||x.p>0).sort((a,b)=>Math.abs(b.v-b.p)-Math.abs(a.v-a.p)).slice(0,4):[];

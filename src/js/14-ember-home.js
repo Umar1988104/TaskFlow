@@ -34,6 +34,7 @@ function emberHomeHTML(c){
 ${al}
 <button class="eh-c eh-hero" data-hgo="today" aria-label="${ar}" ${st()}><span class="eh-ht"><span>Your day</span><span><b>${c.done}</b> of ${c.tot} done</span></span>${dial}<span class="eh-cnt"><b data-cnt="${c.left}" data-f="n">${c.left}</b><small>${c.left?'left today':'all clear'}</small></span></button>
 ${next}
+<button class="eh-c eh-nw" data-nw="1" ${st()}><b>Night wrap</b><small>Your day in 30 seconds</small></button>
 <div class="eh-bn">
 <button class="eh-c eh-spend" data-hgo="money" ${st()}><small>Spent today</small><b data-cnt="${c.sp7[6]}" data-f="inr">${inr(c.sp7[6])}</b><span class="eh-bars" aria-hidden="true">${bars}</span><small class="eh-ft">${c.inc>0?'Left '+inr(c.mleft):c.mleft?'Left '+inr(c.mleft):'Set a budget'}</small></button>
 <button class="eh-c eh-focus" data-hx="ft" ${st()}><small>Focus</small><b data-cnt="${c.fm}" data-f="min">${c.fm} min</b><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--card2)" stroke-width="4"/><circle class="eh-fr" cx="12" cy="12" r="9" stroke="var(--em-e2)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${Math.round(C*(1-fp))}" transform="rotate(-90 12 12)"/></svg></button>

@@ -22,12 +22,7 @@ const emptyBox=(ic,t,tx,b)=>{const a=t==='Nothing urgent'?'zen':EMO2ART[ic],art=
 const bkRow=x=>{
   const left=x.al-x.sp,p=x.al>0?x.sp/x.al*100:(x.sp>0?101:0),rc=p>100?'var(--red)':p>=80?'#ff9500':x.bk.color;
   return `<button class="mb mbr" data-bk="${x.bk.id}"><div class="ring" style="--p:${Math.min(100,p).toFixed(0)};--rc:${rc}"><span>${Math.round(p)}%</span></div><div class="mbi"><div class="mbn"><i class="sd" style="background:${x.bk.color}"></i>${esc(x.bk.name)}${x.bk.locked?' 🔒':''}</div><div class="mbs"><span><small>Used</small><b>${inr(x.sp)}</b></span><span><small>Total</small><b>${inr(x.al)}</b></span><span><small>Left</small><b style="color:${left<0?'var(--red)':'inherit'}">${left<0?'−'+inr(-left):inr(left)}</b></span></div></div></button>`};
-function folderList(c){
-  if(!c.bs.length)return emptyBox('📁','No folders yet','Folders split your money inside each account, like Shopping or Travel.','<button class="chipbtn" data-ma="budget">Create folders</button>');
-  const grp=(t,rows,bal)=>rows.length?`<h4 style="margin:14px 6px 6px">${t}${bal!=null?' · '+inr(bal)+' left':''}</h4><div class="group">${rows.map(bkRow).join('')}</div>`:'';
-  const ids=c.accs.map(a=>a.ac.id);
-  return c.accs.map(a=>grp(esc(a.ac.name),c.bs.filter(x=>x.bk.acc===a.ac.id),a.bal)).join('')+grp('No account',c.bs.filter(x=>!ids.includes(x.bk.acc)));
-}
+
 function updDots(t){const k=t.children.length,mx=t.scrollWidth-t.clientWidth,i=mx>0?Math.round(t.scrollLeft/mx*(k-1)):0;document.querySelectorAll('.mdots i').forEach((d,j)=>d.classList.toggle('on',j===i))}
 document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('mtop'))updDots(t)},true);
 function renderMoneyBody(){
@@ -244,10 +239,7 @@ function updCalc(){
   $('#ml-calc').textContent=tot>0?(o.auto?'Monthly payment (auto): '+inr(o.em)+' · ':'')+'Total to repay: '+inr(tot)+(got>0&&tot>got?' · Extra you pay: '+inr(tot-got):''):'';
 }
 $('#ml').addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('ml-'))updCalc()});
-function loanCards(){
-  return (M.loans||[]).map(l=>{const rec=+l.received||+l.principal||0,sp=sum(l.exp||[],e=>+e.amt||0),tot=loanTotal(l),np=(l.paid||[]).length,u=loanDue(l);
-    return `<button class="mhero lhero" data-ma="lf" data-lid="${l.id}"><small>${ni('bank')} ${esc(l.name)}${l.rate?' · '+l.rate+'% interest':''}</small><div class="mtot">${inr(loanLeft(l))}<span>left to repay</span></div><div class="mrow"><div><span>Received</span><b>${inr(rec)}</b></div>${l.dest?`<div><span>Added to</span><b style="font-size:calc(14px*var(--fs))">${esc((accOf(l.dest.acc)||{}).name||'No account')} · ${esc((bkOf(l.dest.b)||{}).name||'No folder')}</b></div>`:`<div><span>Left to spend</span><b>${inr(rec-sp)}</b></div>`}<div><span>Monthly</span><b>${inr(l.emi)}</b></div><div><span>Total to repay</span><b>${inr(tot)}</b></div></div><div class="mbar"><i style="width:${pct(loanPaidAmt(l),tot)}%"></i></div><div class="mpct"><span>${np}/${+l.months||0} paid</span><span>${u?'Next: '+fmd(ymd(u.date)):'All paid 🎉'}</span></div></button>`}).join('');
-}
+
 function saveLoanExp(){
   const l=loanOf(X.ls);if(!l){flash('Choose a loan');return}l.exp=l.exp||[];
   if(X.leid&&l.exp.find(y=>y.id===X.leid))Object.assign(l.exp.find(y=>y.id===X.leid),{amt:X.amt,desc:X.desc,date:X.date,f:X.lf||''});else l.exp.push({id:uid(),amt:X.amt,desc:X.desc,date:X.date,f:X.lf||''});saveM();buzz(10);renderMoney();closeTop();
@@ -351,10 +343,7 @@ $('#ml').addEventListener('click',async e=>{
 /* ===== cash ===== */
 const cashLog=()=>{M.cash=M.cash||{log:[]};M.cash.log=M.cash.log||[];return M.cash.log};
 const cashBal=()=>sum(cashLog(),e=>+e.amt||0);
-function cashCard(){
-  const lg=cashLog(),inn=sum(lg.filter(e=>e.amt>0),e=>e.amt),out=sum(lg.filter(e=>e.amt<0),e=>-e.amt);
-  return `<button class="mhero lhero chero" data-ma="ck"><small>${ni('coin')} Cash</small><div class="mtot">${inr(inn-out)}<span>in hand</span></div><div class="mrow"><div><span>Cash added</span><b>${inr(inn)}</b></div><div><span>Cash spent</span><b>${inr(out)}</b></div></div></button>`;
-}
+
 function saveCashExp(){
   cashLog().push({id:uid(),amt:-X.amt,desc:X.desc||'Cash expense',date:X.date,b:X.b||''});saveM();buzz(10);renderMoney();closeTop();
   if(cashBal()<0)flash('Cash is now '+inr(cashBal())+'. Add the cash you have.');
@@ -449,10 +438,7 @@ $('#cal').addEventListener('click',e=>{
 });
 let GE='';
 const goalPct=g=>g.target>0?Math.min(100,Math.round((+g.saved||0)/g.target*100)):0;
-function goalsSection(){
-  const L=M.goals||[];if(!L.length)return '';
-  return `<h2>Savings goals</h2><div class="group">${L.slice(0,3).map(g=>`<button class="mb" data-ma="goals"><div class="mbt"><span>${ni('target')} ${esc(g.name)}</span><em>${inr(g.saved||0)} / ${inr(g.target)}</em></div><div class="pbar"><i style="width:${goalPct(g)}%;background:var(--green)"></i></div></button>`).join('')}</div>`;
-}
+
 function drawGoals(){
   const L=M.goals||[],td=new Date();td.setHours(0,0,0,0);
   $('#sg-s').textContent=L.length?'Goal money is tracked here, separate from your budget.':'';
@@ -503,15 +489,7 @@ function animNums(root){
         if(p<1&&tn.isConnected)requestAnimationFrame(step)})(t0)});
   });
 }
-function revealRings(root){
-  if(S.anim===false)return;
-  root.querySelectorAll('.mbr .ring').forEach(r=>{
-    const key=r.closest('[data-bk]').dataset.bk,target=+r.style.getPropertyValue('--p'),prev=RING[key]===undefined?0:RING[key];
-    if(prev===target){RING[key]=target;return}
-    r.style.setProperty('--p',prev);r.classList.add('rg');
-    onReveal(r,()=>{RING[key]=target;requestAnimationFrame(()=>requestAnimationFrame(()=>r.style.setProperty('--p',target)))});
-  });
-}
+
 /* ===== what's new, flip card ===== */
 const CHANGES=[
  {v:'2026.12.17.13',t:'A new look and a simpler Wallet',i:['A fresh Ember design across Home, Tasks, Money, the + sheet and More, in light and dark','The Wallet no longer has its own PIN. The app lock is the only lock, and adding cards works again','If your Wallet already has cards, enter your old Wallet PIN once and it will not ask again','Changing the theme now grows out of the switch you tap']},
@@ -682,15 +660,7 @@ function cntAdd(id,n){
   flash(c.done>=c.target?'🎉 '+t.title+': all '+c.target+' done':c.done+'/'+c.target+' done · '+i.left+' left'+(i.pace?' · '+i.pace:''));
 }
 
-function weekCard(){
-  const agg=off=>{let tot=0;const by={};for(let i=0;i<7;i++){spendOnDay(ymd(new Date(Date.now()-(off+i)*864e5))).forEach(e=>{tot+=e.a;const f=e.f||e.s;by[f]=(by[f]||0)+e.a})}return{tot,by}};
-  const a=agg(0),b=agg(7);if(!a.tot&&!b.tot)return{html:''};
-  const top=Object.entries(a.by).sort((x,y)=>y[1]-x[1])[0],jump=Object.keys(a.by).map(k=>[k,a.by[k]-(b.by[k]||0)]).sort((x,y)=>y[1]-x[1])[0];
-  const pc=b.tot>0?Math.round((a.tot-b.tot)/b.tot*100):null,up=pc!==null&&pc>0;
-  const sun=new Date().getDay()===0;
-  const trend=pc===null?'First week of data':(pc===0?'Same as last week':(up?'▲ ':'▼ ')+Math.abs(pc)+'% '+(up?'more':'less')+' than last week');
-  return{html:`<button class="wsum${sun?' sun':''}" data-hq="cal"><div class="wsh"><small>${sun?'Your week in review':'This week'}</small><b>${inr(a.tot)}</b></div><div class="wst ${pc===null?'':up?'up':'dn'}">${trend}</div><div class="wsm">${top?'Most on '+esc(top[0])+' '+inr(top[1]):''}${jump&&jump[1]>0&&b.tot>0?' · Biggest jump: '+esc(jump[0])+' +'+inr(jump[1]):''}</div></button>`};
-}
+
 function renderHome(){}/* drawn by the plant and Orbit designs further down */
 document.addEventListener('click',async e=>{
   const q=x=>e.target.closest&&e.target.closest(x);let b;

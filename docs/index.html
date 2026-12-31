@@ -17,8 +17,8 @@ html[data-nat] #splash{display:none!important}
 </style>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
-<!--var BV='2026.12.17.39'-->
-<meta name="app-version" content="2026.12.17.39">
+<!--var BV='2026.12.17.43'-->
+<meta name="app-version" content="2026.12.17.43">
 <script>try{var __o=JSON.parse(localStorage.getItem('taskflow.ota')||'null'),__m=document.querySelector('meta[name=app-version]');if(__o&&__m&&__o.v>__m.content){document.documentElement.classList.add('otaw');setTimeout(function(){document.documentElement.classList.remove('otaw')},3500)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
@@ -2521,6 +2521,36 @@ html body #money>.wk>b{text-align:center;font-size:14px;white-space:nowrap}
 .wv-env u{align-self:stretch}
 .ms-row strong,.wv-card strong,.ms-cards b,.wv-env b{font-variant-numeric:tabular-nums}
 .em-ax{font-size:11px}
+
+/* wallet crop: corner handles stay whole */
+html body #wlo .wl-crop{overflow:visible;margin:18px}
+html body #wlo .wl-sm button{color:var(--txt)}
+html body #wlo .chipbtn,html body #wlo .wl-fx button.on{color:#fff}
+
+/* new month setup */
+html body #money:not([data-mpg])>.empty{background:var(--card);border-radius:var(--rad-l);box-shadow:var(--sh-2);padding:24px 18px;margin:12px 0!important}
+html body #money:not([data-mpg])>.empty .eart{display:none}
+html body #money:not([data-mpg])>.empty b{font-size:22px}
+html body #money:not([data-mpg]) .opts .srow{background:var(--card);border-radius:var(--rad-m);min-height:60px}
+html body #money:not([data-mpg]) #mo-inc{font-size:24px;font-weight:700;text-align:right}
+html body #money:not([data-mpg]) .pbtn{background:var(--em-grad-on);color:#fff;border-radius:99px;min-height:52px}
+/* night wrap */
+.eh-nw{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;text-align:left}
+#nw{position:fixed;inset:0;z-index:90;background:#0b0b0f;color:#fff;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+#nw .nw-x{align-self:flex-end;width:48px;height:48px;margin:8px;color:#fff;font-size:18px}
+.nw-s{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.nw-s section{flex:0 0 100%;scroll-snap-align:center;padding:8px 20px;box-sizing:border-box;display:flex}
+.nw-c{flex:1;min-width:0;overflow:auto;border-radius:32px;padding:32px 24px;background:var(--em-grad-on);display:flex;flex-direction:column;justify-content:center}
+.nw-c small{text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.nw-c h2{font-size:40px;margin:8px 0 24px;overflow-wrap:anywhere}
+.nw-c p{display:flex;justify-content:space-between;gap:12px;margin:6px 0;font-size:15px}
+.nw-d{display:flex;justify-content:center;gap:6px;padding:16px}
+.nw-d i{width:6px;height:6px;border-radius:6px;background:#555}
+.nw-d i.on{width:20px;background:#fff}
+
+#nw .nw-c h2,#nw .nw-c p,#nw .nw-c b,#nw .nw-c span,#nw .nw-c small{color:#fff}
+html body button.eh-c.eh-nw{flex-direction:row;justify-content:space-between;align-items:center;gap:10px;flex:none;padding:0 16px}
+.eh-nw small{margin:0}
 </style>
 </head>
 <body class="v8">
@@ -4052,12 +4082,7 @@ const emptyBox=(ic,t,tx,b)=>{const a=t==='Nothing urgent'?'zen':EMO2ART[ic],art=
 const bkRow=x=>{
   const left=x.al-x.sp,p=x.al>0?x.sp/x.al*100:(x.sp>0?101:0),rc=p>100?'var(--red)':p>=80?'#ff9500':x.bk.color;
   return `<button class="mb mbr" data-bk="${x.bk.id}"><div class="ring" style="--p:${Math.min(100,p).toFixed(0)};--rc:${rc}"><span>${Math.round(p)}%</span></div><div class="mbi"><div class="mbn"><i class="sd" style="background:${x.bk.color}"></i>${esc(x.bk.name)}${x.bk.locked?' 🔒':''}</div><div class="mbs"><span><small>Used</small><b>${inr(x.sp)}</b></span><span><small>Total</small><b>${inr(x.al)}</b></span><span><small>Left</small><b style="color:${left<0?'var(--red)':'inherit'}">${left<0?'−'+inr(-left):inr(left)}</b></span></div></div></button>`};
-function folderList(c){
-  if(!c.bs.length)return emptyBox('📁','No folders yet','Folders split your money inside each account, like Shopping or Travel.','<button class="chipbtn" data-ma="budget">Create folders</button>');
-  const grp=(t,rows,bal)=>rows.length?`<h4 style="margin:14px 6px 6px">${t}${bal!=null?' · '+inr(bal)+' left':''}</h4><div class="group">${rows.map(bkRow).join('')}</div>`:'';
-  const ids=c.accs.map(a=>a.ac.id);
-  return c.accs.map(a=>grp(esc(a.ac.name),c.bs.filter(x=>x.bk.acc===a.ac.id),a.bal)).join('')+grp('No account',c.bs.filter(x=>!ids.includes(x.bk.acc)));
-}
+
 function updDots(t){const k=t.children.length,mx=t.scrollWidth-t.clientWidth,i=mx>0?Math.round(t.scrollLeft/mx*(k-1)):0;document.querySelectorAll('.mdots i').forEach((d,j)=>d.classList.toggle('on',j===i))}
 document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('mtop'))updDots(t)},true);
 function renderMoneyBody(){
@@ -4274,10 +4299,7 @@ function updCalc(){
   $('#ml-calc').textContent=tot>0?(o.auto?'Monthly payment (auto): '+inr(o.em)+' · ':'')+'Total to repay: '+inr(tot)+(got>0&&tot>got?' · Extra you pay: '+inr(tot-got):''):'';
 }
 $('#ml').addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('ml-'))updCalc()});
-function loanCards(){
-  return (M.loans||[]).map(l=>{const rec=+l.received||+l.principal||0,sp=sum(l.exp||[],e=>+e.amt||0),tot=loanTotal(l),np=(l.paid||[]).length,u=loanDue(l);
-    return `<button class="mhero lhero" data-ma="lf" data-lid="${l.id}"><small>${ni('bank')} ${esc(l.name)}${l.rate?' · '+l.rate+'% interest':''}</small><div class="mtot">${inr(loanLeft(l))}<span>left to repay</span></div><div class="mrow"><div><span>Received</span><b>${inr(rec)}</b></div>${l.dest?`<div><span>Added to</span><b style="font-size:calc(14px*var(--fs))">${esc((accOf(l.dest.acc)||{}).name||'No account')} · ${esc((bkOf(l.dest.b)||{}).name||'No folder')}</b></div>`:`<div><span>Left to spend</span><b>${inr(rec-sp)}</b></div>`}<div><span>Monthly</span><b>${inr(l.emi)}</b></div><div><span>Total to repay</span><b>${inr(tot)}</b></div></div><div class="mbar"><i style="width:${pct(loanPaidAmt(l),tot)}%"></i></div><div class="mpct"><span>${np}/${+l.months||0} paid</span><span>${u?'Next: '+fmd(ymd(u.date)):'All paid 🎉'}</span></div></button>`}).join('');
-}
+
 function saveLoanExp(){
   const l=loanOf(X.ls);if(!l){flash('Choose a loan');return}l.exp=l.exp||[];
   if(X.leid&&l.exp.find(y=>y.id===X.leid))Object.assign(l.exp.find(y=>y.id===X.leid),{amt:X.amt,desc:X.desc,date:X.date,f:X.lf||''});else l.exp.push({id:uid(),amt:X.amt,desc:X.desc,date:X.date,f:X.lf||''});saveM();buzz(10);renderMoney();closeTop();
@@ -4381,10 +4403,7 @@ $('#ml').addEventListener('click',async e=>{
 /* ===== cash ===== */
 const cashLog=()=>{M.cash=M.cash||{log:[]};M.cash.log=M.cash.log||[];return M.cash.log};
 const cashBal=()=>sum(cashLog(),e=>+e.amt||0);
-function cashCard(){
-  const lg=cashLog(),inn=sum(lg.filter(e=>e.amt>0),e=>e.amt),out=sum(lg.filter(e=>e.amt<0),e=>-e.amt);
-  return `<button class="mhero lhero chero" data-ma="ck"><small>${ni('coin')} Cash</small><div class="mtot">${inr(inn-out)}<span>in hand</span></div><div class="mrow"><div><span>Cash added</span><b>${inr(inn)}</b></div><div><span>Cash spent</span><b>${inr(out)}</b></div></div></button>`;
-}
+
 function saveCashExp(){
   cashLog().push({id:uid(),amt:-X.amt,desc:X.desc||'Cash expense',date:X.date,b:X.b||''});saveM();buzz(10);renderMoney();closeTop();
   if(cashBal()<0)flash('Cash is now '+inr(cashBal())+'. Add the cash you have.');
@@ -4479,10 +4498,7 @@ $('#cal').addEventListener('click',e=>{
 });
 let GE='';
 const goalPct=g=>g.target>0?Math.min(100,Math.round((+g.saved||0)/g.target*100)):0;
-function goalsSection(){
-  const L=M.goals||[];if(!L.length)return '';
-  return `<h2>Savings goals</h2><div class="group">${L.slice(0,3).map(g=>`<button class="mb" data-ma="goals"><div class="mbt"><span>${ni('target')} ${esc(g.name)}</span><em>${inr(g.saved||0)} / ${inr(g.target)}</em></div><div class="pbar"><i style="width:${goalPct(g)}%;background:var(--green)"></i></div></button>`).join('')}</div>`;
-}
+
 function drawGoals(){
   const L=M.goals||[],td=new Date();td.setHours(0,0,0,0);
   $('#sg-s').textContent=L.length?'Goal money is tracked here, separate from your budget.':'';
@@ -4533,15 +4549,7 @@ function animNums(root){
         if(p<1&&tn.isConnected)requestAnimationFrame(step)})(t0)});
   });
 }
-function revealRings(root){
-  if(S.anim===false)return;
-  root.querySelectorAll('.mbr .ring').forEach(r=>{
-    const key=r.closest('[data-bk]').dataset.bk,target=+r.style.getPropertyValue('--p'),prev=RING[key]===undefined?0:RING[key];
-    if(prev===target){RING[key]=target;return}
-    r.style.setProperty('--p',prev);r.classList.add('rg');
-    onReveal(r,()=>{RING[key]=target;requestAnimationFrame(()=>requestAnimationFrame(()=>r.style.setProperty('--p',target)))});
-  });
-}
+
 /* ===== what's new, flip card ===== */
 const CHANGES=[
  {v:'2026.12.17.13',t:'A new look and a simpler Wallet',i:['A fresh Ember design across Home, Tasks, Money, the + sheet and More, in light and dark','The Wallet no longer has its own PIN. The app lock is the only lock, and adding cards works again','If your Wallet already has cards, enter your old Wallet PIN once and it will not ask again','Changing the theme now grows out of the switch you tap']},
@@ -4712,15 +4720,7 @@ function cntAdd(id,n){
   flash(c.done>=c.target?'🎉 '+t.title+': all '+c.target+' done':c.done+'/'+c.target+' done · '+i.left+' left'+(i.pace?' · '+i.pace:''));
 }
 
-function weekCard(){
-  const agg=off=>{let tot=0;const by={};for(let i=0;i<7;i++){spendOnDay(ymd(new Date(Date.now()-(off+i)*864e5))).forEach(e=>{tot+=e.a;const f=e.f||e.s;by[f]=(by[f]||0)+e.a})}return{tot,by}};
-  const a=agg(0),b=agg(7);if(!a.tot&&!b.tot)return{html:''};
-  const top=Object.entries(a.by).sort((x,y)=>y[1]-x[1])[0],jump=Object.keys(a.by).map(k=>[k,a.by[k]-(b.by[k]||0)]).sort((x,y)=>y[1]-x[1])[0];
-  const pc=b.tot>0?Math.round((a.tot-b.tot)/b.tot*100):null,up=pc!==null&&pc>0;
-  const sun=new Date().getDay()===0;
-  const trend=pc===null?'First week of data':(pc===0?'Same as last week':(up?'▲ ':'▼ ')+Math.abs(pc)+'% '+(up?'more':'less')+' than last week');
-  return{html:`<button class="wsum${sun?' sun':''}" data-hq="cal"><div class="wsh"><small>${sun?'Your week in review':'This week'}</small><b>${inr(a.tot)}</b></div><div class="wst ${pc===null?'':up?'up':'dn'}">${trend}</div><div class="wsm">${top?'Most on '+esc(top[0])+' '+inr(top[1]):''}${jump&&jump[1]>0&&b.tot>0?' · Biggest jump: '+esc(jump[0])+' +'+inr(jump[1]):''}</div></button>`};
-}
+
 function renderHome(){}/* drawn by the plant and Orbit designs further down */
 document.addEventListener('click',async e=>{
   const q=x=>e.target.closest&&e.target.closest(x);let b;
@@ -4998,14 +4998,7 @@ function toastShow(m,label,fn){const el=$('#toast');$('#toast-m').textContent=m;
 function flash(m,label,fn){toastShow(m,label,fn)}
 
 /* today card, day strip, safe to spend */
-function todayHTML(c){
-  const td=ymd(new Date()),[a,b]=mrange(mSel);if(td<a||td>b)return'';
-  const sel=mDay||td,days=[...Array(7)].map((_,i)=>{const k=ymd(addDays(new Date(),i-6));return{k,v:sum(M.tx.filter(t=>t.date===k&&t.kind!=='inc'),t=>t.amt)}});
-  const left=Math.max(1,Math.round((new Date(b+'T00:00:00')-new Date(td+'T00:00:00'))/864e5)+1),safe=Math.max(0,sum(c.bs.filter(x=>x.bk.type!=='save'),x=>x.rem))/left,lim=+S.dailyLimit||0,spentT=days[6].v;
-  const list=M.tx.filter(t=>t.date===sel).sort((x,y)=>x.id<y.id?1:-1);
-  return `<h2>${sel===td?'Today':fullDate(sel)}</h2><div class="group" style="padding:14px"><div class="mrow2"><div><span>Spent today</span><b>${inr(spentT)}</b></div><div><span>${lim>0?'Daily limit':'Safe to spend today'}</span><b>${inr(lim>0?lim:safe)}</b></div></div>${lim>0?`<div class="pbar" style="margin:10px 0"><i style="width:${pct(spentT,lim)}%;background:${spentT>lim?'var(--red)':'var(--blue)'}"></i></div>`:`<div class="sm" style="margin:8px 0 0">Your remaining spending budget over ${left} ${left===1?'day':'days'}.</div>`}
-   <div class="dstrip">${days.map(d=>`<button data-day="${d.k}" class="${d.k===sel?'on':''}"><small>${new Date(d.k+'T00:00:00').toLocaleDateString('en-IN',{weekday:'narrow'})}</small><b>${+d.k.slice(8)}</b><i>${d.v?(S.hideAmt?'••':Math.round(d.v)):''}</i></button>`).join('')}</div>${list.length?list.map(txRow).join(''):'<div class="sm" style="margin:6px 4px 0">No entries on this day.</div>'}</div>`;
-}
+
 
 /* expense sheet extras: income toggle, frequent chips */
 function freqList(){const m={};M.tx.filter(t=>t.kind!=='inc'&&t.desc&&!t.ref&&!t.rid&&!t.pid).forEach(t=>{const k=t.desc.toLowerCase()+'|'+t.amt+'|'+t.b;(m[k]=m[k]||{n:0,t}).n++});return Object.values(m).filter(x=>x.n>=2).sort((a,b)=>b.n-a.n).slice(0,6).map(x=>x.t)}
@@ -6386,7 +6379,7 @@ function oldData(){
   return{first,a,tx,months};
 }
 function monthSummary(k){
-  const c=mCalc(k),top=c.bs.slice().sort((x,y)=>y.sp-x.sp)[0];
+  const c=mFull(k),top=c.bs.slice().sort((x,y)=>y.sp-x.sp)[0];
   return{i:Math.round(c.income),s:Math.round(c.spent),n:c.tx.length,top:top&&top.sp>0?top.bk.name:''};
 }
 function cleanApply(d){
@@ -6438,8 +6431,13 @@ function freeGaps(items,h0,h1,ds,td,nm,y){
   return g.map(x=>`<div class="tlg" style="top:${y(x[0])}px;height:${y(x[1])-y(x[0])}px"><span>Free ${fmtEst(x[1]-x[0])}</span></div>`).join('');
 }
 /* money: month recap data */
+/* a month's figures with cash spending and cash in hand included */
+function mFull(k){
+  const c=mCalc(k),cx=cashIn(k).filter(e=>e.amt<0&&!e.mv).map(e=>({id:e.id,date:e.date,desc:e.desc,b:e.b||'',amt:-e.amt,kind:'exp'}));
+  return Object.assign({},c,{tx:c.tx.concat(cx),spent:c.spent+sum(cx,t=>t.amt),remaining:c.remaining+cashAt(k),bs:c.bs.map(x=>Object.assign({},x,{sp:x.sp+sum(cx.filter(t=>t.b===x.bk.id),t=>t.amt)}))});
+}
 function recapData(from){
-  const c=mCalc(from),pk=prevKey(from),pc=M.months[pk]?mCalc(pk):null,ex=c.tx.filter(t=>t.kind!=='inc'&&!t.mv);
+  const c=mFull(from),pk=prevKey(from),pc=M.months[pk]?mFull(pk):null,ex=c.tx.filter(t=>t.kind!=='inc'&&!t.mv);
   const top=c.bs.filter(x=>x.sp>0).sort((a,b)=>b.sp-a.sp).slice(0,4),big=ex.slice().sort((a,b)=>b.amt-a.amt)[0];
   const byDay={};ex.forEach(t=>{byDay[t.date]=(byDay[t.date]||0)+t.amt});const bd=Object.entries(byDay).sort((a,b)=>b[1]-a[1])[0];
   const cmp=pc?c.bs.map(x=>{const pb=pc.bs.find(y=>(y.bk.lin||y.bk.id)===(x.bk.lin||x.bk.id));return{n:x.bk.name,v:x.sp,p:pb?pb.sp:0}}).filter(x=>x.v>0||x.p>0).sort((a,b)=>Math.abs(b.v-b.p)-Math.abs(a.v-a.p)).slice(0,4):[];
@@ -6733,8 +6731,8 @@ function wlEditDraw(){
   <div class="wlo-b"><div class="wl-types">${WT.map(t=>`<button data-wt="${t[0]}" class="${WD.type===t[0]?'on':''}" style="--c:${t[3]}">${t[2]} ${t[1]}</button>`).join('')}</div>
   <input id="wl-name" class="wl-in" maxlength="40" placeholder="Name, e.g. My Aadhaar" value="${esc(WD.name||'')}">
   <input id="wl-who" class="wl-in" maxlength="24" list="wl-owners" placeholder="Whose card? e.g. Dad (optional)" value="${esc(WD.who||'')}" autocomplete="off"><datalist id="wl-owners">${[...new Set(WL.cards.map(c=>c.who).filter(Boolean))].map(o=>`<option value="${esc(o)}">`).join('')}</datalist>
-  <div class="wl-slots">${['front','back'].map(s=>WD[s]?`<div class="wl-slot has" data-slot="${s}">${wImg(WD[s])}<span class="wl-tag">${s==='front'?'Front':'Back'} · tap for options</span></div>`:`<div class="wl-slot"><span class="wl-sl">${s==='front'?'Front side':'Back side (optional)'}</span><div class="wl-sb"><button data-cam="${s}"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg> Camera</button><button data-gal="${s}"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M5 18l5-5 3 3 3-3 3 3"/></svg> Gallery</button></div></div>`).join('')}</div>
-  ${WD.menu&&WD[WD.menu]?`<div class="wl-sm"><button data-cam="${WD.menu}">Retake</button><button data-gal="${WD.menu}">Choose another</button>${WD.src&&WD.src[WD.menu]?'<button data-wl="adj">Adjust crop</button>':''}<button data-wl="rmslot" class="dng">Remove</button></div>`:''}
+  <div class="wl-slots">${['front','back'].map(s=>WD[s]?`<div class="wl-slot has" data-slot="${s}">${wImg(WD[s])}<span class="wl-tag">${s==='front'?'Front':'Back'} · tap to crop or change</span></div>`:`<div class="wl-slot"><span class="wl-sl">${s==='front'?'Front side':'Back side (optional)'}</span><div class="wl-sb"><button data-cam="${s}"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg> Camera</button><button data-gal="${s}"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M5 18l5-5 3 3 3-3 3 3"/></svg> Gallery</button></div></div>`).join('')}</div>
+  ${WD.menu&&WD[WD.menu]?`<div class="wl-sm"><button data-cam="${WD.menu}">Retake</button><button data-gal="${WD.menu}">Choose another</button><button data-wl="adj">Crop manually</button><button data-wl="rmslot" class="dng">Remove</button></div>`:''}
   ${''}
   <input id="wl-num" class="wl-in" maxlength="40" placeholder="Card / ID number (optional)" value="${esc(WD.num||'')}" autocomplete="off">
   <div class="wl-r2"><label>Expiry date<input id="wl-exp" type="date" class="wl-in" value="${esc(WD.exp||'')}"></label><label>Remind me<select id="wl-lead" class="wl-in">${[7,30,60].map(n=>`<option value="${n}"${+WD.lead===n?' selected':''}>${n} days before</option>`).join('')}</select></label></div>
@@ -6784,6 +6782,7 @@ function wlCropDraw(){
 }
 function wlPoly(){const pg=$('#wl-pg');if(!pg)return;pg.setAttribute('points',CS.q.map(p=>p.x+','+p.y).join(' '));document.querySelectorAll('#wl-sv circle').forEach(c=>{const p=CS.q[+c.dataset.i];c.setAttribute('cx',p.x);c.setAttribute('cy',p.y)})}
 function wlUse(){
+  WD.src=WD.src||{};WD.src[WD.slot]=CS.cv;
   const P=CS.q;let ar=0;for(let i=0;i<4;i++){const a=P[i],b=P[(i+1)%4];ar+=a.x*b.y-b.x*a.y}
   if(Math.abs(ar)/2<CS.cv.width*CS.cv.height*.02){flash('Move the corners onto the card');return}
   let out;try{out=warp(CS.cv,P,856,540)}catch(e){flash('Could not crop that photo');return}
@@ -6878,11 +6877,16 @@ async function wlAuto(file){
   let cv;try{cv=await loadSrc(file)}catch(e){flash('Could not open that photo');return}
   let q=autoQuad(cv);
   if(!q.fb){const w=q[1].x-q[0].x,h=q[3].y-q[0].y;if(h>w*1.15){const r=document.createElement('canvas');r.width=cv.height;r.height=cv.width;const x=r.getContext('2d');x.translate(cv.height,0);x.rotate(Math.PI/2);x.drawImage(cv,0,0);cv=r;q=autoQuad(cv)}}
-  if(q.fb){CS.cv=cv;CS.q=q;CS.fx='enh';wlCropDraw();flash('Could not find the card edges. Drag the corners onto the card.');return}
-  let out;try{out=warp(cv,q,856,540)}catch(e){CS.cv=cv;CS.q=q;CS.fx='enh';wlCropDraw();return}
-  const f=document.createElement('canvas');f.width=856;f.height=540;const x=f.getContext('2d');x.filter='contrast(1.18) brightness(1.06) saturate(1.12)';x.drawImage(out,0,0);
-  WD.src=WD.src||{};WD.src[WD.slot]=cv;WD[WD.slot]=f.toDataURL('image/jpeg',.88);wlEditDraw();
-  flash(WD.slot==='front'&&!WD.back?'Front done. Add the back side if the card has one':'Photo added');
+  CS.cv=cv;CS.q=q;CS.fx='enh';wlCropDraw();
+  if(q.fb)flash('Drag the corners onto the card');
+}
+/* crop again: from the original photo if it is still here, else from the saved picture */
+function wlAdjust(sl){
+  if(!WD[sl])return;WD.slot=sl;WD.menu='';
+  const open=(cv,fresh)=>{CS.cv=cv;const W=cv.width,H=cv.height;CS.q=fresh?autoQuad(cv):[{x:0,y:0},{x:W,y:0},{x:W,y:H},{x:0,y:H}];CS.fx=fresh?'enh':'org';wlCropDraw()};
+  if(WD.src&&WD.src[sl])return open(WD.src[sl],true);
+  const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);open(c,false)};
+  im.onerror=()=>flash('Could not open that picture');im.src=WD[sl];
 }
 /* clicks */
 async function wlClick(e){
@@ -6898,7 +6902,7 @@ async function wlClick(e){
   if(a==='add'){WL.addMenu=!WL.addMenu;renderWallet()}
   else if(a==='scan'||a==='gallery'){WL.addMenu=false;renderWallet();wlEdit('');WD.slot='front';const f=$(a==='scan'?'#wl-cam':'#wl-file');f.value='';f.click()}
   else if(a==='manual'){WL.addMenu=false;wlEdit('')}
-  else if(a==='adj'){const sl=WD.menu;if(WD.src&&WD.src[sl]){WD.slot=sl;WD.menu='';CS.cv=WD.src[sl];CS.q=autoQuad(CS.cv);CS.fx='enh';wlCropDraw()}}
+  else if(a==='adj'){wlSnap();wlAdjust(WD.menu)}
   else if(a==='rmslot'){const sl=WD.menu;WD[sl]='';if(WD.src)delete WD.src[sl];WD.menu='';wlEditDraw()}
   else if(a==='menu'){WL.menu=!WL.menu;renderWallet()}
   else if(a==='reset'&&await tfConfirm('Reset the wallet? This deletes every card. It cannot be undone.')){
@@ -9530,6 +9534,7 @@ function emberHomeHTML(c){
 ${al}
 <button class="eh-c eh-hero" data-hgo="today" aria-label="${ar}" ${st()}><span class="eh-ht"><span>Your day</span><span><b>${c.done}</b> of ${c.tot} done</span></span>${dial}<span class="eh-cnt"><b data-cnt="${c.left}" data-f="n">${c.left}</b><small>${c.left?'left today':'all clear'}</small></span></button>
 ${next}
+<button class="eh-c eh-nw" data-nw="1" ${st()}><b>Night wrap</b><small>Your day in 30 seconds</small></button>
 <div class="eh-bn">
 <button class="eh-c eh-spend" data-hgo="money" ${st()}><small>Spent today</small><b data-cnt="${c.sp7[6]}" data-f="inr">${inr(c.sp7[6])}</b><span class="eh-bars" aria-hidden="true">${bars}</span><small class="eh-ft">${c.inc>0?'Left '+inr(c.mleft):c.mleft?'Left '+inr(c.mleft):'Set a budget'}</small></button>
 <button class="eh-c eh-focus" data-hx="ft" ${st()}><small>Focus</small><b data-cnt="${c.fm}" data-f="min">${c.fm} min</b><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--card2)" stroke-width="4"/><circle class="eh-fr" cx="12" cy="12" r="9" stroke="var(--em-e2)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${Math.round(C*(1-fp))}" transform="rotate(-90 12 12)"/></svg></button>
@@ -10199,10 +10204,37 @@ function mqForecast(c){
   }).filter(Boolean).sort((p,q)=>p.k-q.k).slice(0,3);
 }
 renderMoney();
+/* ===== Night wrap: the day on swipeable cards ===== */
+function nwData(){
+  const d=ymd(new Date()),tm=ymd(addDays(new Date(),1));
+  const done=[...new Set(loadLog().filter(x=>x.d===d).map(x=>x.id))].map(id=>tasks.find(t=>t.id===id)).filter(Boolean);
+  const exp=M.tx.filter(t=>t.date===d&&t.kind!=='inc'&&!t.mv&&!t.lr).concat(cashLog().filter(e=>e.date===d&&e.amt<0&&!e.mv).map(e=>({desc:e.desc,amt:-e.amt})));
+  const next=tasks.filter(t=>!t.done&&t.date===tm).sort((a,b)=>String(a.time||'99').localeCompare(String(b.time||'99')))[0];
+  let left=0;try{left=mCalc(mkey()).remaining+cashBal()}catch(e){}
+  return{done,exp,spent:sum(exp,t=>+t.amt||0),left,next};
+}
+function nwClose(){const o=$('#nw');if(o)o.remove()}
+function nwOpen(){
+  nwClose();const r=nwData(),li=(a,b)=>`<p><span>${esc(a)}</span><b>${b}</b></p>`;
+  const cards=[
+    ['You did',r.done.length+(r.done.length===1?' task':' tasks'),r.done.slice(0,6).map(t=>li(t.title,'✓')).join('')||'<p>A quiet day. Tomorrow is a fresh start.</p>'],
+    ['You spent',inr(r.spent),r.exp.slice().sort((a,b)=>b.amt-a.amt).slice(0,6).map(t=>li(t.desc||'Expense',inr(+t.amt))).join('')||'<p>Nothing spent today.</p>'],
+    ['Money left',inr(r.left),'<p>Online and cash together.</p>'],
+    ['Tomorrow starts with',r.next?esc(r.next.title):'A free morning',r.next&&r.next.time?`<p>At ${esc(r.next.time)}</p>`:'<p>Good night.</p>']];
+  const o=document.createElement('div');o.id='nw';o.setAttribute('role','dialog');o.setAttribute('aria-label','Night wrap');
+  o.innerHTML=`<button class="nw-x" aria-label="Close">✕</button><div class="nw-s" data-noswipe>${cards.map(c=>`<section><div class="nw-c"><small>${c[0]}</small><h2>${c[1]}</h2>${c[2]}</div></section>`).join('')}</div><div class="nw-d">${cards.map((c,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`;
+  document.body.appendChild(o);
+  const s=o.querySelector('.nw-s');s.addEventListener('scroll',()=>{const n=Math.round(s.scrollLeft/s.clientWidth);o.querySelectorAll('.nw-d i').forEach((x,i)=>x.classList.toggle('on',i===n))},{passive:true});
+  o.querySelector('.nw-x').addEventListener('click',()=>history.back());
+  ['touchstart','touchend','pointerdown'].forEach(n=>o.addEventListener(n,e=>e.stopPropagation()));
+  history.pushState(Object.assign({},history.state,{nw:1}),'');
+}
+addEventListener('popstate',()=>{if(!(history.state&&history.state.nw))nwClose()});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-nw]'))nwOpen()});
 </script>
 <script>
 (function(){
-  var BV='2026.12.17.39';window.__BV=BV;
+  var BV='2026.12.17.43';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);

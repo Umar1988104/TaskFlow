@@ -262,14 +262,7 @@ function toastShow(m,label,fn){const el=$('#toast');$('#toast-m').textContent=m;
 function flash(m,label,fn){toastShow(m,label,fn)}
 
 /* today card, day strip, safe to spend */
-function todayHTML(c){
-  const td=ymd(new Date()),[a,b]=mrange(mSel);if(td<a||td>b)return'';
-  const sel=mDay||td,days=[...Array(7)].map((_,i)=>{const k=ymd(addDays(new Date(),i-6));return{k,v:sum(M.tx.filter(t=>t.date===k&&t.kind!=='inc'),t=>t.amt)}});
-  const left=Math.max(1,Math.round((new Date(b+'T00:00:00')-new Date(td+'T00:00:00'))/864e5)+1),safe=Math.max(0,sum(c.bs.filter(x=>x.bk.type!=='save'),x=>x.rem))/left,lim=+S.dailyLimit||0,spentT=days[6].v;
-  const list=M.tx.filter(t=>t.date===sel).sort((x,y)=>x.id<y.id?1:-1);
-  return `<h2>${sel===td?'Today':fullDate(sel)}</h2><div class="group" style="padding:14px"><div class="mrow2"><div><span>Spent today</span><b>${inr(spentT)}</b></div><div><span>${lim>0?'Daily limit':'Safe to spend today'}</span><b>${inr(lim>0?lim:safe)}</b></div></div>${lim>0?`<div class="pbar" style="margin:10px 0"><i style="width:${pct(spentT,lim)}%;background:${spentT>lim?'var(--red)':'var(--blue)'}"></i></div>`:`<div class="sm" style="margin:8px 0 0">Your remaining spending budget over ${left} ${left===1?'day':'days'}.</div>`}
-   <div class="dstrip">${days.map(d=>`<button data-day="${d.k}" class="${d.k===sel?'on':''}"><small>${new Date(d.k+'T00:00:00').toLocaleDateString('en-IN',{weekday:'narrow'})}</small><b>${+d.k.slice(8)}</b><i>${d.v?(S.hideAmt?'••':Math.round(d.v)):''}</i></button>`).join('')}</div>${list.length?list.map(txRow).join(''):'<div class="sm" style="margin:6px 4px 0">No entries on this day.</div>'}</div>`;
-}
+
 
 /* expense sheet extras: income toggle, frequent chips */
 function freqList(){const m={};M.tx.filter(t=>t.kind!=='inc'&&t.desc&&!t.ref&&!t.rid&&!t.pid).forEach(t=>{const k=t.desc.toLowerCase()+'|'+t.amt+'|'+t.b;(m[k]=m[k]||{n:0,t}).n++});return Object.values(m).filter(x=>x.n>=2).sort((a,b)=>b.n-a.n).slice(0,6).map(x=>x.t)}

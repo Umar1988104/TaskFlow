@@ -129,8 +129,8 @@ function wlEditDraw(){
   <div class="wlo-b"><div class="wl-types">${WT.map(t=>`<button data-wt="${t[0]}" class="${WD.type===t[0]?'on':''}" style="--c:${t[3]}">${t[2]} ${t[1]}</button>`).join('')}</div>
   <input id="wl-name" class="wl-in" maxlength="40" placeholder="Name, e.g. My Aadhaar" value="${esc(WD.name||'')}">
   <input id="wl-who" class="wl-in" maxlength="24" list="wl-owners" placeholder="Whose card? e.g. Dad (optional)" value="${esc(WD.who||'')}" autocomplete="off"><datalist id="wl-owners">${[...new Set(WL.cards.map(c=>c.who).filter(Boolean))].map(o=>`<option value="${esc(o)}">`).join('')}</datalist>
-  <div class="wl-slots">${['front','back'].map(s=>WD[s]?`<div class="wl-slot has" data-slot="${s}">${wImg(WD[s])}<span class="wl-tag">${s==='front'?'Front':'Back'} · tap for options</span></div>`:`<div class="wl-slot"><span class="wl-sl">${s==='front'?'Front side':'Back side (optional)'}</span><div class="wl-sb"><button data-cam="${s}"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg> Camera</button><button data-gal="${s}"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M5 18l5-5 3 3 3-3 3 3"/></svg> Gallery</button></div></div>`).join('')}</div>
-  ${WD.menu&&WD[WD.menu]?`<div class="wl-sm"><button data-cam="${WD.menu}">Retake</button><button data-gal="${WD.menu}">Choose another</button>${WD.src&&WD.src[WD.menu]?'<button data-wl="adj">Adjust crop</button>':''}<button data-wl="rmslot" class="dng">Remove</button></div>`:''}
+  <div class="wl-slots">${['front','back'].map(s=>WD[s]?`<div class="wl-slot has" data-slot="${s}">${wImg(WD[s])}<span class="wl-tag">${s==='front'?'Front':'Back'} · tap to crop or change</span></div>`:`<div class="wl-slot"><span class="wl-sl">${s==='front'?'Front side':'Back side (optional)'}</span><div class="wl-sb"><button data-cam="${s}"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg> Camera</button><button data-gal="${s}"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M5 18l5-5 3 3 3-3 3 3"/></svg> Gallery</button></div></div>`).join('')}</div>
+  ${WD.menu&&WD[WD.menu]?`<div class="wl-sm"><button data-cam="${WD.menu}">Retake</button><button data-gal="${WD.menu}">Choose another</button><button data-wl="adj">Crop manually</button><button data-wl="rmslot" class="dng">Remove</button></div>`:''}
   ${''}
   <input id="wl-num" class="wl-in" maxlength="40" placeholder="Card / ID number (optional)" value="${esc(WD.num||'')}" autocomplete="off">
   <div class="wl-r2"><label>Expiry date<input id="wl-exp" type="date" class="wl-in" value="${esc(WD.exp||'')}"></label><label>Remind me<select id="wl-lead" class="wl-in">${[7,30,60].map(n=>`<option value="${n}"${+WD.lead===n?' selected':''}>${n} days before</option>`).join('')}</select></label></div>
@@ -180,6 +180,7 @@ function wlCropDraw(){
 }
 function wlPoly(){const pg=$('#wl-pg');if(!pg)return;pg.setAttribute('points',CS.q.map(p=>p.x+','+p.y).join(' '));document.querySelectorAll('#wl-sv circle').forEach(c=>{const p=CS.q[+c.dataset.i];c.setAttribute('cx',p.x);c.setAttribute('cy',p.y)})}
 function wlUse(){
+  WD.src=WD.src||{};WD.src[WD.slot]=CS.cv;
   const P=CS.q;let ar=0;for(let i=0;i<4;i++){const a=P[i],b=P[(i+1)%4];ar+=a.x*b.y-b.x*a.y}
   if(Math.abs(ar)/2<CS.cv.width*CS.cv.height*.02){flash('Move the corners onto the card');return}
   let out;try{out=warp(CS.cv,P,856,540)}catch(e){flash('Could not crop that photo');return}
@@ -274,11 +275,16 @@ async function wlAuto(file){
   let cv;try{cv=await loadSrc(file)}catch(e){flash('Could not open that photo');return}
   let q=autoQuad(cv);
   if(!q.fb){const w=q[1].x-q[0].x,h=q[3].y-q[0].y;if(h>w*1.15){const r=document.createElement('canvas');r.width=cv.height;r.height=cv.width;const x=r.getContext('2d');x.translate(cv.height,0);x.rotate(Math.PI/2);x.drawImage(cv,0,0);cv=r;q=autoQuad(cv)}}
-  if(q.fb){CS.cv=cv;CS.q=q;CS.fx='enh';wlCropDraw();flash('Could not find the card edges. Drag the corners onto the card.');return}
-  let out;try{out=warp(cv,q,856,540)}catch(e){CS.cv=cv;CS.q=q;CS.fx='enh';wlCropDraw();return}
-  const f=document.createElement('canvas');f.width=856;f.height=540;const x=f.getContext('2d');x.filter='contrast(1.18) brightness(1.06) saturate(1.12)';x.drawImage(out,0,0);
-  WD.src=WD.src||{};WD.src[WD.slot]=cv;WD[WD.slot]=f.toDataURL('image/jpeg',.88);wlEditDraw();
-  flash(WD.slot==='front'&&!WD.back?'Front done. Add the back side if the card has one':'Photo added');
+  CS.cv=cv;CS.q=q;CS.fx='enh';wlCropDraw();
+  if(q.fb)flash('Drag the corners onto the card');
+}
+/* crop again: from the original photo if it is still here, else from the saved picture */
+function wlAdjust(sl){
+  if(!WD[sl])return;WD.slot=sl;WD.menu='';
+  const open=(cv,fresh)=>{CS.cv=cv;const W=cv.width,H=cv.height;CS.q=fresh?autoQuad(cv):[{x:0,y:0},{x:W,y:0},{x:W,y:H},{x:0,y:H}];CS.fx=fresh?'enh':'org';wlCropDraw()};
+  if(WD.src&&WD.src[sl])return open(WD.src[sl],true);
+  const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);open(c,false)};
+  im.onerror=()=>flash('Could not open that picture');im.src=WD[sl];
 }
 /* clicks */
 async function wlClick(e){
@@ -294,7 +300,7 @@ async function wlClick(e){
   if(a==='add'){WL.addMenu=!WL.addMenu;renderWallet()}
   else if(a==='scan'||a==='gallery'){WL.addMenu=false;renderWallet();wlEdit('');WD.slot='front';const f=$(a==='scan'?'#wl-cam':'#wl-file');f.value='';f.click()}
   else if(a==='manual'){WL.addMenu=false;wlEdit('')}
-  else if(a==='adj'){const sl=WD.menu;if(WD.src&&WD.src[sl]){WD.slot=sl;WD.menu='';CS.cv=WD.src[sl];CS.q=autoQuad(CS.cv);CS.fx='enh';wlCropDraw()}}
+  else if(a==='adj'){wlSnap();wlAdjust(WD.menu)}
   else if(a==='rmslot'){const sl=WD.menu;WD[sl]='';if(WD.src)delete WD.src[sl];WD.menu='';wlEditDraw()}
   else if(a==='menu'){WL.menu=!WL.menu;renderWallet()}
   else if(a==='reset'&&await tfConfirm('Reset the wallet? This deletes every card. It cannot be undone.')){
