@@ -37,10 +37,10 @@ EM.odo=function(el,key){
   const td=target.split(''),fd=(from===undefined?target:from).padStart(target.length,'0').slice(-target.length).split('');
   rolls.forEach((r,i)=>{
     const t=+td[i],f=+fd[i],end=t>=f?t:t+10;
-    r.style.transform=`translateY(${-t}em)`;
+    r.style.transform=`translateY(${-t*1.04}em)`;
     if(animate&&(f!==t||EM._odoReplay)){
       const j=rolls.length-1-i;                         /* rightmost digit starts first */
-      r.animate([{transform:`translateY(${-f}em)`,filter:'blur(0px)'},{filter:'blur(1.2px)',offset:.45},{transform:`translateY(${-end}em)`,filter:'blur(0px)'}],
+      r.animate([{transform:`translateY(${-f*1.04}em)`,filter:'blur(0px)'},{filter:'blur(1.2px)',offset:.45},{transform:`translateY(${-end*1.04}em)`,filter:'blur(0px)'}],
         {duration:EM.dur.hero,delay:j*70,easing:EM.ease.expo,fill:'backwards'});
     }
   });

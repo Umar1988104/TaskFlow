@@ -3,44 +3,45 @@
 {
   const nav=document.querySelector('.tabs');
   if(nav){
-    const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg'),path=document.createElementNS(NS,'path'),bub=document.createElement('span');
-    svg.setAttribute('class','wv-bg');svg.setAttribute('aria-hidden','true');svg.appendChild(path);
-    bub.className='wv-bub';bub.setAttribute('aria-hidden','true');nav.prepend(svg);nav.appendChild(bub);
-    let at=null,raf=0,cur=null;
-    const cx=b=>b.offsetLeft+b.offsetWidth/2,clamp=v=>Math.min(1,Math.max(0,v)),ease=v=>v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2;
-    /* the top edge: a list of dips [x,depth], plus a ripple that spreads from where the bubble lands */
-    const draw=(dips,rx,amp,ph)=>{
-      const W=nav.clientWidth,H=nav.clientHeight;let d='';
-      for(let x=0;x<=W+3;x+=3){
-        let y=0;
-        dips.forEach(([c,k])=>{const u=Math.abs(x-c)/50;if(u<1)y=Math.max(y,34*k*(1+Math.cos(Math.PI*u))/2)});
-        if(amp){const q=Math.abs(x-rx);y+=amp*Math.sin(q/14-ph)*Math.exp(-q/110)}
-        d+=(x?' L':'M')+x+' '+y.toFixed(1);
-      }
-      path.setAttribute('d',d+` L${W+3} ${H+2} L0 ${H+2}Z`);
-    };
-    const put=(x,y)=>{bub.style.transform=`translate(${(x-28).toFixed(1)}px,${(y-28).toFixed(1)}px)`};
+    const bg=document.createElement('span'),bub=document.createElement('span');
+    bg.className='wv-bg';bg.innerHTML='<i class="wv-l"></i><span class="wv-n"><svg viewBox="0 0 100 34"><path d="M0 0C25 0 25 34 50 34S75 0 100 0V34H0Z"/></svg><span class="wv-lid"><i></i></span></span><i class="wv-r"></i><i class="wv-rip"></i>';
+    bub.className='wv-bub';bg.setAttribute('aria-hidden','true');bub.setAttribute('aria-hidden','true');nav.prepend(bg);nav.appendChild(bub);
+    const[L,N,R,RIP]=bg.children,lid=N.querySelector('.wv-lid i');
+    let cur=null,anims=[],timers=[];
+    const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||document.body.classList.contains('noanim');
+    const cx=b=>b.offsetLeft+b.offsetWidth/2,T=(x,y,sx=1,sy=1)=>`translate(${(x-28).toFixed(1)}px,${(y-28).toFixed(1)}px) scale(${sx},${sy})`;
+    const notch=x=>{N.style.transform=`translateX(${x-50}px)`;L.style.transform=`translateX(${x-49.5-nav.clientWidth}px)`;R.style.transform=`translateX(${x+49.5}px)`};
+    const now=()=>{const m=new DOMMatrix(getComputedStyle(bub).transform);return m.m41+28};
+    const stop=()=>{anims.forEach(a=>a.cancel());timers.forEach(clearTimeout);anims=[];timers=[]};
+    const run=(el,k,o)=>anims.push(el.animate(k,Object.assign({fill:'backwards'},o)));
     const place=force=>{
       const b=nav.querySelector('button.on:not(.tab-add)');if(!b||!b.offsetWidth)return;
-      const to=cx(b),moved=b!==cur;if(!moved&&!force)return;
-      const from=at===null?to:at,fly=moved&&cur&&!EM.reduce()&&!document.body.classList.contains('lite');cur=b;
-      const icon=b.querySelector('svg').outerHTML;cancelAnimationFrame(raf);
-      if(!fly){at=to;bub.innerHTML=icon;put(to,4);draw([[to,1]]);return}
-      const t0=performance.now();let swapped=false;
-      const step=now=>{
-        const t=now-t0,m=ease(clamp((t-100)/420)),x=from+(to-from)*m,y=4-18*clamp(t/130)*(1-clamp((t-420)/100))-34*Math.sin(Math.PI*m);
-        at=x;if(!swapped&&m>.5){bub.innerHTML=icon;swapped=true}
-        put(x,y);
-        const land=clamp((t-460)/260);
-        draw([[from,1-clamp((t-60)/260)],[to,clamp((t-300)/220)]],to,t>460?5*(1-land):0,land*9);
-        if(t<720)raf=requestAnimationFrame(step);else{at=to;bub.innerHTML=icon;put(to,4);draw([[to,1]])}
-      };
-      raf=requestAnimationFrame(step);
+      if(b===cur&&!force)return;
+      const to=cx(b),first=!cur,from=first?to:now(),moved=b!==cur;cur=b;stop();
+      const icon=b.querySelector('svg').outerHTML;
+      bub.style.transform=T(to,4);
+      if(first||!moved||still()){bub.innerHTML=icon;notch(to);if(moved&&!first)run(bub,[{opacity:0},{opacity:1}],{duration:180});return}
+      /* squash, jump in an arc, stretch, land, bounce: sampled once, then run by the compositor */
+      const D=560,K=[],lift=34+Math.min(30,Math.abs(to-from)/8);
+      for(let i=0;i<=34;i++){
+        const t=i/34;let x=from,y=4,sx=1,sy=1;
+        if(t<.12){const p=Math.sin(t/.12*Math.PI/2);sx=1+.16*p;sy=1-.18*p;y=4+5*p}
+        else if(t<.72){const p=(t-.12)/.6,e=p*p*(3-2*p),h=Math.sin(Math.PI*p);x=from+(to-from)*e;y=4-lift*h;const v=Math.abs(Math.cos(Math.PI*p));sx=1-.1*v;sy=1+.12*v}
+        else{const p=(t-.72)/.28,w=Math.cos(p*Math.PI*2.5)*(1-p);x=to;sx=1+.2*w;sy=1-.2*w;y=4+6*w}
+        K.push({transform:T(x,y,sx.toFixed(3),sy.toFixed(3)),offset:t});
+      }
+      run(bub,K,{duration:D});
+      notch(from);
+      run(lid,[{transform:'translateY(100%)'},{transform:'translateY(0)'}],{duration:170,fill:'forwards'});
+      timers.push(setTimeout(()=>{notch(to);run(lid,[{transform:'translateY(0)'},{transform:'translateY(100%)'}],{duration:230,easing:'cubic-bezier(.3,1.5,.5,1)'})},D*.55));
+      timers.push(setTimeout(()=>{bub.innerHTML=icon},D*.4));
+      run(RIP,[{transform:`translateX(${to-50}px) scaleX(.4)`,opacity:.9},{transform:`translateX(${to-50}px) scaleX(2.2)`,opacity:0}],{duration:380,delay:D*.72});
+      timers.push(setTimeout(()=>{anims.forEach(a=>{if(a.effect.target===lid)a.cancel()})},D+80));
     };
-    let x0=null;
-    nav.addEventListener('pointerdown',e=>{x0=e.clientX});
-    nav.addEventListener('pointermove',e=>{if(x0===null||!e.buttons||Math.abs(e.clientX-x0)<8)return;cancelAnimationFrame(raf);at=Math.min(nav.clientWidth-30,Math.max(30,e.clientX-nav.getBoundingClientRect().left));put(at,4);draw([[at,1]])});
-    ['pointerup','pointercancel'].forEach(n=>nav.addEventListener(n,()=>{if(x0!==null){x0=null;setTimeout(()=>place(true),30)}}));
+    let x0=null,drag=false;
+    nav.addEventListener('pointerdown',e=>{x0=e.clientX;drag=false});
+    nav.addEventListener('pointermove',e=>{if(x0===null||!e.buttons||!drag&&Math.abs(e.clientX-x0)<10)return;drag=true;stop();const x=Math.min(nav.clientWidth-30,Math.max(30,e.clientX-nav.getBoundingClientRect().left));bub.style.transform=T(x,4,1.08,.94);notch(x)});
+    ['pointerup','pointercancel'].forEach(n=>nav.addEventListener(n,()=>{x0=null;if(drag){drag=false;setTimeout(()=>place(true),40)}}));
     new MutationObserver(()=>place()).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});
     if(window.ResizeObserver)new ResizeObserver(()=>place(true)).observe(nav);
     setTimeout(()=>place(true),100);

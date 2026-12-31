@@ -60,7 +60,7 @@ function msOverview(el,c){
   const days=Math.max(1,Math.round((wvD(end)-wvD(ymd(new Date())))/864e5)+1),safe=Math.max(0,sum(c.bs.filter(x=>x.bk.type!=='save'),x=>x.rem)+cash)/days;
   const warn=mqForecast(c).map(w=>`<button class="mq-warn" data-bk="${w.x.bk.id}">${esc(w.text)}</button>`).join('');
   const box=document.createElement('div');box.className='wv ms-o';box.dataset.mp='o';
-  box.innerHTML=`<div class="ms-hero safe"><small>${now?'Safe to spend today':'Money left'}</small><b>${inr(Math.round(now?safe:total))}</b><p>Money left <strong class="${total<0?'neg':''}">${inr(total)}</strong> · online ${inr(c.remaining)} + cash ${inr(cash)}</p></div>
+  box.innerHTML=`<div class="ms-hero safe"><small>Money left</small><b class="${total<0?'neg':''}">${inr(total)}</b><p>Online ${inr(c.remaining)} + cash ${inr(cash)}</p>${now?`<p>Safe to spend today <strong>${inr(Math.round(safe))}</strong></p>`:''}</div>
 <div class="mq"><input enterkeyhint="done" autocomplete="off" placeholder="Quick add: chai 20 cash" aria-label="Quick add expense"><button aria-label="Add">+</button></div>${warn}${loanBanner()}${subBanner()}
 <div class="ms-act"><button class="wv-pri" data-msx>+ Expense</button><button data-ma="income">+ Income</button><button data-ma="xf">Move cash</button></div>
 ${msHead('Where your money is','<button data-ma="budget">Edit</button>')}<div class="ms-cards"><button data-ma="ck"><small>Cash in hand</small><b>${inr(cash)}</b></button>${c.accs.map(a=>`<button data-ma="budget"><small>${esc(a.ac.name)}</small><b>${inr(a.bal)}</b></button>`).join('')}${Math.abs(c.remaining-sum(c.accs,a=>a.bal))>=1?`<button data-ma="budget"><small>Not in any folder</small><b>${inr(c.remaining-sum(c.accs,a=>a.bal))}</b></button>`:''}</div>
