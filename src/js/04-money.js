@@ -38,20 +38,6 @@ function renderMoneyBody(){
     el.innerHTML=nav+carryCard(k)+`<div class="empty" style="margin-top:26px"><div class="eart">${ART.wallet}</div><b>${carryOf(k)?'Or start fresh':'Set up this month'}</b>Enter your monthly salary or pocket money to start.</div>${(x=>x>0?`<div class="sm" style="text-align:center;margin:0 6px 10px">${inr(x)} spent so far. It counts once you create the month.</div>`:'')(mCalc(k).spent)}<div class="opts"><div class="srow"><span>Monthly income</span><input class="tin" id="mo-inc" type="number" inputmode="decimal" placeholder="0"></div></div><button class="pbtn" data-ma="create">Create month</button>${M.months[prevKey(k)]?'<button class="tbtn" data-ma="copy" style="color:var(--blue)">Copy last month’s budget</button>':''}${!M.accounts.length&&!M.buckets.length?'<button class="tbtn" data-ma="quick" style="color:var(--blue)">Use a quick-start template</button>':''}`;
     return;
   }
-  const tdc=todayHTML(c),sp=pct(c.spent,c.income),un=c.unassigned,recent=c.tx.slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0).slice(0,8);
-  const __sl=(el.querySelector('.mtop')||{}).scrollLeft||0;
-  el.innerHTML=nav+`<div class="mtop two"><div class="mhero bud"><small>💰 My Budget</small><div class="mtot">${inr(c.income)}<span>total this month</span></div><div class="mrow${c.fam>0?' r3':''}"><div><span>Already spent</span><b>${inr(c.spent)}</b></div><div><span>Money remaining</span><b>${inr(c.remaining)}</b></div>${c.fam>0?`<div><span>From family</span><b>+${inr(c.fam)}</b></div>`:''}</div><div class="mbar"><i style="width:${sp}%"></i></div><div class="mpct"><span>${sp.toFixed(1)}% spent</span><span>${(c.income>0?100-sp:0).toFixed(1)}% remaining</span></div><div class="fliph">Tap for this week</div></div>${loanCards()}${cashCard()}</div><div class="mdots">${Array.from({length:2+(M.loans||[]).length},(_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
-   <button class="mchip ${Math.abs(un)<.5?'g':un>0?'o':'r'}" data-ma="budget">${chkTxt(un)}</button>
-   ${loanBanner()}${subBanner()}${c.accs.length?`<div class="maccs">${c.accs.map(x=>`<div class="macc" style="--c:${x.ac.color}"><small>${esc(x.ac.name)}</small><b>${inr(x.bal)}</b></div>`).join('')}</div>`:''}
-   ${tdc}<h2>Folders</h2>${folderList(c)}${goalsSection()}
-   <h2>Recent expenses</h2>${recent.length?`<div class="group">${recent.map(txRow).join('')}</div>`:emptyBox('🧾','No expenses yet','Tap + to add your first one.')}
-   <h2>Add and move</h2><div class="mgrid"><button data-ma="income"><span class="mi">${ni('plus')}</span>Add income</button><button data-ma="move"><span class="mi">${ni('swap')}</span>Move between folders</button><button data-ma="xf"><span class="mi">${ni('coin')}</span>Cash and account</button><button data-ma="rn"><span class="mi">${ni('scale')}</span>Reconcile balance</button></div>
-   <h2>Plan ahead</h2><div class="mgrid"><button data-ma="budget"><span class="mi">${ni('calc')}</span>Budget and accounts</button><button data-ma="recur"><span class="mi">${ni('repeat')}</span>Recurring</button><button data-ma="subs"><span class="mi">${ni('refresh')}</span>Subscriptions</button><button data-ma="wish"><span class="mi">${ni('bag')}</span>Planned${(M.wish||[]).length?' ('+M.wish.length+')':''}</button><button data-ma="goals"><span class="mi">${ni('target')}</span>Savings goals</button><button data-ma="loan"><span class="mi">${ni('bank')}</span>Loans</button></div>
-   <h2>People and review</h2><div class="mgrid"><button data-ma="udhar"><span class="mi">${ni('swap')}</span>Udhar</button><button data-ma="all"><span class="mi">${ni('list')}</span>All expenses</button><button data-ma="cal"><span class="mi">${ni('cal')}</span>Calendar</button><button data-ma="report"><span class="mi">${ni('chart')}</span>Reports</button></div>`;
-  {const mt=el.querySelector('.mtop');if(mt&&__sl){mt.scrollLeft=__sl;updDots(mt)}}
-  if(el.dataset.fresh==='1'){RING={};for(const k in NP)delete NP[k]}
-  el.dataset.fresh='0';window.__flip=false;
-  animNums(el);revealRings(el);
 }
 $('#money').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;const a=b.dataset.ma;
@@ -107,7 +93,7 @@ function drawExp(){
     $('#mx-lns').innerHTML=LS.map(l=>`<button data-ls="${l.id}" class="${X.ls===l.id?'on':''}">${esc(l.name)}</button>`).join('');
     $('#mx-lf').innerHTML=[['','None']].concat((L0.folders||[]).map(f=>[f.id,f.name])).map(x=>`<button data-lf="${x[0]}" class="${(X.lf||'')===x[0]?'on':''}">${esc(x[1])}</button>`).join('');
     $('#mx-ac-w').hidden=true;$('#mx-bw').hidden=true;$('#mx-fq').innerHTML=''}
-  if(cs){$('#mx-ac-w').hidden=true;$('#mx-bw').hidden=true;$('#mx-fq').innerHTML=''}
+  if(cs){$('#mx-ac-w').hidden=true;$('#mx-bw').hidden=!M.buckets.length;$('#mx-fq').innerHTML=''}
 }
 $('#mx-nl').addEventListener('input',e=>{const r=parseExp(e.target.value);if(r.amt!=null){X.amt=r.amt;$('#mx-amt').value=r.amt}if(r.desc!=null){X.desc=r.desc;$('#mx-desc').value=r.desc}if(r.acc)X.acc=r.acc;if(r.b){X.b=r.b;const k=bkOf(r.b);if(k&&k.acc)X.acc=k.acc}if(r.date)X.date=r.date;if(r.desc&&!r.b)applyLearn(r.desc);drawExp()});
 $('#mx').addEventListener('click',async e=>{
@@ -222,10 +208,10 @@ function moneyText(){
   return '💰 My Budget ('+mlabel(mSel)+')\nTotal: '+inr(c.income)+'\nSpent: '+inr(c.spent)+' ('+sp.toFixed(1)+'%)\nRemaining: '+inr(c.remaining)+' ('+(c.income>0?100-sp:0).toFixed(1)+'%)\n\nBuckets\n'+c.bs.map(x=>'• '+x.bk.name+': '+inr(x.al)+' (spent '+inr(x.sp)+', left '+inr(x.rem)+')').join('\n')+(c.accs.length?'\n\nAccounts\n'+c.accs.map(x=>'• '+x.ac.name+': '+inr(x.bal)).join('\n'):'');
 }
 function drawReport(){
-  const c=mCalc(mSel),by=c.bs.map(x=>({n:x.bk.name,v:x.sp,c:x.bk.color})).concat(c.unb?[{n:'No bucket',v:c.unb,c:'#8e8e93'}]:[]).filter(x=>x.v>0).sort((a,b)=>b.v-a.v),mx=Math.max(1,...by.map(x=>x.v));
-  const days=[...Array(7)].map((_,i)=>{const k=ymd(addDays(new Date(),i-6));return{k,v:sum(M.tx.filter(t=>t.date===k&&t.kind!=='inc'),t=>t.amt)}}),dm=Math.max(1,...days.map(d=>d.v));
+  const c=mCalc(mSel),cs=cashSpent(mSel),tot=c.spent+cs,by=c.bs.map(x=>({n:x.bk.name,v:x.sp,c:x.bk.color})).concat(c.unb?[{n:'No bucket',v:c.unb,c:'#8e8e93'}]:[]).concat({n:'Cash',v:cs,c:'#0E9F78'}).filter(x=>x.v>0).sort((a,b)=>b.v-a.v),mx=Math.max(1,...by.map(x=>x.v));
+  const days=[...Array(7)].map((_,i)=>{const k=ymd(addDays(new Date(),i-6));return{k,v:sum(M.tx.filter(t=>t.date===k&&t.kind!=='inc'),t=>t.amt)+sum(cashLog().filter(e=>e.date===k&&e.amt<0&&!e.mv),e=>-e.amt)}}),dm=Math.max(1,...days.map(d=>d.v));
   const big=c.tx.filter(t=>t.kind!=='inc').sort((a,b)=>b.amt-a.amt)[0],[a]=mrange(mSel),el=Math.max(1,Math.round((Date.now()-new Date(a+'T00:00:00'))/864e5)+1);
-  $('#mr-body').innerHTML=`<h4>Spending by bucket</h4>${by.length?`<div class="group">${by.map(x=>`<div class="sjr"><div class="sjt"><span><i class="sd" style="background:${x.c}"></i>${esc(x.n)}</span><em>${inr(x.v)} · ${Math.round(x.v*100/Math.max(1,c.spent))}%</em></div><div class="pbar"><i style="width:${x.v*100/mx}%;background:${x.c}"></i></div></div>`).join('')}</div>`:'<div class="sm" style="margin:0 6px">No spending recorded this month.</div>'}<h4>Last 7 days</h4><div class="bars">${days.map(d=>`<div><i style="height:${Math.max(4,d.v*100/dm)}%"></i><em>${new Date(d.k+'T00:00:00').toLocaleDateString('en-IN',{weekday:'narrow'})}</em></div>`).join('')}</div><div class="opts" style="margin-top:12px"><div class="srow"><span>Biggest expense</span><span class="v">${big?esc(big.desc||'Expense')+' · '+inr(big.amt):'–'}</span></div><div class="srow"><span>Average per day</span><span class="v">${inr(c.spent/el)}</span></div></div>`;
+  $('#mr-body').innerHTML=`<h4>Spending by bucket</h4>${by.length?`<div class="group">${by.map(x=>`<div class="sjr"><div class="sjt"><span><i class="sd" style="background:${x.c}"></i>${esc(x.n)}</span><em>${inr(x.v)} · ${Math.round(x.v*100/Math.max(1,tot))}%</em></div><div class="pbar"><i style="width:${x.v*100/mx}%;background:${x.c}"></i></div></div>`).join('')}</div>`:'<div class="sm" style="margin:0 6px">No spending recorded this month.</div>'}<h4>Last 7 days</h4><div class="bars">${days.map(d=>`<div><i style="height:${Math.max(4,d.v*100/dm)}%"></i><em>${new Date(d.k+'T00:00:00').toLocaleDateString('en-IN',{weekday:'narrow'})}</em></div>`).join('')}</div><div class="opts" style="margin-top:12px"><div class="srow"><span>Biggest expense</span><span class="v">${big?esc(big.desc||'Expense')+' · '+inr(big.amt):'–'}</span></div><div class="srow"><span>Average per day</span><span class="v">${inr(c.spent/el)}</span></div></div>`;
 }
 $('#mr-share').addEventListener('click',e=>{const b=e.currentTarget,t=moneyText();if(navigator.share)navigator.share({text:t}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied ✓';setTimeout(()=>b.textContent='Share',1500)}).catch(()=>tfPrompt('Copy:',t))});
 
@@ -370,7 +356,7 @@ function cashCard(){
   return `<button class="mhero lhero chero" data-ma="ck"><small>${ni('coin')} Cash</small><div class="mtot">${inr(inn-out)}<span>in hand</span></div><div class="mrow"><div><span>Cash added</span><b>${inr(inn)}</b></div><div><span>Cash spent</span><b>${inr(out)}</b></div></div></button>`;
 }
 function saveCashExp(){
-  cashLog().push({id:uid(),amt:-X.amt,desc:X.desc||'Cash expense',date:X.date});saveM();buzz(10);renderMoney();closeTop();
+  cashLog().push({id:uid(),amt:-X.amt,desc:X.desc||'Cash expense',date:X.date,b:X.b||''});saveM();buzz(10);renderMoney();closeTop();
   if(cashBal()<0)flash('Cash is now '+inr(cashBal())+'. Add the cash you have.');
 }
 function drawCash(){

@@ -52,8 +52,8 @@ function emSeries(){
   const k=mSel,[a,b]=mrange(k),c=mCalc(k),mo=c.mo,today=ymd(new Date());
   const end=today<a?a:(today>b?b:today),days=[];
   for(let d=new Date(a+'T00:00:00');ymd(d)<=end;d.setDate(d.getDate()+1))days.push(ymd(d));
-  const by={};c.tx.forEach(t=>{if(t.mv)return;const o=by[t.date]||(by[t.date]={e:0,i:0});if(t.kind==='inc')o.i+=t.amt;else o.e+=t.amt});
-  const base=(mo.income||0)+(mo.carry||0);let ce=0,ci=0;
+  const by={};c.tx.concat(cashIn(k).filter(e=>!e.mv).map(e=>({date:e.date,amt:Math.abs(e.amt),kind:e.amt>0?'inc':'exp'}))).forEach(t=>{if(t.mv)return;const o=by[t.date]||(by[t.date]={e:0,i:0});if(t.kind==='inc')o.i+=t.amt;else o.e+=t.amt});
+  const base=(mo.income||0)+(mo.carry||0)+cashAt(prevKey(k));let ce=0,ci=0;
   const vals=days.map(d=>{const o=by[d];if(o){ce+=o.e;ci+=o.i}return base+ci-ce});
   const total=Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5)+1;
   return{a,b,days,vals,total};
@@ -91,26 +91,5 @@ function emChart(host,play){
   ['pointerup','pointercancel','pointerleave'].forEach(t=>wrap.addEventListener(t,()=>{wrap.classList.remove('scrub');home()}));
 }
 
-/* ---------- the Money screen, after the existing renderers ---------- */
-function emMoney(){
-  const el=document.getElementById('money');if(!el||el.hidden)return;
-  el.querySelectorAll('.orb8').forEach(x=>x.remove());
-  const play=EM._odoReplay&&!EM.reduce();
-  const s=el.querySelector('.safe');
-  if(s){
-    s.querySelectorAll('canvas').forEach(c=>c.remove());
-    EM.odo(s.querySelector('b'),'safe');
-    if(!s.querySelector('.em-chart'))emChart(s,play);
-  }
-  el.querySelectorAll('.mdn-b rect').forEach((r,i)=>r.style.setProperty('--k',i));
-  el.classList.toggle('em-play',play);
-}
-{
-  const _rm=renderMoney;
-  renderMoney=function(){const r=_rm.apply(this,arguments);try{emMoney()}catch(e){console.error(e)}return r};
-  const _st=setTab;
-  setTab=function(t){
-    if(t==='money'&&typeof tab!=='undefined'&&tab!=='money'){EM._odoReplay=true;clearTimeout(EM._odoT);EM._odoT=setTimeout(()=>{EM._odoReplay=false},1500)}
-    return _st.apply(this,arguments);
-  };
-}
+/* replay the rolling digits when the Money tab opens */
+{const _st=setTab;setTab=function(t){if(t==='money'&&tab!=='money'){EM._odoReplay=true;clearTimeout(EM._odoT);EM._odoT=setTimeout(()=>{EM._odoReplay=false},1500)}return _st.apply(this,arguments)}}

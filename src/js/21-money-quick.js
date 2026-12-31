@@ -21,20 +21,4 @@ function mqForecast(c){
     return day<b?{x,text:'At this speed, '+x.bk.name+' runs out on '+fmd(day),k:wvD(day).getTime()}:null;
   }).filter(Boolean).sort((p,q)=>p.k-q.k).slice(0,3);
 }
-{
-  const _r=renderMoney;
-  renderMoney=function(){
-    const r=_r.apply(this,arguments);
-    try{
-      const box=$('#money .ms-o');
-      if(box&&!box.querySelector('.mq')){
-        const warn=mqForecast(mCalc(mSel)).map(w=>`<button class="mq-warn" data-bk="${w.x.bk.id}">${esc(w.text)}</button>`).join('');
-        box.querySelector('.ms-act').insertAdjacentHTML('beforebegin',`<div class="mq"><input enterkeyhint="done" autocomplete="off" placeholder="Quick add: chai 20 cash" aria-label="Quick add expense"><button aria-label="Add">+</button></div>${warn}`);
-        const i=box.querySelector('.mq input'),go=async()=>{const v=i.value.trim();if(await mqAdd(v))i.value=''};
-        i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();i.blur();go()}});
-        box.querySelector('.mq button').addEventListener('click',e=>{e.stopPropagation();go()});
-      }
-    }catch(e){console.error(e)}
-    return r;
-  };
-}
+renderMoney();

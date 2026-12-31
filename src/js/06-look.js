@@ -310,7 +310,7 @@ function forecast(){
     const k=mkey(),c=mCalc(k),[a,b]=mrange(k),td=TODAY();if(td<a||td>b||!(c.income>0))return null;
     const total=Math.round((dN(b)-dN(a))/864e5)+1,el=Math.round((dN(td)-dN(a))/864e5)+1,left=total-el;
     if(el<3||left<0)return null;
-    const pace=c.spent/el,proj=c.spent+pace*left,end=c.income-proj;
+    const pace=c.spent/el,proj=c.spent+pace*left,end=c.income-proj+cashAt(mSel);
     let out=null;if(pace>0&&c.remaining>=0&&c.remaining/pace<left)out=ymd(addDays(dN(td),Math.floor(c.remaining/pace)));
     return{pace,end,left,out,c};
   }catch(e){return null}

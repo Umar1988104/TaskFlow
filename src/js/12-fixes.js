@@ -114,9 +114,9 @@ function orbitHTML(){
   const done=L.filter(x=>x.d===td).length,pend=tasks.filter(t=>!t.done&&['Overdue','Today'].includes(group(t))),left=pend.length,tot=done+left,pr=tot?done/tot:0;
   const od=tasks.filter(t=>group(t)==='Overdue').length;
   let rem=0,inc=0;try{const c=mCalc(mkey());inc=c.income;rem=Math.max(0,c.remaining)}catch(e){}
-  const ms=+S.monthStart||1,d0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),end=new Date(d0.getFullYear(),d0.getMonth()+(d0.getDate()>=ms?1:0),ms),dl=Math.max(1,Math.round((end-d0)/864e5)),pd=Math.floor(rem/dl),bp=inc>0?rem/inc:0;
+  let ms=+S.monthStart||1,d0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),end=new Date(d0.getFullYear(),d0.getMonth()+(d0.getDate()>=ms?1:0),ms),dl=Math.max(1,Math.round((end-d0)/864e5)),pd=Math.floor(rem/dl),bp=inc>0?rem/inc:0;
   const d7=Array.from({length:7},(_,i)=>ymd(addDays(now,i-6)));
-  let sp7=d7.map(()=>0);try{sp7=d7.map(k=>M.tx.filter(t=>t.kind==='exp'&&t.date===k).reduce((a,t)=>a+(+t.amt||0),0))}catch(e){}
+  let sp7=d7.map(()=>0);try{sp7=d7.map(k=>M.tx.filter(t=>t.kind==='exp'&&t.date===k).reduce((a,t)=>a+(+t.amt||0),0)+sum(cashLog().filter(e=>e.date===k&&e.amt<0&&!e.mv),e=>-e.amt))}catch(e){}
   const mxs=Math.max(1,...sp7),pts=sp7.map((v,i)=>`${Math.round(i*100/6)},${(22-v/mxs*19).toFixed(1)}`).join(' ');
   const goal=+S.focusGoal||60;let fl=[];try{fl=jget('tf_focuslog',[])}catch(e){}
   const f7=d7.map(k=>fl.filter(x=>x.d===k).reduce((a,x)=>a+(+x.min||0),0)),fm=f7[6],mxf=Math.max(goal,...f7),fb=f7.map((v,i)=>`<i class="${i===6?'t':''}" style="height:${Math.max(8,Math.round(v/mxf*100))}%"></i>`).join('');
@@ -135,6 +135,7 @@ function orbitHTML(){
   const gk=.55+.45*gp;
   const timed=tasks.filter(t=>!t.any&&t.date===td&&/^\d\d:\d\d/.test(t.start||'')).map(t=>({m:(+t.start.slice(0,2))*60+(+t.start.slice(3,5)),s:t.done?'d':(n&&n.t.id===t.id?'n':'p')}));
   const wkd=Array.from({length:7},(_,i)=>{const k=ymd(addDays(now,i-wd));return{d:ds.has(k)&&k!==td,t:k===td}});
+  try{const c=mCalc(mkey()),b=mrange(mkey())[1],dl=Math.max(1,Math.round((new Date(b+'T00:00:00')-new Date(ymd(new Date())+'T00:00:00'))/864e5)+1);if(inc>0)pd=Math.round(Math.max(0,sum(c.bs.filter(x=>x.bk.type!=='save'),x=>x.rem)+cashBal())/dl)}catch(e){}
   return emberHomeHTML({dt,od,greet,al,av:(nm||'U')[0],n,done,left,tot,rest,tom,timed,nowMin:now.getHours()*60+now.getMinutes(),sp7,inc,pd,fm,goal,sk,wkd,gl,gp,gh,gk,hn,hd,hl});
 }
 renderHome=function(){const el=$('#home');if(!el)return;try{ensureMonth();syncCarry(mkey())}catch(e){}try{orbitHome()}catch(e){console.error(e)}};
