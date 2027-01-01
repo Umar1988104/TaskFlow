@@ -800,3 +800,28 @@ html body button.eh-c.eh-ntwrap{flex-direction:row;justify-content:space-between
 .sm-again small{color:var(--sub);white-space:nowrap}
 .sm-again button{min-height:44px;padding:0 14px;border-radius:99px;background:var(--card);color:var(--txt);white-space:nowrap;font-size:13px}
 .sm-free b{white-space:nowrap}
+
+/* home: free money first */
+html body button.eh-free{display:block;width:100%;text-align:left;padding:18px;border-radius:24px;background:var(--em-grad-on);color:#fff}
+html body .eh-free small,html body .eh-free span,html body .eh-free b{display:block;color:#fff}
+.eh-free small{text-transform:uppercase;letter-spacing:.08em;font-size:11px;font-weight:700}
+.eh-free b{font-size:40px;font-weight:300;line-height:1.25;font-variant-numeric:tabular-nums}
+.eh-free span{font-size:13px}
+/* stats */
+.st-in b{font-size:17px;line-height:1.4}
+.st-seg{margin-bottom:12px}
+.st-bars{display:flex;gap:3px;height:130px;margin-top:10px}
+.st-bars button{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;padding:0}
+.st-bars i{width:100%;min-height:4px;border-radius:6px;background:var(--em-grad);opacity:.55}
+.st-bars button.on i{opacity:1}
+.st-bars small{font-size:10px;color:var(--sub);height:14px;white-space:nowrap}
+.st-det{margin:10px 0 0;font-size:13px;line-height:1.6;color:var(--txt)}
+html body button.st-goal{display:block;width:100%;text-align:left;color:var(--txt)}
+.st-goal .pch,.st-goal .pgb{display:flex}
+.st-goal .pgb{display:block}
+/* settings: inset grouped */
+.bk-st{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-radius:18px;padding:14px 16px;margin:10px 0;box-shadow:var(--sh-1)}
+.bk-st small{display:block;color:var(--sub);margin-top:2px}
+.bk-st button{min-height:44px;padding:0 16px;border-radius:99px;background:var(--em-grad-on);color:#fff;font-weight:600}
+html body #settings .sgrp{border-radius:18px;margin-bottom:8px;overflow:hidden}
+html body #settings .srow{min-height:48px}

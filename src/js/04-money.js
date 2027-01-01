@@ -296,6 +296,7 @@ function fillLoan(l){
 function drawLoans(){
   const L=M.loans||[];
   $('#ml-list').innerHTML=L.length?L.map(l=>{const u=loanDue(l),d=u?loanDays(u.date):0;
+    dl+=smEta(g);
     return `<div class="group" style="padding:14px;margin-bottom:10px"><div class="mbt"><span><b>${esc(l.name)}</b></span><em>${(l.paid||[]).length}/${+l.months||0} paid</em></div><div class="pbar" style="margin:8px 0"><i style="width:${pct(loanPaidAmt(l),loanTotal(l))}%;background:var(--blue)"></i></div><div class="sm">Left to repay: <b>${inr(loanLeft(l))}</b>${u?` · Next: ${inr(l.emi)} on ${fmd(ymd(u.date))} (${d<0?'overdue':d===0?'today':'in '+d+(d===1?' day':' days')})`:' · All payments done 🎉'}</div><div class="sm">Total to repay: <b>${inr(loanTotal(l))}</b>${l.rate?' · Interest '+l.rate+'%':''}</div><div class="mini" style="gap:14px;margin-top:8px">${u?`<button data-lp="${l.id}">Pay now</button>`:''}<button data-lo="${l.id}">Folders and spending</button><button data-le="${l.id}">Edit</button></div></div>`}).join(''):emptyBox('🏦','No loans yet','Add a loan to track payments and due dates.','<button class="chipbtn" id="ml-first">Add your first loan</button>');
   $('#ml-fh').textContent=LE?'Edit loan':'Add a loan';
 }

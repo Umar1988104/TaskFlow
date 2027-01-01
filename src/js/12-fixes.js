@@ -136,7 +136,8 @@ function orbitHTML(){
   const timed=tasks.filter(t=>!t.any&&t.date===td&&/^\d\d:\d\d/.test(t.start||'')).map(t=>({m:(+t.start.slice(0,2))*60+(+t.start.slice(3,5)),s:t.done?'d':(n&&n.t.id===t.id?'n':'p')}));
   const wkd=Array.from({length:7},(_,i)=>{const k=ymd(addDays(now,i-wd));return{d:ds.has(k)&&k!==td,t:k===td}});
   let mleft=0;try{mleft=mCalc(mkey()).remaining+cashBal()}catch(e){}
-  return emberHomeHTML({mleft,dt,od,greet,al,av:(nm||'U')[0],n,done,left,tot,rest,tom,timed,nowMin:now.getHours()*60+now.getMinutes(),sp7,inc,pd,fm,goal,sk,wkd,gl,gp,gh,gk,hn,hd,hl});
+  let free=null;try{if(M.months[mkey()])free=smData(mCalc(mkey()))}catch(e){}
+  return emberHomeHTML({free,mleft,dt,od,greet,al,av:(nm||'U')[0],n,done,left,tot,rest,tom,timed,nowMin:now.getHours()*60+now.getMinutes(),sp7,inc,pd,fm,goal,sk,wkd,gl,gp,gh,gk,hn,hd,hl});
 }
 renderHome=function(){const el=$('#home');if(!el)return;try{ensureMonth();syncCarry(mkey())}catch(e){}try{orbitHome()}catch(e){console.error(e)}};
 document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('[data-nhdone],[data-nhsnooze],[data-nhsearch],[data-nhrefresh]');if(!x)return;e.stopPropagation();

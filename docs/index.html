@@ -17,8 +17,8 @@ html[data-nat] #splash{display:none!important}
 </style>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
-<!--var BV='2026.12.17.47'-->
-<meta name="app-version" content="2026.12.17.47">
+<!--var BV='2026.12.17.49'-->
+<meta name="app-version" content="2026.12.17.49">
 <script>try{var __o=JSON.parse(localStorage.getItem('taskflow.ota')||'null'),__m=document.querySelector('meta[name=app-version]');if(__o&&__m&&__o.v>__m.content){document.documentElement.classList.add('otaw');setTimeout(function(){document.documentElement.classList.remove('otaw')},3500)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
@@ -2566,6 +2566,31 @@ html body button.eh-c.eh-ntwrap{flex-direction:row;justify-content:space-between
 .sm-again small{color:var(--sub);white-space:nowrap}
 .sm-again button{min-height:44px;padding:0 14px;border-radius:99px;background:var(--card);color:var(--txt);white-space:nowrap;font-size:13px}
 .sm-free b{white-space:nowrap}
+
+/* home: free money first */
+html body button.eh-free{display:block;width:100%;text-align:left;padding:18px;border-radius:24px;background:var(--em-grad-on);color:#fff}
+html body .eh-free small,html body .eh-free span,html body .eh-free b{display:block;color:#fff}
+.eh-free small{text-transform:uppercase;letter-spacing:.08em;font-size:11px;font-weight:700}
+.eh-free b{font-size:40px;font-weight:300;line-height:1.25;font-variant-numeric:tabular-nums}
+.eh-free span{font-size:13px}
+/* stats */
+.st-in b{font-size:17px;line-height:1.4}
+.st-seg{margin-bottom:12px}
+.st-bars{display:flex;gap:3px;height:130px;margin-top:10px}
+.st-bars button{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;padding:0}
+.st-bars i{width:100%;min-height:4px;border-radius:6px;background:var(--em-grad);opacity:.55}
+.st-bars button.on i{opacity:1}
+.st-bars small{font-size:10px;color:var(--sub);height:14px;white-space:nowrap}
+.st-det{margin:10px 0 0;font-size:13px;line-height:1.6;color:var(--txt)}
+html body button.st-goal{display:block;width:100%;text-align:left;color:var(--txt)}
+.st-goal .pch,.st-goal .pgb{display:flex}
+.st-goal .pgb{display:block}
+/* settings: inset grouped */
+.bk-st{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-radius:18px;padding:14px 16px;margin:10px 0;box-shadow:var(--sh-1)}
+.bk-st small{display:block;color:var(--sub);margin-top:2px}
+.bk-st button{min-height:44px;padding:0 16px;border-radius:99px;background:var(--em-grad-on);color:#fff;font-weight:600}
+html body #settings .sgrp{border-radius:18px;margin-bottom:8px;overflow:hidden}
+html body #settings .srow{min-height:48px}
 </style>
 </head>
 <body class="v8">
@@ -3898,7 +3923,7 @@ function renderProgress(){
   <button class="revc" id="rv-open"><div><small>Weekly review</small><b>${ws.done} done this week</b><span>${ws.ok==null?'Complete tasks to see your stats':ws.ok+'% on time'}</span></div><em>›</em></button>
   <button class="revc wrc" id="wr-open"><div><small>Wrapped</small><b>${wrKeys().length?wrKeys().length+(wrKeys().length===1?' month':' months')+' to relive':'Your first Wrapped is coming'}</b><span>${wrKeys().length?'Latest: '+wrName(wrKeys()[0]):'Ready after your first full month'}</span></div><em>›</em></button>
   <div class="pgrid">${tile(ni('check'),t.week,'Done, 7 days')}${tile(ni('timer'),t.ok,'On time')}${tile(ni('mark'),open,'Open tasks')}${tile(ni('alert'),over,'Overdue',over?'var(--red)':'')}</div>
-  <div class="pc"><div class="pch"><b>Last 7 days</b><span>${t.week} done</span></div><div class="pbars">${t.w.map(x=>`<div class="${x.k===td?'td':''}"><b>${x.c||''}</b><i style="height:0" data-h="${Math.round(x.c/mx*100)}"></i><em>${new Date(x.k+'T00:00:00').toLocaleDateString('en-IN',{weekday:'narrow'})}</em></div>`).join('')}</div></div>
+  ${stHTML()}
   <div class="pc"><div class="pch"><b>Goals and counters</b><span>${cnts.length+goals.length||''}</span></div>${gc||'<div class="sm" style="padding:6px 2px">Add a counter to a task or create a savings goal and its progress shows here.</div>'}</div>
   <div class="pc"><div class="pch"><b>Last 17 weeks</b><span>consistency</span></div>${heatHTML()}</div>`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#progress .pbars i').forEach(i=>i.style.height=Math.max(4,i.dataset.h)+'%')));
@@ -3922,7 +3947,7 @@ function renderSettings(){
   const SGI={Appearance:[ni('palette'),''],Reminders:[ni('bell'),''],Tasks:[ni('taskok'),''],Money:[ni('wallet'),''],Security:[ni('lock'),''],'Contest platforms':[ni('trophy'),''],Data:[ni('floppy'),''],Help:[ni('bulb'),'']};
   const grp=(h,x)=>`<div class="sgrp${S.sgo&&S.sgo[h]?' open':''}"><button class="sgh" data-sgt="${h}"><span class="sgic" style="background:${(SGI[h]||['⚙️','#8e8e93'])[1]}">${(SGI[h]||['⚙️'])[0]}</span><span class="sgt">${h}</span><i>›</i></button><div class="sgb"><div class="sgi"><div class="group">${x}</div></div></div></div>`;
   const k=(n,l)=>sw(`data-k="${n}"`,l,S[n]);
-  $('#settings').innerHTML=settingsTop()+
+  $('#settings').innerHTML=settingsTop()+bkStatusHTML()+
     grp('Appearance',seg('theme','Theme',[['auto','Auto'],['dark','Dark'],['light','Light']])+
       `<div class="srow col"><span>Smooth mode</span><div class="seg">${[['auto','Auto'],['on','On'],['off','Off']].map(o=>`<button data-k="perf" data-v="${o[0]}" class="${(S.perf||'auto')===o[0]?'on':''}">${o[1]}</button>`).join('')}</div><small class="sm" style="display:block;margin-top:6px">Turns off blur effects so scrolling stays smooth on slower phones. Auto switches it on for them.</small></div>`+seg('boxStyle','Task box style',[['compact','Compact'],['comfy','Comfortable'],['detail','Detailed']])+seg('addStyle','Add tasks with',[['button','Big + button'],['bar','Input bar']])+k('anim','Animations')+k('haptics','Haptic feedback')+seg('textSize','Text size',[['normal','Normal'],['large','Large'],['xl','Extra large']])+k('leftHand','Left-handed mode')+seg('swipe','Swipe between pages',[['on','On'],['edge','Edges only'],['off','Off']])+k('confirmDel','Ask before deleting'))+
     grp('Reminders',seg('rem','Default reminders for new tasks',OPTS.map(o=>[o[0],SH[o[0]]]),true)+seg('snooze','Snooze length',[[10,'10 min'],[30,'30 min'],[60,'1 hour']])+k('morning','Morning summary')+(S.morning?`<div class="srow"><span>Summary time</span><input class="tin" type="time" data-k="morningTime" value="${S.morningTime}"></div>`:'')+k('weeklyReview','Weekly review (Sunday)')+(S.weeklyReview?`<div class="srow"><span>Review time</span><input class="tin" type="time" data-k="reviewTime" value="${S.reviewTime}"></div>`:'')+btn('notif','Enable notifications'))+
@@ -4371,6 +4396,7 @@ function fillLoan(l){
 function drawLoans(){
   const L=M.loans||[];
   $('#ml-list').innerHTML=L.length?L.map(l=>{const u=loanDue(l),d=u?loanDays(u.date):0;
+    dl+=smEta(g);
     return `<div class="group" style="padding:14px;margin-bottom:10px"><div class="mbt"><span><b>${esc(l.name)}</b></span><em>${(l.paid||[]).length}/${+l.months||0} paid</em></div><div class="pbar" style="margin:8px 0"><i style="width:${pct(loanPaidAmt(l),loanTotal(l))}%;background:var(--blue)"></i></div><div class="sm">Left to repay: <b>${inr(loanLeft(l))}</b>${u?` · Next: ${inr(l.emi)} on ${fmd(ymd(u.date))} (${d<0?'overdue':d===0?'today':'in '+d+(d===1?' day':' days')})`:' · All payments done 🎉'}</div><div class="sm">Total to repay: <b>${inr(loanTotal(l))}</b>${l.rate?' · Interest '+l.rate+'%':''}</div><div class="mini" style="gap:14px;margin-top:8px">${u?`<button data-lp="${l.id}">Pay now</button>`:''}<button data-lo="${l.id}">Folders and spending</button><button data-le="${l.id}">Edit</button></div></div>`}).join(''):emptyBox('🏦','No loans yet','Add a loan to track payments and due dates.','<button class="chipbtn" id="ml-first">Add your first loan</button>');
   $('#ml-fh').textContent=LE?'Edit loan':'Add a loan';
 }
@@ -9176,7 +9202,8 @@ function orbitHTML(){
   const timed=tasks.filter(t=>!t.any&&t.date===td&&/^\d\d:\d\d/.test(t.start||'')).map(t=>({m:(+t.start.slice(0,2))*60+(+t.start.slice(3,5)),s:t.done?'d':(n&&n.t.id===t.id?'n':'p')}));
   const wkd=Array.from({length:7},(_,i)=>{const k=ymd(addDays(now,i-wd));return{d:ds.has(k)&&k!==td,t:k===td}});
   let mleft=0;try{mleft=mCalc(mkey()).remaining+cashBal()}catch(e){}
-  return emberHomeHTML({mleft,dt,od,greet,al,av:(nm||'U')[0],n,done,left,tot,rest,tom,timed,nowMin:now.getHours()*60+now.getMinutes(),sp7,inc,pd,fm,goal,sk,wkd,gl,gp,gh,gk,hn,hd,hl});
+  let free=null;try{if(M.months[mkey()])free=smData(mCalc(mkey()))}catch(e){}
+  return emberHomeHTML({free,mleft,dt,od,greet,al,av:(nm||'U')[0],n,done,left,tot,rest,tom,timed,nowMin:now.getHours()*60+now.getMinutes(),sp7,inc,pd,fm,goal,sk,wkd,gl,gp,gh,gk,hn,hd,hl});
 }
 renderHome=function(){const el=$('#home');if(!el)return;try{ensureMonth();syncCarry(mkey())}catch(e){}try{orbitHome()}catch(e){console.error(e)}};
 document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('[data-nhdone],[data-nhsnooze],[data-nhsearch],[data-nhrefresh]');if(!x)return;e.stopPropagation();
@@ -9547,6 +9574,7 @@ function emberHomeHTML(c){
   const ar=`${c.left} ${c.left===1?'task':'tasks'} left today, ${c.done} of ${c.tot} done. Open tasks`;
   return `<div class="eh-hd"><div><p class="eh-ov">${c.dt}${c.od?` · <button class="eh-od" data-hgo="today">${c.od} overdue</button>`:''}</p><h2>${c.greet}</h2></div><div class="eh-act"><button class="eh-ib nh-rf" data-nhrefresh="1" aria-label="Refresh and check for updates">${ni('refresh')}</button><button class="eh-ib" data-nhsearch="1" aria-label="Search">${ni('search')}</button><button class="eh-ib eh-av" data-hgo="settings" aria-label="Profile">${esc(c.av)}</button></div></div>
 ${al}
+${c.free?`<button class="eh-c eh-free" data-hgo="money" ${st()}><small>Free to spend today</small><b>${inr(c.free.day)}</b><span>${inr(c.free.free)} free to use this month</span></button>`:''}
 <button class="eh-c eh-hero" data-hgo="today" aria-label="${ar}" ${st()}><span class="eh-ht"><span>Your day</span><span><b>${c.done}</b> of ${c.tot} done</span></span>${dial}<span class="eh-cnt"><b data-cnt="${c.left}" data-f="n">${c.left}</b><small>${c.left?'left today':'all clear'}</small></span></button>
 ${next}
 <button class="eh-c eh-ntwrap" data-ntwrap="1" ${st()}><b>Night wrap</b><small>Your day in 30 seconds</small></button>
@@ -10296,10 +10324,62 @@ $('#money').addEventListener('click',e=>{
 });
 /* reuse the buttons the app already has for these panels */
 function openSheetFor(ma){const b=document.querySelector(`#money [data-ma="${ma==='recur'?'recur':ma}"]`);if(b)b.click();else{M8.pg='p';renderMoney()}}
+/* ===== stats views, backup status, goal finish dates ===== */
+let ST={v:'w',sel:''};
+function stBars(){
+  const now=new Date(),L=loadLog(),count=f=>L.filter(x=>f(x.d)).length;
+  if(ST.v==='y')return Array.from({length:12},(_,i)=>{const d=new Date(now.getFullYear(),now.getMonth()-11+i,1),k=ymd(d).slice(0,7);return{k,l:d.toLocaleDateString('en-IN',{month:'narrow'}),n:count(x=>x.slice(0,7)===k)}});
+  const len=ST.v==='w'?7:30;
+  return Array.from({length:len},(_,i)=>{const d=addDays(now,i-len+1),k=ymd(d);return{k,l:ST.v==='w'?d.toLocaleDateString('en-IN',{weekday:'narrow'}):(i%5===4?String(d.getDate()):''),n:count(x=>x===k)}});
+}
+function stInsight(){
+  const L=loadLog();if(L.length<5)return'Finish a few more tasks and your patterns will show here.';
+  const days=[0,0,0,0,0,0,0];L.forEach(x=>days[new Date(x.d+'T00:00:00').getDay()]++);
+  const best=days.indexOf(Math.max(...days));
+  return`You finish the most tasks on ${['Sundays','Mondays','Tuesdays','Wednesdays','Thursdays','Fridays','Saturdays'][best]}.`;
+}
+function stHTML(){
+  const B=stBars(),mx=Math.max(1,...B.map(x=>x.n)),total=sum(B,x=>x.n),goal=+S.weekGoal||20,done=weekStats(mondayOf(new Date())).done;
+  let detail='Tap a bar to see that day';
+  const s=B.find(x=>x.k===ST.sel);
+  if(s){
+    const ids=loadLog().filter(x=>x.d.startsWith(s.k)).map(x=>x.id),names=[...new Set(ids)].map(id=>(tasks.find(t=>t.id===id)||{}).title).filter(Boolean).slice(0,5);
+    const spent=sum(M.tx.filter(t=>t.date.startsWith(s.k)&&t.kind!=='inc'&&!t.mv),t=>+t.amt)+sum(cashLog().filter(e=>e.date.startsWith(s.k)&&e.amt<0&&!e.mv),e=>-e.amt);
+    const when=new Date((s.k.length===7?s.k+'-01':s.k)+'T00:00:00').toLocaleDateString('en-IN',s.k.length===7?{month:'long'}:{day:'numeric',month:'short'});
+    detail=`<b>${when}: ${s.n} done · ${inr(spent)} spent</b>${names.map(n=>`<br>✓ ${esc(n)}`).join('')}`;
+  }
+  return`<div class="pc st-in"><b>${stInsight()}</b></div>
+<div class="pc"><div class="seg st-seg">${[['w','Week'],['m','Month'],['y','Year']].map(x=>`<button data-st="v|${x[0]}" class="${ST.v===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>
+<div class="pch"><b>Tasks done</b><span>${total}</span></div>
+<div class="st-bars">${B.map(x=>`<button data-st="d|${x.k}" class="${x.k===ST.sel?'on':''}" aria-label="${x.k}: ${x.n} done"><i style="height:${Math.round(x.n/mx*100)}%"></i><small>${x.l}</small></button>`).join('')}</div>
+<p class="st-det">${detail}</p></div>
+<button class="pc st-goal" data-st="goal"><span class="pch"><b>Weekly goal</b><span>${done} / ${goal}${done>=goal?' ✓':''}</span></span><span class="pgb"><i style="width:${Math.min(100,done/goal*100)}%"></i></span></button>`;
+}
+$('#progress').addEventListener('click',async e=>{
+  const el=e.target.closest('[data-st]');if(!el)return;const[a,v]=el.dataset.st.split('|');
+  if(a==='v'){ST={v,sel:''}}else if(a==='d')ST.sel=v;
+  else{const n=parseInt(await tfPrompt('How many tasks do you want to finish each week?',String(+S.weekGoal||20)),10);if(!(n>0))return;S.weekGoal=n;saveS()}
+  const y=window.scrollY;renderProgress();window.scrollTo(0,y);
+});
+function bkStatusHTML(){
+  return`<div class="bk-st"><span><b>Backup</b><small>${S.lastBackup?'Last saved '+agoTxt(S.lastBackup):'Never backed up'}</small></span><button data-bkst="1">Back up now</button></div>`;
+}
+$('#settings').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-bkst]');if(!b)return;b.disabled=true;b.textContent='Backing up…';
+  const ok=await doBackupNow();flash(ok?'Backup saved ✓':'Could not back up: '+(S.lastBackupErr||'try again'));renderSettings();
+});
+/* finish date from the pace since tracking began */
+function smEta(g){
+  const sv=+g.saved||0;if(!g.t0){g.t0=ymd(new Date());g.s0=sv;saveM();return''}
+  const days=Math.round((new Date(ymd(new Date())+'T00:00:00')-new Date(g.t0+'T00:00:00'))/864e5),gain=sv-(+g.s0||0),left=g.target-sv;
+  if(days<7||gain<=0||left<=0)return'';
+  const d=addDays(new Date(),Math.ceil(left/(gain/days)));
+  return d.getFullYear()>new Date().getFullYear()+10?'':' · at this pace '+d.toLocaleDateString('en-IN',{month:'short',year:'numeric'});
+}
 </script>
 <script>
 (function(){
-  var BV='2026.12.17.47';window.__BV=BV;
+  var BV='2026.12.17.49';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
