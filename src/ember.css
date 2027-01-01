@@ -860,3 +860,4 @@ html body #progress .st-bars button.on i{background:#565fa0}
 .st-bars i u{width:5px;height:6px;border-radius:1px;background:#ffd66b;text-decoration:none;flex:none}
 html body #progress .st-bars small{color:#c9cdf0}
 .mg-chip,.mg-chip:active{opacity:1!important}
+html body #money button.mg-chip{color:var(--bg)!important;-webkit-text-fill-color:var(--bg);background:var(--txt)}

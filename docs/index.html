@@ -17,8 +17,8 @@ html[data-nat] #splash{display:none!important}
 </style>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
-<!--var BV='2026.12.17.55'-->
-<meta name="app-version" content="2026.12.17.55">
+<!--var BV='2026.12.17.58'-->
+<meta name="app-version" content="2026.12.17.58">
 <script>try{var __o=JSON.parse(localStorage.getItem('taskflow.ota')||'null'),__m=document.querySelector('meta[name=app-version]');if(__o&&__m&&__o.v>__m.content){document.documentElement.classList.add('otaw');setTimeout(function(){document.documentElement.classList.remove('otaw')},3500)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
@@ -2626,6 +2626,7 @@ html body #progress .st-bars button.on i{background:#565fa0}
 .st-bars i u{width:5px;height:6px;border-radius:1px;background:#ffd66b;text-decoration:none;flex:none}
 html body #progress .st-bars small{color:#c9cdf0}
 .mg-chip,.mg-chip:active{opacity:1!important}
+html body #money button.mg-chip{color:var(--bg)!important;-webkit-text-fill-color:var(--bg);background:var(--txt)}
 </style>
 </head>
 <body class="v8">
@@ -10479,7 +10480,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#progress'))shown=''
 </script>
 <script>
 (function(){
-  var BV='2026.12.17.55';window.__BV=BV;
+  var BV='2026.12.17.58';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
