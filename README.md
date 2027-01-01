@@ -31,32 +31,19 @@ The first line becomes a task, the second an expense, the third a task with a re
 
 <table>
   <tr>
-    <td width="25%"><a href="screenshots/1-intro.png"><img src="screenshots/1-intro.png" alt="TaskFlow home screen" width="100%"></a></td>
-    <td width="25%"><a href="screenshots/2-smart-add.png"><img src="screenshots/2-smart-add.png" alt="Smart Add with natural-language entry" width="100%"></a></td>
-    <td width="25%"><a href="screenshots/3-smart-search.png"><img src="screenshots/3-smart-search.png" alt="Smart Search answering a spending question" width="100%"></a></td>
-    <td width="25%"><a href="screenshots/4-money.png"><img src="screenshots/4-money.png" alt="Money overview and budget folders" width="100%"></a></td>
+    <td width="25%"><a href="Screenshots/1-intro.png"><img src="Screenshots/1-intro.png" alt="TaskFlow home screen" width="100%"></a></td>
+    <td width="25%"><a href="Screenshots/2-smart-add.png"><img src="Screenshots/2-smart-add.png" alt="Smart Add with natural-language entry" width="100%"></a></td>
+    <td width="25%"><a href="Screenshots/3-smart-search.png"><img src="Screenshots/3-smart-search.png" alt="Smart Search answering a spending question" width="100%"></a></td>
+    <td width="25%"><a href="Screenshots/4-money.png"><img src="Screenshots/4-money.png" alt="Money overview and budget folders" width="100%"></a></td>
   </tr>
   <tr>
-    <td width="25%"><a href="screenshots/5-wallet.png"><img src="screenshots/5-wallet.png" alt="Wallet with sample cards" width="100%"></a></td>
-    <td width="25%"><a href="screenshots/6-notes-remember.png"><img src="screenshots/6-notes-remember.png" alt="Notepad and Remember" width="100%"></a></td>
-    <td width="25%"><a href="screenshots/7-progress.png"><img src="screenshots/7-progress.png" alt="Progress charts and Night wrap" width="100%"></a></td>
-    <td width="25%"><a href="screenshots/8-security.png"><img src="screenshots/8-security.png" alt="Security and privacy" width="100%"></a></td>
+    <td width="25%"><a href="Screenshots/5-wallet.png"><img src="Screenshots/5-wallet.png" alt="Wallet with sample cards" width="100%"></a></td>
+    <td width="25%"><a href="Screenshots/6-notes-remember.png"><img src="Screenshots/6-notes-remember.png" alt="Notepad and Remember" width="100%"></a></td>
+    <td width="25%"><a href="Screenshots/7-progress.png"><img src="Screenshots/7-progress.png" alt="Progress charts and Night wrap" width="100%"></a></td>
+    <td width="25%"><a href="Screenshots/8-security.png"><img src="Screenshots/8-security.png" alt="Security and privacy" width="100%"></a></td>
   </tr>
 </table>
 
-
-## Screenshots
-
-<p>
-  <img src="screenshots/1-intro.png" width="24%" alt="Home">
-  <img src="screenshots/2-smart-add.png" width="24%" alt="Smart Add">
-  <img src="screenshots/3-smart-search.png" width="24%" alt="Smart Search">
-  <img src="screenshots/4-money.png" width="24%" alt="Money">
-  <img src="screenshots/5-wallet.png" width="24%" alt="Wallet">
-  <img src="screenshots/6-notes-remember.png" width="24%" alt="Notepad and Remember">
-  <img src="screenshots/7-progress.png" width="24%" alt="Progress">
-  <img src="screenshots/8-security.png" width="24%" alt="Security">
-</p> 
 ## Highlights
 
 ### Tasks and your day
