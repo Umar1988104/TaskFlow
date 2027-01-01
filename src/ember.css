@@ -890,3 +890,6 @@ html body #money button.mg-chip{color:var(--bg)!important;-webkit-text-fill-colo
 .nd-road canvas{height:100%;width:100%;max-width:56.25vh;object-fit:contain;touch-action:none}
 #ndrive .nd-road button{position:absolute;bottom:14px;right:14px;width:48px}
 .eh-garden>i{font-style:normal;font-size:30px}
+
+.nd-cars i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.nd-road canvas{background:#03050f}
