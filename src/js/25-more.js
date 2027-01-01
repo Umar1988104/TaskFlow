@@ -25,7 +25,7 @@ function stHTML(){
   return`<div class="pc st-in"><b>${stInsight()}</b></div>
 <div class="pc"><div class="seg st-seg">${[['w','Week'],['m','Month'],['y','Year']].map(x=>`<button data-st="v|${x[0]}" class="${ST.v===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>
 <div class="pch"><b>Tasks done</b><span>${total}</span></div>
-<div class="st-bars">${B.map(x=>`<button data-st="d|${x.k}" class="${x.k===ST.sel?'on':''}" aria-label="${x.k}: ${x.n} done"><i style="height:${Math.round(x.n/mx*100)}%"></i><small>${x.l}</small></button>`).join('')}</div>
+<div class="st-bars">${B.map(x=>`<button data-st="d|${x.k}" class="${x.k===ST.sel?'on':''}" aria-label="${x.k}: ${x.n} done"><i style="height:${18+Math.round(x.n/mx*82)}%">${'<u></u>'.repeat(Math.min(x.n,ST.v==='w'?14:8))}</i><small>${x.l}</small></button>`).join('')}</div>
 <p class="st-det">${detail}</p></div>
 <button class="pc st-goal" data-st="goal"><span class="pch"><b>Weekly goal</b><span>${done} / ${goal}${done>=goal?' ✓':''}</span></span><span class="pgb"><i style="width:${Math.min(100,done/goal*100)}%"></i></span></button>`;
 }

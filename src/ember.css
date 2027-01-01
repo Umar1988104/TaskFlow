@@ -845,3 +845,18 @@ html body button.st-goal{display:block;width:100%;text-align:left;color:var(--tx
 .bk-st button{min-height:44px;padding:0 16px;border-radius:99px;background:var(--em-grad-on);color:#fff;font-weight:600}
 html body #settings .sgrp{border-radius:18px;margin-bottom:8px;overflow:hidden}
 html body #settings .srow{min-height:48px}
+
+/* receipt print */
+.wv-card.rcpt{border-bottom:2px dashed var(--sub)}
+/* magnet assign */
+.mg-chip{display:block;margin:0 auto 12px;min-height:44px;padding:0 18px;border-radius:99px;background:var(--txt);color:var(--bg);font-weight:600;touch-action:none;position:relative;z-index:5}
+.mg-chip.go{box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.wv-env button{transition:transform .18s}
+.wv-env button.mg-pull{transform:scale(1.07);outline:2px solid var(--em-e2)}
+/* skyline */
+html body #progress .st-bars{height:170px;padding:12px 10px 8px;border-radius:18px;background:linear-gradient(#10132a,#252a52);align-items:stretch}
+html body #progress .st-bars i{display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:3px;padding:5px 1px;overflow:hidden;opacity:1;background:#3a4170;border-radius:5px 5px 1px 1px;transform-origin:bottom;box-sizing:border-box}
+html body #progress .st-bars button.on i{background:#565fa0}
+.st-bars i u{width:5px;height:6px;border-radius:1px;background:#ffd66b;text-decoration:none;flex:none}
+html body #progress .st-bars small{color:#c9cdf0}
+.mg-chip,.mg-chip:active{opacity:1!important}

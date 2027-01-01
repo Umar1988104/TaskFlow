@@ -17,8 +17,8 @@ html[data-nat] #splash{display:none!important}
 </style>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
-<!--var BV='2026.12.17.51'-->
-<meta name="app-version" content="2026.12.17.51">
+<!--var BV='2026.12.17.55'-->
+<meta name="app-version" content="2026.12.17.55">
 <script>try{var __o=JSON.parse(localStorage.getItem('taskflow.ota')||'null'),__m=document.querySelector('meta[name=app-version]');if(__o&&__m&&__o.v>__m.content){document.documentElement.classList.add('otaw');setTimeout(function(){document.documentElement.classList.remove('otaw')},3500)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
@@ -2611,6 +2611,21 @@ html body button.st-goal{display:block;width:100%;text-align:left;color:var(--tx
 .bk-st button{min-height:44px;padding:0 16px;border-radius:99px;background:var(--em-grad-on);color:#fff;font-weight:600}
 html body #settings .sgrp{border-radius:18px;margin-bottom:8px;overflow:hidden}
 html body #settings .srow{min-height:48px}
+
+/* receipt print */
+.wv-card.rcpt{border-bottom:2px dashed var(--sub)}
+/* magnet assign */
+.mg-chip{display:block;margin:0 auto 12px;min-height:44px;padding:0 18px;border-radius:99px;background:var(--txt);color:var(--bg);font-weight:600;touch-action:none;position:relative;z-index:5}
+.mg-chip.go{box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.wv-env button{transition:transform .18s}
+.wv-env button.mg-pull{transform:scale(1.07);outline:2px solid var(--em-e2)}
+/* skyline */
+html body #progress .st-bars{height:170px;padding:12px 10px 8px;border-radius:18px;background:linear-gradient(#10132a,#252a52);align-items:stretch}
+html body #progress .st-bars i{display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:3px;padding:5px 1px;overflow:hidden;opacity:1;background:#3a4170;border-radius:5px 5px 1px 1px;transform-origin:bottom;box-sizing:border-box}
+html body #progress .st-bars button.on i{background:#565fa0}
+.st-bars i u{width:5px;height:6px;border-radius:1px;background:#ffd66b;text-decoration:none;flex:none}
+html body #progress .st-bars small{color:#c9cdf0}
+.mg-chip,.mg-chip:active{opacity:1!important}
 </style>
 </head>
 <body class="v8">
@@ -10377,7 +10392,7 @@ function stHTML(){
   return`<div class="pc st-in"><b>${stInsight()}</b></div>
 <div class="pc"><div class="seg st-seg">${[['w','Week'],['m','Month'],['y','Year']].map(x=>`<button data-st="v|${x[0]}" class="${ST.v===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>
 <div class="pch"><b>Tasks done</b><span>${total}</span></div>
-<div class="st-bars">${B.map(x=>`<button data-st="d|${x.k}" class="${x.k===ST.sel?'on':''}" aria-label="${x.k}: ${x.n} done"><i style="height:${Math.round(x.n/mx*100)}%"></i><small>${x.l}</small></button>`).join('')}</div>
+<div class="st-bars">${B.map(x=>`<button data-st="d|${x.k}" class="${x.k===ST.sel?'on':''}" aria-label="${x.k}: ${x.n} done"><i style="height:${18+Math.round(x.n/mx*82)}%">${'<u></u>'.repeat(Math.min(x.n,ST.v==='w'?14:8))}</i><small>${x.l}</small></button>`).join('')}</div>
 <p class="st-det">${detail}</p></div>
 <button class="pc st-goal" data-st="goal"><span class="pch"><b>Weekly goal</b><span>${done} / ${goal}${done>=goal?' ✓':''}</span></span><span class="pgb"><i style="width:${Math.min(100,done/goal*100)}%"></i></span></button>`;
 }
@@ -10402,10 +10417,69 @@ function smEta(g){
   const d=addDays(new Date(),Math.ceil(left/(gain/days)));
   return d.getFullYear()>new Date().getFullYear()+10?'':' · at this pace '+d.toLocaleDateString('en-IN',{month:'short',year:'numeric'});
 }
+/* ===== three live touches: receipt print, magnet assign, skyline ===== */
+{
+const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||document.body.classList.contains('noanim');
+const money=$('#money'),prog=$('#progress');
+
+/* receipt print: an entry seen for the first time slides out like paper */
+const seen=new Set(M.tx.map(t=>t.id).concat(cashLog().map(e=>e.id)));
+const print=()=>{
+  money.querySelectorAll('.wv-a .wv-card[data-tx],.wv-a .wv-card[data-ced]').forEach(el=>{
+    const id=el.dataset.tx||el.dataset.ced;if(seen.has(id)||!el.offsetParent)return;seen.add(id);
+    if(still())return;
+    el.classList.add('rcpt');
+    el.animate([{clipPath:'inset(0 0 100% 0)',transform:'translateY(-22px)'},{clipPath:'inset(0 0 45% 0)',transform:'translateY(-10px)',offset:.4},{clipPath:'inset(0 0 40% 0)',transform:'translateY(-9px)',offset:.52},{clipPath:'inset(0 0 0 0)',transform:'none'}],{duration:900,easing:'ease-out'});
+    setTimeout(()=>el.classList.remove('rcpt'),2200);
+  });
+};
+
+/* magnet assign: drag the unassigned money onto a folder */
+const chip=()=>{
+  const env=money.querySelector('.wv-p .wv-env');if(!env||money.querySelector('.mg-chip')||!M.months[mSel])return;
+  const c=mCalc(mSel),un=Math.floor(c.income-sum(c.bs,x=>x.al));
+  if(un<1||c.mo.locked||!c.bs.length)return;
+  const b=document.createElement('button');b.className='mg-chip';b.dataset.noswipe='';b.textContent=`${inr(un)} · drag onto a folder`;
+  env.before(b);
+  let from=null,over=null;
+  const mark=t=>{if(over===t)return;if(over)over.classList.remove('mg-pull');over=t;if(t){t.classList.add('mg-pull');buzz(8)}};
+  const home=()=>{mark(null);from=null;b.style.transform=''};
+  b.addEventListener('pointerdown',e=>{from={x:e.clientX,y:e.clientY};b.setPointerCapture(e.pointerId);b.classList.add('go')});
+  b.addEventListener('pointermove',e=>{
+    if(!from)return;let dx=e.clientX-from.x,dy=e.clientY-from.y;
+    const t=[...env.querySelectorAll('button')].find(f=>{const r=f.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom})||null;
+    mark(t);
+    if(t){const r=t.getBoundingClientRect(),q=b.getBoundingClientRect();b.dataset.tx0=dx;const m=new DOMMatrix(b.style.transform);dx+=((r.left+r.width/2)-(q.left-m.m41+q.width/2)-dx)*.6;dy+=((r.bottom-6)-(q.top-m.m42+q.height/2)-dy)*.6}
+    b.style.transform=`translate(${dx}px,${dy}px) scale(${t?.62:1})`;
+  });
+  b.addEventListener('pointercancel',()=>{b.classList.remove('go');home()});
+  b.addEventListener('pointerup',async()=>{
+    b.classList.remove('go');const t=over;if(!t){home();return}
+    const id=t.dataset.bk,k=mSel,name=(M.buckets.find(x=>x.id===id)||{}).name;
+    const v=await tfPrompt(`How much for ${name}? (up to ${inr(un)})`,String(un));
+    home();const n=Math.min(un,Math.round(+v*100)/100);if(!(n>0))return;
+    allocAdj(id,k,n);saveM();renderMoney();
+    const f=money.querySelector(`.wv-env button[data-bk="${id}"]`);
+    if(f&&!still()){f.animate([{transform:'scale(1.08)'},{transform:'scale(.96)'},{transform:'none'}],{duration:420});
+      const ring=money.querySelector('.wv-p svg');if(ring)ring.animate([{transform:'rotate(-40deg) scale(.9)',opacity:.4},{transform:'none',opacity:1}],{duration:600,easing:'cubic-bezier(.2,1.3,.4,1)'})}
+    flash(`${inr(n)} added to ${name}`,'Undo',()=>{allocAdj(id,k,-n);saveM();renderMoney()});
+  });
+};
+new MutationObserver(()=>{chip();print()}).observe(money,{childList:true,subtree:true,attributes:true,attributeFilter:['data-mpg']});
+
+/* skyline: buildings rise when Stats opens or the view changes */
+let shown='';
+const io=new IntersectionObserver(es=>es.forEach(en=>{
+  if(!en.isIntersecting)return;io.unobserve(en.target);if(shown===ST.v)return;shown=ST.v;if(still())return;
+  en.target.querySelectorAll('i').forEach((el,i)=>el.animate([{transform:'scaleY(0)'},{transform:'scaleY(1.06)',offset:.8},{transform:'none'}],{duration:600,delay:i*(ST.v==='m'?18:70),easing:'ease-out',fill:'backwards'}));
+}),{threshold:.3});
+new MutationObserver(()=>{const s=prog.querySelector('.st-bars');if(s)io.observe(s)}).observe(prog,{childList:true});
+document.addEventListener('click',e=>{if(!e.target.closest('#progress'))shown=''},true);
+}
 </script>
 <script>
 (function(){
-  var BV='2026.12.17.51';window.__BV=BV;
+  var BV='2026.12.17.55';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
