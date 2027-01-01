@@ -121,7 +121,7 @@ function orbitHTML(){
   const goal=+S.focusGoal||60;let fl=[];try{fl=jget('tf_focuslog',[])}catch(e){}
   const f7=d7.map(k=>fl.filter(x=>x.d===k).reduce((a,x)=>a+(+x.min||0),0)),fm=f7[6],mxf=Math.max(goal,...f7),fb=f7.map((v,i)=>`<i class="${i===6?'t':''}" style="height:${Math.max(8,Math.round(v/mxf*100))}%"></i>`).join('');
   let hn=0,hd=0,hdots='',hl=[];try{const a=jget('tf_habits',[]),dn=h=>(h.d||[]).includes(td);hn=a.length;hd=a.filter(dn).length;hl=a.slice(0,6).map(dn);hdots=a.slice(0,6).map(h=>`<i style="width:18px;height:18px;border-radius:50%;${dn(h)?'background:var(--blue)':'border:1.5px solid var(--sep)'}"></i>`).join('')}catch(e){}
-  let gl=1,gp=0,gh=false;try{const g=gdLoad();gl=g.lv||1;const P=g.plant,sp=P&&GSP[P.sp];gh=!!P;gp=P&&sp?Math.min(1,P.gp/sp.need):0}catch(e){}
+  let gl=1,gp=0,gh=false;
   let sk=0;try{sk=stats().streak}catch(e){}
   const raw=(S.name||'').trim().split(' ')[0],nm=raw?raw[0].toUpperCase()+raw.slice(1).toLowerCase():'',h=now.getHours();
   const greet=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(nm?', '+esc(nm):''),dt=now.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'long'});

@@ -43,7 +43,7 @@ ${next}
 </div>
 <div class="eh-c eh-today" ${st()}><div class="eh-th"><b>Today <span>· ${c.left} left</span></b><button class="eh-link" data-hgo="today">See all</button></div>${rows}</div>
 <div class="eh-pair">
-<button class="eh-c eh-garden" data-hgd="1" ${st()}><svg viewBox="0 0 70 46" width="52" height="40" aria-hidden="true"><g style="transform-origin:35px 46px;animation:nhsway 3s ease-in-out infinite alternate"><g transform="translate(35 46) scale(${c.gk.toFixed(2)}) translate(-35 -46)"><path d="M35 46V14" stroke="var(--mint)" stroke-width="3" stroke-linecap="round"/><path d="M35 26c0-8 6-12 15-12 0 8-6 12-15 12zM35 34c0-6-5-9-13-9 0 6 5 9 13 9z" fill="var(--mint)"/></g></g></svg><span><small>Garden · Lv ${c.gl}</small><b>${c.gh?Math.round(c.gp*100)+'%':'Plant a seed'}</b></span></button>
+<button class="eh-c eh-garden" data-brxopen="1" ${st()}><i aria-hidden="true">🔐</i><span><small>Breach · ${brxRank(brxLoad().xp)}</small><b>${brxPower(brxLoad()).keys} keys</b></span></button>
 <button class="eh-c eh-habits" data-hx="hb" ${st()}><small>Habits${c.hn?' · '+c.hd+' of '+c.hn:''}</small>${c.hn?`<span class="eh-hd2" aria-hidden="true">${hab}</span>`:'<b class="eh-sub">Tap to add habits</b>'}</button>
 </div>
 <div class="eh-q" ${st()}>${Q('data-hgo="notes"','notes','Notes')}${Q('data-hgo="wallet"','wallet','Wallet')}${Q('data-hgo="remember"','mark','Saved')}${Q('data-hq="cal"','cal','Calendar')}${Q('data-hgo="progress"','chart','Stats')}</div>`;
