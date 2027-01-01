@@ -24,11 +24,17 @@ The first line becomes a task, the second an expense, the third a task with a re
 - **Ask TaskFlow**: type a question such as "how much did I spend on food this week" or "what is due tomorrow" and get an answer from your own data
 
 ### Money
-- Monthly budgets, accounts, income and spending folders, with plain-text entry ("chai 20")
-- Recurring bills, EMI and loans, split bills, and a lend/borrow (udhar) ledger with due dates and partial payments
-- Itemized plans, folder comparison with last month, low-balance warnings and a month-end forecast
-- A recap and a shareable **Wrapped** for every finished month
-- CSV export, hide-amounts option
+- **Money left = online + cash**, with cash history of its own
+- **Free to use** sets aside bills still due, savings folders and goal money, and shows a daily amount
+- **One thing to do**: cover an overspent folder, pay a due bill or assign spare money
+- **Activity**: a day ribbon you can drag, a timeline, folder filters, swipe to edit or delete, and one-tap repeat of usual expenses
+- **Plan**: envelope folders, drag money onto a folder, copy last month, hold and drag to reorder, merge similar folders, savings goals with an estimated finish
+- Accounts, recurring bills, subscriptions, EMI and loans, split bills, an udhar ledger, reports, CSV export and hide amounts
+- A recap and a shareable **Wrapped** for every finished month, cash included
+
+### Stats and reflection
+- Week, Month and Year skyline charts you can tap, a plain-language insight and a weekly goal
+- **Night wrap**: swipe through what you did, what you spent, what is left and tomorrow's first task
 
 ### Notes, Wallet and Remember
 - Notepad with real checklists, colours, labels, pinning, archive, a 7-day Trash and a drag-around corkboard
@@ -36,7 +42,8 @@ The first line becomes a task, the second an expense, the third a task with a re
 - **Remember**: a saved-messages chat with yourself. Type or paste a message or link, search, filter and pin it. Share text, links and pictures into TaskFlow from other apps, then turn any message into a task, note, expense or event
 
 ### Look and feel
-- One-screen Home with Next up, money today and a streak ring
+- A calm Home: a day dial (swipe its centre for free money), a sky tint that follows the time of day, Next up, spent and left
+- A bottom bar where the selected tab jumps as a bouncing bubble
 - A central + button to add a task, expense, income, note or card scan from anywhere
 - Theme packs, accent colours, Simple and Full modes, and an iOS-style profile editor
 - **Smooth mode** removes blur effects on slower phones (Auto by default)
@@ -62,7 +69,7 @@ Your phone's own Google backup, if you have it switched on in phone settings, ma
 
 ## Run the web app
 
-The app is a static site in `docs/`. There is no compile step. Serve the folder locally (service workers need `localhost` or HTTPS):
+The app is a static site in `docs/`. It is built from `src/`: edit the files there, run `node build.js`, and it writes `docs/index.html`. Serve the folder locally (service workers need `localhost` or HTTPS):
 
 ```bash
 cd docs
@@ -124,8 +131,10 @@ Automatic JSON backups can be saved under `Documents/TaskFlow` on Android. The a
 
 ```text
 .
+├── src/                       # Source: template, styles and js/ modules
+├── build.js                   # Builds docs/index.html from src/
 ├── docs/
-│   ├── index.html             # App UI, styles and application logic
+│   ├── index.html             # Built app (do not edit by hand)
 │   ├── manifest.webmanifest   # Installable web app metadata
 │   ├── sw.js                  # Offline app cache
 │   └── icon-*.png             # PWA icons
@@ -139,7 +148,7 @@ Automatic JSON backups can be saved under `Documents/TaskFlow` on Android. The a
 
 ## Technology
 
-Vanilla HTML, CSS and JavaScript in a single application file, `localStorage` and IndexedDB for data, a service worker for offline web use, and Capacitor 8 with the Local Notifications and Filesystem plugins for Android. There is no frontend framework and no checked-in Android project: GitHub Actions creates and builds the native wrapper.
+Vanilla HTML, CSS and JavaScript, built into a single application file, `localStorage` and IndexedDB for data, a service worker for offline web use, and Capacitor 8 with the Local Notifications and Filesystem plugins for Android. There is no frontend framework and no checked-in Android project: GitHub Actions creates and builds the native wrapper.
 
 ## Privacy in one line
 
