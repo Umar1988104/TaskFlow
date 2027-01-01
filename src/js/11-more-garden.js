@@ -18,7 +18,7 @@ function hubDraw(){
     ${tile(3,'remember',ic('inbox'),'Remember',rm?rm+' to sort':'All sorted',rm>0?(rm>99?'99+':rm):0)}
     ${tile(4,'notes',ic('note'),'Notepad',nn?nn+(nn===1?' note':' notes'):'Write down')}
     ${tile(5,'progress',ic('chart'),'Progress',st?st+'-day streak':'Start a streak')}
-    ${tile(6,'breach',ic('lock'),'Breach','Crack the vault','','g')}
+    ${tile(6,'drive','🚗','Night Drive','Build and race','','g')}
     ${tile(7,'srch',ic('search'),'Search','Everything')}
   </div>
   ${wd?`<button class="ehb-x hbi" style="--i:8" data-hb="widgets">${GR}<b>Home extras</b></button>`:''}
@@ -30,7 +30,7 @@ $('#hub').addEventListener('click',e=>{
   const b=e.target.closest('[data-hb]');if(!b)return;buzz(6);const k=b.dataset.hb;
   if(k==='srch'){closeTop();setTimeout(()=>$('#sbtn').click(),320);return}
   if(k==='widgets'){openSheet('more8');return}
-  if(k==='breach'){closeTop();setTimeout(openBreach,330);return}
+  if(k==='drive'){closeTop();setTimeout(ndOpen,330);return}
   closeAll();setTimeout(()=>setTab(k),340);
 });
 
@@ -449,13 +449,13 @@ var hxLast=0;
 
 /* ===== v22: your smart card ===== */
 var UC={f:+(S.ucf||0)%3,contact:false};
-const ucFaces=['Identity','Stats','Breach'];
+const ucFaces=['Identity','Stats','Drive'];
 function ucFace(i){
   const p=pfd(),r=rsGet(),nm=(S.name||'').trim()||'Your name';
   if(i===0){
     const e=r.edu[0],sub=e?[e.d,e.s].filter(Boolean).join(' · '):[p.course,p.college].filter(Boolean).join(' · ')||'Add your details in Profile';
     const lk=r.links.filter(x=>rsHref(x.u)).slice(0,4);
-    return '<div class="uc-top"><span>TaskFlow</span><em>'+brxRank(brxLoad().xp)+'</em></div><div class="uc-id">'+avHTML('avt')+'<div><b>'+esc(nm)+'</b><span>'+esc(sub)+'</span></div></div>'
+    return '<div class="uc-top"><span>TaskFlow</span><em></em></div><div class="uc-id">'+avHTML('avt')+'<div><b>'+esc(nm)+'</b><span>'+esc(sub)+'</span></div></div>'
       +'<div class="uc-ct">'+(p.email?'<span>'+esc(p.email)+'</span>':'')+(p.phone?'<span>+91 '+esc(p.phone)+'</span>':'')+'</div>'
       +(lk.length?'<div class="uc-lk">'+lk.map(x=>'<i>'+esc(x.l||rsShow(x.u))+'</i>').join('')+'</div>':'');
   }
@@ -463,8 +463,8 @@ function ucFace(i){
     const t=stats(),mx=Math.max(1,...t.w.map(x=>x.c)),open=tasks.filter(x=>!x.done).length;
     return '<div class="uc-top"><span>This week</span><em>'+esc(nm.split(' ')[0])+'</em></div><div class="uc-g4"><div><b>🔥 '+t.streak+'</b><small>Day streak</small></div><div><b>'+t.week+'</b><small>Done this week</small></div><div><b>'+t.ok+'</b><small>On time</small></div><div><b>'+open+'</b><small>Open tasks</small></div></div><div class="uc-bars">'+t.w.map(x=>'<i style="height:'+Math.max(8,x.c/mx*100)+'%"></i>').join('')+'</div>';
   }
-  const bx=brxLoad();
-  return '<div class="uc-top"><span>Breach</span><em>'+brxRank(bx.xp)+'</em></div><div class="uc-gd"><i>🔐</i><div><b>'+bx.xp+' XP</b><small>'+bx.wins+' vaults · best streak '+bx.best+'</small></div></div>';
+  const nd=ndLoad();
+  return '<div class="uc-top"><span>Night Drive</span><em>Lv '+(ndLevel(nd.total)+1)+'</em></div><div class="uc-gd"><i>🚗</i><div><b>'+ndCars()[nd.car][0]+'</b><small>'+ndKm(nd.total)+' driven · best '+ndKm(nd.best)+'</small></div></div>';
 }
 function ucPaint(c){c.className='uc-card f'+UC.f;c.innerHTML=ucFace(UC.f)+'<div class="uc-shine"></div>'}
 function ucSet(i){UC.f=(i+3)%3;S.ucf=UC.f;saveS();document.querySelectorAll('.uc-card').forEach(ucPaint);document.querySelectorAll('.uc-dots i').forEach((d,k)=>d.classList.toggle('on',k===UC.f))}
@@ -508,9 +508,9 @@ async function ucImage(){
   c.fillStyle='#fff';c.textBaseline='alphabetic';
   const txt=(t,x,y,sz,wt,al,o)=>{c.font=wt+' '+sz+'px '+F;c.textAlign=al||'left';c.globalAlpha=o||1;c.fillText(t,x,y);c.globalAlpha=1};
   const pill=(t,x,y,bg,fg)=>{c.font='800 30px '+F;const w=c.measureText(t).width+44;c.fillStyle=bg;rr(x,y-38,w,56,28);c.fill();c.fillStyle=fg;c.textAlign='left';c.fillText(t,x+22,y+2);c.fillStyle='#fff';return w+14};
-  txt(['TASKFLOW','THIS WEEK','BREACH'][UC.f],64,100,30,800,'left',.9);
+  txt(['TASKFLOW','THIS WEEK','NIGHT DRIVE'][UC.f],64,100,30,800,'left',.9);
   if(UC.f===0){
-    txt(brxRank(brxLoad().xp),W-64,100,30,800,'right',.9);
+    txt('Lv '+(ndLevel(ndLoad().total)+1),W-64,100,30,800,'right',.9);
     const ax=64,ay=170,ar=96;c.save();c.beginPath();c.arc(ax+ar,ay+ar,ar,0,7);c.clip();
     let im=null;if(p.photo)im=await new Promise(q=>{const i=new Image();i.onload=()=>q(i);i.onerror=()=>q(null);i.src=p.photo});
     if(im)c.drawImage(im,ax,ay,ar*2,ar*2);else{const a=p.av||{},ag=c.createLinearGradient(ax,ay,ax+ar*2,ay+ar*2);ag.addColorStop(0,a.c||'#2f7bff');ag.addColorStop(1,a.c2||a.c||'#6a46ff');c.fillStyle=ag;c.fillRect(ax,ay,ar*2,ar*2);c.fillStyle='#fff';c.font='700 96px '+F;c.textAlign='center';c.fillText(a.k==='emoji'&&a.e?a.e:(nm[0]||'?').toUpperCase(),ax+ar,ay+ar+34)}
@@ -523,8 +523,8 @@ async function ucImage(){
     cells.forEach((q,i)=>{const x=64+(i%2)*500,y=150+Math.floor(i/2)*170;c.fillStyle='rgba(255,255,255,.16)';rr(x,y,452,150,36);c.fill();c.fillStyle='#fff';txt(String(q[0]),x+34,y+82,70,800);txt(q[1],x+34,y+126,28,600,'left',.85)});
     const mx=Math.max(1,...t.w.map(x=>x.c));t.w.forEach((d,i)=>{const bh=Math.max(10,d.c/mx*110);c.fillStyle='rgba(255,255,255,.78)';rr(64+i*146,640-bh,118,bh,12);c.fill()});
   }else{
-    const bx=brxLoad();txt(brxRank(bx.xp),64,260,84,800);txt(bx.xp+' XP',64,320,40,500,'left',.9);
-    [[bx.wins,'Vaults'],[bx.streak,'Streak'],[bx.best,'Best streak']].forEach((q,i)=>{const x=64+i*322;c.fillStyle='rgba(255,255,255,.16)';rr(x,470,296,150,36);c.fill();c.fillStyle='#fff';txt(String(q[0]),x+34,552,70,800);txt(q[1],x+34,594,28,600)});
+    const nd=ndLoad();txt(ndCars()[nd.car][0],64,260,84,800);txt(ndKm(nd.total)+' driven',64,320,40,500,'left',.9);
+    [[ndLevel(nd.total)+1,'Level'],[ndKm(nd.best),'Best run'],[nd.coins,'Coins']].forEach((q,i)=>{const x=64+i*322;c.fillStyle='rgba(255,255,255,.16)';rr(x,470,296,150,36);c.fill();c.fillStyle='#fff';txt(String(q[0]),x+34,552,54,800);txt(q[1],x+34,594,28,600)});
   }
   return cv;
 }

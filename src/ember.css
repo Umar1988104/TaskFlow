@@ -862,31 +862,31 @@ html body #progress .st-bars small{color:#c9cdf0}
 .mg-chip,.mg-chip:active{opacity:1!important}
 html body #money button.mg-chip{color:var(--bg)!important;-webkit-text-fill-color:var(--bg);background:var(--txt)}
 
-/* breach */
-#brx{position:fixed;inset:0;z-index:90;overflow:auto;background:radial-gradient(100% 60% at 50% 0,#123a33,#07090d 70%);color:#e8fff6;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
-.brx-in{max-width:440px;min-height:100%;margin:0 auto;padding:12px 18px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px}
-#brx button{min-height:48px;border-radius:14px;background:#ffffff12;color:#e8fff6;border:1px solid #ffffff1f;font-weight:700}
-#brx button:disabled{opacity:.35}
-.brx-top{display:flex;justify-content:space-between;align-items:center}
-.brx-top b{display:block;font:800 26px ui-monospace,monospace;letter-spacing:6px;color:#4dffb4}
-.brx-top small{opacity:.7}
-.brx-top button{width:48px}
-.brx-st{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
-.brx-st span{background:#ffffff0d;border-radius:12px;padding:8px 0}
-.brx-st b{display:block;font-size:20px;color:#4dffb4}
-.brx-log{flex:1}
-.brx-log p{display:flex;justify-content:space-between;align-items:center;margin:0;padding:6px 14px;border-bottom:1px solid #ffffff12}
-.brx-log code{font:700 20px ui-monospace,monospace;letter-spacing:10px}
-.brx-log i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-left:6px;background:#4dffb4}
-.brx-log i.n{background:#ffc857}
-.brx-msg{margin:0;text-align:center;font-size:14px;line-height:1.5}
-.brx-msg small{opacity:.65}
-.brx-intro{flex:1;display:block;margin:10vh 0 0;text-align:center;font-size:17px;line-height:1.6}
-.brx-slots,.brx-act{display:flex;gap:8px;justify-content:center}
-.brx-slots b{width:46px;height:54px;display:grid;place-items:center;border-radius:12px;border:1px solid #4dffb466;font:800 24px ui-monospace,monospace}
-.brx-slots b.sh{color:#ffc857}
-.brx-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-#brx .brx-pad button{font:800 22px ui-monospace,monospace}
-.brx-act button{flex:1}
-#brx .brx-act .go{background:#4dffb4;color:#04150e;border:0}
+/* night drive */
+#ndrive{position:fixed;inset:0;z-index:90;overflow:auto;background:#070a14;color:#eef2ff;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.nd-in{max-width:440px;margin:0 auto;padding:12px 16px 24px;text-align:center}
+.nd-in p{margin:8px 0;font-size:14px}
+#ndrive button{min-height:46px;border-radius:14px;background:#ffffff14;color:#eef2ff;border:1px solid #ffffff1f;font-weight:700;padding:0 10px}
+#ndrive button:disabled{opacity:.4}
+.nd-top{display:flex;justify-content:space-between;align-items:center;text-align:left}
+.nd-top b{display:block;font-size:22px;letter-spacing:4px;color:#ffd66b}
+.nd-top small,.nd-dim{opacity:.65}
+.nd-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.nd-st span{background:#ffffff0d;border-radius:12px;padding:8px}
+.nd-st b{display:block;font-size:20px;color:#ffd66b}
+.nd-gar{width:100%;max-height:34vh;object-fit:contain;border-radius:20px}
+.nd-cars{display:flex;gap:8px;overflow-x:auto;margin:10px 0;scrollbar-width:none}
+.nd-cars button{flex:none;white-space:nowrap}
+#ndrive .nd-cars button.on{border-color:#ffd66b;color:#ffd66b}
+.nd-bar{height:6px;border-radius:6px;background:#ffffff1a;overflow:hidden}
+.nd-bar i{display:block;height:100%;background:#ffd66b}
+.nd-note{color:#7dffc4;font-weight:700}
+.nd-grid,.nd-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.nd-grid.three{grid-template-columns:repeat(3,1fr)}
+.nd-grid small{display:block;font-weight:400;opacity:.7}
+.nd-in>button{width:100%;margin-top:4px}
+#ndrive .nd-in .go{background:#ffd66b;color:#1a1200;border:0;min-height:56px;font-size:18px}
+.nd-road{position:relative;height:100%;display:flex;justify-content:center;align-items:center}
+.nd-road canvas{height:100%;width:100%;max-width:56.25vh;object-fit:contain;touch-action:none}
+#ndrive .nd-road button{position:absolute;bottom:14px;right:14px;width:48px}
 .eh-garden>i{font-style:normal;font-size:30px}

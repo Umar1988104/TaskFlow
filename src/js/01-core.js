@@ -52,7 +52,7 @@ function applyBackup(j){
     M.recur=M.recur||[];M.moves=M.moves||[];
     saveM()
   }
-  if(j.habits)jset('tf_habits',j.habits);if(j.breach)jset('tf_breach',j.breach);if(j.garden){jset('tf_garden',j.garden);G=null}if(j.focuslog)jset('tf_focuslog',j.focuslog);if(j.events)jset('tf_events',j.events);if(j.rem)jset('tf_rem',j.rem);if(j.settings){const ou=S.otaUrl;S=Object.assign({},DEF,j.settings,(S.pin&&!(j.settings&&j.settings.pin))?{pin:S.pin}:{});S.otaUrl=ou;S.src=Object.assign({},DEF.src,S.src||{});saveS();applyTheme()}
+  if(j.habits)jset('tf_habits',j.habits);if(j.drive)jset('tf_drive',j.drive);if(j.garden){jset('tf_garden',j.garden);G=null}if(j.focuslog)jset('tf_focuslog',j.focuslog);if(j.events)jset('tf_events',j.events);if(j.rem)jset('tf_rem',j.rem);if(j.settings){const ou=S.otaUrl;S=Object.assign({},DEF,j.settings,(S.pin&&!(j.settings&&j.settings.pin))?{pin:S.pin}:{});S.otaUrl=ou;S.src=Object.assign({},DEF.src,S.src||{});saveS();applyTheme()}
   render();renderSettings();
 }
 async function checkEmptyRestore(){
@@ -409,7 +409,7 @@ function reviewAlerts(){
 }
 
 /* ===== backup ===== */
-const backup=full=>JSON.stringify({app:'taskflow',v:7,tasks,log:loadLog(),settings:full?S:Object.assign({},S,{pin:''}),habits:jget('tf_habits',[]),breach:jget('tf_breach',null),garden:jget('tf_garden',null),focuslog:jget('tf_focuslog',[]),events:jget('tf_events',[]),rem:jget('tf_rem',[]),money:M},null,1);
+const backup=full=>JSON.stringify({app:'taskflow',v:7,tasks,log:loadLog(),settings:full?S:Object.assign({},S,{pin:''}),habits:jget('tf_habits',[]),drive:jget('tf_drive',null),garden:jget('tf_garden',null),focuslog:jget('tf_focuslog',[]),events:jget('tf_events',[]),rem:jget('tf_rem',[]),money:M},null,1);
 async function autoBackup(force){
   const fs=FS();if(!fs)return false;
   const td=ymd(new Date());
