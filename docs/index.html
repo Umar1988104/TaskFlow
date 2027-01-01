@@ -17,8 +17,8 @@ html[data-nat] #splash{display:none!important}
 </style>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
-<!--var BV='2026.12.17.43'-->
-<meta name="app-version" content="2026.12.17.43">
+<!--var BV='2026.12.17.44'-->
+<meta name="app-version" content="2026.12.17.44">
 <script>try{var __o=JSON.parse(localStorage.getItem('taskflow.ota')||'null'),__m=document.querySelector('meta[name=app-version]');if(__o&&__m&&__o.v>__m.content){document.documentElement.classList.add('otaw');setTimeout(function(){document.documentElement.classList.remove('otaw')},3500)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
@@ -2535,22 +2535,22 @@ html body #money:not([data-mpg]) .opts .srow{background:var(--card);border-radiu
 html body #money:not([data-mpg]) #mo-inc{font-size:24px;font-weight:700;text-align:right}
 html body #money:not([data-mpg]) .pbtn{background:var(--em-grad-on);color:#fff;border-radius:99px;min-height:52px}
 /* night wrap */
-.eh-nw{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;text-align:left}
-#nw{position:fixed;inset:0;z-index:90;background:#0b0b0f;color:#fff;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
-#nw .nw-x{align-self:flex-end;width:48px;height:48px;margin:8px;color:#fff;font-size:18px}
-.nw-s{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.nw-s section{flex:0 0 100%;scroll-snap-align:center;padding:8px 20px;box-sizing:border-box;display:flex}
-.nw-c{flex:1;min-width:0;overflow:auto;border-radius:32px;padding:32px 24px;background:var(--em-grad-on);display:flex;flex-direction:column;justify-content:center}
-.nw-c small{text-transform:uppercase;letter-spacing:.1em;font-weight:700}
-.nw-c h2{font-size:40px;margin:8px 0 24px;overflow-wrap:anywhere}
-.nw-c p{display:flex;justify-content:space-between;gap:12px;margin:6px 0;font-size:15px}
-.nw-d{display:flex;justify-content:center;gap:6px;padding:16px}
-.nw-d i{width:6px;height:6px;border-radius:6px;background:#555}
-.nw-d i.on{width:20px;background:#fff}
+.eh-ntwrap{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;text-align:left}
+#ntwrap{position:fixed;inset:0;z-index:90;background:#0b0b0f;color:#fff;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+#ntwrap .ntwrap-x{align-self:flex-end;width:48px;height:48px;margin:8px;color:#fff;font-size:18px}
+.ntwrap-s{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.ntwrap-s section{flex:0 0 100%;scroll-snap-align:center;padding:8px 20px;box-sizing:border-box;display:flex}
+.ntwrap-c{flex:1;min-width:0;overflow:auto;border-radius:32px;padding:32px 24px;background:var(--em-grad-on);display:flex;flex-direction:column;justify-content:center}
+.ntwrap-c small{text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.ntwrap-c h2{font-size:40px;margin:8px 0 24px;overflow-wrap:anywhere}
+.ntwrap-c p{display:flex;justify-content:space-between;gap:12px;margin:6px 0;font-size:15px}
+.ntwrap-d{display:flex;justify-content:center;gap:6px;padding:16px}
+.ntwrap-d i{width:6px;height:6px;border-radius:6px;background:#555}
+.ntwrap-d i.on{width:20px;background:#fff}
 
-#nw .nw-c h2,#nw .nw-c p,#nw .nw-c b,#nw .nw-c span,#nw .nw-c small{color:#fff}
-html body button.eh-c.eh-nw{flex-direction:row;justify-content:space-between;align-items:center;gap:10px;flex:none;padding:0 16px}
-.eh-nw small{margin:0}
+#ntwrap .ntwrap-c h2,#ntwrap .ntwrap-c p,#ntwrap .ntwrap-c b,#ntwrap .ntwrap-c span,#ntwrap .ntwrap-c small{color:#fff}
+html body button.eh-c.eh-ntwrap{flex-direction:row;justify-content:space-between;align-items:center;gap:10px;flex:none;padding:0 16px}
+.eh-ntwrap small{margin:0}
 </style>
 </head>
 <body class="v8">
@@ -9534,7 +9534,7 @@ function emberHomeHTML(c){
 ${al}
 <button class="eh-c eh-hero" data-hgo="today" aria-label="${ar}" ${st()}><span class="eh-ht"><span>Your day</span><span><b>${c.done}</b> of ${c.tot} done</span></span>${dial}<span class="eh-cnt"><b data-cnt="${c.left}" data-f="n">${c.left}</b><small>${c.left?'left today':'all clear'}</small></span></button>
 ${next}
-<button class="eh-c eh-nw" data-nw="1" ${st()}><b>Night wrap</b><small>Your day in 30 seconds</small></button>
+<button class="eh-c eh-ntwrap" data-ntwrap="1" ${st()}><b>Night wrap</b><small>Your day in 30 seconds</small></button>
 <div class="eh-bn">
 <button class="eh-c eh-spend" data-hgo="money" ${st()}><small>Spent today</small><b data-cnt="${c.sp7[6]}" data-f="inr">${inr(c.sp7[6])}</b><span class="eh-bars" aria-hidden="true">${bars}</span><small class="eh-ft">${c.inc>0?'Left '+inr(c.mleft):c.mleft?'Left '+inr(c.mleft):'Set a budget'}</small></button>
 <button class="eh-c eh-focus" data-hx="ft" ${st()}><small>Focus</small><b data-cnt="${c.fm}" data-f="min">${c.fm} min</b><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--card2)" stroke-width="4"/><circle class="eh-fr" cx="12" cy="12" r="9" stroke="var(--em-e2)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${Math.round(C*(1-fp))}" transform="rotate(-90 12 12)"/></svg></button>
@@ -10205,7 +10205,7 @@ function mqForecast(c){
 }
 renderMoney();
 /* ===== Night wrap: the day on swipeable cards ===== */
-function nwData(){
+function ntwrapData(){
   const d=ymd(new Date()),tm=ymd(addDays(new Date(),1));
   const done=[...new Set(loadLog().filter(x=>x.d===d).map(x=>x.id))].map(id=>tasks.find(t=>t.id===id)).filter(Boolean);
   const exp=M.tx.filter(t=>t.date===d&&t.kind!=='inc'&&!t.mv&&!t.lr).concat(cashLog().filter(e=>e.date===d&&e.amt<0&&!e.mv).map(e=>({desc:e.desc,amt:-e.amt})));
@@ -10213,28 +10213,28 @@ function nwData(){
   let left=0;try{left=mCalc(mkey()).remaining+cashBal()}catch(e){}
   return{done,exp,spent:sum(exp,t=>+t.amt||0),left,next};
 }
-function nwClose(){const o=$('#nw');if(o)o.remove()}
-function nwOpen(){
-  nwClose();const r=nwData(),li=(a,b)=>`<p><span>${esc(a)}</span><b>${b}</b></p>`;
+function ntwrapClose(){const o=$('#ntwrap');if(o)o.remove()}
+function ntwrapOpen(){
+  ntwrapClose();const r=ntwrapData(),li=(a,b)=>`<p><span>${esc(a)}</span><b>${b}</b></p>`;
   const cards=[
     ['You did',r.done.length+(r.done.length===1?' task':' tasks'),r.done.slice(0,6).map(t=>li(t.title,'✓')).join('')||'<p>A quiet day. Tomorrow is a fresh start.</p>'],
     ['You spent',inr(r.spent),r.exp.slice().sort((a,b)=>b.amt-a.amt).slice(0,6).map(t=>li(t.desc||'Expense',inr(+t.amt))).join('')||'<p>Nothing spent today.</p>'],
     ['Money left',inr(r.left),'<p>Online and cash together.</p>'],
     ['Tomorrow starts with',r.next?esc(r.next.title):'A free morning',r.next&&r.next.time?`<p>At ${esc(r.next.time)}</p>`:'<p>Good night.</p>']];
-  const o=document.createElement('div');o.id='nw';o.setAttribute('role','dialog');o.setAttribute('aria-label','Night wrap');
-  o.innerHTML=`<button class="nw-x" aria-label="Close">✕</button><div class="nw-s" data-noswipe>${cards.map(c=>`<section><div class="nw-c"><small>${c[0]}</small><h2>${c[1]}</h2>${c[2]}</div></section>`).join('')}</div><div class="nw-d">${cards.map((c,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`;
+  const o=document.createElement('div');o.id='ntwrap';o.setAttribute('role','dialog');o.setAttribute('aria-label','Night wrap');
+  o.innerHTML=`<button class="ntwrap-x" aria-label="Close">✕</button><div class="ntwrap-s" data-noswipe>${cards.map(c=>`<section><div class="ntwrap-c"><small>${c[0]}</small><h2>${c[1]}</h2>${c[2]}</div></section>`).join('')}</div><div class="ntwrap-d">${cards.map((c,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`;
   document.body.appendChild(o);
-  const s=o.querySelector('.nw-s');s.addEventListener('scroll',()=>{const n=Math.round(s.scrollLeft/s.clientWidth);o.querySelectorAll('.nw-d i').forEach((x,i)=>x.classList.toggle('on',i===n))},{passive:true});
-  o.querySelector('.nw-x').addEventListener('click',()=>history.back());
+  const s=o.querySelector('.ntwrap-s');s.addEventListener('scroll',()=>{const n=Math.round(s.scrollLeft/s.clientWidth);o.querySelectorAll('.ntwrap-d i').forEach((x,i)=>x.classList.toggle('on',i===n))},{passive:true});
+  o.querySelector('.ntwrap-x').addEventListener('click',()=>history.back());
   ['touchstart','touchend','pointerdown'].forEach(n=>o.addEventListener(n,e=>e.stopPropagation()));
-  history.pushState(Object.assign({},history.state,{nw:1}),'');
+  history.pushState(Object.assign({},history.state,{ntwrap:1}),'');
 }
-addEventListener('popstate',()=>{if(!(history.state&&history.state.nw))nwClose()});
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-nw]'))nwOpen()});
+addEventListener('popstate',()=>{if(!(history.state&&history.state.ntwrap))ntwrapClose()});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-ntwrap]'))ntwrapOpen()});
 </script>
 <script>
 (function(){
-  var BV='2026.12.17.43';window.__BV=BV;
+  var BV='2026.12.17.44';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);
