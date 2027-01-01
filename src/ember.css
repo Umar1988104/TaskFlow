@@ -801,12 +801,32 @@ html body button.eh-c.eh-ntwrap{flex-direction:row;justify-content:space-between
 .sm-again button{min-height:44px;padding:0 14px;border-radius:99px;background:var(--card);color:var(--txt);white-space:nowrap;font-size:13px}
 .sm-free b{white-space:nowrap}
 
-/* home: free money first */
-html body button.eh-free{display:block;width:100%;text-align:left;padding:18px;border-radius:24px;background:var(--em-grad-on);color:#fff}
-html body .eh-free small,html body .eh-free span,html body .eh-free b{display:block;color:#fff}
-.eh-free small{text-transform:uppercase;letter-spacing:.08em;font-size:11px;font-weight:700}
-.eh-free b{font-size:40px;font-weight:300;line-height:1.25;font-variant-numeric:tabular-nums}
-.eh-free span{font-size:13px}
+/* home: one quiet line, one colourful hero */
+html body button.eh-free{display:block;width:100%;min-height:44px;margin:-4px 0 8px;padding:0 4px;text-align:left;background:none;box-shadow:none;color:var(--sub);font-size:15px}
+.eh-free b{color:var(--txt);font-variant-numeric:tabular-nums}
+.eh-free i{display:block;width:120px;height:3px;border-radius:3px;background:var(--sep);margin-top:6px}
+.eh-free u{display:block;height:3px;border-radius:3px;background:var(--txt);text-decoration:none}
+html body #home .eh-cnt{pointer-events:auto;touch-action:pan-y;z-index:1}
+#home .eh-cnt>span{display:flex;flex-direction:column;align-items:center}
+#home .eh-cnt .eh-z,#home .eh-cnt.money .eh-a{display:none}
+#home .eh-cnt.money .eh-z{display:flex}
+.eh-z b{font-size:32px;font-weight:300;line-height:1.3}
+.eh-cnt em{display:flex;gap:4px;justify-content:center;margin-top:4px}
+.eh-cnt em i{width:5px;height:5px;border-radius:5px;background:var(--sep)}
+.eh-cnt em i:first-child,.eh-cnt.money em i:last-child{background:var(--txt)}
+.eh-cnt.money em i:first-child{background:var(--sep)}
+html body #home button.eh-hero[data-sky]{background:radial-gradient(120% 90% at 50% 0,var(--sky),transparent 70%),var(--card)}
+[data-sky=am]{--sky:rgba(255,176,90,.28)}
+[data-sky=noon]{--sky:rgba(80,170,255,.22)}
+[data-sky=dusk]{--sky:rgba(255,96,130,.26)}
+[data-sky=night]{--sky:rgba(110,100,230,.28)}
+/* everything below the dial stays calm */
+html body #home .eh-bars i,html body #home .eh-bars i.t{background:var(--txt);box-shadow:none;opacity:.18}
+html body #home .eh-bars i.t{opacity:.7}
+html body #home .eh-next small,html body #home .eh-link,html body #home .eh-nic,html body #home .eh-q i,html body #home .eh-od{color:var(--sub)}
+html body #home .eh-nic{background:var(--card2)}
+html body #home .eh-wk i.d,html body #home .eh-wk i.t,html body #home .eh-hd2 i.d{background:var(--txt);border-color:var(--txt)}
+html body #home .eh-ckb{background:var(--txt);color:var(--bg);box-shadow:none}
 /* stats */
 .st-in b{font-size:17px;line-height:1.4}
 .st-seg{margin-bottom:12px}

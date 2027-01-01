@@ -17,8 +17,8 @@ html[data-nat] #splash{display:none!important}
 </style>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('taskflow.settings')||'{}'),r=document.documentElement;if(s.accent)r.style.setProperty('--spa',s.accent);var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.WalletSecure&&typeof C.Plugins.WalletSecure.ready==='function')r.setAttribute('data-nat','1')}catch(e){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.className='out'},6000)})()</script>
 
-<!--var BV='2026.12.17.49'-->
-<meta name="app-version" content="2026.12.17.49">
+<!--var BV='2026.12.17.51'-->
+<meta name="app-version" content="2026.12.17.51">
 <script>try{var __o=JSON.parse(localStorage.getItem('taskflow.ota')||'null'),__m=document.querySelector('meta[name=app-version]');if(__o&&__m&&__o.v>__m.content){document.documentElement.classList.add('otaw');setTimeout(function(){document.documentElement.classList.remove('otaw')},3500)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
@@ -2567,12 +2567,32 @@ html body button.eh-c.eh-ntwrap{flex-direction:row;justify-content:space-between
 .sm-again button{min-height:44px;padding:0 14px;border-radius:99px;background:var(--card);color:var(--txt);white-space:nowrap;font-size:13px}
 .sm-free b{white-space:nowrap}
 
-/* home: free money first */
-html body button.eh-free{display:block;width:100%;text-align:left;padding:18px;border-radius:24px;background:var(--em-grad-on);color:#fff}
-html body .eh-free small,html body .eh-free span,html body .eh-free b{display:block;color:#fff}
-.eh-free small{text-transform:uppercase;letter-spacing:.08em;font-size:11px;font-weight:700}
-.eh-free b{font-size:40px;font-weight:300;line-height:1.25;font-variant-numeric:tabular-nums}
-.eh-free span{font-size:13px}
+/* home: one quiet line, one colourful hero */
+html body button.eh-free{display:block;width:100%;min-height:44px;margin:-4px 0 8px;padding:0 4px;text-align:left;background:none;box-shadow:none;color:var(--sub);font-size:15px}
+.eh-free b{color:var(--txt);font-variant-numeric:tabular-nums}
+.eh-free i{display:block;width:120px;height:3px;border-radius:3px;background:var(--sep);margin-top:6px}
+.eh-free u{display:block;height:3px;border-radius:3px;background:var(--txt);text-decoration:none}
+html body #home .eh-cnt{pointer-events:auto;touch-action:pan-y;z-index:1}
+#home .eh-cnt>span{display:flex;flex-direction:column;align-items:center}
+#home .eh-cnt .eh-z,#home .eh-cnt.money .eh-a{display:none}
+#home .eh-cnt.money .eh-z{display:flex}
+.eh-z b{font-size:32px;font-weight:300;line-height:1.3}
+.eh-cnt em{display:flex;gap:4px;justify-content:center;margin-top:4px}
+.eh-cnt em i{width:5px;height:5px;border-radius:5px;background:var(--sep)}
+.eh-cnt em i:first-child,.eh-cnt.money em i:last-child{background:var(--txt)}
+.eh-cnt.money em i:first-child{background:var(--sep)}
+html body #home button.eh-hero[data-sky]{background:radial-gradient(120% 90% at 50% 0,var(--sky),transparent 70%),var(--card)}
+[data-sky=am]{--sky:rgba(255,176,90,.28)}
+[data-sky=noon]{--sky:rgba(80,170,255,.22)}
+[data-sky=dusk]{--sky:rgba(255,96,130,.26)}
+[data-sky=night]{--sky:rgba(110,100,230,.28)}
+/* everything below the dial stays calm */
+html body #home .eh-bars i,html body #home .eh-bars i.t{background:var(--txt);box-shadow:none;opacity:.18}
+html body #home .eh-bars i.t{opacity:.7}
+html body #home .eh-next small,html body #home .eh-link,html body #home .eh-nic,html body #home .eh-q i,html body #home .eh-od{color:var(--sub)}
+html body #home .eh-nic{background:var(--card2)}
+html body #home .eh-wk i.d,html body #home .eh-wk i.t,html body #home .eh-hd2 i.d{background:var(--txt);border-color:var(--txt)}
+html body #home .eh-ckb{background:var(--txt);color:var(--bg);box-shadow:none}
 /* stats */
 .st-in b{font-size:17px;line-height:1.4}
 .st-seg{margin-bottom:12px}
@@ -9574,8 +9594,8 @@ function emberHomeHTML(c){
   const ar=`${c.left} ${c.left===1?'task':'tasks'} left today, ${c.done} of ${c.tot} done. Open tasks`;
   return `<div class="eh-hd"><div><p class="eh-ov">${c.dt}${c.od?` · <button class="eh-od" data-hgo="today">${c.od} overdue</button>`:''}</p><h2>${c.greet}</h2></div><div class="eh-act"><button class="eh-ib nh-rf" data-nhrefresh="1" aria-label="Refresh and check for updates">${ni('refresh')}</button><button class="eh-ib" data-nhsearch="1" aria-label="Search">${ni('search')}</button><button class="eh-ib eh-av" data-hgo="settings" aria-label="Profile">${esc(c.av)}</button></div></div>
 ${al}
-${c.free?`<button class="eh-c eh-free" data-hgo="money" ${st()}><small>Free to spend today</small><b>${inr(c.free.day)}</b><span>${inr(c.free.free)} free to use this month</span></button>`:''}
-<button class="eh-c eh-hero" data-hgo="today" aria-label="${ar}" ${st()}><span class="eh-ht"><span>Your day</span><span><b>${c.done}</b> of ${c.tot} done</span></span>${dial}<span class="eh-cnt"><b data-cnt="${c.left}" data-f="n">${c.left}</b><small>${c.left?'left today':'all clear'}</small></span></button>
+${c.free?`<button class="eh-free" data-hgo="money" ${st()}><span><b>${inr(c.free.day)}</b> free today</span><i aria-hidden="true"><u style="width:${Math.round(c.free.day/Math.max(1,c.free.day+c.sp7[6])*100)}%"></u></i></button>`:''}
+<button class="eh-c eh-hero" data-sky="${c.nowMin<660?'am':c.nowMin<1020?'noon':c.nowMin<1170?'dusk':'night'}" data-hgo="today" aria-label="${ar}" ${st()}><span class="eh-ht"><span>Your day</span><span><b>${c.done}</b> of ${c.tot} done</span></span>${dial}<span class="eh-cnt${c.free&&S.dialMoney?' money':''}"${c.free?' data-dial="1" data-noswipe':''}><span class="eh-a"><b data-cnt="${c.left}" data-f="n">${c.left}</b><small>${c.left?'left today':'all clear'}</small></span>${c.free?`<span class="eh-z"><b>${inr(c.free.day)}</b><small>free today</small></span><em aria-hidden="true"><i></i><i></i></em>`:''}</span></button>
 ${next}
 <button class="eh-c eh-ntwrap" data-ntwrap="1" ${st()}><b>Night wrap</b><small>Your day in 30 seconds</small></button>
 <div class="eh-bn">
@@ -9590,6 +9610,12 @@ ${next}
 </div>
 <div class="eh-q" ${st()}>${Q('data-hgo="notes"','notes','Notes')}${Q('data-hgo="wallet"','wallet','Wallet')}${Q('data-hgo="remember"','mark','Saved')}${Q('data-hq="cal"','cal','Calendar')}${Q('data-hgo="progress"','chart','Stats')}</div>`;
 }
+
+{const h=$('#home');let x0=null,swiped=false;
+const flip=d=>{S.dialMoney=!S.dialMoney;saveS();d.classList.toggle('money',!!S.dialMoney);buzz(8)};
+h.addEventListener('pointerdown',e=>{const d=e.target.closest('[data-dial]');x0=d?e.clientX:null;swiped=false});
+h.addEventListener('pointerup',e=>{const d=e.target.closest('[data-dial]');if(d&&x0!==null&&Math.abs(e.clientX-x0)>24){swiped=true;flip(d)}x0=null});
+window.addEventListener('click',e=>{const d=e.target.closest&&e.target.closest('[data-dial]');if(!d)return;e.stopImmediatePropagation();e.preventDefault();if(!swiped)flip(d);swiped=false},true);}
 
 /* =====================================================================
    EMBER · Part 3 · Tasks
@@ -10379,7 +10405,7 @@ function smEta(g){
 </script>
 <script>
 (function(){
-  var BV='2026.12.17.49';window.__BV=BV;
+  var BV='2026.12.17.51';window.__BV=BV;
   function run(code){var x=document.createElement('script');x.text=code;document.body.appendChild(x)}
   try{
     var raw=localStorage.getItem('taskflow.ota'),o=raw&&JSON.parse(raw);

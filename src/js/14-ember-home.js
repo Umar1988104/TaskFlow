@@ -32,8 +32,8 @@ function emberHomeHTML(c){
   const ar=`${c.left} ${c.left===1?'task':'tasks'} left today, ${c.done} of ${c.tot} done. Open tasks`;
   return `<div class="eh-hd"><div><p class="eh-ov">${c.dt}${c.od?` · <button class="eh-od" data-hgo="today">${c.od} overdue</button>`:''}</p><h2>${c.greet}</h2></div><div class="eh-act"><button class="eh-ib nh-rf" data-nhrefresh="1" aria-label="Refresh and check for updates">${ni('refresh')}</button><button class="eh-ib" data-nhsearch="1" aria-label="Search">${ni('search')}</button><button class="eh-ib eh-av" data-hgo="settings" aria-label="Profile">${esc(c.av)}</button></div></div>
 ${al}
-${c.free?`<button class="eh-c eh-free" data-hgo="money" ${st()}><small>Free to spend today</small><b>${inr(c.free.day)}</b><span>${inr(c.free.free)} free to use this month</span></button>`:''}
-<button class="eh-c eh-hero" data-hgo="today" aria-label="${ar}" ${st()}><span class="eh-ht"><span>Your day</span><span><b>${c.done}</b> of ${c.tot} done</span></span>${dial}<span class="eh-cnt"><b data-cnt="${c.left}" data-f="n">${c.left}</b><small>${c.left?'left today':'all clear'}</small></span></button>
+${c.free?`<button class="eh-free" data-hgo="money" ${st()}><span><b>${inr(c.free.day)}</b> free today</span><i aria-hidden="true"><u style="width:${Math.round(c.free.day/Math.max(1,c.free.day+c.sp7[6])*100)}%"></u></i></button>`:''}
+<button class="eh-c eh-hero" data-sky="${c.nowMin<660?'am':c.nowMin<1020?'noon':c.nowMin<1170?'dusk':'night'}" data-hgo="today" aria-label="${ar}" ${st()}><span class="eh-ht"><span>Your day</span><span><b>${c.done}</b> of ${c.tot} done</span></span>${dial}<span class="eh-cnt${c.free&&S.dialMoney?' money':''}"${c.free?' data-dial="1" data-noswipe':''}><span class="eh-a"><b data-cnt="${c.left}" data-f="n">${c.left}</b><small>${c.left?'left today':'all clear'}</small></span>${c.free?`<span class="eh-z"><b>${inr(c.free.day)}</b><small>free today</small></span><em aria-hidden="true"><i></i><i></i></em>`:''}</span></button>
 ${next}
 <button class="eh-c eh-ntwrap" data-ntwrap="1" ${st()}><b>Night wrap</b><small>Your day in 30 seconds</small></button>
 <div class="eh-bn">
@@ -48,3 +48,9 @@ ${next}
 </div>
 <div class="eh-q" ${st()}>${Q('data-hgo="notes"','notes','Notes')}${Q('data-hgo="wallet"','wallet','Wallet')}${Q('data-hgo="remember"','mark','Saved')}${Q('data-hq="cal"','cal','Calendar')}${Q('data-hgo="progress"','chart','Stats')}</div>`;
 }
+
+{const h=$('#home');let x0=null,swiped=false;
+const flip=d=>{S.dialMoney=!S.dialMoney;saveS();d.classList.toggle('money',!!S.dialMoney);buzz(8)};
+h.addEventListener('pointerdown',e=>{const d=e.target.closest('[data-dial]');x0=d?e.clientX:null;swiped=false});
+h.addEventListener('pointerup',e=>{const d=e.target.closest('[data-dial]');if(d&&x0!==null&&Math.abs(e.clientX-x0)>24){swiped=true;flip(d)}x0=null});
+window.addEventListener('click',e=>{const d=e.target.closest&&e.target.closest('[data-dial]');if(!d)return;e.stopImmediatePropagation();e.preventDefault();if(!swiped)flip(d);swiped=false},true);}
