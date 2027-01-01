@@ -785,3 +785,18 @@ html body #money:not([data-mpg]) .pbtn{background:var(--em-grad-on);color:#fff;b
 #ntwrap .ntwrap-c h2,#ntwrap .ntwrap-c p,#ntwrap .ntwrap-c b,#ntwrap .ntwrap-c span,#ntwrap .ntwrap-c small{color:#fff}
 html body button.eh-c.eh-ntwrap{flex-direction:row;justify-content:space-between;align-items:center;gap:10px;flex:none;padding:0 16px}
 .eh-ntwrap small{margin:0}
+
+/* smart money */
+.sm-next,.sm-free{background:var(--card);border-radius:20px;padding:14px 16px;margin:12px 0;box-shadow:var(--sh-1)}
+.sm-next small{display:block;text-transform:uppercase;letter-spacing:.08em;font-size:11px;font-weight:700;color:var(--em-e2)}
+.sm-next b{display:block;margin:6px 0 10px;line-height:1.4}
+.sm-next button{min-height:44px;padding:0 18px}
+.sm-free p,.sm-free button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin:0;min-height:32px;font-size:14px;color:var(--txt);text-align:left}
+.sm-free button{min-height:44px}
+.sm-free span{color:var(--sub)}
+.sm-free b{font-variant-numeric:tabular-nums}
+.sm-free .sm-t{border-top:1px solid var(--sep);margin-top:6px;padding-top:6px;font-size:16px}
+.sm-again{display:flex;gap:8px;overflow-x:auto;align-items:center;margin:8px 0;scrollbar-width:none}
+.sm-again small{color:var(--sub);white-space:nowrap}
+.sm-again button{min-height:44px;padding:0 14px;border-radius:99px;background:var(--card);color:var(--txt);white-space:nowrap;font-size:13px}
+.sm-free b{white-space:nowrap}

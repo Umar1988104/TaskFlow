@@ -101,6 +101,7 @@ function wvStream(el,c,k){
   });
   box.addEventListener('click',e=>{if(moved){moved=false;e.stopPropagation();e.preventDefault()}},true);
   el.appendChild(box);
+  {const f=box.querySelector('.wv-chips')||box.firstElementChild;if(f)f.insertAdjacentHTML('afterend',smAgain())}
 }
 function wvPlan(el,c,k){
   const B=c.bs,un=c.unassigned,L=M.goals||[],C=2*Math.PI*40;
@@ -112,7 +113,7 @@ function wvPlan(el,c,k){
   const sim=msSimilar(),opts=M.buckets.map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('');
   const box=document.createElement('div');box.className='wv wv-p';box.dataset.mp='p';
   box.innerHTML=`<div class="wv-ring"><div class="wv-donut"><svg viewBox="0 0 100 100"><circle class="rest" cx="50" cy="50" r="40"/>${arcs}</svg><div><b>${short(c.alloc)}</b><small>Planned</small></div></div>
-<div><small>${un<0?'Over-assigned':'Left to assign'}</small><b class="wv-big${un<0?' neg':''}">${inr(Math.abs(un))}</b><p>of ${inr(c.income)} income.</p><button class="wv-pri" data-ma="budget">Assign +</button></div></div>
+<div><small>${un<0?'Over-assigned':'Left to assign'}</small><b class="wv-big${un<0?' neg':''}">${inr(Math.abs(un))}</b><p>of ${inr(c.income)} income.</p><button class="wv-pri" data-ma="budget">Assign +</button>${un>=1&&c.bs.some(z=>!z.al&&((M.months[prevKey(k)]||{}).alloc||{})[z.bk.id]>0)?'<button class="wv-more" data-sm="same">Same as last month</button>':''}</div></div>
 <div class="wv-h"><h3>Folders</h3>${B.length>1?'<button data-mso>Merge</button>':''}<button data-ma="budget">+ New</button></div>
 ${sim?`<div class="ms-ask"><b>“${esc(sim[0].name)}” and “${esc(sim[1].name)}” look alike</b><div><button class="wv-pri" data-msm="${sim[0].id}|${sim[1].id}">Merge</button><button data-msk="${sim[1].id}${sim[0].id}">Keep separate</button></div></div>`:''}
 <div class="ms-merge" hidden><label>Move everything from<select data-msf>${opts}</select></label><label>into<select data-mst>${opts}</select></label><button class="wv-pri" data-msgo>Merge folders</button></div>
