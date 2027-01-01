@@ -11,7 +11,7 @@ call Rahul tomorrow 5pm
 ```
 
 The first line becomes a task, the second an expense, the third a task with a reminder.
-
+<img width="1080" height="1920" alt="1-intro" src="https://github.com/user-attachments/assets/108afb2f-b95b-48e0-a3c6-61b869cabb14" />
 ## Highlights
 
 ### Tasks and your day
