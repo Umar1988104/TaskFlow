@@ -1,4 +1,19 @@
+<div align="center">
+
 # TaskFlow
+
+**Tasks, money, notes and cards. One private app.**
+
+<p>
+  <img src="https://img.shields.io/badge/Platform-Android%20%7C%20Web-3DDC84" alt="Platform: Android and Web">
+  <img src="https://img.shields.io/badge/Works-offline-blue" alt="Works offline">
+  <img src="https://img.shields.io/badge/Capacitor-8-119EFF" alt="Capacitor 8">
+  <img src="https://img.shields.io/badge/JavaScript-vanilla-F7DF1E" alt="Vanilla JavaScript">
+</p>
+
+[Screenshots](#screenshots) · [Features](#highlights) · [Security](#security-and-trust) · [Run](#run-the-web-app) · [Build APK](#build-the-android-apk-with-github-actions)
+
+</div>
 
 TaskFlow is an offline-first personal organizer for everyday student life: tasks, money, notes, a card wallet, habits and a place to save things you want to remember. Everything is stored on your own phone. There is no account, no server and no tracking.
 
@@ -11,7 +26,24 @@ call Rahul tomorrow 5pm
 ```
 
 The first line becomes a task, the second an expense, the third a task with a reminder.
-<img width="1080" height="1920" alt="1-intro" src="https://github.com/user-attachments/assets/108afb2f-b95b-48e0-a3c6-61b869cabb14" />
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="25%"><a href="screenshots/1-intro.png"><img src="screenshots/1-intro.png" alt="TaskFlow home screen" width="100%"></a></td>
+    <td width="25%"><a href="screenshots/2-smart-add.png"><img src="screenshots/2-smart-add.png" alt="Smart Add with natural-language entry" width="100%"></a></td>
+    <td width="25%"><a href="screenshots/3-smart-search.png"><img src="screenshots/3-smart-search.png" alt="Smart Search answering a spending question" width="100%"></a></td>
+    <td width="25%"><a href="screenshots/4-money.png"><img src="screenshots/4-money.png" alt="Money overview and budget folders" width="100%"></a></td>
+  </tr>
+  <tr>
+    <td width="25%"><a href="screenshots/5-wallet.png"><img src="screenshots/5-wallet.png" alt="Wallet with sample cards" width="100%"></a></td>
+    <td width="25%"><a href="screenshots/6-notes-remember.png"><img src="screenshots/6-notes-remember.png" alt="Notepad and Remember" width="100%"></a></td>
+    <td width="25%"><a href="screenshots/7-progress.png"><img src="screenshots/7-progress.png" alt="Progress charts and Night wrap" width="100%"></a></td>
+    <td width="25%"><a href="screenshots/8-security.png"><img src="screenshots/8-security.png" alt="Security and privacy" width="100%"></a></td>
+  </tr>
+</table>
+
 ## Highlights
 
 ### Tasks and your day
