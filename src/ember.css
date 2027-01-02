@@ -900,3 +900,14 @@ html body #money button.mg-chip{color:var(--bg)!important;-webkit-text-fill-colo
 #ndrive .nd-pad button{position:static;width:84px;height:68px;border-radius:22px;font-size:24px;background:#ffffff24;touch-action:none;user-select:none}
 #ndrive .nd-pad .n{width:96px;font-size:15px;letter-spacing:1px;opacity:.5}
 #ndrive .nd-pad .n.ready{opacity:1;background:#37e0ff;color:#022;box-shadow:0 0 22px #37e0ff}
+
+.nd-road canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill}
+.nd-road{position:absolute;inset:0}
+.nd-hud{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:10px;right:10px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:10px 14px;border-radius:16px;background:#0008;color:#fff;font-size:18px;pointer-events:none}
+.nd-hud b:nth-child(2){text-align:center;color:#ffd66b}.nd-hud b:nth-child(3){text-align:right;color:#ff5c7a}
+.nd-hud span{grid-column:1/-1;height:7px;border-radius:7px;background:#fff3;overflow:hidden}
+.nd-hud i{display:block;height:100%;background:#37e0ff}
+.nd-hud em{grid-column:1/-1;text-align:center;font-style:normal;font-weight:800;color:#ffd66b;font-size:15px}
+.nd-hud em.count{position:fixed;left:0;right:0;top:32%;font-size:90px;color:#fff;text-shadow:0 6px 24px #0009}
+.nd-pop{position:absolute;left:0;right:0;top:24%;margin:0;text-align:center;font-size:30px;font-weight:900;text-shadow:0 3px 12px #000c;opacity:0;pointer-events:none}
+#ndrive .nd-pad button{background:#0007;border-color:#fff4}
