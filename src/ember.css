@@ -911,3 +911,8 @@ html body #money button.mg-chip{color:var(--bg)!important;-webkit-text-fill-colo
 .nd-hud em.count{position:fixed;left:0;right:0;top:32%;font-size:90px;color:#fff;text-shadow:0 6px 24px #0009}
 .nd-pop{position:absolute;left:0;right:0;top:24%;margin:0;text-align:center;font-size:30px;font-weight:900;text-shadow:0 3px 12px #000c;opacity:0;pointer-events:none}
 #ndrive .nd-pad button{background:#0007;border-color:#fff4}
+
+#ndrive .nd-pad{padding:0 10px;gap:6px}
+#ndrive .nd-pad button{width:auto;flex:1;min-width:0;-webkit-touch-callout:none}
+#ndrive .nd-pad .b,#ndrive .nd-pad .n{font-size:13px}
+#ndrive .nd-pad .b:active{background:#ff3b52}
