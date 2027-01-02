@@ -893,3 +893,10 @@ html body #money button.mg-chip{color:var(--bg)!important;-webkit-text-fill-colo
 
 .nd-cars i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .nd-road canvas{background:#03050f}
+
+.nd-tr{display:flex;gap:8px}
+#ndrive .nd-road .nd-end{top:calc(env(safe-area-inset-top,0px) + 134px);bottom:auto;right:10px;width:44px;min-height:44px}
+.nd-pad{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:space-between;align-items:center;padding:0 16px}
+#ndrive .nd-pad button{position:static;width:84px;height:68px;border-radius:22px;font-size:24px;background:#ffffff24;touch-action:none;user-select:none}
+#ndrive .nd-pad .n{width:96px;font-size:15px;letter-spacing:1px;opacity:.5}
+#ndrive .nd-pad .n.ready{opacity:1;background:#37e0ff;color:#022;box-shadow:0 0 22px #37e0ff}
